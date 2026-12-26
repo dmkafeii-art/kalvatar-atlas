@@ -31,13 +31,18 @@ export function readsYoung(role, notes = '') {
 // Somebody who looks, seems or passes for less than eighteen is treated as young, whatever is true underneath.
 const SEEMS = /(?<!\p{L})(?:parece|aparenta|aparentar|pasa por|looks?|looking|seems|passes for)(?: \p{L}+){0,5} (?:(?:de |about |like )?(1[0-7]|[1-9])(?!\d)(?! ?(?:%|personas|people|hombres|men))|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)(?!\p{L})(?! (?:menos|mas|menor|mayor|younger|older|less|more))(?=\s*(?:years?(?!\p{L})(?! (?:younger|older|less|more))|años?(?!\p{L})(?! (?:menos|mas|menor|mayor))|[.,;)|]|$))/u;
 // Kafeii's own characters who are under age, by name. No birthday, note, meeting or passing of time in a save unlocks them.
-const ALWAYS_YOUNG = new Set(['didi']);
+const ALWAYS_YOUNG = new Set(['didi', 'tob', 'emmet']);
+// And everybody the Atlas itself gives an age under eighteen, by entry. Read once from the world, so a new child in the
+// Atlas is protected in every save as soon as the game knows them.
+const canonYoung = new Set(), UNDER = /(?<![-\p{L}])(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)(?![-\p{L}])|young (?:girl|boy|child)|\b(?:child|baby|infant)\b/u;
+export function canonAgeYoung(value) { const f = fold(value), n = /\d{1,5}/u.exec(f); return n ? Number(n[0]) < 18 : UNDER.test(f); }
+export function learnAges(world) { for (const e of world.entries.values()) if (['folk', 'outlaws'].includes(e.category) && (e.facts || []).some(f => /^age\b/iu.test(f.label?.en || '') && canonAgeYoung(f.value?.en))) canonYoung.add(e.id); return canonYoung; }
 const namedYoung = who => (typeof who === 'string' ? [who] : [who?.en, who?.es]).some(x => fold(x).split(/[^\p{L}]+/u).some(w => ALWAYS_YOUNG.has(w)));
 // Whether this person is, or could be, under age. Never a romance, never a target, and nothing private happens near them.
 export function isYoung(state, n) {
   if (!n) return false;
   const c = contactOf(state, n.id);
-  return ALWAYS_YOUNG.has(n.entry) || namedYoung(n.name) || namedYoung(c?.name) || readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, state.npcNotes?.[n.id], ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
+  return ALWAYS_YOUNG.has(n.entry) || canonYoung.has(n.entry) || canonYoung.has(c?.atlasId) || namedYoung(n.name) || namedYoung(c?.name) || readsYoung(both(n.role), [c?.role, c?.notes, c?.lead, state.npcNotes?.[n.id], ...(n.memory || []).map(m => m.text)].filter(Boolean).join(' . '));
 }
 export const NEAR_YOUNG = 'Somebody young is in the scene: family company. Answer the matter at hand. Between adults, a hand or a kind look at most, no desire and no innuendo; whatever else they want waits for another moment, elsewhere. Nobody flirts with the young person, and no one describes their body.';
 export const youngHere = (state, present) => present.some(n => isYoung(state, n));

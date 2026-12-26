@@ -5722,8 +5722,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5756,8 +5756,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5790,8 +5790,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5824,8 +5824,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5858,8 +5858,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5892,8 +5892,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5926,8 +5926,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5960,8 +5960,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -5994,8 +5994,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -6028,8 +6028,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -6062,8 +6062,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -6096,8 +6096,8 @@
   {
    "entry": "coins-and-prices",
    "section": {
-    "en": "At a glance",
-    "es": "De un vistazo"
+    "en": "Prices and barter",
+    "es": "Precios y trueque"
    },
    "headers": {
     "en": [
@@ -8866,6 +8866,676 @@
     ]
    ],
    "ref": "coinsday-reading#/sections/2/table/rows/12"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Tangle",
+     "A room",
+     "2 Tides"
+    ],
+    "es": [
+     "La Maraña",
+     "Un cuarto",
+     "2 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "Share of a room, among three",
+     "1 Tide and 3 Bits"
+    ],
+    "es": [
+     "El Común",
+     "Parte de un cuarto, entre tres",
+     "1 Marea y 3 Olas"
+    ]
+   },
+   "bits": [
+    [
+     10,
+     10
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The lower rings",
+     "A room of one’s own",
+     "3 Tides"
+    ],
+    "es": [
+     "Los anillos bajos",
+     "Cuarto propio",
+     "3 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "Two rooms, for a family",
+     "5 Tides"
+    ],
+    "es": [
+     "El Común",
+     "Dos cuartos, para una familia",
+     "5 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/3"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "A small house",
+     "1 Anchor"
+    ],
+    "es": [
+     "El Común",
+     "Una casita",
+     "1 Ancla"
+    ]
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/4"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons",
+     "A craftsman’s house and workshop",
+     "2 Anchors"
+    ],
+    "es": [
+     "El Común",
+     "Casa de artesano con taller",
+     "2 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/5"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The old quarter",
+     "A townhouse",
+     "6 Anchors"
+    ],
+    "es": [
+     "El barrio viejo",
+     "Casa de ciudad",
+     "6 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/6"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The scholar-quarter",
+     "A room",
+     "5 Tides"
+    ],
+    "es": [
+     "El barrio de los estudiosos",
+     "Un cuarto",
+     "5 Mareas"
+    ]
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/7"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The scholar-quarter",
+     "A townhouse",
+     "8 Anchors"
+    ],
+    "es": [
+     "El barrio de los estudiosos",
+     "Casa de ciudad",
+     "8 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     800,
+     800
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/8"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The banking quarter",
+     "A townhouse",
+     "10 Anchors"
+    ],
+    "es": [
+     "El barrio de la banca",
+     "Casa de ciudad",
+     "10 Anclas"
+    ]
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/9"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To rent, by the month",
+    "es": "Para alquilar, al mes"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "What",
+     "A month"
+    ],
+    "es": [
+     "Dónde",
+     "Qué",
+     "Al mes"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Silk Ring",
+     "A townhouse",
+     "15 Anchors and up"
+    ],
+    "es": [
+     "El Anillo de Seda",
+     "Casa de ciudad",
+     "15 Anclas para arriba"
+    ]
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/1/table/rows/10"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Tangle, a small house",
+     "5 Orsals",
+     "2 Orsals"
+    ],
+    "es": [
+     "La Maraña, una casita",
+     "5 Orsales",
+     "2 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     5000,
+     5000
+    ],
+    [
+     2000,
+     2000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The Commons, a small house",
+     "15 Orsals",
+     "5 Orsals"
+    ],
+    "es": [
+     "El Común, una casita",
+     "15 Orsales",
+     "5 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     15000,
+     15000
+    ],
+    [
+     5000,
+     5000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "A craftsman’s house and workshop",
+     "30 Orsals",
+     "10 Orsals"
+    ],
+    "es": [
+     "Casa de artesano con taller",
+     "30 Orsales",
+     "10 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     30000,
+     30000
+    ],
+    [
+     10000,
+     10000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The old quarter, a townhouse",
+     "90 Orsals",
+     "30 Orsals"
+    ],
+    "es": [
+     "El barrio viejo, casa de ciudad",
+     "90 Orsales",
+     "30 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     90000,
+     90000
+    ],
+    [
+     30000,
+     30000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/3"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The banking quarter, a townhouse",
+     "150 Orsals",
+     "50 Orsals"
+    ],
+    "es": [
+     "El barrio de la banca, casa de ciudad",
+     "150 Orsales",
+     "50 Orsales"
+    ]
+   },
+   "bits": [
+    [
+     150000,
+     150000
+    ],
+    [
+     50000,
+     50000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/4"
+  },
+  {
+   "entry": "houses-and-rents",
+   "section": {
+    "en": "To buy",
+    "es": "Para comprar"
+   },
+   "headers": {
+    "en": [
+     "Where",
+     "The house",
+     "The lot alone"
+    ],
+    "es": [
+     "Dónde",
+     "La casa",
+     "El lote solo"
+    ]
+   },
+   "row": {
+    "en": [
+     "The upper rings, a townhouse",
+     "200 Orsals and up",
+     "Not for sale"
+    ],
+    "es": [
+     "Los anillos altos, casa de ciudad",
+     "200 Orsales para arriba",
+     "No se vende"
+    ]
+   },
+   "bits": [
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/table/rows/5"
   }
  ],
  "mentions": [
@@ -10186,6 +10856,21 @@
    "entry": "reckoners-hall",
    "kind": "documented",
    "text": {
+    "en": "In a working account, from 250 Anchors: ships, grain, herds, rents and parts, for a tenth of what they earn.",
+    "es": "En una cuenta de inversión, desde 250 Anclas: barcos, grano, ganado, rentas y partes, por un décimo de lo que ganen."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/0/list/1"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
     "en": "A raised voice costs one Tide, entered against the name of whoever raised it.",
     "es": "Alzar la voz cuesta una Marea, anotado contra el nombre de quien la alzó."
    },
@@ -10226,6 +10911,55 @@
     ]
    ],
    "ref": "reckoners-hall#/sections/3/list/9"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "From 250 Anchors, upstairs in the Gallery, with an agent of your own for 1 Anchor a month.",
+    "es": "Desde 250 Anclas, arriba en la Galería, con un agente propio por 1 Ancla al mes."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/1"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "Fifty leaves for 1 Orsal.",
+    "es": "Cincuenta hojas por 1 Orsal."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/2"
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
+    "en": "20 Orsals.",
+    "es": "20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/3"
   },
   {
    "entry": "reckoners-hall",
@@ -10336,13 +11070,13 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Price at the Crucible: 10 Orsals, two a year at most",
-    "es": "Precio en el Crisol: 10 Orsales, dos por año como máximo"
+    "en": "Price at the Crucible: 10 Anchors, two a year at most",
+    "es": "Precio en el Crisol: 10 Anclas, dos por año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/facts/1"
@@ -10366,23 +11100,23 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Hunters buy irons at the Crucible in Ironfort, up to two a year at 10 Orsals each, or earn them on important contracts.",
-    "es": "Los Cazadores compran hierros en el Crisol de Fuerte de Hierro, hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Anclas cada uno."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/4"
+   "ref": "iron#/sections/1/list/0"
   },
   {
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "In the Undertow an iron fetches 150 to 300 Anchors in that last season.",
-    "es": "En la Resaca un hierro vale de 150 a 300 Anclas en esa última temporada."
+    "en": "In the Undertow an iron fetches 150 to 300 Anchors in the last season before the Trials.",
+    "es": "En la Resaca un hierro vale de 150 a 300 Anclas en la última temporada antes de las Pruebas."
    },
    "bits": [
     [
@@ -10390,7 +11124,7 @@
      30000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/7"
+   "ref": "iron#/sections/1/list/2"
   },
   {
    "entry": "house-alastor",
@@ -11534,27 +12268,68 @@
    "entry": "magic-in-the-islands",
    "kind": "documented",
    "text": {
-    "en": "Prices: a charm costs 50 to 100 Anchors, a lesser working 100 to 500, a greater working 500 to 5,000, and a masterwork 500 to 5,000 Orsals.",
-    "es": "Precios: un encanto cuesta de 50 a 100 Anclas, una obra menor de 100 a 500, una obra mayor de 500 a 5,000, y una obra maestra de 500 a 5,000 Orsales."
+    "en": "A charm: 50 to 100 Anchors.",
+    "es": "Un encanto: de 50 a 100 Anclas."
    },
    "bits": [
     [
      5000,
      10000
-    ],
-    [
-     500000,
-     5000000
     ]
    ],
-   "ref": "magic-in-the-islands#/sections/0/paragraphs/5"
+   "ref": "magic-in-the-islands#/sections/3/list/0"
   },
   {
    "entry": "magic-in-the-islands",
    "kind": "documented",
    "text": {
-    "en": "A healing draught is 50 Anchors; a greater one, 250.",
-    "es": "Una poción curativa cuesta 50 Anclas; una mayor, 250."
+    "en": "A lesser working: 100 to 500 Anchors.",
+    "es": "Una obra menor: de 100 a 500 Anclas."
+   },
+   "bits": [
+    [
+     10000,
+     50000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/1"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A greater working: 500 to 5,000 Anchors.",
+    "es": "Una obra mayor: de 500 a 5,000 Anclas."
+   },
+   "bits": [
+    [
+     50000,
+     500000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/2"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A masterwork: 500 to 5,000 Orsals.",
+    "es": "Una obra maestra: de 500 a 5,000 Orsales."
+   },
+   "bits": [
+    [
+     500000,
+     5000000
+    ]
+   ],
+   "ref": "magic-in-the-islands#/sections/3/list/3"
+  },
+  {
+   "entry": "magic-in-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "A healing draught: 50 Anchors; a greater one, 250.",
+    "es": "Una poción curativa: 50 Anclas; una mayor, 250."
    },
    "bits": [
     [
@@ -11562,14 +12337,14 @@
      5000
     ]
    ],
-   "ref": "magic-in-the-islands#/sections/0/paragraphs/5"
+   "ref": "magic-in-the-islands#/sections/3/list/4"
   },
   {
    "entry": "food-of-the-islands",
    "kind": "documented",
    "text": {
-    "en": "Fishbread: the quick street meal; a Bit buys one.",
-    "es": "Panpescado: la comida rápida de la calle; con una Ola se compra uno."
+    "en": "Street meal: Fishbread, a Bit",
+    "es": "Comida de la calle: Panpescado, una Ola"
    },
    "bits": [
     [
@@ -11577,7 +12352,22 @@
      1
     ]
    ],
-   "ref": "food-of-the-islands#/sections/0/paragraphs/3"
+   "ref": "food-of-the-islands#/facts/1"
+  },
+  {
+   "entry": "food-of-the-islands",
+   "kind": "documented",
+   "text": {
+    "en": "The quick street meal; a Bit buys one.",
+    "es": "La comida rápida de la calle; con una Ola se compra uno."
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "food-of-the-islands#/sections/0/list/2"
   },
   {
    "entry": "languages-of-the-archipelago",
@@ -11628,7 +12418,22 @@
    "entry": "sea-customs",
    "kind": "documented",
    "text": {
-    "en": "A Tide in your boot when you sail south, \"to pay the sea if it asks.\"",
+    "en": "Sailing south: A Tide in your boot",
+    "es": "Navegando al sur: Una Marea en la bota"
+   },
+   "bits": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ref": "sea-customs#/facts/2"
+  },
+  {
+   "entry": "sea-customs",
+   "kind": "documented",
+   "text": {
+    "en": "A Tide in your boot when you sail south, “to pay the sea if it asks.”",
     "es": "Una Marea en la bota cuando navegas al sur, “para pagarle al mar si la pide”."
    },
    "bits": [
@@ -11637,7 +12442,7 @@
      10
     ]
    ],
-   "ref": "sea-customs#/sections/0/paragraphs/2"
+   "ref": "sea-customs#/sections/0/list/2"
   },
   {
    "entry": "painted-cora",
@@ -12319,6 +13124,36 @@
    "entry": "undertow",
    "kind": "documented",
    "text": {
+    "en": "Glint: 2 Tides a pinch",
+    "es": "El Destello: 2 Mareas la pizca"
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "undertow#/facts/2"
+  },
+  {
+   "entry": "undertow",
+   "kind": "documented",
+   "text": {
+    "en": "A forged marque: 300 Anchors",
+    "es": "Una patente falsificada: 300 Anclas"
+   },
+   "bits": [
+    [
+     30000,
+     30000
+    ]
+   ],
+   "ref": "undertow#/facts/3"
+  },
+  {
+   "entry": "undertow",
+   "kind": "documented",
+   "text": {
     "en": "Glint, Krysta-dust snuff, costs 2 Tides a pinch.",
     "es": "El Destello, rapé de polvo de Krysta, cuesta 2 Mareas la pizca."
    },
@@ -12328,7 +13163,7 @@
      20
     ]
    ],
-   "ref": "undertow#/sections/0/paragraphs/32"
+   "ref": "undertow#/sections/4/paragraphs/0"
   },
   {
    "entry": "undertow",
@@ -12343,7 +13178,7 @@
      5000
     ]
    ],
-   "ref": "undertow#/sections/0/paragraphs/32"
+   "ref": "undertow#/sections/4/paragraphs/0"
   },
   {
    "entry": "horace-goldspire",
@@ -16246,13 +17081,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron: 10 Orsals at the Crucible, two a year at most",
-    "es": "Un hierro: 10 Orsales en el Crisol, dos al año como máximo"
+    "en": "An iron: 10 Anchors at the Crucible, two a year at most",
+    "es": "Un hierro: 10 Anclas en el Crisol, dos al año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/facts/7"
@@ -16486,13 +17321,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
-    "es": "Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
+    "en": "An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
+    "es": "Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/sections/4/list/0"
@@ -19738,13 +20573,13 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "Bells: five in each rank, from 1,000 to 23,000 Orsals",
-    "es": "Campanas: cinco en cada rango, de 1,000 a 23,000 Orsales"
+    "en": "Bells: five in each rank, from 1,000 to 23,000 Anchors",
+    "es": "Campanas: cinco en cada rango, de 1,000 a 23,000 Anclas"
    },
    "bits": [
     [
-     1000000,
-     23000000
+     100000,
+     2300000
     ]
    ],
    "ref": "hunter-companies#/facts/6"
@@ -19753,14 +20588,14 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "The first bell is a thousand Orsals, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder).",
-    "es": "Las campanas se cuentan en Orsales, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Orsales, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
+    "en": "The first bell is a thousand Anchors, and each bell after it costs a quarter more (The Cord and the Bells has the whole ladder).",
+    "es": "Las campanas se cuentan en Anclas, en la cuenta del cordón, la columna que el Cronista lleva junto a la línea de la compañía en el Libro. La primera campana son mil Anclas, y cada una después cuesta una cuarta parte más (El Cordón y las Campanas tiene la escalera completa). Tres cosas llenan una campana, y solo suena cuando las tres entraron en ella, cada una por lo menos con una quinta parte: ninguna compañía puede comprar una campana, ganarla solo trabajando ni subirla a punta de cobrarles a sus propios miembros. Pasadas las quintas partes, vale cualquier mezcla."
    },
    "esScope": "passage",
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "hunter-companies#/sections/4/paragraphs/0"
@@ -19769,14 +20604,14 @@
    "entry": "hunter-companies",
    "kind": "documented",
    "text": {
-    "en": "The pay of every contract the company keeps counts in full: a contract worth fifty Orsals puts fifty on the count.",
-    "es": "Hazañas. La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Orsales pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Orsales oye llegar sus campanas por temporada."
+    "en": "The pay of every contract the company keeps counts in full: a contract worth fifty Anchors puts fifty on the count.",
+    "es": "Hazañas. La paga de cada contrato que la compañía cumple cuenta entera: un contrato de cincuenta Anclas pone cincuenta en la cuenta. La compañía se queda con el dinero; la cuenta solo mide el trabajo. Una compañía de Bronce que caza alimañas de corral llena su cordón despacio, y una de Oro que derriba un monstruo de cuatrocientos Anclas oye llegar sus campanas por temporada."
    },
    "esScope": "passage",
    "bits": [
     [
-     50000,
-     50000
+     5000,
+     5000
     ]
    ],
    "ref": "hunter-companies#/sections/4/list/0"
@@ -20282,6 +21117,66 @@
    "ref": "stillface#/facts/4"
   },
   {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor: 2 Anchors a night",
+    "es": "Un cuarto en el Ancla de Terciopelo: 2 Anclas la noche"
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/facts/5"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor costs 2 Anchors a night, more than an Able seaman earns in a month.",
+    "es": "Un cuarto en el Ancla de Terciopelo cuesta 2 Anclas la noche, más de lo que gana un marinero de primera en un mes."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A pot costs 3 Tides.",
+    "es": "Una tetera cuesta 3 Mareas."
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "rose-district#/sections/2/list/0"
+  },
+  {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A glass at the Seventh Bell costs 5 Tides.",
+    "es": "Una copa en la Séptima Campana cuesta 5 Mareas."
+   },
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "rose-district#/sections/3/list/0"
+  },
+  {
    "entry": "guilds-of-the-congress",
    "kind": "documented",
    "text": {
@@ -20329,6 +21224,21 @@
     ]
    ],
    "ref": "azhani#/sections/7/paragraphs/2"
+  },
+  {
+   "entry": "birth-signs",
+   "kind": "rumor",
+   "text": {
+    "en": "“My husband is an Anchor.",
+    "es": "«Mi marido es Ancla."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "birth-signs#/sections/9/paragraphs/0"
   },
   {
    "entry": "mirehorn",
@@ -20483,6 +21393,139 @@
    "ref": "price-list#/sections/11/paragraphs/0"
   },
   {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A room in the lower rings: 3 Tides a month",
+    "es": "Un cuarto en los anillos bajos: 3 Mareas al mes"
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A small house in the Commons: 1 Anchor a month, or 15 Orsals to buy",
+    "es": "Una casita en el Común: 1 Ancla al mes, o 15 Orsales para comprar"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ],
+    [
+     15000,
+     15000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "An upper-ring townhouse: from 15 Anchors a month, or 200 Orsals to buy",
+    "es": "Una casa de ciudad en los anillos altos: desde 15 Anclas al mes, o 200 Orsales para comprar"
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ],
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/2"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "At the bottom, in the Tangle, a room costs two Tides and shares its walls with the neighbors’ quarrels.",
+    "es": "Abajo, en la Maraña, un cuarto cuesta dos Mareas y comparte paredes con los pleitos de los vecinos."
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/0/paragraphs/1"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "On the water, a lot costs double: in the Lower Harbor, a workshop’s worth of ground with its feet in the bay goes for some 20 Orsals.",
+    "es": "Frente al agua, un lote cuesta el doble: en el Puerto Bajo, suelo para un taller con los pies en la bahía sale en unos 20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/2/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A laborer earns an Anchor a month.",
+    "es": "Un obrero gana un Ancla al mes."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/5/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. Lo que puede tener una casa depende de dónde esté. Nadie cava un pozo en el hielo ni un sótano en un pantano, en Aguja Alta no hay establos, y en Ramalta no hay suelo que comprar. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     8000,
+     8000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/6/paragraphs/0"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "rumor",
+   "text": {
+    "en": "“Three weeks I’ve been looking for a room under two Tides.",
+    "es": "«Llevo tres semanas buscando un cuarto por menos de dos Mareas."
+   },
+   "bits": [
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/7/paragraphs/0"
+  },
+  {
    "entry": "house-ostrel",
    "kind": "documented",
    "text": {
@@ -20535,13 +21578,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "The first bell: 1,000 Orsals",
-    "es": "La primera campana: 1,000 Orsales"
+    "en": "The first bell: 1,000 Anchors",
+    "es": "La primera campana: 1,000 Anclas"
    },
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "cord-and-bells#/facts/2"
@@ -20550,13 +21593,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "The last gold bell: 23,000 Orsals",
-    "es": "La última campana de oro: 23,000 Orsales"
+    "en": "The last gold bell: 23,000 Anchors",
+    "es": "La última campana de oro: 23,000 Anclas"
    },
    "bits": [
     [
-     23000000,
-     23000000
+     2300000,
+     2300000
     ]
    ],
    "ref": "cord-and-bells#/facts/3"
@@ -20565,13 +21608,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "A new company rings its first bronze bell for a thousand Orsals.",
-    "es": "Una compañía nueva hace sonar su primera campana de bronce por mil Orsales."
+    "en": "A new company rings its first bronze bell for a thousand Anchors.",
+    "es": "Una compañía nueva hace sonar su primera campana de bronce por mil Anclas."
    },
    "bits": [
     [
-     1000000,
-     1000000
+     100000,
+     100000
     ]
    ],
    "ref": "cord-and-bells#/sections/0/paragraphs/0"
@@ -20580,13 +21623,13 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "A company that has rung every bell on the ladder has filled 111,250 Orsals into its count.",
-    "es": "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Orsales en su cuenta."
+    "en": "A company that has rung every bell on the ladder has filled 111,250 Anchors into its count.",
+    "es": "Una compañía que hizo sonar todas las campanas de la escalera metió 111,250 Anclas en su cuenta."
    },
    "bits": [
     [
-     111250000,
-     111250000
+     11125000,
+     11125000
     ]
    ],
    "ref": "cord-and-bells#/sections/0/paragraphs/1"
@@ -20595,13 +21638,47 @@
    "entry": "cord-and-bells",
    "kind": "documented",
    "text": {
-    "en": "So a Bronze company with two bells needs fifteen hundred Orsals for its third, and at least three hundred of them from each source.",
-    "es": "Así, una compañía de Bronce con dos campanas necesita mil quinientos Orsales para la tercera, y por lo menos trescientos de cada fuente."
+    "en": "So a Bronze company with two bells needs 1,500 Anchors for its third, at least 300 from each source.",
+    "es": "Así, una compañía de Bronce con dos campanas necesita 1,500 Anclas para la tercera, al menos 300 de cada fuente."
    },
    "bits": [
     [
-     100000,
-     100000
+     150000,
+     150000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "Over several seasons, its contracts bring in 900 Anchors, including the hunt for a river-drake.",
+    "es": "A lo largo de varias temporadas, sus contratos suman 900 Anclas, incluida la caza de un draco de río."
+   },
+   "bits": [
+    [
+     90000,
+     90000
+    ]
+   ],
+   "ref": "cord-and-bells#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "cord-and-bells",
+   "kind": "documented",
+   "text": {
+    "en": "Its members pay 300 Anchors into the chest, and a chandler who wants his mark under their colors gives another 300 Anchors.",
+    "es": "Sus miembros aportan 300 Anclas al cofre, y un proveedor de barcos que quiere su marca bajo sus colores dona otras 300 Anclas."
+   },
+   "bits": [
+    [
+     30000,
+     30000
+    ],
+    [
+     30000,
+     30000
     ]
    ],
    "ref": "cord-and-bells#/sections/1/paragraphs/1"
@@ -21283,7 +22360,7 @@
      9000000
     ]
    ],
-   "ref": "house-aldermere#/facts/8"
+   "ref": "house-aldermere#/facts/9"
   },
   {
    "entry": "house-aldermere",
@@ -21301,6 +22378,29 @@
    "ref": "house-aldermere#/sections/2/paragraphs/0"
   },
   {
+   "entry": "the-ranking",
+   "kind": "documented",
+   "text": {
+    "en": "Finished work: 21 contracts inside Goldwind, 840 Anchors between them (84 Orsals), averaging 40 Anchors per contract and a pay-weighted mark of 4.8: 1,008.",
+    "es": "Trabajo terminado: 21 contratos dentro de Ventoro, 840 Anclas entre todos (84 Orsales), con una paga media de 40 Anclas y una marca media ponderada de 4.8: 1,008."
+   },
+   "bits": [
+    [
+     84000,
+     84000
+    ],
+    [
+     84000,
+     84000
+    ],
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "the-ranking#/sections/5/list/0"
+  },
+  {
    "entry": "isolde-aldermere",
    "kind": "rumor",
    "text": {
@@ -21313,7 +22413,7 @@
      1100
     ]
    ],
-   "ref": "isolde-aldermere#/sections/3/list/2"
+   "ref": "isolde-aldermere#/sections/3/paragraphs/2"
   },
   {
    "entry": "scrollwrights-guild",
@@ -21329,6 +22429,470 @@
     ]
    ],
    "ref": "scrollwrights-guild#/facts/5"
+  },
+  {
+   "entry": "nell-brackwater",
+   "kind": "documented",
+   "text": {
+    "en": "The docks pay a porter four or five Bits a day.",
+    "es": "Los muelles le pagan a un cargador cuatro o cinco Olas al día."
+   },
+   "bits": [
+    [
+     4,
+     5
+    ]
+   ],
+   "ref": "nell-brackwater#/sections/0/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The table to get: the Last Ration, 6 Anchors a head",
+    "es": "La mesa que todos quieren: la Última Ración, 6 Anclas por persona"
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "silk-ring#/facts/5"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "Last season Bastian Marivelle put the same coat on his handsomest footman, sent him down the stair, and asked 40 Anchors for it.",
+    "es": "La temporada pasada, Bastian Marivelle le puso ese mismo abrigo a su lacayo más guapo, lo mandó escalera abajo y pidió 40 Anclas por él."
+   },
+   "bits": [
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "silk-ring#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "A coat begins at 30 Anchors.",
+    "es": "Un abrigo empieza en 30 Anclas."
+   },
+   "bits": [
+    [
+     3000,
+     3000
+    ]
+   ],
+   "ref": "silk-ring#/sections/2/list/0"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The difference, according to Tessa Bellfold, is 27 Anchors.",
+    "es": "La diferencia, según Tessa Bellfold, son 27 Anclas."
+   },
+   "bits": [
+    [
+     2700,
+     2700
+    ]
+   ],
+   "ref": "silk-ring#/sections/2/list/0"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "Now she has twelve tables, a list four months long, and a supper of nine plates at 6 Anchors a head: eel smoked over vine cuttings, crab in brown butter, a Sunhold pear that has spent two days in red wine.",
+    "es": "Hoy tiene doce mesas, una lista de cuatro meses y una cena de nueve platos a 6 Anclas por persona: anguila ahumada con sarmientos, cangrejo en mantequilla tostada, una pera de Bastión del Sol que lleva dos días en vino tinto."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "silk-ring#/sections/3/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "A glass costs 5 Tides and a Bit.",
+    "es": "Así que la taberna está en el sótano: bóvedas de ladrillo, cuarenta velas y un kellum más viejo que los cantineros. Dos veces al año, la Anfitriona pasa a ver si ya se fue. Él le da la mejor mesa, y ella paga el precio completo. Un vaso cuesta 5 Mareas y una Ola. Las 5 Mareas son lo que cobran en la Séptima Campana. La Ola, dice él, es por la compañía."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "silk-ring#/sections/4/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "The 5 Tides are what they charge at the Seventh Bell.",
+    "es": "Así que la taberna está en el sótano: bóvedas de ladrillo, cuarenta velas y un kellum más viejo que los cantineros. Dos veces al año, la Anfitriona pasa a ver si ya se fue. Él le da la mejor mesa, y ella paga el precio completo. Un vaso cuesta 5 Mareas y una Ola. Las 5 Mareas son lo que cobran en la Séptima Campana. La Ola, dice él, es por la compañía."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ]
+   ],
+   "ref": "silk-ring#/sections/4/paragraphs/2"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "By morning the seamstresses of the Commons have copied the lot in wool, and it is on sale in the Gullmarket for 4 Tides.",
+    "es": "A la mañana siguiente, las costureras del Común ya lo copiaron todo en lana, y se vende en el Mercado de las Gaviotas por 4 Mareas."
+   },
+   "bits": [
+    [
+     40,
+     40
+    ]
+   ],
+   "ref": "silk-ring#/sections/6/paragraphs/1"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "documented",
+   "text": {
+    "en": "It is still in the doorman’s book, and someone has offered 500 Anchors for the page.",
+    "es": "Sigue en el libro del portero, y alguien ha ofrecido 500 Anclas por la página."
+   },
+   "bits": [
+    [
+     50000,
+     50000
+    ]
+   ],
+   "ref": "silk-ring#/sections/8/list/3"
+  },
+  {
+   "entry": "silk-ring",
+   "kind": "rumor",
+   "text": {
+    "en": "“I paid 40 Anchors for this coat.",
+    "es": "“Pagué 40 Anclas por este abrigo."
+   },
+   "bits": [
+    [
+     4000,
+     4000
+    ]
+   ],
+   "ref": "silk-ring#/sections/9/paragraphs/4"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "To open one: 250 Anchors (25 Orsals)",
+    "es": "Para abrir una: 250 Anclas (25 Orsales)"
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ],
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/facts/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A dedicated agent: 1 Anchor a month",
+    "es": "Un agente dedicado: 1 Ancla al mes"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/facts/2"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A Krysta checkbook: 1 Orsal for 50 leaves",
+    "es": "Una chequera de Krysta: 1 Orsal por 50 hojas"
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "working-account#/facts/5"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "The black signet: 20 Orsals, by invitation",
+    "es": "El anillo negro: 20 Orsales, por invitación"
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "working-account#/facts/6"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "It shrinks, by one Anchor in every hundred, every year, because geese and guards have to eat.",
+    "es": "Se encoge, un Ancla de cada cien, todos los años, porque los gansos y los guardias tienen que comer."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/0/paragraphs/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "250 Anchors, in coin or from your own deposit.",
+    "es": "250 Anclas, en monedas o desde tu propio depósito."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You divide the money among ten books, at least 50 Anchors in each one you choose.",
+    "es": "Repartes el dinero entre diez cuadernos, con al menos 50 Anclas en cada uno que elijas."
+   },
+   "bits": [
+    [
+     5000,
+     5000
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Between Share-outs the Hall has to sell in a hurry: it takes a Cycle, and you lose one Anchor in ten.",
+    "es": "Entre un Reparto y otro, la Casa tiene que vender con prisa: tarda un Ciclo, y pierdes un Ancla de cada diez."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "For 1 Anchor a month, paid at each Share-out, the account has an agent of its own: somebody who knows your name, argues with you about it, and sends a letter to whatever port you are in.",
+    "es": "Por 1 Ancla al mes, que se cobra en cada Reparto, la cuenta tiene su propio agente: alguien que se sabe tu nombre, discute contigo y te manda una carta al puerto donde estés."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/3/paragraphs/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "1 Orsal for fifty leaves: 2 Tides a leaf.",
+    "es": "1 Orsal por cincuenta hojas: 2 Mareas la hoja."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ],
+    [
+     20,
+     20
+    ]
+   ],
+   "ref": "working-account#/sections/4/list/0"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Above 10 Anchors a check is cheaper.",
+    "es": "Por encima de 10 Anclas, el cheque sale más barato."
+   },
+   "bits": [
+    [
+     1000,
+     1000
+    ]
+   ],
+   "ref": "working-account#/sections/4/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "But if you hold a seat, a title, a fleet or a Gold Sigil, or have once saved the Hall from something it would rather not write down, your agent may call on you one morning with a small black box and an account for 20 Orsals.",
+    "es": "Pero si tienes un asiento, un título, una flota o un Sello de Oro de los Cazadores, o si alguna vez salvaste a la Casa de algo que ella prefiere no anotar, puede que tu agente te visite una mañana con una cajita negra y una cuenta por 20 Orsales."
+   },
+   "bits": [
+    [
+     20000,
+     20000
+    ]
+   ],
+   "ref": "working-account#/sections/5/paragraphs/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Marivelle sells a very handsome copy for 15 Anchors.",
+    "es": "Marivelle vende una copia muy bonita por 15 Anclas."
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ]
+   ],
+   "ref": "working-account#/sections/5/list/6"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Then take off the Hall’s tenth of any gain, and 5 Anchors if you have an agent, for five months of letters.",
+    "es": "Después resta el décimo de la Casa si hubo ganancia, y 5 Anclas si tienes agente, por cinco meses de cartas."
+   },
+   "bits": [
+    [
+     500,
+     500
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/1"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "250 Anchors in the Harbor Book, with Captain Tarn, and an 8 on the dice.",
+    "es": "250 Anclas en el Cuaderno del Puerto, con la capitana Tarn, y un 8 en los dados."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "The book gains 20 Anchors.",
+    "es": "El cuaderno gana 20 Anclas."
+   },
+   "bits": [
+    [
+     2000,
+     2000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You are 13 Anchors richer for having done nothing at all, which is about what the man who unloaded the ship will earn all year.",
+    "es": "Tienes 13 Anclas más por no haber hecho nada, que es más o menos lo que ganará en todo el año el hombre que descargó el barco."
+   },
+   "bits": [
+    [
+     1300,
+     1300
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "In coin, from about 350 Anchors in a lively book, and 600 in a steady or a wild one.",
+    "es": "En dinero, desde unas 350 Anclas en un cuaderno inquieto, y unas 600 en uno tranquilo o bravo."
+   },
+   "bits": [
+    [
+     35000,
+     35000
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/4"
+  },
+  {
+   "entry": "working-account",
+   "kind": "rumor",
+   "text": {
+    "en": "“I put in 250 Anchors so that I’d sleep better.",
+    "es": "“Metí 250 Anclas para dormir mejor."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "working-account#/sections/9/paragraphs/3"
   }
  ],
  "pay": [
@@ -21620,6 +23184,22 @@
    "entry": "reckoners-hall",
    "kind": "documented",
    "text": {
+    "en": "In a working account, from 250 Anchors: ships, grain, herds, rents and parts, for a tenth of what they earn.",
+    "es": "En una cuenta de inversión, desde 250 Anclas: barcos, grano, ganado, rentas y partes, por un décimo de lo que ganen."
+   },
+   "bits": [
+    [
+     25000,
+     25000
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/0/list/1",
+   "period": null
+  },
+  {
+   "entry": "reckoners-hall",
+   "kind": "documented",
+   "text": {
     "en": "A counter earns three Anchors a month.",
     "es": "Un contable gana tres Anclas al mes."
    },
@@ -21633,16 +23213,36 @@
    "period": "month"
   },
   {
-   "entry": "iron",
+   "entry": "reckoners-hall",
    "kind": "documented",
    "text": {
-    "en": "Price at the Crucible: 10 Orsals, two a year at most",
-    "es": "Precio en el Crisol: 10 Orsales, dos por año como máximo"
+    "en": "From 250 Anchors, upstairs in the Gallery, with an agent of your own for 1 Anchor a month.",
+    "es": "Desde 250 Anclas, arriba en la Galería, con un agente propio por 1 Ancla al mes."
    },
    "bits": [
     [
-     10000,
-     10000
+     25000,
+     25000
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "reckoners-hall#/sections/6/list/1",
+   "period": "month"
+  },
+  {
+   "entry": "iron",
+   "kind": "documented",
+   "text": {
+    "en": "Price at the Crucible: 10 Anchors, two a year at most",
+    "es": "Precio en el Crisol: 10 Anclas, dos por año como máximo"
+   },
+   "bits": [
+    [
+     1000,
+     1000
     ]
    ],
    "ref": "iron#/facts/1",
@@ -21652,16 +23252,16 @@
    "entry": "iron",
    "kind": "documented",
    "text": {
-    "en": "Hunters buy irons at the Crucible in Ironfort, up to two a year at 10 Orsals each, or earn them on important contracts.",
-    "es": "Los Cazadores compran hierros en el Crisol de Fuerte de Hierro, hasta dos por año a 10 Orsales cada uno, o se los ganan en contratos importantes."
+    "en": "A Hunter may buy up to two a year at the Crucible in Ironfort, at 10 Anchors each.",
+    "es": "Un Cazador puede comprar hasta dos por año en el Crisol de Fuerte de Hierro, a 10 Anclas cada uno."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
-   "ref": "iron#/sections/0/paragraphs/4",
+   "ref": "iron#/sections/1/list/0",
    "period": "year"
   },
   {
@@ -24066,13 +25666,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron: 10 Orsals at the Crucible, two a year at most",
-    "es": "Un hierro: 10 Orsales en el Crisol, dos al año como máximo"
+    "en": "An iron: 10 Anchors at the Crucible, two a year at most",
+    "es": "Un hierro: 10 Anclas en el Crisol, dos al año como máximo"
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/facts/7",
@@ -24226,13 +25826,13 @@
    "entry": "swords-and-hunters",
    "kind": "documented",
    "text": {
-    "en": "An iron costs a Hunter 10 Orsals at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
-    "es": "Un hierro le cuesta a un Cazador 10 Orsales en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
+    "en": "An iron costs a Hunter 10 Anchors at the Crucible, the Hunters' founding house at Ironfort, two a year at most.",
+    "es": "Un hierro le cuesta a un Cazador 10 Anclas en el Crisol, la casa fundadora de los Cazadores en Fuerte de Hierro, dos al año como máximo."
    },
    "bits": [
     [
-     10000,
-     10000
+     1000,
+     1000
     ]
    ],
    "ref": "swords-and-hunters#/sections/4/list/0",
@@ -24707,6 +26307,22 @@
    "period": null
   },
   {
+   "entry": "rose-district",
+   "kind": "documented",
+   "text": {
+    "en": "A room at the Velvet Anchor costs 2 Anchors a night, more than an Able seaman earns in a month.",
+    "es": "Un cuarto en el Ancla de Terciopelo cuesta 2 Anclas la noche, más de lo que gana un marinero de primera en un mes."
+   },
+   "bits": [
+    [
+     200,
+     200
+    ]
+   ],
+   "ref": "rose-district#/sections/1/paragraphs/1",
+   "period": "month"
+  },
+  {
    "entry": "guilds-of-the-congress",
    "kind": "documented",
    "text": {
@@ -24757,6 +26373,99 @@
    ],
    "ref": "price-list#/sections/11/paragraphs/0",
    "period": null
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A room in the lower rings: 3 Tides a month",
+    "es": "Un cuarto en los anillos bajos: 3 Mareas al mes"
+   },
+   "bits": [
+    [
+     30,
+     30
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/0",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A small house in the Commons: 1 Anchor a month, or 15 Orsals to buy",
+    "es": "Una casita en el Común: 1 Ancla al mes, o 15 Orsales para comprar"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ],
+    [
+     15000,
+     15000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/1",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "An upper-ring townhouse: from 15 Anchors a month, or 200 Orsals to buy",
+    "es": "Una casa de ciudad en los anillos altos: desde 15 Anclas al mes, o 200 Orsales para comprar"
+   },
+   "bits": [
+    [
+     1500,
+     1500
+    ],
+    [
+     200000,
+     200000
+    ]
+   ],
+   "ref": "houses-and-rents#/facts/2",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "A laborer earns an Anchor a month.",
+    "es": "Un obrero gana un Ancla al mes."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/5/paragraphs/0",
+   "period": "month"
+  },
+  {
+   "entry": "houses-and-rents",
+   "kind": "documented",
+   "text": {
+    "en": "In an ordinary port, a craftsman’s house and workshop rents for 5 Tides a month and sells for 8 Orsals.",
+    "es": "En un puerto común, una casa de artesano con taller se alquila en 5 Mareas al mes y se vende en 8 Orsales. En una isla de afuera, una casita de pescador cuesta un solo Orsal, y viene con las redes. Lo que puede tener una casa depende de dónde esté. Nadie cava un pozo en el hielo ni un sótano en un pantano, en Aguja Alta no hay establos, y en Ramalta no hay suelo que comprar. La herramienta Casas y alquileres, en Aventureros, calcula el precio en otras ciudades y según lo que tenga la casa."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     50,
+     50
+    ],
+    [
+     8000,
+     8000
+    ]
+   ],
+   "ref": "houses-and-rents#/sections/6/paragraphs/0",
+   "period": "month"
   },
   {
    "entry": "sunspine-run",
@@ -24835,7 +26544,7 @@
      9000000
     ]
    ],
-   "ref": "house-aldermere#/facts/8",
+   "ref": "house-aldermere#/facts/9",
    "period": "year"
   },
   {
@@ -24868,6 +26577,86 @@
     ]
    ],
    "ref": "scrollwrights-guild#/facts/5",
+   "period": null
+  },
+  {
+   "entry": "nell-brackwater",
+   "kind": "documented",
+   "text": {
+    "en": "The docks pay a porter four or five Bits a day.",
+    "es": "Los muelles le pagan a un cargador cuatro o cinco Olas al día."
+   },
+   "bits": [
+    [
+     4,
+     5
+    ]
+   ],
+   "ref": "nell-brackwater#/sections/0/paragraphs/2",
+   "period": "day"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "A dedicated agent: 1 Anchor a month",
+    "es": "Un agente dedicado: 1 Ancla al mes"
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/facts/2",
+   "period": "month"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "Between Share-outs the Hall has to sell in a hurry: it takes a Cycle, and you lose one Anchor in ten.",
+    "es": "Entre un Reparto y otro, la Casa tiene que vender con prisa: tarda un Ciclo, y pierdes un Ancla de cada diez."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/1/list/3",
+   "period": "cycle"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "For 1 Anchor a month, paid at each Share-out, the account has an agent of its own: somebody who knows your name, argues with you about it, and sends a letter to whatever port you are in.",
+    "es": "Por 1 Ancla al mes, que se cobra en cada Reparto, la cuenta tiene su propio agente: alguien que se sabe tu nombre, discute contigo y te manda una carta al puerto donde estés."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "working-account#/sections/3/paragraphs/0",
+   "period": "month"
+  },
+  {
+   "entry": "working-account",
+   "kind": "documented",
+   "text": {
+    "en": "You are 13 Anchors richer for having done nothing at all, which is about what the man who unloaded the ship will earn all year.",
+    "es": "Tienes 13 Anclas más por no haber hecho nada, que es más o menos lo que ganará en todo el año el hombre que descargó el barco."
+   },
+   "bits": [
+    [
+     1300,
+     1300
+    ]
+   ],
+   "ref": "working-account#/sections/6/list/3",
    "period": null
   }
  ],

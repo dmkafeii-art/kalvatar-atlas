@@ -17,7 +17,9 @@ export async function krystaAppraisalLore(world,lang,placeId){
  });
  if(!purity||!focus||!islands||!tax||rows.some(r=>!r))return null;
  // Read complete relevant clauses. The last part of the island section concerns other topics.
- const islandLines=value(islands.text,lang).split('\n').filter(Boolean).slice(0,4);
+ // Cut by meaning, not by position: size, craft, tiers, colour and dark glass, as the Atlas grows.
+ const glass=value(islands.text,'en').split('\n').filter(Boolean).findIndex(x=>/^dark glass/i.test(x));if(glass<0)return null;
+ const islandLines=value(islands.text,lang).split('\n').filter(Boolean).slice(0,glass+1);
  const criteria=[
   {ref:'krysta#/summary',text:value(purity.label,lang)+': '+value(purity.value,lang)},
   {ref:focus.ref,text:line(value(focus.text,lang).split('\n').filter(Boolean).at(-1)||'')},

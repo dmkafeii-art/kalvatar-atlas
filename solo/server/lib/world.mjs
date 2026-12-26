@@ -202,7 +202,9 @@ export function createWorld(lore, { passages = null } = {}) {
         out.push({ ...snippet, text: body });
         used += body.length + snippet.title.length + 8;
       };
-      const summaryOf = (e, kind = 'atlas') => ({ ref: `${e.id}#/summary`, entry: e.id, kind, title: e.title[lang], text: [e.summary[lang], ...e.facts.slice(0, 6).map(f => `${f.label[lang]}: ${f.value[lang]}`)].join(' · ') });
+      // A birthday asked for goes first: the summary is cut from the end.
+      const asksBirth = /\b(?:birthday|born|cumpleanos|naciste|nacio|birth sign|signo)\b/u.test(fold(text)), birthday = e => asksBirth && e.facts.find(f => /birthday/i.test(f.label.en));
+      const summaryOf = (e, kind = 'atlas') => ({ ref: `${e.id}#/summary`, entry: e.id, kind, title: e.title[lang], text: [...(birthday(e) ? [`${birthday(e).label[lang]}: ${birthday(e).value[lang]}`] : []), e.summary[lang], ...e.facts.filter((f, i) => i < 6 && !(asksBirth && /^birthday/i.test(f.label.en))).map(f => `${f.label[lang]}: ${f.value[lang]}`)].join(' · ') });
       const sectionOf = (e, s) => ({ ref: s.ref, entry: e.id, kind: 'atlas', title: `${e.title[lang]}: ${s.title[lang]}`, text: s.text[lang] });
 
       const place = entries.get(placeId);

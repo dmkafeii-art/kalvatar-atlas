@@ -193,7 +193,7 @@
    },
    "rankGroup": {
     "group": "five",
-    "ref": "noble-houses#/sections/0/paragraphs/5"
+    "ref": "noble-houses#/sections/0/list/4"
    },
    "facts": {
     "knownAs": {
@@ -477,7 +477,7 @@
      "refs": [
       "house-alastor#/facts/6",
       "house-alastor#/sections/7/paragraphs/1",
-      "hyacinth-alastor#/facts/6"
+      "hyacinth-alastor#/facts/7"
      ],
      "text": {
       "en": "Hyacinth. The heir is an occult swordswoman whom the drawing rooms call the Pink Lady: coquettish, coldly calculating, a duelist of real skill, and an heir with an ambition that outruns even being one of the Five. \"They do not kneel for me... yet,\" she said once, at a party, and the salons have repeated it ever since, never to her face. She is Lady Xanthea's only child.",
@@ -976,7 +976,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/6"
    },
    "facts": {
     "knownAs": {
@@ -1395,7 +1395,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/0"
    },
    "facts": {
     "knownAs": {
@@ -1973,7 +1973,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/1"
    },
    "facts": {
     "knownAs": {
@@ -2522,7 +2522,7 @@
    },
    "rankGroup": {
     "group": "five",
-    "ref": "noble-houses#/sections/0/paragraphs/3"
+    "ref": "noble-houses#/sections/0/list/2"
    },
    "facts": {
     "knownAs": {
@@ -3250,7 +3250,7 @@
    },
    "rankGroup": {
     "group": "marchlords",
-    "ref": "noble-houses#/sections/0/paragraphs/7"
+    "ref": "noble-houses#/sections/2/paragraphs/0"
    },
    "facts": {
     "knownAs": {
@@ -3709,7 +3709,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/5"
    },
    "facts": {
     "knownAs": {
@@ -3971,7 +3971,7 @@
      "refs": [
       "house-holst#/sections/7/list/1",
       "house-holst#/sections/1/list/1",
-      "reinhardt-holst#/facts/4"
+      "reinhardt-holst#/facts/5"
      ],
      "text": {
       "en": "Reinhardt. The house's most famous son is the one it disinherited. Reinhardt Holst went after his sister's killers at fourteen, and the house struck his name. He is now the youngest Gold Hunter in history, captain of the Retribution's Wrath, and the salons say he has never forgiven his family, either for striking him or for keeping their ties with the continent.",
@@ -4191,7 +4191,7 @@
    },
    "rankGroup": {
     "group": "marchlords",
-    "ref": "noble-houses#/sections/0/paragraphs/7"
+    "ref": "noble-houses#/sections/2/paragraphs/0"
    },
    "facts": {
     "knownAs": {
@@ -4688,7 +4688,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/7"
    },
    "facts": {
     "knownAs": {
@@ -5150,7 +5150,7 @@
    },
    "rankGroup": {
     "group": "warden",
-    "ref": "noble-houses#/sections/0/paragraphs/8"
+    "ref": "noble-houses#/sections/3/paragraphs/0"
    },
    "facts": {
     "knownAs": {
@@ -5570,7 +5570,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/2"
    },
    "facts": {
     "knownAs": {
@@ -6071,7 +6071,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/9"
    },
    "facts": {
     "knownAs": {
@@ -6495,7 +6495,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/4"
    },
    "facts": {
     "knownAs": {
@@ -7029,7 +7029,7 @@
    },
    "rankGroup": {
     "group": "marchlords",
-    "ref": "noble-houses#/sections/0/paragraphs/7"
+    "ref": "noble-houses#/sections/2/paragraphs/0"
    },
    "facts": {
     "knownAs": {
@@ -7608,7 +7608,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/3"
    },
    "facts": {
     "knownAs": {
@@ -8107,7 +8107,7 @@
    },
    "rankGroup": {
     "group": "five",
-    "ref": "noble-houses#/sections/0/paragraphs/4"
+    "ref": "noble-houses#/sections/0/list/3"
    },
    "facts": {
     "knownAs": {
@@ -8751,7 +8751,7 @@
    },
    "rankGroup": {
     "group": "five",
-    "ref": "noble-houses#/sections/0/paragraphs/2"
+    "ref": "noble-houses#/sections/0/list/1"
    },
    "facts": {
     "knownAs": {
@@ -9360,7 +9360,7 @@
    },
    "rankGroup": {
     "group": "highlords",
-    "ref": "noble-houses#/sections/0/paragraphs/6"
+    "ref": "noble-houses#/sections/1/list/8"
    },
    "facts": {
     "knownAs": {
@@ -9817,7 +9817,7 @@
    },
    "rankGroup": {
     "group": "five",
-    "ref": "noble-houses#/sections/0/paragraphs/1"
+    "ref": "noble-houses#/sections/0/list/0"
    },
    "facts": {
     "knownAs": {
@@ -10478,7 +10478,7 @@
    },
    "rankGroup": {
     "group": "marchlords",
-    "ref": "noble-houses#/sections/0/paragraphs/7"
+    "ref": "noble-houses#/sections/2/paragraphs/0"
    },
    "facts": {
     "knownAs": {
@@ -11385,7 +11385,7 @@
       "en": "a silver alder leaf over a gold anchor, on sea-green",
       "es": "una hoja de aliso de plata sobre un ancla de oro, en verde mar"
      },
-     "ref": "house-aldermere#/facts/3"
+     "ref": "house-aldermere#/facts/4"
     },
     "motto": {
      "label": {
@@ -11396,7 +11396,7 @@
       "en": "\"In good time.\"",
       "es": "«A su debido tiempo.»"
      },
-     "ref": "house-aldermere#/facts/4"
+     "ref": "house-aldermere#/facts/5"
     },
     "head": {
      "label": {
@@ -11407,7 +11407,7 @@
       "en": "Lord Aelric Aldermere",
       "es": "Lord Aelric Aldermere"
      },
-     "ref": "house-aldermere#/facts/5"
+     "ref": "house-aldermere#/facts/6"
     },
     "trades": {
      "label": {
@@ -11418,7 +11418,7 @@
       "en": "underwriting ships and Hunter contracts; lending against bounties; the Goldwind agency for Caelvaron living-wood",
       "es": "asegurar barcos y contratos de Cazadores; prestar contra recompensas; la agencia en Ventoro de la madera viva de Caelvaron"
      },
-     "ref": "house-aldermere#/facts/7"
+     "ref": "house-aldermere#/facts/8"
     },
     "income": {
      "label": {
@@ -11429,7 +11429,7 @@
       "en": "about 9,000 Orsals a year (the Reckoners' guess), more than several of the Twenty",
       "es": "unos 9.000 Orsales al año (según los Tesoreros), más que varias de las Veinte"
      },
-     "ref": "house-aldermere#/facts/8"
+     "ref": "house-aldermere#/facts/9"
     },
     "allies": {
      "label": {
@@ -11440,7 +11440,7 @@
       "en": "the Hunter companies it insures, most of them in its debt",
       "es": "las compañías de Cazadores que asegura, casi todas endeudadas con ella"
      },
-     "ref": "house-aldermere#/facts/9",
+     "ref": "house-aldermere#/facts/10",
      "houses": [],
      "entries": []
     },
@@ -11453,7 +11453,7 @@
       "en": "House Quillane, whose bannerets it has refused to buy; House Caelvaron, in verse",
       "es": "la Casa Quillane, cuyos títulos se ha negado a comprar; la Casa Caelvaron, en verso"
      },
-     "ref": "house-aldermere#/facts/10",
+     "ref": "house-aldermere#/facts/11",
      "houses": [
       "house-caelvaron",
       "house-quillane"
@@ -11464,6 +11464,17 @@
    "otherFacts": [
     {
      "label": {
+      "en": "Grounds",
+      "es": "Terrenos"
+     },
+     "value": {
+      "en": "seven glasshouses, each holding the plants of a different climate of the islands, and half a hectare of vines that are not doing well",
+      "es": "siete invernaderos, cada uno con las plantas de un clima distinto de las islas, y media hectárea de viñas a las que no les va bien"
+     },
+     "ref": "house-aldermere#/facts/3"
+    },
+    {
+     "label": {
       "en": "Founded",
       "es": "Fundada"
      },
@@ -11471,7 +11482,7 @@
       "en": "105 EC, by Lord Aelric",
       "es": "105 EC, por Lord Aelric"
      },
-     "ref": "house-aldermere#/facts/6"
+     "ref": "house-aldermere#/facts/7"
     }
    ],
    "heir": {
@@ -11500,7 +11511,7 @@
      ],
      "status": "confirmed",
      "refs": [
-      "house-aldermere#/facts/5",
+      "house-aldermere#/facts/6",
       "house-aldermere#/sections/3/list/0",
       "house-aldermere#/sections/1/list/1"
      ],
@@ -11681,7 +11692,7 @@
       "es": "un escribiente del Consejo"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/0"
+     "ref": "house-aldermere#/sections/6/paragraphs/0"
     },
     {
      "text": {
@@ -11693,7 +11704,7 @@
       "es": "un aprendiz de Tesorero"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/1"
+     "ref": "house-aldermere#/sections/6/paragraphs/1"
     },
     {
      "text": {
@@ -11705,7 +11716,7 @@
       "es": "un copista de Rhodaine"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/2"
+     "ref": "house-aldermere#/sections/6/paragraphs/2"
     },
     {
      "text": {
@@ -11717,7 +11728,7 @@
       "es": "una criada de la Casa Aldermere"
      },
      "status": "rumor",
-     "ref": "house-aldermere#/sections/6/list/3"
+     "ref": "house-aldermere#/sections/6/paragraphs/3"
     }
    ],
    "friendsAndRivals": "house-aldermere#/sections/5",

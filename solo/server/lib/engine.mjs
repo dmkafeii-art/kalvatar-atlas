@@ -1,5 +1,5 @@
 import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } from './notebook.mjs';
-import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
+import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
@@ -46,7 +46,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
+import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
 import { rememberNight, nightRule, metAfter } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
@@ -347,11 +347,22 @@ function narrationFacts({ before, after, ctx, offered, selected, here, clockBefo
 }
 
 export function createEngine({ world, scenarios = [] }) {
+  learnAges(world);
   const byScenario = new Map(scenarios.map(s => { const x = loadScenario(s, world); return [x.id, x]; }));
   const byStart = new Map([...byScenario.values()].map(s => [s.start.placeId, s]));
 
   const scenarioOf = state => (state.start.scenario ? byScenario.get(state.start.scenario) : null);
   const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || world.good(id)?.name || null;
+  // The Atlas about the people of this save. Nell of the docks is Nell Brackwater; asked about herself, she answers with
+  // her own published facts. And where somebody the player knows shares a name with an entry, what was lived here wins.
+  const PUBLISHED_SELF=[['local:nell','nell-brackwater']],ABOUT_SELF=/\b(?:birthday|born|family|mother|mom|father|brothers?|sisters?|siblings?|surname|last name|dreams?|cumpleanos|naciste|nacio|nacida|familia|madre|mama|padre|papa|herman[oa]s?|apellido|suenos?|suenas?)\b/u;
+  async function loreFor(state,q){
+    const said=folded(q.text||''),self=PUBLISHED_SELF.filter(([id,entry])=>state.npcs[id]&&world.entry(entry)&&ABOUT_SELF.test(said)&&(namesIn(said,state.npcs[id])||state.history.focus===id)).map(x=>x[1]);
+    const lore=await world.retrieve({...q,priorityIds:[...self,...(q.priorityIds||[])]});
+    const known=new Set([...Object.values(state.npcs),...(state.personalContacts||[])].filter(n=>n.saveLocal!==false).flatMap(n=>typeof n.name==='string'?[n.name]:[n.name?.en,n.name?.es]).filter(Boolean).map(foldNpcName));
+    const theirs=e=>e?.category==='folk'&&(known.has(foldNpcName(e.title.en))||known.has(foldNpcName(e.title.es)));
+    return lore.map(l=>theirs(world.entry(l.entry))||self.includes(l.entry)?{...l,text:(q.language==='es'?'[Atlas publicado; si algo choca, vale lo vivido en esta partida] ':'[Published Atlas; if anything clashes, what happened in this save stands] ')+l.text}:l);
+  }
   const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
   const here = state => state.location;
   const workLedger=(state,day)=>state.workDay?.day===day?state.workDay:state.lastWorkDay===day?{day,minutes:480,base:5,bonus:0}:{day,minutes:0,base:0,bonus:0};
@@ -3600,7 +3611,7 @@ export function createEngine({ world, scenarios = [] }) {
     const krystaTopic=(!(state.objectives||[]).length&&activeKrystaInquiry(state.history,inquiryText))||krystaInquiry(state.history,inquiryText)||pursuing&&activeObjective(state)?.kind==='krysta'||action.choiceId==='look:krysta-appraiser'||action.choiceId==='talk:'+KRYSTA_APPRAISER_ID||/^(?:appraise|review-appraisal):/.test(action.choiceId||'');
     const topicIds=krystaTopic?['krystawrights','guilds-of-the-congress','krysta','price-list','mercantile-congress']:[];
     const lookupText=krystaTopic?inquiryText+' Krystawrights Krysta appraisal':pursuing?inquiryText+' '+activeObjective(state).target:inquiryText;
-    const lore0 = await world.retrieve({ placeId: here(state).placeId, siteId: here(state).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,state,clockOf(state))], entryIds: [] });
+    const lore0 = await loreFor(state,{ placeId: here(state).placeId, siteId: here(state).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,state,clockOf(state))], entryIds: [] });
     const ctx = contextFor(state, action, offered, lore0);
     const appraisalTopic=!direction&&!goalCommand&&(krystaTopic||ctx.customInventory.some(i=>i.attested.kind==='krysta')||/\bkrysta\b/i.test(action.text||''));
     const appraisalLore=appraisalTopic?await krystaAppraisalLore(world,lang,here(state).placeId):null;
@@ -4196,7 +4207,7 @@ export function createEngine({ world, scenarios = [] }) {
       newOpportunity=advanceDirector(world,next,{clock:clockOf(next),turn,present:npcsHere(next).map(n=>n.id),offered:current,privateScene:privateScene(next),pursuing:pursuing&&activeObjective(next)?.kind!=='work',advanced:next.time.elapsedMinutes>state.time.elapsedMinutes});
     }
     const after = affordances(next);
-    const lore = await world.retrieve({ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
+    const lore = await loreFor(next,{ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
     const narrateBase=contextFor(next, action, after, lore);
     const appraisal=selected?.examineItem?await krystaAppraisalLore(world,lang,here(next).placeId):appraisalLore;
     if(appraisal)narrateBase.krystaAppraisal=appraisal;

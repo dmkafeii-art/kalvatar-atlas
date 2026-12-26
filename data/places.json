@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 96
+   "linkedFrom": 107
   },
   {
    "id": "hunters-citadel",
@@ -1847,7 +1847,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "xathnatraz",
@@ -2448,7 +2448,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 5
   },
   {
    "id": "slowwater",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 14
+   "linkedFrom": 19
   },
   {
    "id": "lower-harbor",
@@ -2790,7 +2790,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 6
   },
   {
    "id": "the-canals",
@@ -2834,7 +2834,37 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 2
+   "linkedFrom": 4
+  },
+  {
+   "id": "rose-district",
+   "name": {
+    "en": "The Rose District",
+    "es": "El Distrito Rosa"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "directly above the Commons",
+      "es": "justo arriba del Común"
+     },
+     "ref": "rose-district#/facts/2"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 8
   },
   {
    "id": "gullmarket",
@@ -2878,7 +2908,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "the-ropewalks",
@@ -2968,7 +2998,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 5
   },
   {
    "id": "kitehill",
@@ -3380,7 +3410,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 9
+   "linkedFrom": 11
   },
   {
    "id": "the-skystair",
@@ -3470,7 +3500,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 1
+   "linkedFrom": 2
   },
   {
    "id": "stillnote",
@@ -3790,6 +3820,36 @@
       "es": "los escribas de la fortaleza"
      },
      "ref": "firegate#/facts/3"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 2
+  },
+  {
+   "id": "silk-ring",
+   "name": {
+    "en": "The Silk Ring",
+    "es": "El Anillo de Seda"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "the sunset side of the upper rings",
+      "es": "el lado del atardecer de los anillos altos"
+     },
+     "ref": "silk-ring#/facts/1"
     }
    },
    "port": null,
@@ -5083,7 +5143,7 @@
      "en": "Central Heartland",
      "es": "Corazón Central"
     },
-    "places": 34,
+    "places": 36,
     "withCoordinates": 0,
     "ports": 10,
     "portsWithCoordinates": 0,
@@ -5244,7 +5304,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": false,
-    "linkedFrom": 6,
+    "linkedFrom": 7,
     "legs": 2
    },
    {
@@ -5472,7 +5532,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 96,
+    "linkedFrom": 107,
     "legs": 8
    }
   ]

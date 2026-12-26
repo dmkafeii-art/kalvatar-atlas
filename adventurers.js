@@ -1,4 +1,4 @@
-/* Adventurers: tools for players. A name generator, the peoples' traits, the workshop, downtime, side quests, treasure, the Sigil, passages, the sea, the Reckoners' Hall, the Coinsday Reading, the black market, the Most Wanted, and the folk, tavern and encounter generators. Data: adventurers.json. */
+/* Adventurers: tools for players. A name generator, the peoples' traits, the workshop, downtime, side quests, treasure, the Sigil, passages, the sea, the Reckoners' Hall, the Coinsday Reading, the black market, the Most Wanted, and the folk, tavern and encounter generators, the Krysta appraiser (adventurers-krysta.js), and houses and rents (adventurers-homes.js). Data: adventurers.json. */
 'use strict';
 window.Adventurers = (() => {
  const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8,7 +8,7 @@ window.Adventurers = (() => {
  let data = null, failed = false;
  const state = {people: '', region: '', home: '', form: '', canonOnly: false, results: []};
  let loading = null;
- const load = () => loading ||= fetch('adventurers.json?v=35').then(async r => {
+ const load = () => loading ||= fetch('adventurers.json?v=42').then(async r => {
   if(!r.ok) throw Error();
   return JSON.parse(await r.text(), (_, value) =>
    typeof value === 'string' ? value.replace(/\bpan de pescado\b/g, 'panpescado') : value);
@@ -170,9 +170,9 @@ window.Adventurers = (() => {
  }
 
  const toolGroups = [
-  ["✦", "Generators", "Generadores", [["names", "#adventurers/names", "Name generator", "Generador de nombres"], ["folk", "#adventurers/folk", "Folk generator", "Generador de PNJ"], ["side", "#adventurers/side-quests", "Side quests", "Misiones secundarias"], ["treasure", "#adventurers/treasure", "Treasure", "Tesoro"], ["sigil", "#adventurers/sigil", "Sigil", "Sello"], ["encounters", "#adventurers/encounters", "Encounters", "Encuentros"]]],
+  ["✦", "Generators", "Generadores", [["origins", "#adventurers/origins", "Character origins", "Orígenes del personaje"], ["names", "#adventurers/names", "Name generator", "Generador de nombres"], ["folk", "#adventurers/folk", "Folk generator", "Generador de PNJ"], ["side", "#adventurers/side-quests", "Side quests", "Misiones secundarias"], ["treasure", "#adventurers/treasure", "Treasure", "Tesoro"], ["sigil", "#adventurers/sigil", "Sigil", "Sello"], ["encounters", "#adventurers/encounters", "Encounters", "Encuentros"]]],
   ["⚓", "Voyages & ships", "Viajes y barcos", [["purse", "#adventurers/purse", "Ship’s purse", "Bolsa del barco"], ["travel", "#adventurers/travel", "Passages", "Travesías"], ["sea", "#adventurers/sea", "At sea", "En altamar"], ["trade", "#adventurers/trade", "Cargo and trade", "Carga y comercio"]]],
-  ["◇", "Crafting & downtime", "Taller y tiempo libre", [["workshop", "#adventurers/workshop", "Workshop", "Taller"], ["downtime", "#adventurers/downtime", "Downtime", "Tiempo libre"], ["tavern", "#adventurers/tavern", "Taverns", "Tabernas"], ["games", "#adventurers/games", "Tavern games", "Juegos de taberna"]]],
+  ["◇", "Crafting & downtime", "Taller y tiempo libre", [["workshop", "#adventurers/workshop", "Workshop", "Taller"], ["krysta", "#adventurers/krysta", "Krysta appraiser", "Tasador de Krysta"], ["homes", "#adventurers/homes", "Houses and rents", "Casas y alquileres"], ["downtime", "#adventurers/downtime", "Downtime", "Tiempo libre"], ["tavern", "#adventurers/tavern", "Taverns", "Tabernas"], ["games", "#adventurers/games", "Tavern games", "Juegos de taberna"]]],
   ["▤", "People & reference", "Pueblos y referencias", [["traits", "#adventurers/traits", "Peoples and traits", "Pueblos y rasgos"], ["almanac", "#adventurers/almanac", "Almanac", "Almanaque"], ["hall", "#adventurers/hall", "The Reckoners’ Hall", "La Casa de los Tesoreros"], ["coinsday", "#adventurers/coinsday", "Coinsday Reading", "Lectura de Monedía"]]],
   ["◈", "Law & black market", "Ley y mercado negro", [["law", "#adventurers/law", "Law and fines", "Ley y multas"], ["black", "#adventurers/black-market", "Black market", "Mercado negro"], ["wanted", "#adventurers/wanted", "Most Wanted", "Los más buscados"]]],
  ];
@@ -233,6 +233,7 @@ window.Adventurers = (() => {
    return `<a href="${tool[1]}"><span aria-hidden="true">${icon}</span><strong>${h(toolLabel(tool))}</strong><small>${t(en,es)}</small></a>`;
   };
   const tableCards=[
+   ['origins','goldwind','Build a character from ten choices about their life','Crea un personaje con diez decisiones sobre su vida'],
    ['eight-doors','eight-doors','Roll a delve and pick ideas for your handout','Genera una incursión y elige ideas para tu ficha'],
    ['dungeon','drowned-colonnade','Sketch a site to explore','Traza un lugar por explorar'],
    ['party','soldiers-rest','Keep the party’s shared records','Lleva los registros del grupo'],
@@ -258,7 +259,7 @@ window.Adventurers = (() => {
    <h2>${t('Browse by task','Explora por tarea')}</h2><div class="adv-tool-groups">${toolGroups.map(([icon,en,es,tools])=>`<details><summary><span aria-hidden="true">${icon}</span>${t(en,es)}<small>${tools.length}</small></summary><nav aria-label="${t(en,es)}">${tools.map(toolLink).join('')}</nav></details>`).join('')}</div></div>
    <div id="adv-tool-matches" class="adv-tool-matches" aria-live="polite" hidden></div>`);
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replaceAll('’',"'");
-  const keywords={names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración','eight-doors':'delve dungeon floor room chest turn incursión mazmorra piso sala cofre giro', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado',dungeon:'map dungeon cave ruins shipwreck rooms seed mapa mazmorra cueva ruinas naufragio salas semilla',party:'group inventory supplies treasury loot split grupo inventario suministros tesorería botín reparto','merchant-ledger':'business shop tavern property wages accounting profit negocio tienda taberna propiedad salarios contabilidad beneficio','contract-journal':'accepted quests jobs rewards deadlines misiones encargos recompensas plazos'};
+  const keywords={origins:'character creation race background life path quiz character sheet crear personaje raza trasfondo historia cuestionario ficha',names:'character roll nombre personaje',folk:'npc pnjs personaje',purse:'budget costs wages rations salvage presupuesto viaje salarios',workshop:'crafting calculator making costs fabricar calculadora',trade:'prices profit calculator precios ganancias',law:'calculator multa delito',black:'slaves slavery slave trade esclavos esclavitud trata de esclavos carga fantasma ghost-cargo',contracts:'jobs quest missions rewards encargos trabajo misiones recompensas', 'notice-board':'rumors notices quests rumores anuncios misiones', 'market-stalls':'shops stores inventory tiendas mercado inventario precios', expeditions:'explore travel survey viaje exploración','eight-doors':'delve dungeon floor room chest turn incursión mazmorra piso sala cofre giro', 'trade-opportunities':'profit arbitrage cargo ganancias comercio',dice:'roll d20 d6 advantage tirada dados ventaja',initiative:'combat turns rounds hp fight combate turnos rondas pg', 'field-notes':'notes saved journal notas diario guardado',dungeon:'map dungeon cave ruins shipwreck rooms seed mapa mazmorra cueva ruinas naufragio salas semilla',party:'group inventory supplies treasury loot split grupo inventario suministros tesorería botín reparto','merchant-ledger':'business shop tavern property wages accounting profit negocio tienda taberna propiedad salarios contabilidad beneficio','contract-journal':'accepted quests jobs rewards deadlines misiones encargos recompensas plazos'};
   $('#adv-tool-search').addEventListener('input',e=>{
    const query=fold(e.target.value.trim());
    $('#adv-tool-browse').hidden=!!query;
@@ -295,6 +296,17 @@ window.Adventurers = (() => {
   return `<option value="">${t('No tribe', 'Sin tribu')}</option><option value="any"${state.home === 'any' ? ' selected' : ''}>${t('Any tribe', 'Cualquier tribu')}</option>${groups}`;
  }
 
+ let originsState={answers:{},step:0};
+ function renderOrigins(){
+  frame('origins','<div id="adv-origins"></div>');
+  if(!window.KalvatarOrigins){$('#adv-origins').textContent=t('The character creator could not load. Refresh the page.','No se pudo cargar el creador. Recarga la página.');return}
+  const image=id=>canSee(id)?atlasById()[id]?.illustration?.thumb:null;
+  const description=(id,fallback)=>{const e=canSee(id)?atlasById()[id]:null;const value=e?.summary||e?.tagline||e?.description;if(typeof value!=='string'||!value.trim())return fallback;const first=value.match(/^.{1,260}?[.!?](?:\s|$)/)?.[0]?.trim();return first||value.length<=260&&value||value.slice(0,257).replace(/\s+\S*$/,'')+'…'};
+  const people=data.peoples.map(p=>({id:p.id,label:p.name,description:p.tagline||p.hint,image:image(p.id)}));
+  const homes=Object.entries(data.homelands).filter(([id,p])=>!p.entry||canSee(p.entry)).map(([id,p])=>({id,label:isEs()?esLine(p.name):p.name,description:description(p.entry,data.regions[p.region]?.name||regionName(p.region)),image:image(p.entry)}));
+  for(const port of data.travel.ports.filter(p=>p.kind!=='hidden'&&canSee(p.id)))homes.unshift({id:port.id,label:titleOf(port.id)||port.name,description:description(port.id,t('Port · ','Puerto · ')+port.region),image:image(port.id),homeland:false});
+  window.KalvatarOrigins.mount($('#adv-origins'),{lang:isEs()?'es':'en',people,homes},originsState);
+ }
  function renderNames() {
   const peoples = data.peoples.map(p => [p.id, p.name]).sort((a, b) => a[1].replace(/^(The|Los|Las) /, '').localeCompare(b[1].replace(/^(The|Los|Las) /, '')));
   const regions = Object.entries(data.regions).map(([id, r]) => [id, isEs() ? esLine(r.name) : r.name]);
@@ -333,7 +345,8 @@ window.Adventurers = (() => {
     html += `<li>${md(b.text)}</li>`;
    } else {
     close(0);
-    if(b.t === 'table') html += `<div class="adv-table"><table><thead><tr>${b.rows[0].map(c => `<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(b.t === 'table' && b.tones && window.KalvatarBoons) html += window.KalvatarBoons.seasons(b.rows[0], b.rows.slice(1), b.tones, md, 'h4');
+    else if(b.t === 'table') html += `<div class="adv-table"><table><thead><tr>${b.rows[0].map(c => `<th>${md(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     else html += `<p>${md(b.text)}</p>`;
    }
   });
@@ -466,6 +479,29 @@ window.Adventurers = (() => {
  /* Side quests: a twist of Ranking cards, a patch to earn, a hook, and a curiosity. */
  const side = {twist: [], patch: null, hook: '', curio: '', pulled: 0};
  const stat = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+ // A generated Hunter is not an official Atlas character, even when the name resembles one.
+ const twistNameKey=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+ function twistOfficialElowen(name){
+  return ['elowen silverthorn','elowen espinaplata'].includes(twistNameKey(name))?'elowen-silverthorn':null;
+ }
+ function twistGenerated(x){
+  if(x.origin==='generated')return true;
+  if(x.origin==='official'||x.origin==='manual')return false;
+  // Old saved cards have no origin field; only recognize the original generated-card shape.
+  return ['plain','copper'].includes(x.border)&&typeof x.bio==='string'&&!!x.bio&&/^(?:Bronze|Bronce|Silver|Plata)\s*·/i.test(x.line||'');
+ }
+ function twistGeneratedName(makeName,officialNames){
+  let name='';
+  for(let i=0;i<12;i++){name=makeName();if(!officialNames.has(twistNameKey(name)))return name}
+  return name; // bounded fallback remains explicitly marked as generated, never linked as canon
+ }
+ function twistIdentity(x){
+  if(twistGenerated(x))return {kind:'generated'};
+  if(x.origin==='official'&&x.entryId==='elowen-silverthorn')return {kind:'official',id:x.entryId};
+  if(x.origin==='manual'&&twistOfficialElowen(x.name))return {kind:'official',id:'elowen-silverthorn'};
+  return {kind:twistNameKey(x.name).split(' ')[0]==='elowen'?'unverified':'unknown'};
+ }
  function card() {
   const c = data.sidequests.cards, r = Math.random();
   const stats = (lo, hi) => ({steel: stat(lo, hi), wit: stat(lo, hi), luck: stat(lo, hi)});
@@ -475,12 +511,85 @@ window.Adventurers = (() => {
   if(r < .17) return {border: 'copper', label: t('Copper-edged', 'Borde de cobre'), name: pick(c.companies), line: t('A company of the Ranking.', 'Una compañía del Ranking de Cazadores.'), ...stats(4, 8)};
   if(r < .23) return {border: 'copper', label: t('Copper-edged', 'Borde de cobre'), name: pick(c.deeds), line: t('A Great Deed.', 'Una Gran Hazaña.'), ...stats(3, 9)};
   if(r < .31) {const l = pick(c.lodges); return {border: 'plain', label: t('Plain', 'Sencilla'), name: l[0].toUpperCase() + l.slice(1), line: t('A Lodge card.', 'Carta de Logia.'), ...stats(2, 6)};}
-  const p = choosePeople(''), n = make(p, '', ''), silver = chance(.25);
-  return {border: silver ? 'copper' : 'plain', label: silver ? t('Copper-edged', 'Borde de cobre') : t('Plain', 'Sencilla'), name: n.name, line: `${silver ? t('Silver', 'Plata') + ' · ' + pick(c.branches) : t('Bronze', 'Bronce')} · ${pick(c.lodges)} · ${isEs() ? (data.folk.npc.peoples[p.id]?.es || p.name) : p.name.replace(/ \(.*\)$/, '')}`, bio: `${pick(c.known)}. ${pick(c.quirk)}`, ...stats(1, silver ? 7 : 6)};
+  const p = choosePeople(''), silver = chance(.25);
+  const officialNames=new Set(['elowen silverthorn','elowen espinaplata',...Object.values(atlasById()).filter(e=>e.category==='folk'&&canSee(e.id)).map(e=>twistNameKey(e.title))]);
+  const generatedName=twistGeneratedName(()=>make(p,'','').name,officialNames);
+  return {border: silver ? 'copper' : 'plain', label: silver ? t('Copper-edged', 'Borde de cobre') : t('Plain', 'Sencilla'), name: generatedName, origin:'generated', line: `${silver ? t('Silver', 'Plata') + ' · ' + pick(c.branches) : t('Bronze', 'Bronce')} · ${pick(c.lodges)} · ${isEs() ? (data.folk.npc.peoples[p.id]?.es || p.name) : p.name.replace(/ \(.*\)$/, '')}`, bio: `${pick(c.known)}. ${pick(c.quirk)}`, ...stats(1, silver ? 7 : 6)};
  }
+
+ /* Saved Twist collection: independent capacity for individual cards and complete five-card packs. */
+ const TWIST_KEY = 'kalvatar-twist-collection-v1', TWIST_MAX = 20, BULK_MAX = 5;
+ const twistBorders = ['plain','copper','silver','gilt','silhouette'];
+ const twistID = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ function twistCardValid(x) {
+  return !!x && typeof x.name === 'string' && x.name.trim().length > 0 && x.name.length <= 180 &&
+    twistBorders.includes(x.border) && ['steel','wit','luck'].every(k => x[k] == null || (Number.isInteger(x[k]) && x[k]>=1 && x[k]<=9)) &&
+    ['line','bio'].every(k => x[k] == null || (typeof x[k]==='string' && x[k].length<=4000));
+ }
+ function twistLoad(storage=localStorage) {
+  const raw=storage.getItem(TWIST_KEY);
+  if(!raw)return {singles:[],bulks:[]};
+  const x=JSON.parse(raw);
+  if(!x||!Array.isArray(x.singles)||!Array.isArray(x.bulks))throw Error('Invalid collection');
+  if(x.singles.some(c=>typeof c.id!=='string'||!twistCardValid(c.card))||
+     x.bulks.some(b=>typeof b.id!=='string'||!Array.isArray(b.cards)||b.cards.length!==5||!b.cards.every(twistCardValid)))throw Error('Invalid collection');
+  return x;
+ }
+ function twistChange(storage,kind,item) {
+  const collection=twistLoad(storage),list=kind==='bulk'?collection.bulks:collection.singles,max=kind==='bulk'?BULK_MAX:TWIST_MAX;
+  if(list.some(x=>x.id===item.id))return 'duplicate';
+  if(list.length>=max)return 'full';
+  if(kind==='bulk'?!Array.isArray(item.cards)||item.cards.length!==5||!item.cards.every(twistCardValid):!twistCardValid(item.card))return 'invalid';
+  list.push(item);
+  storage.setItem(TWIST_KEY,JSON.stringify(collection));
+  return 'saved';
+ }
+ function twistRemove(storage,kind,id){
+  const collection=twistLoad(storage),key=kind==='bulk'?'bulks':'singles';
+  collection[key]=collection[key].filter(x=>x.id!==id);
+  storage.setItem(TWIST_KEY,JSON.stringify(collection));
+ }
+ const borderLabel=border=>({plain:t('Plain','Sencilla'),copper:t('Copper-edged','Borde de cobre'),silver:t('Silver-edged','Borde de plata'),gilt:t('Gilt','Dorada'),silhouette:t('A silhouette','Una silueta')})[border]||'';
+ function savedCardHtml(x,action=''){
+  const n=k=>x[k]==null?'—':h(x[k]);
+  const identity=twistIdentity(x);
+  const identityHtml=identity.kind==='generated'?'<small class="twist-source">'+t('Generated Hunter · Not an Atlas character','Hunter generado · No es un personaje del Atlas')+'</small>':identity.kind==='official'&&canSee(identity.id)?'<small class="twist-source">'+t('Atlas character · Necromancer of Briarcrown','Personaje del Atlas · Nigromante de Corona de Zarzas')+'</small><a class="twist-source" href="#entry/'+h(identity.id)+'">'+t('Official entry','Entrada oficial')+'</a>':identity.kind==='unverified'?'<small class="twist-source">'+t('Unverified identity','Identidad sin confirmar')+'</small>':'';
+
+  return '<li class="adv-card adv-card-'+h(x.border)+'"><span class="adv-card-kind">'+h(borderLabel(x.border))+'</span><strong>'+h(x.name)+'</strong>'+identityHtml+'<span class="adv-card-line">'+h(x.line||'')+'</span>'+(x.bio?'<span class="adv-card-bio">'+h(x.bio)+'</span>':'')+'<span class="adv-card-stats">'+t('Steel','Acero')+' '+n('steel')+' · '+t('Wit','Ingenio')+' '+n('wit')+' · '+t('Luck','Suerte')+' '+n('luck')+'</span>'+action+'</li>';
+ }
+ let twistPackId='',twistCollectionOpen=false;
  function twistHtml() {
-  if(!side.twist.length) return '';
-  return `<ol class="adv-cards">${side.twist.map(x => `<li class="adv-card adv-card-${x.border}"><span class="adv-card-kind">${h(x.label)}</span><strong>${h(x.name)}</strong><span class="adv-card-line">${h(x.line)}</span>${x.bio ? `<span class="adv-card-bio">${h(x.bio)}</span>` : ''}<span class="adv-card-stats">${t('Steel', 'Acero')} ${x.steel} · ${t('Wit', 'Ingenio')} ${x.wit} · ${t('Luck', 'Suerte')} ${x.luck}</span></li>`).join('')}</ol><p class="adv-note">${t('Twists opened here', 'Sobres abiertos aquí')}: ${side.pulled}. ${t('Each costs a Bit.', 'Cada uno cuesta una Ola.')}</p>`;
+  if(!side.twist.length)return '';
+  let saved={singles:[],bulks:[]};try{saved=twistLoad()}catch{}
+  const bulkSaved=saved.bulks.some(b=>b.id===twistPackId);
+  const action=(x,i)=>{const yes=saved.singles.some(c=>c.id===twistPackId+':'+i);return '<button type="button" class="twist-save-card" data-twist-save="'+i+'"'+(yes?' disabled':'')+'>'+ (yes?t('Saved ✓','Guardada ✓'):t('Save card','Guardar carta'))+'</button>'};
+  return '<div class="pack-actions"><button type="button" class="button cream" id="sq-save-bulk"'+(bulkSaved?' disabled':'')+'>'+ (bulkSaved?t('Bulk saved ✓','Sobre guardado ✓'):t('Save complete bulk (5 cards)','Guardar bulk completo (5 cartas)'))+'</button></div><ol class="adv-cards">'+side.twist.map((x,i)=>savedCardHtml(x,action(x,i))).join('')+'</ol><p class="adv-note">'+t('Twists opened here','Sobres abiertos aquí')+': '+side.pulled+'. '+t('Each costs a Bit.','Cada uno cuesta una Ola.')+'</p>';
+ }
+ function twistCollectionHtml(){
+  let c;try{c=twistLoad()}catch{return '<p class="adv-note">'+t('Collection storage could not be read. Your saved data has not been overwritten.','No se pudo leer la colección. No se han sobrescrito tus datos.')+'</p>'}
+  const manual=t('Added manually','Añadida manualmente'),opened=t('Opened in a twist','Abierta en un sobre');
+  const remove=(kind,id)=>'<button type="button" class="twist-save-card" data-twist-remove="'+kind+'" data-twist-id="'+h(id)+'">'+t('Remove','Retirar')+'</button>';
+  const cdata=data.sidequests.cards,names=[cdata.face[0],...cdata.famous.map(x=>x[0]),...cdata.companies,...cdata.lodges,...cdata.deeds,...(canSee('elowen-silverthorn')?[t('Elowen Silverthorn','Elowen Espinaplata')]:[])];
+  return '<div class="twist-capacity"><strong>'+c.singles.length+' / '+TWIST_MAX+' '+t('individual cards','cartas individuales')+'</strong><strong>'+c.bulks.length+' / '+BULK_MAX+' '+t('bulks','bulks')+'</strong></div><p class="adv-note">'+t('Saved on this browser. Individual cards and complete five-card twists have separate limits.','Guardadas en este navegador. Las cartas individuales y los sobres completos de cinco cartas tienen límites separados.')+'</p><h3>'+t('Individual cards','Cartas individuales')+'</h3>'+
+    (c.singles.length?'<ol class="adv-cards">'+c.singles.map(v=>savedCardHtml(v.card,'<small class="twist-source">'+(v.source==='manual'?manual:opened)+'</small>'+remove('single',v.id))).join('')+'</ol>':'<p class="adv-note">'+t('No individual cards saved yet.','Todavía no hay cartas individuales guardadas.')+'</p>')+
+    '<h3>'+t('Saved bulks','Bulks guardados')+'</h3>'+
+    (c.bulks.length?c.bulks.map((b,i)=>'<details class="twist-bulk"><summary>'+t('Bulk','Bulk')+' '+(i+1)+' · 5 '+t('cards','cartas')+'</summary><ol class="adv-cards">'+b.cards.map((x,j)=>{const yes=c.singles.some(v=>v.id===b.id+':'+j);return savedCardHtml(x,'<button type="button" class="twist-save-card" data-twist-bulk-card="'+j+'" data-twist-id="'+h(b.id)+'"'+(yes?' disabled':'')+'>'+ (yes?t('Saved ✓','Guardada ✓'):t('Save individually','Guardar individualmente'))+'</button>')}).join('')+'</ol>'+remove('bulk',b.id)+'</details>').join(''):'<p class="adv-note">'+t('No bulks saved yet.','Todavía no hay bulks guardados.')+'</p>')+
+    '<h3>'+t('Add a card manually','Añadir una carta manualmente')+'</h3><form id="sq-manual" class="twist-manual"><div class="adv-controls"><label class="pack-label">'+t('Card name','Nombre de la carta')+'<input name="name" list="sq-card-names" maxlength="180" required placeholder="Lactinius Windcaller"><datalist id="sq-card-names">'+names.map(n=>'<option value="'+h(n)+'"></option>').join('')+'</datalist></label><label class="pack-label">'+t('Finish','Acabado')+'<select name="border">'+twistBorders.map(b=>'<option value="'+b+'">'+h(borderLabel(b))+'</option>').join('')+'</select></label>'+[['steel',t('Steel','Acero')],['wit',t('Wit','Ingenio')],['luck',t('Luck','Suerte')]].map(([key,label])=>'<label class="pack-label">'+label+'<input name="'+key+'" type="number" min="1" max="9" step="1" placeholder="—"></label>').join('')+'</div><p class="adv-note">'+t('Stats are optional if you do not know the printed values.','Las estadísticas son opcionales si no conoces los valores impresos.')+'</p><button class="button" type="submit">'+t('Add to collection','Agregar a la colección')+'</button></form>';
+ }
+ function twistRefresh(message=''){
+  const cards=$('#sq-cards'),collection=$('#sq-collection-content'),status=$('#sq-save-status'),view=$('#sq-view-collection');
+  if(cards)cards.innerHTML=twistHtml();
+  if(collection)collection.innerHTML=twistCollectionHtml();
+  if(status)status.textContent=message;
+  if(view){let counts='';try{const c=twistLoad();counts=' ('+c.singles.length+'/'+TWIST_MAX+' · '+c.bulks.length+'/'+BULK_MAX+')'}catch{}view.textContent=t('My Twist Collection','Mi colección de Twists')+counts;view.setAttribute('aria-expanded',String(twistCollectionOpen))}
+  const panel=$('#sq-collection');if(panel)panel.hidden=!twistCollectionOpen;
+ }
+ function twistSave(kind,item){
+  try{
+   const result=twistChange(localStorage,kind,item);
+   const messages={saved:t('Saved to your collection.','Guardado en tu colección.'),duplicate:t('Already saved.','Ya está guardado.'),full:kind==='bulk'?t('Your 5 bulk slots are full. Remove a bulk first.','Tus 5 espacios de bulk están llenos. Retira uno primero.'):t('Your 20 individual slots are full. Remove a card first.','Tus 20 espacios individuales están llenos. Retira una carta primero.'),invalid:t('Invalid card or bulk.','Carta o bulk inválido.')};
+   twistRefresh(messages[result]);return result;
+  }catch{twistRefresh(t('Could not save. Check browser storage.','No se pudo guardar. Revisa el almacenamiento del navegador.'));return 'error'}
  }
  function patchHtml() {
   const p = side.patch;
@@ -490,12 +599,35 @@ window.Adventurers = (() => {
  function renderSide() {
   const q = data.sidequests;
   frame('side', `<p class="adv-lead">${t('Small things to chase in any port. None of them needs a villain.', 'Cosas pequeñas que perseguir en cualquier puerto. Ninguna necesita un villano.')}</p>
-  <section class="adv-panel adv-shop"><h2>${t('Open a twist', 'Abre un sobre')}</h2><p class="adv-hint">${t('Five Ranking cards for a Bit. Play Flip with what you pull: turn a card each, call a number, higher takes both.', 'Cinco cartas del Ranking por una Ola. Juega a la Volteada con lo que saques: cada uno voltea una carta, se canta un número, el mayor se lleva las dos.')} <a href="#entry/ranking-cards">${t('About the cards', 'Sobre las cartas')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-twist">${t('Open one', 'Abrir uno')} <span aria-hidden="true">✦</span></button></div><div id="sq-cards" aria-live="polite">${twistHtml()}</div></section>
+  <section class="adv-panel adv-shop"><h2>${t('Open a twist', 'Abre un sobre')}</h2><p class="adv-hint">${t('Five Ranking cards for a Bit. Play Flip with what you pull: turn a card each, call a number, higher takes both.', 'Cinco cartas del Ranking por una Ola. Juega a la Volteada con lo que saques: cada uno voltea una carta, se canta un número, el mayor se lleva las dos.')} <a href="#entry/ranking-cards">${t('About the cards', 'Sobre las cartas')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-twist">${t('Open one', 'Abrir uno')} <span aria-hidden="true">✦</span></button></div><button type="button" class="button twist-collection-button" id="sq-view-collection" aria-controls="sq-collection" aria-expanded="${twistCollectionOpen}">${t("My Twist Collection","Mi colección de Twists")}</button><p class="adv-note" id="sq-save-status" role="status"></p><div id="sq-cards" aria-live="polite">${twistHtml()}</div><section id="sq-collection" class="twist-collection" ${twistCollectionOpen?"":"hidden"}><h2>${t("My Twist Collection","Mi colección de Twists")}</h2><div id="sq-collection-content"></div></section></section>
   <section class="adv-panel adv-shop"><h2>${t('A patch to earn', 'Un parche por ganar')}</h2><p class="adv-hint">${t('Every port has one waiting.', 'Todo puerto tiene uno esperando.')} <a href="#entry/patches">${t('About patches', 'Sobre los parches')}</a></p><div class="pack-actions"><button type="button" class="button" id="sq-patch">${t('Find one', 'Encontrar uno')} <span aria-hidden="true">✦</span></button></div><div id="sq-patch-out" aria-live="polite">${patchHtml()}</div></section>
   <section class="adv-panel adv-shop"><h2>${t('Something is going on', 'Algo está pasando')}</h2><p class="adv-hint">${t('A hook for tonight.', 'Un gancho para esta noche.')}</p><div class="pack-actions"><button type="button" class="button" id="sq-hook">${t('What is the talk?', '¿Qué se dice?')} <span aria-hidden="true">✦</span></button></div><p class="adv-roll" id="sq-hook-out" aria-live="polite"${side.hook ? '' : ' hidden'}>${h(side.hook)}</p></section>
   <section class="adv-panel adv-shop"><h2>${t('Did you know?', '¿Sabías que?')}</h2><div class="pack-actions"><button type="button" class="button cream" id="sq-curio">${t('Tell me something', 'Cuéntame algo')} <span aria-hidden="true">✦</span></button></div><p class="adv-roll" id="sq-curio-out" aria-live="polite"${side.curio ? '' : ' hidden'}>${h(side.curio)}</p></section>
   `);
-  $('#sq-twist').addEventListener('click', () => {side.twist = [card(), card(), card(), card(), card()]; side.pulled++; $('#sq-cards').innerHTML = twistHtml();});
+  $('#sq-twist').addEventListener('click', () => {side.twist = [card(), card(), card(), card(), card()]; twistPackId=twistID(); side.pulled++; twistRefresh();});
+  $('#sq-view-collection').addEventListener('click',()=>{twistCollectionOpen=!twistCollectionOpen;twistRefresh()});
+  $('#sq-cards').addEventListener('click',e=>{
+   const b=e.target.closest('[data-twist-save]');
+   if(b){const i=Number(b.dataset.twistSave),x=side.twist[i];if(x)twistSave('single',{id:twistPackId+':'+i,source:'opened',card:x})}
+   else if(e.target.closest('#sq-save-bulk')&&side.twist.length===5)twistSave('bulk',{id:twistPackId,cards:side.twist});
+  });
+  $('#sq-collection-content').addEventListener('click',e=>{
+   const save=e.target.closest('[data-twist-bulk-card]');
+   if(save){try{const bulk=twistLoad().bulks.find(b=>b.id===save.dataset.twistId),i=Number(save.dataset.twistBulkCard);if(bulk?.cards[i])twistSave('single',{id:bulk.id+':'+i,source:'opened',card:bulk.cards[i]})}catch{twistRefresh(t('Could not read collection.','No se pudo leer la colección.'))}return}
+   const b=e.target.closest('[data-twist-remove]');if(!b)return;
+   try{twistRemove(localStorage,b.dataset.twistRemove,b.dataset.twistId);twistRefresh(t('Removed from collection.','Retirado de la colección.'))}catch{twistRefresh(t('Could not update collection.','No se pudo actualizar la colección.'))}
+  });
+  $('#sq-collection-content').addEventListener('submit',e=>{
+   if(e.target.id!=='sq-manual')return;e.preventDefault();
+   const form=new FormData(e.target),name=String(form.get('name')||'').trim(),border=String(form.get('border')),c=data.sidequests.cards;
+   const named=[c.face,...c.famous].find(x=>x[0].toLowerCase()===name.toLowerCase()||(x===c.face&&name.toLowerCase()==='lactinius'));
+   const values=Object.fromEntries(['steel','wit','luck'].map(k=>[k,form.get(k)===''?null:Number(form.get(k))]));
+   const entryId=twistOfficialElowen(name);const official=entryId&&canSee(entryId);
+   const x={name:official?titleOf(entryId):named?.[0]||name,border,line:official?t('Necromancer of Briarcrown.','Nigromante de Corona de Zarzas.'):named?named[1]+'.':'',bio:named?c.bios[named[0]]||'':'',origin:official?'official':'manual',...(official?{entryId}:{}),...values};
+   const result=twistSave('single',{id:twistID(),source:'manual',card:x});
+   if(result!=='saved'){const next=$('#sq-manual');if(next)for(const key of ['name','border','steel','wit','luck'])next.elements.namedItem(key).value=String(form.get(key)??'')}
+  });
+  twistRefresh();
   $('#sq-patch').addEventListener('click', () => {
    const x = q.patch, a = pick(x.motif); let b = pick(x.motif); while(b === a) b = pick(x.motif);
    side.patch = {place: pick(x.place), design: `${a} ${t('and', 'y')} ${b}, ${t('on', 'sobre')} ${pick(x.color)}`, deed: pick(x.deed), giver: pick(x.giver), catch: pick(x.catch)};
@@ -2770,7 +2902,7 @@ window.Adventurers = (() => {
       return [f(false),f(true)];
     };
     window.KalvatarFieldkit.render(parts[1],{h,t,frame,sel,data,linkTo,regionName,canSee,titleOf,goods:tradeIndex,regionPair,portPair,pricePair,ports:(enData?.travel||data.travel).ports});
-   } else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
+   } else if(parts[1] === 'origins') renderOrigins(); else if(parts[1] === 'krysta' && window.KalvatarKrysta) window.KalvatarKrysta.render({h,t,frame,titleOf,canSee}); else if(parts[1] === 'homes' && window.KalvatarHomes) window.KalvatarHomes.render({h,t,frame,titleOf,canSee}); else if(parts[1] === 'traits') renderTraits(parts[2]); else if(parts[1] === 'workshop') renderWorkshop(); else if(parts[1] === 'downtime') renderDowntime(); else if(parts[1] === 'side-quests') renderSide(); else if(parts[1] === 'treasure') renderTreasure(); else if(parts[1] === 'sigil') renderSigil(); else if(parts[1] === 'travel') renderTravel(); else if(parts[1] === 'sea') renderSea(); else if(parts[1] === 'hall') renderHall(); else if(parts[1] === 'wanted') renderWanted(); else if(parts[1] === 'coinsday') renderCoinsday(); else if(parts[1] === 'black-market') renderBlack(); else if(parts[1] === 'law') renderLaw(); else if(parts[1] === 'games') renderGames(); else if(parts[1] === 'almanac') renderAlmanac(); else if(parts[1] === 'trade') renderTrade(); else if(parts[1] === 'purse') renderPurse(); else if(parts[1] === 'folk') renderFolk(); else if(parts[1] === 'tavern') renderTavern(); else if(parts[1] === 'encounters') renderEncounters(); else if(parts[1] === 'names') renderNames(); else renderToolHub();
   };
   if(data || failed) draw(); else {frame('hub', `<p class="adv-hint">${t('Loading…', 'Cargando…')}</p>`); load().then(draw);}
   return true;

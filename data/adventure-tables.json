@@ -309,7 +309,7 @@
      },
      "entry": "krysta",
      "category": "culture",
-     "ref": "krysta#/sections/7/paragraphs/0"
+     "ref": "krysta#/sections/8/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -323,7 +323,7 @@
      },
      "entry": "krysta",
      "category": "culture",
-     "ref": "krysta#/sections/7/paragraphs/1"
+     "ref": "krysta#/sections/8/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -595,7 +595,7 @@
      "kind": "atlas",
      "text": {
       "en": "A lodge hound at the Jakupur Lodge has started tracking something the Board has not posted a contract for.",
-      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato."
+      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato."
      },
      "teller": {
       "en": "heard at the Jakupur Lodge",
@@ -981,7 +981,7 @@
      },
      "entry": "two-moons-and-the-tides",
      "category": "culture",
-     "ref": "two-moons-and-the-tides#/sections/1/paragraphs/0"
+     "ref": "two-moons-and-the-tides#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -995,7 +995,7 @@
      },
      "entry": "assios-and-the-wider-world",
      "category": "place",
-     "ref": "assios-and-the-wider-world#/sections/1/paragraphs/0"
+     "ref": "assios-and-the-wider-world#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -1009,7 +1009,7 @@
      },
      "entry": "assios-and-the-wider-world",
      "category": "place",
-     "ref": "assios-and-the-wider-world#/sections/1/paragraphs/1"
+     "ref": "assios-and-the-wider-world#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -1023,7 +1023,7 @@
      },
      "entry": "wrong-coast",
      "category": "place",
-     "ref": "wrong-coast#/sections/1/paragraphs/0"
+     "ref": "wrong-coast#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -1985,7 +1985,7 @@
      },
      "teller": {
       "en": "a Hunter of the southern Board",
-      "es": "un Cazador de la Junta del sur"
+      "es": "un Cazador del Tablero del sur"
      },
      "entry": "khagun-the-rotmother",
      "category": "gods",
@@ -3207,7 +3207,7 @@
      },
      "entry": "dress-and-the-five-glance-read",
      "category": "culture",
-     "ref": "dress-and-the-five-glance-read#/sections/1/paragraphs/0"
+     "ref": "dress-and-the-five-glance-read#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3375,7 +3375,7 @@
      },
      "entry": "southern-quarantine",
      "category": "history",
-     "ref": "southern-quarantine#/sections/1/paragraphs/0"
+     "ref": "southern-quarantine#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3389,7 +3389,7 @@
      },
      "entry": "albion-tempest",
      "category": "folk",
-     "ref": "albion-tempest#/sections/4/paragraphs/0"
+     "ref": "albion-tempest#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3403,7 +3403,91 @@
      },
      "entry": "albion-tempest",
      "category": "folk",
-     "ref": "albion-tempest#/sections/4/paragraphs/1"
+     "ref": "albion-tempest#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three years now, and I’ve never seen Albion Tempest wait in a line in Goldwind. The line moves for him, and nobody in it can tell you why.",
+      "es": "Ya van tres años y nunca he visto a Albion Tempestad hacer fila en Ventoro. La fila se mueve para él, y nadie en ella sabe decir por qué."
+     },
+     "teller": {
+      "en": "a clerk of the customs house",
+      "es": "un escribiente de la aduana"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Whatever the First Mate comes in for, it’s in stock, and somebody has already paid for it. He leaves the price on the counter anyway.",
+      "es": "Lo que sea que venga a buscar el primer oficial, hay en existencia, y alguien ya lo pagó. Él deja el precio sobre el mostrador de todos modos."
+     },
+     "teller": {
+      "en": "a chandler of the Lower Harbor",
+      "es": "un vendedor de pertrechos del Puerto Bajo"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Contracts come into the Lodge with his name already written on them: easy work in Goldwind itself, paid like a bounty from the Maw. The Desk sends them on and says nothing.",
+      "es": "A la Logia le llegan contratos con su nombre ya escrito: trabajo fácil en el mismo Ventoro, pagado como una recompensa de las Fauces. El Mostrador se los pasa y no dice nada."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters’ Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Galas, gifts, a case of wine nobody ordered: Albion Tempest gets more sent to him than the Admiralty does. He answers none of it, and it keeps coming.",
+      "es": "Galas, regalos, una caja de vino que nadie pidió: a Albion Tempestad le mandan más cosas que al Almirantazgo. No contesta nada, y sigue llegando."
+     },
+     "teller": {
+      "en": "a footman of a great house",
+      "es": "un lacayo de una gran casa"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Any time the Crimson Tide is out more than three months, there are roses waiting at her berth when she comes in. Nobody has ever seen who brings them.",
+      "es": "Cada vez que la Marea Carmesí pasa más de tres meses en altamar, la esperan rosas en su muelle cuando vuelve. Nadie ha visto nunca quién las trae."
+     },
+     "teller": {
+      "en": "a Crimson Tide deck-hand",
+      "es": "un marinero de cubierta de la Marea Carmesí"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest goes to perhaps one gala a year, when some lord won’t take no for an answer. Every time, Emma Lindholm turns up, and so does the Hostess. Neither of them was on the list.",
+      "es": "Albion Tempestad va a lo sumo a una gala al año, cuando algún señor no acepta un no por respuesta. Siempre aparece Emma Lindholm, y también la Anfitriona. Ninguna de las dos estaba en la lista."
+     },
+     "teller": {
+      "en": "a doorman of the upper rings",
+      "es": "un portero de los anillos altos"
+     },
+     "entry": "albion-tempest",
+     "category": "folk",
+     "ref": "albion-tempest#/sections/5/paragraphs/7"
     },
     {
      "kind": "atlas",
@@ -3417,7 +3501,7 @@
      },
      "entry": "johann-faust",
      "category": "folk",
-     "ref": "johann-faust#/sections/2/paragraphs/0"
+     "ref": "johann-faust#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3431,7 +3515,7 @@
      },
      "entry": "lactinius-windcaller",
      "category": "folk",
-     "ref": "lactinius-windcaller#/sections/4/paragraphs/0"
+     "ref": "lactinius-windcaller#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3529,7 +3613,7 @@
      },
      "entry": "titania-and-the-iron-swan",
      "category": "folk",
-     "ref": "titania-and-the-iron-swan#/sections/3/paragraphs/0"
+     "ref": "titania-and-the-iron-swan#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3599,7 +3683,7 @@
      },
      "entry": "undertow",
      "category": "outlaws",
-     "ref": "undertow#/sections/1/paragraphs/0"
+     "ref": "undertow#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3655,7 +3739,7 @@
      },
      "entry": "captain-bramgard",
      "category": "folk",
-     "ref": "captain-bramgard#/sections/4/paragraphs/0"
+     "ref": "captain-bramgard#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3683,7 +3767,7 @@
      },
      "entry": "khaz-aimar-maa-iq",
      "category": "folk",
-     "ref": "khaz-aimar-maa-iq#/sections/4/paragraphs/0"
+     "ref": "khaz-aimar-maa-iq#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3697,7 +3781,7 @@
      },
      "entry": "khaz-aimar-maa-iq",
      "category": "folk",
-     "ref": "khaz-aimar-maa-iq#/sections/4/paragraphs/1"
+     "ref": "khaz-aimar-maa-iq#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -3711,7 +3795,7 @@
      },
      "entry": "khaz-aimar-maa-iq",
      "category": "folk",
-     "ref": "khaz-aimar-maa-iq#/sections/4/paragraphs/2"
+     "ref": "khaz-aimar-maa-iq#/sections/5/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -3725,7 +3809,7 @@
      },
      "entry": "khaz-aimar-maa-iq",
      "category": "folk",
-     "ref": "khaz-aimar-maa-iq#/sections/4/paragraphs/3"
+     "ref": "khaz-aimar-maa-iq#/sections/5/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -3753,7 +3837,7 @@
      },
      "entry": "avalan-grant",
      "category": "folk",
-     "ref": "avalan-grant#/sections/3/paragraphs/0"
+     "ref": "avalan-grant#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -3767,7 +3851,7 @@
      },
      "entry": "avalan-grant",
      "category": "folk",
-     "ref": "avalan-grant#/sections/3/paragraphs/1"
+     "ref": "avalan-grant#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -3781,7 +3865,7 @@
      },
      "entry": "avalan-grant",
      "category": "folk",
-     "ref": "avalan-grant#/sections/3/paragraphs/2"
+     "ref": "avalan-grant#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -4439,7 +4523,7 @@
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/8/paragraphs/0"
+     "ref": "kalashtar#/sections/10/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -4453,7 +4537,7 @@
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/8/paragraphs/1"
+     "ref": "kalashtar#/sections/10/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -4467,7 +4551,7 @@
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/8/paragraphs/2"
+     "ref": "kalashtar#/sections/10/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -4481,7 +4565,7 @@
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/8/paragraphs/3"
+     "ref": "kalashtar#/sections/10/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -4519,7 +4603,7 @@
      },
      "teller": {
       "en": "a Hunter of the southern Board",
-      "es": "una Cazadora de la Junta del sur"
+      "es": "una Cazadora del Tablero del sur"
      },
      "entry": "warforged",
      "category": "people",
@@ -4608,6 +4692,48 @@
      "entry": "hunter-companies",
      "category": "power",
      "ref": "hunter-companies#/sections/13/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Quiet Oar's line is signed at Varan Port. So is everything else the Varan Lodge would rather not look at.",
+      "es": "La línea del Remo Callado está firmada en Puerto Varan. Igual que todo lo demás que la Logia de Varan prefiere no mirar."
+     },
+     "teller": {
+      "en": "a Saltreach clerk",
+      "es": "un escribiente de Confín de Sal"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Company Roll says the Iron Swan has six Hunters. I've never seen more than one of them come ashore.",
+      "es": "El Registro dice que el Cisne de Hierro tiene seis Cazadores. Yo nunca he visto bajar a tierra a más de uno."
+     },
+     "teller": {
+      "en": "a Goldwind dockhand",
+      "es": "un estibador de Ventoro"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every year the Unbroken Line signs one Bronze nobody else wanted, and every year that Bronze turns out to be the best of the year.",
+      "es": "Cada año la Línea Intacta firma a un Bronce que nadie más quería, y cada año ese Bronce resulta ser el mejor del año."
+     },
+     "teller": {
+      "en": "a Lodge Chronicler",
+      "es": "un Cronista de la Logia"
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/7/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -4761,7 +4887,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/16/paragraphs/0"
+     "ref": "tenants#/sections/18/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -4775,7 +4901,35 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/16/paragraphs/1"
+     "ref": "tenants#/sections/18/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s an old sledgehammer that won’t break. Dropped off a cliff, left in a forge, run over by a siege cart. Not a scratch. It says excuse me first.",
+      "es": "Hay un mazo viejo que no se rompe. Lo tiraron de un acantilado, lo dejaron en una fragua, le pasó encima un carro de asedio. Ni un rasguño. Pide permiso antes."
+     },
+     "teller": {
+      "en": "a Bastion quarryman",
+      "es": "un cantero de Bastión"
+     },
+     "entry": "tenants",
+     "category": "culture",
+     "ref": "tenants#/sections/18/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "If a smith’s arms are burned on the inside, don’t ask him what he broke. He’ll tell you it was the stove.",
+      "es": "Si un herrero tiene los brazos quemados por dentro, no le preguntes qué rompió. Te va a decir que fue la estufa."
+     },
+     "teller": {
+      "en": "an Aurelion journeyman",
+      "es": "un oficial de Aurelion"
+     },
+     "entry": "tenants",
+     "category": "culture",
+     "ref": "tenants#/sections/18/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -5462,6 +5616,48 @@
      "entry": "month-names",
      "category": "culture",
      "ref": "month-names#/sections/10/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "My husband is an Anchor. I told him the house was on fire. He asked which part.",
+      "es": "Mi marido es Ancla. Le dije que la casa se estaba quemando. Preguntó qué parte."
+     },
+     "teller": {
+      "en": "a baker of the Commons",
+      "es": "una panadera del Común"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The captain only hires Sickles. We’ve been shipwrecked four times. Nobody’s ever been hurt.",
+      "es": "El capitán solo contrata Hoces. Hemos naufragado cuatro veces. Nunca se ha lastimado nadie."
+     },
+     "teller": {
+      "en": "a deckhand in the Lower Harbor",
+      "es": "un marinero del Puerto Bajo"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There was a star in the Open Door last winter. One night, very low. The Starborn say it was a lamp. A lamp on what?",
+      "es": "El invierno pasado hubo una estrella en la Puerta Abierta. Una sola noche, muy baja. Los Cunaestrella dicen que era una lámpara. ¿Una lámpara encima de qué?"
+     },
+     "teller": {
+      "en": "a night watchman",
+      "es": "un sereno"
+     },
+     "entry": "birth-signs",
+     "category": "culture",
+     "ref": "birth-signs#/sections/9/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -6413,7 +6609,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/0"
+     "ref": "the-ranking#/sections/11/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6427,7 +6623,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/1"
+     "ref": "the-ranking#/sections/11/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6441,7 +6637,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/2"
+     "ref": "the-ranking#/sections/11/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -6455,7 +6651,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/7/list/3"
+     "ref": "the-ranking#/sections/11/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -6469,7 +6665,7 @@
      },
      "entry": "bells-and-watches",
      "category": "culture",
-     "ref": "bells-and-watches#/sections/5/list/0"
+     "ref": "bells-and-watches#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6483,7 +6679,7 @@
      },
      "entry": "bells-and-watches",
      "category": "culture",
-     "ref": "bells-and-watches#/sections/5/list/1"
+     "ref": "bells-and-watches#/sections/5/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6497,7 +6693,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/0"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -6511,7 +6707,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/1"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -6525,7 +6721,7 @@
      },
      "entry": "scrollwrights-guild",
      "category": "power",
-     "ref": "scrollwrights-guild#/sections/4/list/2"
+     "ref": "scrollwrights-guild#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -9799,52 +9995,52 @@
     {
      "kind": "atlas",
      "text": {
-      "en": "A child has opened, and the family wants a dream-reader from Greyhaven before the neighbors notice.",
-      "es": "Un niño se abrió, y la familia quiere una lectora de sueños de Puerto Gris antes de que se den cuenta los vecinos."
+      "en": "A child has opened, and the family wants a dream-reader brought from Greyhaven before the neighbors notice. The neighbors have already noticed.",
+      "es": "Un niño se abrió, y la familia quiere que traigan una lectora de sueños de Puerto Gris antes de que se den cuenta los vecinos. Los vecinos ya se dieron cuenta."
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/9/paragraphs/0"
+     "ref": "kalashtar#/sections/11/list/0"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "A kalashtar has made a bargain in a dream, and a stranger has come to collect it.",
-      "es": "Un kalashtar cerró un trato en un sueño, y vino un extraño a cobrarlo."
+      "en": "A kalashtar made a bargain in a dream, and a stranger with excellent manners has come to the door to collect it.",
+      "es": "Un kalashtar cerró un trato en un sueño, y un extraño de modales excelentes llegó a la puerta a cobrarlo."
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/9/paragraphs/1"
+     "ref": "kalashtar#/sections/11/list/1"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "Someone is drugging kalashtar to keep them from dreaming, and two of them have already gone strange.",
-      "es": "Alguien está drogando a kalashtar para que no sueñen, y dos ya se volvieron raros."
+      "en": "Someone is drugging kalashtar to keep them from dreaming. Two have already gone strange, and a third has stopped answering the door.",
+      "es": "Alguien está drogando a kalashtar para que no sueñen. Dos ya se volvieron raros, y un tercero dejó de abrir la puerta."
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/9/paragraphs/2"
+     "ref": "kalashtar#/sections/11/list/2"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "A ship's captain will pay for a kalashtar to sleep aboard through the Widow's Teeth.",
-      "es": "Un capitán pagará para que un kalashtar duerma a bordo a través de los Dientes de la Viuda."
+      "en": "A ship's captain will pay for a kalashtar to sleep aboard through the Widow's Teeth. He will not say what happened to the last one.",
+      "es": "Un capitán pagará para que un kalashtar duerma a bordo a través de los Dientes de la Viuda. No quiere decir qué le pasó al último."
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/9/paragraphs/3"
+     "ref": "kalashtar#/sections/11/list/3"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "Two kalashtar who met only on the far shore want to find each other in the waking world.",
-      "es": "Dos kalashtar que solo se conocieron en la orilla lejana quieren encontrarse en el mundo despierto."
+      "en": "Two kalashtar who met only on the far shore want to find each other in the waking world. One of them has been lying about where they live.",
+      "es": "Dos kalashtar que solo se conocen de la orilla lejana quieren encontrarse en el mundo despierto. Uno de los dos ha mentido sobre dónde vive."
      },
      "entry": "kalashtar",
      "category": "people",
-     "ref": "kalashtar#/sections/9/paragraphs/4"
+     "ref": "kalashtar#/sections/11/list/4"
     },
     {
      "kind": "atlas",
@@ -9925,6 +10121,46 @@
      "entry": "hunter-companies",
      "category": "power",
      "ref": "hunter-companies#/sections/12/list/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A company two lines below the party's on the Company Roll has started taking the same contracts, always a day earlier.",
+      "es": "Una compañía dos líneas por debajo de la del grupo en el Registro empezó a tomar los mismos contratos, siempre un día antes."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Bit Short have been offered a ship they cannot afford and cannot refuse.",
+      "es": "A Una Ola de Menos le ofrecieron un barco que no puede pagar y no puede rechazar."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Brine Widows want a sealed letter carried to every widow on their line before the Company Roll is printed.",
+      "es": "Las Viudas de la Salmuera quieren que alguien lleve una carta sellada a cada viuda de su línea antes de que se imprima el Registro."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A Chronicler copying out the Company Roll has found a company with more hands than its ship could ever carry.",
+      "es": "Un Cronista que copia el Registro encontró una compañía con más brazos de los que su barco podría cargar jamás."
+     },
+     "entry": "the-roll-of-companies",
+     "category": "power",
+     "ref": "the-roll-of-companies#/sections/6/list/3"
     },
     {
      "kind": "atlas",
@@ -10124,7 +10360,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/14/list/0"
+     "ref": "tenants#/sections/16/list/0"
     },
     {
      "kind": "atlas",
@@ -10134,7 +10370,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/14/list/1"
+     "ref": "tenants#/sections/16/list/1"
     },
     {
      "kind": "atlas",
@@ -10144,7 +10380,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/14/list/2"
+     "ref": "tenants#/sections/16/list/2"
     },
     {
      "kind": "atlas",
@@ -10154,7 +10390,7 @@
      },
      "entry": "tenants",
      "category": "culture",
-     "ref": "tenants#/sections/14/list/3"
+     "ref": "tenants#/sections/16/list/3"
     },
     {
      "kind": "atlas",
@@ -10854,7 +11090,7 @@
      },
      "entry": "the-ranking",
      "category": "culture",
-     "ref": "the-ranking#/sections/8/paragraphs/0"
+     "ref": "the-ranking#/sections/12/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -14631,7 +14867,7 @@
      },
      "entry": "halsof-varselis",
      "category": "folk",
-     "ref": "halsof-varselis#/sections/3/paragraphs/0"
+     "ref": "halsof-varselis#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -14645,7 +14881,7 @@
      },
      "entry": "horace-goldspire",
      "category": "folk",
-     "ref": "horace-goldspire#/sections/4/paragraphs/0"
+     "ref": "horace-goldspire#/sections/5/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -14659,7 +14895,7 @@
      },
      "entry": "arios-and-alina-fafner",
      "category": "folk",
-     "ref": "arios-and-alina-fafner#/sections/5/paragraphs/0"
+     "ref": "arios-and-alina-fafner#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -14673,7 +14909,7 @@
      },
      "entry": "thessaly-kane",
      "category": "folk",
-     "ref": "thessaly-kane#/sections/3/paragraphs/0"
+     "ref": "thessaly-kane#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -15686,6 +15922,272 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Everything said upstairs in the Rose is heard twice: once by the person in the room, and once by the Hostess.",
+      "es": "Todo lo que se dice arriba en la Rosa se oye dos veces: una la persona que está en el cuarto, y otra la Anfitriona."
+     },
+     "teller": {
+      "en": "a retired Armada purser",
+      "es": "un sobrecargo retirado de la Armada"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The boats at the bottom of the street don't sing, and they don't take passengers.",
+      "es": "Los botes del fondo de la calle no cantan, y no llevan pasajeros."
+     },
+     "teller": {
+      "en": "a boatman of the Canals",
+      "es": "un barquero de los Canales"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Emma Lindholm's little book has a page on Seraphine Vasseur. Seraphine Vasseur's ledger has a whole chapter on Emma.",
+      "es": "La libretita de Emma Lindholm tiene una página sobre Seraphine Vasseur. El libro de cuentas de Seraphine Vasseur tiene un capítulo entero sobre Emma."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Half the Sword-Lieutenants in port owe the Turning Tide money. The other half owe it worse.",
+      "es": "La mitad de los Tenientes de Espada en el puerto le deben dinero a la Marea que Gira. La otra mitad le deben algo peor."
+     },
+     "teller": {
+      "en": "a doorman of the Seventh Bell",
+      "es": "un portero de la Séptima Campana"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Delphine Lockwood never writes an order down, and has never once brought the wrong tea. Think about what else she never forgets.",
+      "es": "Delphine Lockwood nunca anota un pedido, y nunca se ha equivocado de té. Piensa en qué más no se le olvida."
+     },
+     "teller": {
+      "en": "a hostess of the Lacquered Cup",
+      "es": "una anfitriona de la Taza Lacada"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask who runs the Rose and you hear a woman's name. Ask who runs it for her and you hear another. You will never hear a man's.",
+      "es": "Pregunta quién manda en la Rosa y oirás el nombre de una mujer. Pregunta quién manda por ella y oirás otro. Nunca oirás el de un hombre."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/9/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She has never lost at her own tables. She has never played at them either.",
+      "es": "Nunca ha perdido en sus propias mesas. Tampoco ha jugado nunca en ellas."
+     },
+     "teller": {
+      "en": "a croupier of the Turning Tide",
+      "es": "un crupier de la Marea que Gira"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The watch never comes up the Rose. Ask why, and every doorman on the street gives you the same answer: there is never any trouble.",
+      "es": "La guardia nunca sube a la Rosa. Pregunta por qué, y cada portero de la calle te da la misma respuesta: allí nunca hay problemas."
+     },
+     "teller": {
+      "en": "a sergeant of the city watch",
+      "es": "un sargento de la guardia de la ciudad"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She danced at the Velvet Anchor once, before she owned it. Or she never did, and bought everyone who says so.",
+      "es": "Bailó en el Ancla de Terciopelo una vez, antes de ser su dueña. O nunca bailó, y compró a todos los que dicen que sí."
+     },
+     "teller": {
+      "en": "a regular of the Seventh Bell",
+      "es": "un cliente de siempre de la Séptima Campana"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She calls every man in the Turning Tide ‘darling’. In her mouth it is the coldest word in Goldwind.",
+      "es": "A todos los hombres de la Marea que Gira les dice ‘querido’. En su boca es la palabra más fría de Ventoro."
+     },
+     "teller": {
+      "en": "a hostess of the Velvet Anchor",
+      "es": "una anfitriona del Ancla de Terciopelo"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Captains go up to her rooms like lions and come down like lapdogs, and every one of them thanks her for it.",
+      "es": "Los capitanes suben a sus cuartos como leones y bajan como perritos falderos, y todos le dan las gracias."
+     },
+     "teller": {
+      "en": "a doorman of the Velvet Anchor",
+      "es": "un portero del Ancla de Terciopelo"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Seraphine Vasseur has respected exactly two men in her life. One of them is dead, and she has never said who the other one is.",
+      "es": "Seraphine Vasseur ha respetado exactamente a dos hombres en su vida. Uno está muerto, y nunca ha dicho quién es el otro."
+     },
+     "teller": {
+      "en": "an old dancer of the Lantern Revue",
+      "es": "una vieja bailarina de la Revista de los Faroles"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The night the Rosewater burned in the bay, somebody pulled the Hostess out of the water. Half the captains in Goldwind have claimed it since. She has believed none of them.",
+      "es": "La noche que ardió el Agua de Rosas en la bahía, alguien sacó a la Anfitriona del agua. Desde entonces lo ha reclamado la mitad de los capitanes de Ventoro. No le ha creído a ninguno."
+     },
+     "teller": {
+      "en": "a boatman of the Sovereign Harbor",
+      "es": "un barquero del Puerto Soberano"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest has never once set foot in the Rose. The Hostess keeps a chair for him at the Seventh Bell anyway.",
+      "es": "Albion Tempestad nunca ha pisado la Rosa. Aun así, la Anfitriona le guarda una silla en la Séptima Campana."
+     },
+     "teller": {
+      "en": "a waiter of the Seventh Bell",
+      "es": "un mesero de la Séptima Campana"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Hostess knows when the Crimson Tide is due in before the harbormaster does. She owns no share in her.",
+      "es": "La Anfitriona sabe cuándo llega la Marea Carmesí antes que el capitán del puerto. No tiene ni una parte en ese barco."
+     },
+     "teller": {
+      "en": "a boatman of the Sovereign Harbor",
+      "es": "un barquero del Puerto Soberano"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/8"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "At a gala the trick is to keep them apart: the Hostess in the ballroom, Miss Lindholm on the terrace. It has never once worked. By midnight they are in the same room, smiling at each other like two drawn knives, and the Frost Elf standing between them asks whether anyone would like a drink.",
+      "es": "En una gala el truco es tenerlas separadas: la Anfitriona en el salón de baile, la señorita Lindholm en la terraza. No ha funcionado ni una vez. A medianoche ya están en el mismo salón, sonriéndose como dos cuchillos desenvainados, y el elfoescarcha, parado entre las dos, pregunta si alguien quiere algo de tomar."
+     },
+     "teller": {
+      "en": "a steward of a great house",
+      "es": "un mayordomo de una gran casa"
+     },
+     "entry": "seraphine-vasseur",
+     "category": "folk",
+     "ref": "seraphine-vasseur#/sections/4/paragraphs/9"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She asked me one question at the door. I answered it, and I have been paying for the answer ever since.",
+      "es": "Me hizo una sola pregunta en la puerta. Se la contesté, y desde entonces estoy pagando la respuesta."
+     },
+     "teller": {
+      "en": "a Ship-Lord of the Armada",
+      "es": "un Señor de Barco de la Armada"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Delphine and the Hostess? Lovers, for years. Not only each other’s, either, and nobody in the Rose is foolish enough to say it twice.",
+      "es": "¿Delphine y la Anfitriona? Amantes, desde hace años. Y no solo la una de la otra, y nadie en la Rosa es tan tonto como para decirlo dos veces."
+     },
+     "teller": {
+      "en": "a doorman of the Velvet Anchor",
+      "es": "un portero del Ancla de Terciopelo"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The second pot at the Cup is free if Delphine pours it. Nobody has ever wanted it free.",
+      "es": "La segunda tetera en la Taza es gratis si la sirve Delphine. Nadie la ha querido nunca gratis."
+     },
+     "teller": {
+      "en": "a merchant captain of the Sovereign Harbor",
+      "es": "un capitán mercante del Puerto Soberano"
+     },
+     "entry": "delphine-lockwood",
+     "category": "folk",
+     "ref": "delphine-lockwood#/sections/2/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The fishwife on the crate has never once called a price wrong. The Twelve Flags have, twice.",
       "es": "La pescadera del cajón nunca ha cantado mal un precio. Las Doce Banderas sí, dos veces."
      },
@@ -15878,6 +16380,48 @@
      "entry": "azhani",
      "category": "folk",
      "ref": "azhani#/sections/7/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three weeks I’ve been looking for a room under two Tides. I found one. It was a stair.",
+      "es": "Llevo tres semanas buscando un cuarto por menos de dos Mareas. Encontré uno. Era una escalera."
+     },
+     "teller": {
+      "en": "a deckhand in the Lower Harbor",
+      "es": "un marinero del Puerto Bajo"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Number nine has been empty since spring at half the price. It’s dry, it’s quiet, it’s got a stove. The cat won’t go past the gate.",
+      "es": "La número nueve lleva vacía desde la primavera, a mitad de precio. Es seca, es tranquila, tiene estufa. El gato no pasa del portón."
+     },
+     "teller": {
+      "en": "a washerwoman of the Commons",
+      "es": "una lavandera del Común"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A lease comes due on the Council ring this year. The house that holds it has started being very kind to the Vol Kaerns.",
+      "es": "Este año vence un arriendo en el anillo del Consejo. La casa que lo tiene ha empezado a ser muy amable con los Vol Kaern."
+     },
+     "teller": {
+      "en": "a notary’s clerk",
+      "es": "el empleado de un notario"
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/7/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16185,7 +16729,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/0"
+     "ref": "emma-lindholm#/sections/8/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16199,7 +16743,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/1"
+     "ref": "emma-lindholm#/sections/8/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16213,7 +16757,7 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/2"
+     "ref": "emma-lindholm#/sections/8/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16227,7 +16771,77 @@
      },
      "entry": "emma-lindholm",
      "category": "folk",
-     "ref": "emma-lindholm#/sections/7/list/3"
+     "ref": "emma-lindholm#/sections/8/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Lord Aldermere has never said a word against Albion Tempest in public. He has never needed to. Every footman in that palace knows the door is not to be opened to him.",
+      "es": "Lord Aldermere nunca ha dicho una palabra contra Albion Tempestad en público. Nunca le ha hecho falta. Todos los lacayos de ese palacio saben que a él no se le abre la puerta."
+     },
+     "teller": {
+      "en": "a footman of the upper rings",
+      "es": "un lacayo de los anillos altos"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/8/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Albion Tempest came to the Hunters' Desk to sign a report, and Emma Lindholm, who has turned down half of Goldwind, filed it under the wrong letter. Twice. Then she went and took a contract in the rain.",
+      "es": "Albion Tempestad vino al Mostrador de los Cazadores a firmar un informe, y Emma Lindholm, que ha rechazado a medio Ventoro, lo archivó en la letra equivocada. Dos veces. Después se fue a tomar un contrato bajo la lluvia."
+     },
+     "teller": {
+      "en": "a clerk of the Hunters' Desk",
+      "es": "un escribiente del Mostrador de los Cazadores"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/8/paragraphs/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She keeps a little book behind the desk, in her own hand. Nobody has ever seen inside it. Half the captains in Goldwind would pay a season's bounties to watch it burn.",
+      "es": "Guarda una libretita detrás del mostrador, escrita de su puño y letra. Nadie ha visto nunca lo que hay dentro. La mitad de los capitanes de Ventoro pagaría las recompensas de una temporada por verla arder."
+     },
+     "teller": {
+      "en": "a Silver of the Lower Harbor",
+      "es": "un Plata del Puerto Bajo"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/8/paragraphs/6"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Three companies have asked her to sign. If the fourth flies the Crimson Tide's colors, she will say yes, and her father will have to watch.",
+      "es": "Tres compañías le han pedido que firme. Si la cuarta lleva los colores de la Marea Carmesí, dirá que sí, y su padre tendrá que mirar."
+     },
+     "teller": {
+      "en": "a tavern-keeper of the Lower Harbor",
+      "es": "una tabernera del Puerto Bajo"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/8/paragraphs/7"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Miss Lindholm orders a gown from me perhaps once a year, always in a hurry, always the same week some great house has managed to get Albion Tempest on its list. She signs for it as Emmeline Aldermere. It is the only thing she ever signs that way.",
+      "es": "La señorita Lindholm me encarga un vestido a lo sumo una vez al año, siempre con prisa, siempre la misma semana en que alguna gran casa logró poner a Albion Tempestad en su lista. Lo firma como Emmeline Aldermere. Es lo único que firma así."
+     },
+     "teller": {
+      "en": "a dressmaker of the upper rings",
+      "es": "una modista de los anillos altos"
+     },
+     "entry": "emma-lindholm",
+     "category": "folk",
+     "ref": "emma-lindholm#/sections/8/paragraphs/8"
     },
     {
      "kind": "atlas",
@@ -16395,7 +17009,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/0"
+     "ref": "house-aldermere#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16409,7 +17023,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/1"
+     "ref": "house-aldermere#/sections/6/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16423,7 +17037,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/2"
+     "ref": "house-aldermere#/sections/6/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16437,7 +17051,7 @@
      },
      "entry": "house-aldermere",
      "category": "houses",
-     "ref": "house-aldermere#/sections/6/list/3"
+     "ref": "house-aldermere#/sections/6/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -16451,7 +17065,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/0"
+     "ref": "cassius#/sections/6/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16465,7 +17079,7 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/1"
+     "ref": "cassius#/sections/6/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16479,7 +17093,21 @@
      },
      "entry": "cassius",
      "category": "folk",
-     "ref": "cassius#/sections/4/list/2"
+     "ref": "cassius#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I asked him for a contract and he told me to go home. I have never felt so looked after in my life.",
+      "es": "Le pedí un contrato y me dijo que me fuera a mi casa. Nunca en la vida me había sentido tan cuidada."
+     },
+     "teller": {
+      "en": "a Bronze, in her first week",
+      "es": "una Bronce, en su primera semana"
+     },
+     "entry": "cassius",
+     "category": "folk",
+     "ref": "cassius#/sections/6/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -16493,7 +17121,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/0"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16507,7 +17135,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/1"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16521,7 +17149,7 @@
      },
      "entry": "ithrel-aldermere",
      "category": "folk",
-     "ref": "ithrel-aldermere#/sections/4/list/2"
+     "ref": "ithrel-aldermere#/sections/4/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -16535,7 +17163,7 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/0"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -16549,7 +17177,7 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/1"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -16563,7 +17191,385 @@
      },
      "entry": "isolde-aldermere",
      "category": "folk",
-     "ref": "isolde-aldermere#/sections/3/list/2"
+     "ref": "isolde-aldermere#/sections/3/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask Nell what a crate weighs before you sign for it. She’ll tell you, and then she’ll tell you what the captain said it weighed.",
+      "es": "Pregúntale a Nell cuánto pesa una caja antes de firmar por ella. Te lo dirá, y después te dirá cuánto dijo el capitán que pesaba."
+     },
+     "teller": {
+      "en": "a factor of the Sentinel Docks",
+      "es": "un factor de los Muelles del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Every time a ship clears the Sentinel, Nell Brackwater stops work to watch her go. The foreman docks her pay for it. She watches anyway.",
+      "es": "Cada vez que un barco pasa el Centinela, Nell Brackwater deja el trabajo para verlo irse. El capataz le descuenta la paga por eso. Ella lo mira igual."
+     },
+     "teller": {
+      "en": "a foreman of the Sentinel Docks",
+      "es": "un capataz de los Muelles del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She knows every flag that comes past the light and the port it sails from. Ask her about any of those ports and she’ll ask you to tell her first.",
+      "es": "Conoce cada bandera que pasa frente a la luz y el puerto del que viene. Pregúntale por cualquiera de esos puertos y te pedirá que se lo cuentes tú primero."
+     },
+     "teller": {
+      "en": "a clerk of the Sentinel post-houses",
+      "es": "un escribiente de las casas de correo del Centinela"
+     },
+     "entry": "nell-brackwater",
+     "category": "folk",
+     "ref": "nell-brackwater#/sections/4/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a cask in the third cellar with no name on it. Everything down there has a name but that one. I asked her whose it was, and she talked to me about the harvest for an hour.",
+      "es": "En la tercera bodega hay un tonel sin nombre. Allá abajo todo tiene nombre menos ese. Le pregunté de quién era y me habló una hora de la cosecha."
+     },
+     "teller": {
+      "en": "a Tallis cellarman",
+      "es": "un bodeguero de los Tallis"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I saw Kiera Tallis of Sunhold go into a Goldwind coffee-house by the kitchen door, with her collar up. I’d know those fingers anywhere.",
+      "es": "Vi a Kiera Tallis, la de Bastión del Sol, entrar a una casa de café de Ventoro por la puerta de la cocina, con el cuello del abrigo subido. Esos dedos los reconozco donde sea."
+     },
+     "teller": {
+      "en": "a Goldwind coffee-house waiter",
+      "es": "un mesero de una casa de café de Ventoro"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Her brother Joss carries the tray at every tasting, and she won’t let anyone else touch it. Not a footman, not a steward. I took it for manners.",
+      "es": "Su hermano Joss lleva la bandeja en todas las catas, y ella no deja que nadie más la toque. Ni un lacayo, ni un mayordomo. Yo pensaba que eran modales."
+     },
+     "teller": {
+      "en": "a steward of the Spire Floor",
+      "es": "un mayordomo del Piso de la Aguja"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She told my father his wine was vinegar, his hat was a mistake and his son was in love with the baker. My father has changed his wine.",
+      "es": "Le dijo a mi padre que su vino era vinagre, que su sombrero era un error y que su hijo estaba enamorado de la panadera. Mi padre ya cambió de vino."
+     },
+     "teller": {
+      "en": "a Sunhold baker’s husband",
+      "es": "el marido de una panadera de Bastión del Sol"
+     },
+     "entry": "kiera-tallis",
+     "category": "folk",
+     "ref": "kiera-tallis#/sections/5/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I told the kid I knew the city. The kid said ‘of course, sir’ and let me lead. An hour later I was back at the same fountain, and the kid was sitting on it, eating my lunch.",
+      "es": "Le dije que yo conocía la ciudad. Me dijo “claro, señor” y me dejó ir adelante. Una hora después yo estaba otra vez en la misma fuente, y Didi estaba ahí sentado, comiéndose mi almuerzo."
+     },
+     "teller": {
+      "en": "a wool buyer from Silverport",
+      "es": "un comprador de lana de Puerto Plata"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody tried to snatch that cap once, for a laugh. Never saw Didi run before. Never saw anybody run like that.",
+      "es": "Una vez alguien quiso quitarle la gorra, por reírse. Yo nunca había visto correr a Didi. Nunca he visto a nadie correr así."
+     },
+     "teller": {
+      "en": "a ferryman of the canals",
+      "es": "un barquero de los canales"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Wet or dry, that shirt’s clean. I do washing for a living and I couldn’t keep a boy that clean.",
+      "es": "Llueva o no, esa camisa está limpia. Yo vivo de lavar ropa y no podría tener tan limpio a un muchacho."
+     },
+     "teller": {
+      "en": "a laundress of the Commons",
+      "es": "una lavandera del Común"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "We hired Marit to sweep, and she had my books straight in nine days. They had been wrong for six years. Then my partner wouldn’t leave her alone, and I let her go, because he owns the building. The books are wrong again.",
+      "es": "A Marit la contratamos para barrer, y me puso los libros en orden en nueve días. Llevaban seis años mal. Después mi socio no la dejaba en paz, y la despedí a ella, porque él es el dueño del edificio. Los libros están mal otra vez."
+     },
+     "teller": {
+      "en": "a clerk of a Goldwind counting-room",
+      "es": "un empleado de una oficina de cuentas de Ventoro"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/5/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "“Prettiest girl in the port, and cold as a fish. I said good morning to her eleven times and she never answered.” “Twelve,” said the sweeper behind him. (overheard on the Lower Harbor)",
+      "es": "«La muchacha más bonita del puerto, y fría como un pescado. Once veces le he dado los buenos días y nunca me ha contestado.» «Doce», dijo la que barría detrás. (oído en el Puerto Bajo)"
+     },
+     "teller": {
+      "en": null,
+      "es": null
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I hired her to sweep the shop. In two days she told me which of my suppliers was a thief. I offered her the books. My wife offered her the books. She asked who else had a key. I had never thought about that question before.",
+      "es": "La contraté para barrer el taller. En dos días me dijo cuál de mis proveedores era un ladrón. Le ofrecí llevar los libros. Mi esposa le ofreció llevar los libros. Ella preguntó quién más tenía llave. A mí nunca se me había ocurrido pensar en esa pregunta."
+     },
+     "teller": {
+      "en": "a cooper of Goldwind",
+      "es": "un tonelero de Ventoro"
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/6/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a house on that street where the lamp is always the last one out. I thought somebody was sick. Somebody is. But that’s not who’s awake.",
+      "es": "En esa calle hay una casa donde la lámpara siempre es la última en apagarse. Yo pensaba que había alguien enfermo. Lo hay. Pero no es quien está despierto."
+     },
+     "teller": {
+      "en": "a night watchman",
+      "es": "un sereno"
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I collect the rent on that street. At that house a little boy gives me a chair and asks after my knees. I always mean to be firm.",
+      "es": "Yo cobro el alquiler en esa calle. En esa casa un niño chiquito me ofrece silla y me pregunta por las rodillas. Siempre voy decidido a ser firme."
+     },
+     "teller": {
+      "en": "a landlord’s man in the Lower Harbor",
+      "es": "el cobrador de un casero del Puerto Bajo"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "They sing up there, some nights. All five. She starts it from the chair. Whole street opens its windows and pretends it’s for the air.",
+      "es": "Algunas noches cantan ahí arriba. Los cinco. Empieza ella, desde la silla. La calle entera abre las ventanas y hace como que es por el aire."
+     },
+     "teller": {
+      "en": "a neighbor",
+      "es": "una vecina"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I left a basket on their step at Landing-Day. In the morning it was back on mine, washed, with a mended shirt of my husband’s in it. I never told them which house it came from.",
+      "es": "Les dejé una canasta en el escalón el Día del Desembarco. Por la mañana estaba otra vez en el mío, lavada, con una camisa de mi marido ya zurcida adentro. Nunca les dije de qué casa venía."
+     },
+     "teller": {
+      "en": "a fishwife",
+      "es": "una pescadera"
+     },
+     "entry": "house-of-four-chairs",
+     "category": "folk",
+     "ref": "house-of-four-chairs#/sections/7/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Dowager told my mistress she was worried about her. The house was sold by the end of the Cycle.",
+      "es": "La Viuda le dijo a mi señora que estaba preocupada por ella. Antes de que acabara el Ciclo ya habíamos vendido la casa."
+     },
+     "teller": {
+      "en": "a lady’s maid of the Silk",
+      "es": "una doncella de la Seda"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Old Lumley went to a ball at the Merriwanes’ and laughed until he had to be taken home. All he’d done was look at the necklaces.",
+      "es": "El viejo Lumley fue a un baile en casa de los Merriwane y se rio tanto que tuvieron que llevárselo. Lo único que hizo fue mirar los collares."
+     },
+     "teller": {
+      "en": "a coachman",
+      "es": "un cochero"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A councillor made a joke about the tin cup. Hester Kettle took it out of his hand and drank it herself, standing up, to the last drop. Then she went back to the kitchen.",
+      "es": "Un consejero hizo un chiste sobre la taza de lata. Hester Caldero se la quitó de la mano y se la tomó ella, de pie, hasta la última gota. Después volvió a la cocina."
+     },
+     "teller": {
+      "en": "a waiter at the Last Ration",
+      "es": "un mesero de la Última Ración"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a title in that book nobody ever came back for. I’m not saying whose. It’s a very good one.",
+      "es": "En ese libro hay un título que nadie volvió a buscar. No digo de quién. Es de los buenos."
+     },
+     "teller": {
+      "en": "the doorman of the Second Best",
+      "es": "el portero de la Segunda Mejor"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I paid 40 Anchors for this coat. This morning a footman tried to take it back.",
+      "es": "Pagué 40 Anclas por este abrigo. Esta mañana un lacayo intentó quitármelo."
+     },
+     "teller": {
+      "en": "the heir of a great house",
+      "es": "el heredero de una gran casa"
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Never marry a man until you’ve watched him write a check.",
+      "es": "Nunca te cases con un hombre sin haberlo visto escribir un cheque."
+     },
+     "teller": {
+      "en": "a Goldwind matchmaker",
+      "es": "una casamentera de Ventoro"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "In the Rose they only take coin. I asked the doorman why, and he told me it was tradition. He said it very fast.",
+      "es": "En la Rosa solo aceptan monedas. Le pregunté al portero por qué, y me dijo que era tradición. Lo dijo muy rápido."
+     },
+     "teller": {
+      "en": "a Sword-Lieutenant",
+      "es": "un Teniente de Espada"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Nobody wants the kobold for an agent. His clients are very happy with him. Both of them.",
+      "es": "Nadie quiere al kóbold de agente. Sus clientes están contentísimos con él. Los dos."
+     },
+     "teller": {
+      "en": "a counter of the Gallery",
+      "es": "una contable de la Galería"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I put in 250 Anchors so that I’d sleep better. Now I know the price of barley in four ports, and I don’t sleep at all.",
+      "es": "Metí 250 Anclas para dormir mejor. Ahora me sé el precio de la cebada en cuatro puertos, y no duermo nada."
+     },
+     "teller": {
+      "en": "a retired Hunter",
+      "es": "un Cazador retirado"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I saw one come off at supper. Nobody said a word. By the time they brought the fruit, he hadn’t a friend at the table.",
+      "es": "Vi cómo se le caía a uno en la cena. Nadie dijo nada. Cuando trajeron la fruta, ya no le quedaba un amigo en la mesa."
+     },
+     "teller": {
+      "en": "a footman of the Silk",
+      "es": "un lacayo de la Seda"
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/9/paragraphs/4"
     },
     {
      "kind": "atlas",
@@ -18884,6 +19890,46 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "A Sword-Lieutenant left his ship's signal book in a room at the Velvet Anchor, and his ship sails on the flood. He needs it back before anyone learns it was gone.",
+      "es": "Un Teniente de Espada dejó el libro de señales de su barco en un cuarto del Ancla de Terciopelo, y su barco zarpa con la marea alta. Necesita recuperarlo antes de que alguien se entere de que lo perdió."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Turning Tide's wheel has stopped on the same number three nights running, and the same quiet captain has won each time.",
+      "es": "La rueda de la Marea que Gira se ha detenido en el mismo número tres noches seguidas, y cada vez ha ganado el mismo capitán callado."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A hostess of the Lacquered Cup has not come down from the private rooms since the fourth bell, and the house says there is no such hostess.",
+      "es": "Una anfitriona de la Taza Lacada no ha bajado de los salones privados desde la cuarta campana, y la casa dice que no existe tal anfitriona."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Someone is paying Hunters to watch the boats at the bottom of the street, and the contract is not on the Board.",
+      "es": "Alguien les está pagando a unos Cazadores para que vigilen los botes del fondo de la calle, y el contrato no está en el Tablero."
+     },
+     "entry": "rose-district",
+     "category": "place",
+     "ref": "rose-district#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Someone is paying in drowned Anchors at the Gullmarket, and the fishwives want the party to find out who before the watch does.",
       "es": "Alguien está pagando con Anclas ahogadas en el Mercado de las Gaviotas, y las pescaderas quieren que el grupo averigüe quién antes que la guardia."
      },
@@ -19084,12 +20130,152 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "The party inherits a house in the Tangle. The deed is real. So is the family that has been living there for eleven years.",
+      "es": "El grupo hereda una casa en la Maraña. La escritura es auténtica. También lo es la familia que lleva once años viviendo ahí."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A landlord wants a tenant out before the Still Days freeze the debts, and offers the party half a year’s rent to see to it.",
+      "es": "Un casero quiere sacar a un inquilino antes de que los Días Quietos congelen las deudas, y le ofrece al grupo medio año de alquiler por encargarse."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Someone sells the same house in the old quarter to three buyers on the same Coinsday, and one of the three is the party.",
+      "es": "Alguien le vende la misma casa del barrio viejo a tres compradores en la misma Monedía, y uno de los tres es el grupo."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The cheap house is haunted, and the ghost has opinions about the curtains.",
+      "es": "La casa barata está embrujada, y el fantasma tiene opiniones sobre las cortinas."
+     },
+     "entry": "houses-and-rents",
+     "category": "culture",
+     "ref": "houses-and-rents#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "Aldermere wants a sunken hull's contract settled, and the company that sank it wants the house to find out what really happened first. A place on the Caelvaron waiting list has been stolen, and its buyer will pay anyone who can prove it was his. Isolde Aldermere has slipped her chaperone at the Gullmarket, and someone must find her before the salons do. A Hunter in Aldermere's debt asks the party to sail a contract in his name, so that the house never learns he could not.",
       "es": "Aldermere quiere que se liquide el contrato de un casco hundido, y la compañía que lo hundió quiere que la casa averigüe primero qué pasó de verdad. Alguien robó un puesto en la lista de espera de Caelvaron, y su comprador le pagará a quien pueda probar que era suyo. Isolde Aldermere se le escapó a su chaperona en el Mercado de las Gaviotas, y alguien tiene que encontrarla antes que los salones. Un Cazador endeudado con Aldermere le pide al grupo que navegue un contrato en su nombre, para que la casa nunca se entere de que él no pudo."
      },
      "entry": "house-aldermere",
      "category": "houses",
      "ref": "house-aldermere#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The centerpiece of Ombeline’s collection has vanished on the eve of the Descent. The Dowager wants it found quietly, and has told three different parties of Hunters that they are the only ones she trusts.",
+      "es": "La pieza central de la colección de Ombeline desapareció la víspera del Descenso. La Viuda quiere que aparezca sin escándalo, y les ha dicho a tres grupos distintos de Cazadores que son los únicos en quienes confía."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A stranger in a mustard coat has dined at nine great houses in nine nights. He was charming, and he stole nothing. The hosts would pay a great deal to know what he was looking for.",
+      "es": "Un desconocido con abrigo mostaza cenó en nueve grandes casas en nueve noches. Fue encantador y no robó nada. Los anfitriones pagarían mucho por saber qué estaba buscando."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody is selling places on Hester Kettle’s list. The last one was bought in the name of a man who died at the Maw.",
+      "es": "Alguien está vendiendo lugares en la lista de Hester Caldero. El último se compró a nombre de un hombre que murió en las Fauces."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A councillor stormed out of the Second Best and forgot to take back his title. It is still in the doorman’s book, and someone has offered 500 Anchors for the page.",
+      "es": "Un consejero se fue furioso de la Segunda Mejor y olvidó recoger su título. Sigue en el libro del portero, y alguien ha ofrecido 500 Anclas por la página."
+     },
+     "entry": "silk-ring",
+     "category": "place",
+     "ref": "silk-ring#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A check has come in signed by a captain who went down at the Kraken’s Maw. The hand is his, and the ink held.",
+      "es": "Llegó un cheque firmado por un capitán que se hundió en las Fauces del Kraken. La letra es suya, y la tinta agarró."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "An agent has disappeared from the Gallery. No money is missing. The list of what the clients own is.",
+      "es": "Un agente desapareció de la Galería. No falta dinero. Falta la lista de lo que tienen los clientes."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A widow wants to know what her savings really do, and will pay the party to follow a single Anchor for a season, wherever it goes.",
+      "es": "Una viuda quiere saber qué hacen de verdad sus ahorros, y le paga al grupo por seguir una sola Ancla durante una temporada, vaya adonde vaya."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "One client sold everything she had in the Granary Book in a single morning, because she dreamed of rain. The harvest is a month away, and the sky is clear.",
+      "es": "Una clienta vendió en una sola mañana todo lo que tenía en el Cuaderno del Granero, porque soñó con lluvia. Falta un mes para la cosecha, y el cielo está despejado."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/3"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The party’s own company turns up in the Hunters’ Book. A great many strangers own a little of it, and some of them have opinions.",
+      "es": "La propia compañía del grupo aparece en el Cuaderno de los Cazadores. Muchísimos desconocidos son dueños de un pedacito, y algunos tienen opiniones."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A lord’s ring slid off at supper, into somebody else’s soup. He will pay well to have it back before the host works out what it means.",
+      "es": "A un señor se le resbaló el anillo en la cena, dentro de la sopa de otro. Pagará bien por recuperarlo antes de que el anfitrión entienda lo que significa."
+     },
+     "entry": "working-account",
+     "category": "trade",
+     "ref": "working-account#/sections/8/list/5"
     }
    ],
    "sea": [
@@ -20484,6 +21670,34 @@
      "entry": "monumak",
      "category": "place",
      "ref": "monumak#/sections/3/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Beck could talk a toll-keeper out of his own toll. Grolsh would know the man meant to ask for a bribe before he opened his mouth.",
+      "es": "Beck podría convencer a un peajero de que le perdone su propio peaje. Grolsh sabría que el hombre iba a pedir un soborno antes de que abriera la boca."
+     },
+     "teller": {
+      "en": "a Slatemouth innkeeper",
+      "es": "un posadero de Bocapizarra"
+     },
+     "entry": "beck",
+     "category": "folk",
+     "ref": "beck#/sections/2/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask Grolsh what he thinks and he’ll tell you. Ask him what he saw and he’ll ask you what it’s worth.",
+      "es": "Pregúntale a Grolsh qué piensa y te lo dice. Pregúntale qué vio y te pregunta cuánto vale."
+     },
+     "teller": {
+      "en": "a Slatemouth fence",
+      "es": "un perista de Bocapizarra"
+     },
+     "entry": "grolsh",
+     "category": "folk",
+     "ref": "grolsh#/sections/2/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -23057,7 +24271,7 @@
      },
      "entry": "crystalhaven",
      "category": "place",
-     "ref": "crystalhaven#/sections/1/paragraphs/0"
+     "ref": "crystalhaven#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -24477,7 +25691,7 @@
      },
      "entry": "xathnatraz",
      "category": "place",
-     "ref": "xathnatraz#/sections/1/paragraphs/0"
+     "ref": "xathnatraz#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -24491,7 +25705,7 @@
      },
      "entry": "xathnatraz",
      "category": "place",
-     "ref": "xathnatraz#/sections/1/paragraphs/1"
+     "ref": "xathnatraz#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -25359,7 +26573,7 @@
      },
      "entry": "hill-beetle",
      "category": "creature",
-     "ref": "hill-beetle#/sections/4/list/0"
+     "ref": "hill-beetle#/sections/4/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25373,7 +26587,7 @@
      },
      "entry": "hill-beetle",
      "category": "creature",
-     "ref": "hill-beetle#/sections/4/list/1"
+     "ref": "hill-beetle#/sections/4/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -25387,7 +26601,7 @@
      },
      "entry": "blade-mantis",
      "category": "creature",
-     "ref": "blade-mantis#/sections/3/list/0"
+     "ref": "blade-mantis#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25401,7 +26615,7 @@
      },
      "entry": "blade-mantis",
      "category": "creature",
-     "ref": "blade-mantis#/sections/3/list/1"
+     "ref": "blade-mantis#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -25415,7 +26629,7 @@
      },
      "entry": "spore-wasp",
      "category": "creature",
-     "ref": "spore-wasp#/sections/3/list/0"
+     "ref": "spore-wasp#/sections/3/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -25429,7 +26643,7 @@
      },
      "entry": "spore-wasp",
      "category": "creature",
-     "ref": "spore-wasp#/sections/3/list/1"
+     "ref": "spore-wasp#/sections/3/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -27184,8 +28398,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 626,
-   "hooks": 182
+   "rumors": 640,
+   "hooks": 186
   },
   "northern-frontier": {
    "rumors": 96,
@@ -27197,8 +28411,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 335,
-   "hooks": 136,
+   "rumors": 390,
+   "hooks": 154,
    "sea": 1,
    "contracts": 5,
    "notices": 4,
@@ -27206,7 +28420,7 @@
    "travel": 2
   },
   "southern-wilds": {
-   "rumors": 169,
+   "rumors": 171,
    "hooks": 73,
    "sea": 2,
    "contracts": 5,
