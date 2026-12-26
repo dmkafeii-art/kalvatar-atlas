@@ -47,15 +47,16 @@ for (const lang of ['es', 'en']) {
     h.focus = h.publicInn;
     h.lastExchange = { ...meal.location, player: es ? 'El almuerzo' : 'Lunch', reply: quote };
     h.replies = [quote];
-    const paid = await play(meal, es ? 'le pago.' : 'I pay him.');
+    const payMeal = (state, line) => play(state, line, { narrator: mock });
+    const paid = await payMeal(meal, es ? 'le pago.' : 'I pay him.');
     ok(paid.response.delta.bits === -18 && paid.state.history.recent.at(-1).action === 'bill:pay', 'meal quote takes priority over old receipt' + tag);
     ok(JSON.stringify(paid.state.lodging) === JSON.stringify(meal.lodging), 'no change to room or board' + tag);
     const retry = structuredClone(meal);
     retry.history.lastExchange.reply = es ? '«Ya me pagaste, 7 noches. Guarda eso.»' : '“You’ve paid already, 7 nights. Put that away.”';
-    const recovered = await play(retry, again);
+    const recovered = await payMeal(retry, again);
     ok(recovered.response.delta.bits === -18, 'explicit retry after rejected payment' + tag);
-    ok((await play(recovered.state, again)).state.purse.bits === recovered.state.purse.bits, 'meal retry only once' + tag);
-    ok((await play(retry, again.replace('18', '19'))).state.purse.bits === meal.purse.bits, 'mismatched amount does not buy board' + tag);
+    ok((await payMeal(recovered.state, again)).state.purse.bits === recovered.state.purse.bits, 'meal retry only once' + tag);
+    ok((await payMeal(retry, again.replace('18', '19'))).state.purse.bits === meal.purse.bits, 'mismatched amount does not buy board' + tag);
   }
   // Loops: the same words again, or a coin offered again, never charge again.
   for (const line of [say.seven, say.again]) { const x = await play(s, line); ok(x.state.purse.bits === s.purse.bits && x.state.lodging.nights === 7, 'already paid, not charged twice: ' + line); s = x.state; }
