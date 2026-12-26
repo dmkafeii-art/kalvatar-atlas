@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova: Narrative Director phase 2 (scene progression)
+
+- Branch `nova/solo-scene-progression`, based on merged #263 (`d43ed43`). New `scene-flow.mjs` scopes anti-loop signals by timeline, real location/interior and present interlocutor. Even two different venues in the same district or changing interlocutor start a new scope. Only committed turns update optional bounded `history.sceneFlow` and scoped request counters; older saves start safely without migration. Checkpoint restoration clears transient progression signals.
+- Keep the existing short global reply history for household, rent, past facts and transaction readers; count only the current scene's appended replies for echo detection and narrator anti-loop guidance. No duplicated transcript. Removed the old inference that three free turns alone mean a stall. Repeated requests or replies get a small turn-only `resolution.scene_director`: resolve where authorized, give a real available step or precise blocker, answer the present subject, never invent a mechanical outcome or force a scene ending. Guard inferred onward acceptance against hesitation, refusal, questions and conditions.
+- Added bilingual Lab fixture `scene-progress` and 68 synthetic regression assertions. Household, trips, transitions, loop and new scene-flow checks passed after preserving the existing global reply history. Full repository/server and Chromium CI required; partial scratch checkout lacks build artifacts and world-data helpers. No live provider calls, prices, budgets, client assets, canon or production save rewrites. `romance.mjs`, `heart.mjs` and prompt text untouched. Flare retains parser ownership.
+- Next: coordinate personal NPC motives and bounded emotional/relationship context, followed by prose profiles and measured bilingual DM Lab comparison. Do not equate synthetic compliance with live quality.
+
 ## 26 Dec — Nova: Narrative Director phase 1 (dialogue responsiveness)
 
 - Branch `nova/solo-narrative-director`, based on `b10d2a4` (#262). Owner's priority is romance and relationship scenes: the current player message deserves an actual reply from the depicted person before any rotating cue, compliment, new topic or initiative.
