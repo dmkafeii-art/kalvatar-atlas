@@ -53,6 +53,16 @@ for (const lang of ['es', 'en']) {
     ok(JSON.stringify(paid.state.lodging) === JSON.stringify(meal.lodging), 'no change to room or board' + tag);
     const retry = structuredClone(meal);
     retry.history.lastExchange.reply = es ? '«Ya me pagaste, 7 noches. Guarda eso.»' : '“You’ve paid already, 7 nights. Put that away.”';
+    ok(readDeal(again).servings.lunch === 6, 'count servings even with intervening words' + tag);
+    const short = structuredClone(meal);
+    short.purse.bits = 6831;
+    short.history.lastExchange.player = again;
+    short.history.lastExchange.reply = es ? '«Son 2 Mareas y 4 Olas, y 1 Marea y 8 Olas no alcanza. No ha cambiado de manos ninguna moneda.»' : '“That comes to 2 Tides and 4 Bits, and 1 Tide and 8 Bits does not cover it. No coin has changed hands.”';
+    const fixed = await payMeal(reload(short), again);
+    ok(fixed.state.purse.bits === 6813 && fixed.response.delta.bits === -18, 'honor original lunch total after board shortfall' + tag);
+    ok(JSON.stringify(fixed.state.lodging) === JSON.stringify(short.lodging), 'do not buy board on retry' + tag);
+    ok((await payMeal(short, again.replace(es ? 'seis' : 'six', '5'))).state.purse.bits === 6831, 'different serving count needs a fresh price' + tag);
+    ok((await payMeal(short, again.replace('18','24'))).state.purse.bits === 6831, 'do not pay the lodging calculation' + tag);
     const recovered = await payMeal(retry, again);
     ok(recovered.response.delta.bits === -18, 'explicit retry after rejected payment' + tag);
     ok((await payMeal(recovered.state, again)).state.purse.bits === recovered.state.purse.bits, 'meal retry only once' + tag);
