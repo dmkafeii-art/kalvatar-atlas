@@ -1551,6 +1551,42 @@ export function createEngine({ world, scenarios = [] }) {
       });
   }
 
+  // An explicit, unique name, never a mention in dialogue or a question.
+  function searchPerson(state,text){
+    const m=folded(text).replace(/^[*\s]+|[*.!\s]+$/gu,'').match(/^(?:(?:yo )?(?:busco a|voy a buscar a|quiero buscar a|sigo buscando a|intento encontrar a)|(?:i )?(?:look for|search for|go looking for|keep looking for|try to find)) ([\p{L}'’-]+(?: [\p{L}'’-]+){0,3}?)(?: a solas| en privado| alone| in private)?$/u);
+    if(!m)return null;
+    const matches=knownAs(state,m[1]).filter(n=>n.met&&!n.unnamed);
+    return matches.length===1?matches[0]:null;
+  }
+  function canSeekHere(state,n){
+    return n&&n.status!=='gone'&&!n.companionSeparated&&!n.shopKind&&!n.offDuty&&!n.service&&
+      n.placeId===state.location.placeId&&isImprovised(state,n)&&!hasLocalRoutine(state,n)&&
+      !inFight(state)&&!lawStop(state)&&!privateScene(state)&&!publicKeeper(state)&&!state.history.intimate;
+  }
+  // Existing saves can already have the unsuccessful farewell in lastExchange.
+  // Recompute the next step from the player's own words and available actions.
+  function searchFollowup(state,list){
+    const last=state.history.lastExchange;
+    if(!sameSpot(state,last)||state.history.focus||state.history.recent.at(-1)?.action!=='free'||inFight(state)||lawStop(state)||state.history.intimate)return;
+    const prior=farewellSearch(last.player);
+    const target=searchPerson(state,prior?'busco a '+prior.name:last.player);
+    if(!target||target.status==='gone')return;
+    const ready=id=>list.find(a=>a.available&&a.id===id);
+    const direct=ready('talk:'+target.id)||ready('approach:'+target.id);
+    if(direct){direct.searchLead=true;return}
+    if(target.placeId!==state.location.placeId||target.offDuty)return;
+    const route=target.siteId&&target.siteId!==state.location.siteId?ready('move:'+target.siteId):null;
+    if(route){route.searchLead=true;return}
+    if(target.shopKind){
+      const shop=list.find(a=>a.available&&a.shopVerb==='enter'&&a.venueKind===target.shopKind&&venueKeeperAt(state,a.venueKind)?.id===target.id&&!a.discoveryVenue);
+      if(shop)shop.searchLead=true;
+      return;
+    }
+    if(!canSeekHere(state,target)||!sameSpot(state,target)||target.status!=='away'||(state.history.sceneApart||[]).includes(target.id))return;
+    list.push({id:'seek:'+target.id,kind:'look',available:true,reason:null,minutes:NEAR_MINUTES,searchLead:true,seekId:target.id,
+      label:{en:'Look for '+target.name.en+' nearby',es:'Buscar a '+target.name.es+' por aquí'},outcome:{text:null,effects:[]}});
+  }
+
   // The one known, absent person a free action points at: named outright, or implied by the quest item
   // the player carries for them. Nobody when someone present is named or explicitly addressed, or when
   // the text is ambiguous. Returns the last known place and district, and whether the text moves or hands over.
@@ -1921,11 +1957,13 @@ export function createEngine({ world, scenarios = [] }) {
   // without replacing quest beats, ordinary talk or the opportunity to leave.
   function suggestedActions(open,preferred=[],focus=null,lead=null){
     if(open.some(a=>a.stop))return open.filter(a=>a.stop).slice(0,5);
-    const ordinary=open.filter(a=>!a.quiet&&a.kind!=='social'&&!PACK_KINDS.includes(a.kind)&&!a.fight&&(!a.law||a.id==='law:pay'));
+    const search=open.find(a=>a.searchLead);
+    const ordinary=open.filter(a=>(!search||a===search||a.kind!=='approach')&&!a.quiet&&a.kind!=='social'&&!PACK_KINDS.includes(a.kind)&&!a.fight&&(!a.law||a.id==='law:pay'));
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
     add(open.find(a=>a.id==='romance:fade'),5-reserved);
+    if(search)add(search,5-reserved);
     if(lead)add(ordinary.find(a=>a.id===lead),5-reserved);
     for(const ch of preferred)add(ordinary.find(a=>a.id===ch.id),5-reserved);
     const focusExit=ordinary.find(a=>a.npc===focus&&['part','dismiss'].includes(a.kind));
@@ -2226,6 +2264,7 @@ export function createEngine({ world, scenarios = [] }) {
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
       }
     }
+    searchFollowup(state,list);
     packActions(state,add);
     healerActions(state,add);
     for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
@@ -3349,6 +3388,10 @@ export function createEngine({ world, scenarios = [] }) {
         const group=target&&farewellGroup(state,npcsHere(state),target.id,seek.count);
         if(group?.length)handoff={target,group};
       }
+      if(!seek&&line&&!signal){
+        const target=searchPerson(state,line);
+        if(canSeekHere(state,target)&&sameSpot(state,target)&&!npcsHere(state).includes(target)&&target.status==='away'&&!(state.history.sceneApart||[]).includes(target.id))handoff={target,group:[]};
+      }
       if(signal){const door=signal==='out'&&!handoff?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
     }
     let boundId=null;
@@ -3504,6 +3547,7 @@ export function createEngine({ world, scenarios = [] }) {
     } else if (action.type === 'choice') {
       selected = offered.find(a => a.id === action.choiceId) || null;
       if (!selected) throw new TurnError('unknown_choice', 'That choice is not available now', 422);
+      if(selected.seekId)handoff={target:state.npcs[selected.seekId],group:[]};
       if (!selected.available) throw new TurnError('choice_unavailable', selected.reason || 'unavailable', 422);
       // Tapped in the pack: plain bookkeeping, told by the engine at once.
       if(['change','consume'].includes(selected.kind))selected={...selected,dealStage:'pack',packed:true};
@@ -4029,14 +4073,19 @@ export function createEngine({ world, scenarios = [] }) {
     if(signal==='out'||handoff){next.history.focus=null;next.history.lastExchange=null;}
     if(handoff){
       const target=next.npcs[handoff.target.id],name=textOf(target.name,lang);
+      // A known local who aged out of the active cast may be found again
+      // on their own site. Never pull someone across town, past a shift or a dismissal.
+      if(canSeekHere(next,target)&&sameSpot(next,target)&&target.status==='away')returnToScene(next,target);
       const found=physicallyHere(next).some(n=>n.id===target.id)&&!target.offDuty;
       if(found){bringBack(next,[target]);next.history.focus=target.id;}
-      const lead=!found&&!target.offDuty&&target.status==='present'&&!target.shopKind&&!sameSpot(next,target)?knownLocation(next,target):null;
+      const lead=!found&&!target.offDuty&&target.status!=='gone'&&!sameSpot(next,target)?knownLocation(next,target):null;
       const where=lead?.site||lead?.place;
-      const names=leftBehind.map(n=>textOf(n.name,lang)).join(', ');
-      transition=lang==='es'
-        ? 'Te despides de '+names+'. '+(found?'Cuando se alejan, encuentras a '+name+'. Tienes su atención.':'Buscas a '+name+', pero no está aquí.'+(where?' Su última ubicación conocida es '+where+'.':''))
-        : 'You say goodbye to '+names+'. '+(found?'Once they leave, you find '+name+'. You have their attention.':'You look for '+name+', but they are not here.'+(where?' Last known location: '+where+'.':''));
+      const names=leftBehind.map(n=>textOf(n.name,lang));
+      const list=names.length>1?names.slice(0,-1).join(', ')+(lang==='es'?' y ':' and ')+names.at(-1):names[0];
+      const farewell=!list?'':lang==='es'?'Te despides de '+list+'. ':'You say goodbye to '+list+'. ';
+      transition=farewell+(lang==='es'
+        ? found?'Encuentras a '+name+'. Tienes su atención.':'Buscas a '+name+', pero no está aquí.'+(where?' Su última ubicación conocida es '+where+'.':'')
+        : found?'You find '+name+'. You have their attention.':'You look for '+name+', but they are not here.'+(where?' Last known location: '+where+'.':''));
     }
     // Record only decided engine changes, not NPC promises or prose.
     const goalMessage=goalCommand?applyObjectiveCommand(next,goalCommand,turn):null;
