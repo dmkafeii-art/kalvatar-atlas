@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova, 26 Dec** NPC psychology on `nova/solo-npc-psychology`. Extend npc.said and prioritize personal answers. Coordinate engine edits with Flare.
 - **Implemented — Nova (owner approval, 26 Dec; full CI pending):** Phase 2, scene progression and scoped anti-loop signals; keep narrative suggestions separate from engine outcomes, silence false repetition on venue or interlocutor changes, protect leisure and player agency. Branch `nova/solo-scene-progression`. No edits to `romance.mjs` or `heart.mjs`.
 
 - **Merged — #263 — Nova (26 Dec):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
