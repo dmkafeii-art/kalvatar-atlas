@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress, Nova, 26 Dec** Pay a quoted meal separately from a settled stay. `nova/inn-meal-payment`.
 - **In review — Flare (26 Dec):** pay for work done in the story; clearer investment account. Branch `flare/solo-wages`.
 - **Merged — #274 — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
 - **In progress, Nova, 26 Dec** Continue a search for a known person after parting, including recovery on existing saves. `nova/solo-find-person`.
