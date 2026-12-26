@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: what is said between two adults keeps its meaning (`flare/solo-intimate-voice`)
+
+- **Audit of `suggestive()` (asked for in #263).** It reworded any clause with a blunt word as desire. "No quiero tener sexo esta noche, solo abrázame" reached the GM as "no quiero que quede ni un dedo de aire entre tú y yo". Questions, memories, plans and whatever followed an "y / and" were lost too.
+- **Now** (`intimate-voice.mjs`): only something done now is told in suggestive words. A no, a question, a request, a memory or a plan keeps its sentence, tense and person, with one quieter word. Clauses joined by y / and / pero / but are kept apart. "No puedo dejar de…" is not a no.
+- **A no.** `refusesCloseness` reads the player's no or not yet. It ends the private scene, removes any `interlude` the GM adds, keeps it from starting again by itself, and replaces the whole romance rule with `NO_RULE`. The heart stays, so each nature takes a no its own way.
+- **Answer first.** `lineHolds` names what the line holds (refusal, confidence, love, apology, question, request; kinds only, no copied text). When there is something, `romanceRule` asks for it to be answered and leaves out beats, `lead`, `heat` and first steps for that reply. This is the detail under your `dialogue_director`, which is untouched.
+- **Voices.** Each of the 8 natures in `heart.mjs` has `answers` and `takesNo`.
+- **Emotional memory.** `npc.said` = {love, confidence, refusal, sorry: {first, last}} in days, only with a bond and only for what the player said. From the next day it is one line in the rule. Nova: it is there for the persistent psychology to read; please extend it rather than keep a second one.
+- Unchanged: adult and young-person gates, unwilling words, non-explicit register, fade as the player's button, budgets, models, client. No migration. `server-intimate-voice-check.mjs`. Not tried with the live GM.
+
 ## 26 Dec — Nova: Narrative Director phase 1 (dialogue responsiveness)
 
 - Branch `nova/solo-narrative-director`, based on `b10d2a4` (#262). Owner's priority is romance and relationship scenes: the current player message deserves an actual reply from the depicted person before any rotating cue, compliment, new topic or initiative.
