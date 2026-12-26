@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: the GM's memory and the Journal (`flare/solo-dm-memory`)
+
+- **Cause.** The save kept the story, but once the scene took over 60% of the turn budget the prompt dropped the recap and all but the last turn summary. Measured after 30 turns: one line of the past reached the GM.
+- **Room of its own.** `BUDGET.*.past` (narrate 3,800 characters, interpret 900) is reserved for the past and nothing else can take it: up to 7 recent turns, notebook, older moments, recap. `turn` is now 12,400 / 8,300. Up to about 1,200 more input tokens per narration; output caps, models and call count are unchanged. The estimate ceilings in the tests moved from 6,000 to 7,200.
+- **Notebook** (`notebook.mjs`, `history.notebook`, up to 80 entries, 40 from the player). The GM may add `{"type":"note"}` (promise, plan, clue, person, place, fact) or close one, two per turn. An aside such as "(recuerda que…)" adds the player's. `POST /saves/:id/notebook` (add, done, open, remove), no turn and no model call. Journal tab "Memoria de la DM / GM's memory". Notes never touch money, items or places.
+- **Recall** no longer needs the same speaker: any old turn of this timeline can come back by its words (word beginnings, rarer words weigh more), with the part of the reply that has them and who spoke. Asides, directions and private scenes stay out.
+- People keep 40 memories (was 20), and small payments are forgotten before what was lived.
+- Older saves work as they are; the notebook starts empty. No migration. `server-dm-memory-check.mjs`. Not tried with the live GM.
+
 ## 25 Dec — Flare: eating what is on the table, and ordering more (`flare/solo-stall-order`)
 
 - Owner screenshot: at a fair stall, "bebemos como salvajes, comemos hasta arrepentirnos… yo le pido dos bundles para llevar al que atiende" was answered "Lo buscas entre tus cosas y no está". The line began with a drinking verb, so the whole of it was read as taking something from the pack.
