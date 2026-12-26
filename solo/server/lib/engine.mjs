@@ -28,7 +28,7 @@ import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTi
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
-import { leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
+import { farewellSearch, farewellGroup, leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
@@ -1635,7 +1635,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   // Somebody the player calls by name: found in the saved cast, or in the confirmed journal when an earlier
   // scene never wrote them down. They step back in only where the story left them; no travel, no summons.
-  async function bringCalled(state,name,recallPerson){
+  async function bringCalled(state,name,recallPerson,historyOnly=false){
     if(!name||isContactName(state,name))return null;
     name=name.replace(/(^|\s)\p{Ll}/gu,c=>c.toUpperCase());
     let hits=knownAs(state,name);
@@ -1643,7 +1643,7 @@ export function createEngine({ world, scenarios = [] }) {
       try{reconcileHistory(state,(await recallPerson(name)).map(inCharacterTurn),{world,npcLimit:LIMITS.npcs,companionLimit:LIMITS.companions,judge:notAnAct,only:name});}catch{ /* a journal read never blocks a turn */ }
       hits=knownAs(state,name);
     }
-    if(hits.length!==1||privateScene(state)||hits[0].shopKind&&publicKeeper(state)?.id!==hits[0].id)return null;
+    if(historyOnly||hits.length!==1||privateScene(state)||hits[0].shopKind&&publicKeeper(state)?.id!==hits[0].id)return null;
     if(!physicallyHere(state).some(n=>n.id===hits[0].id))returnToScene(state,hits[0]);
     return hits[0].id;
   }
@@ -3331,12 +3331,25 @@ export function createEngine({ world, scenarios = [] }) {
       else if(soft){if(boldNow(action.text)&&!refusesCloseness(soft))bold=who.id;action={...action,text:soft};state.history.focus=who.id;}
     }
     // "You are repeating yourself", "get me out of here": a tap or a private note. Out of a room means out of the room.
-    let signal=null;
+    let signal=null,handoff=null;
     if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),said=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       signal=signalOf(said);
       if(signal==='out'&&(inFight(state)||lawStop(state)))signal='repeat';
-      if(signal){const door=signal==='out'?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
+      // Recover only an unresolved player action from this very scene. Never
+      // infer a separation from the narrator's prediction or an old recap.
+      const last=state.history.lastExchange;
+      const retry=signal==='out'&&sameSpot(state,last)&&state.history.recent.at(-1)?.action==='free';
+      const line=retry?last.player:!signal&&action.type==='free'&&!parts.outOfCharacter.length?parts.inCharacter:'';
+      const seek=line&&!inFight(state)&&!lawStop(state)&&!privateScene(state)&&!publicKeeper(state)&&!state.history.intimate&&farewellSearch(line);
+      if(seek){
+        await bringCalled(state,seek.name,recallPerson,true);
+        const hits=knownAs(state,seek.name).filter(n=>n.met&&!n.unnamed);
+        const target=hits.length===1?hits[0]:null;
+        const group=target&&farewellGroup(state,npcsHere(state),target.id,seek.count);
+        if(group?.length)handoff={target,group};
+      }
+      if(signal){const door=signal==='out'&&!handoff?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
     }
     let boundId=null;
     if(!signal&&!resume){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
@@ -3483,6 +3496,9 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
+    } else if (handoff&&!direction) {
+      // A local transition cannot accidentally become a dismissal or a trip.
+      selected={id:'look:farewell',kind:'look',minutes:TALK_MINUTES,label:{en:'Say goodbye and look for someone',es:'Despedirse y buscar a alguien'},outcome:{text:null,effects:[]}};
     } else if (oocOnly || direction) {
       // Private table-talk and director suggestions never select a player action or roll.
     } else if (action.type === 'choice') {
@@ -3822,7 +3838,7 @@ export function createEngine({ world, scenarios = [] }) {
     const noBed=Boolean(bed&&bed!=='nap'&&!activeRoom(state)?.inside&&(publicKeeper(state)||activeRoom(state)));
     const asleep=bed&&!noBed&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)?sleepMinutes(bed,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
     const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute)??asleep:asleep;
-    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
+    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'&&!handoff?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -3935,7 +3951,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly){
       const old=next.history.storyPlace,trip=selected?.storyTrip,visited=trip?trip.name:storyHere(next)&&!old.folk&&!['go:story:leave'].includes(selected?.id)?old.name:null;
       const host=visited&&hostOf(state,visited[lang]),family=host?await familyTexts(state,host,spoken,recallPerson):null;
-      if(old&&(trip||selected?.id==='go:story:leave'||signal==='out'||JSON.stringify(state.location)!==JSON.stringify(next.location)||publicKeeper(next)||privateScene(next))){
+      if(old&&(trip||selected?.id==='go:story:leave'||signal==='out'&&!handoff||JSON.stringify(state.location)!==JSON.stringify(next.location)||publicKeeper(next)||privateScene(next))){
         delete next.history.storyPlace;
         if(sameSpot(next,old))next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),...[old.npc,...(old.folk||[])].filter(id=>next.npcs[id]?.status==='present'&&!selected?.along?.includes(id))])];
         if(selected?.stays&&next.npcs[selected.stays])sendAway(next,[next.npcs[selected.stays]]);
@@ -3989,7 +4005,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.kind==='approach'&&next.npcs[selected.npc]?.offDuty)delete next.npcs[selected.npc].offDuty;
     if(!restoring&&!oocOnly)for(const n of backOnDuty(next)){placeNpc(next,n.id,next.location.placeId,next.location.siteId);if(!privateScene(next))routineNotes.push(lang==='es'?textOf(n.name,lang)+' vuelve a acompañarte.':textOf(n.name,lang)+' joins you again.');}
     // Friends and partners too: left behind in the player's own words, or found again where they stayed.
-    const leftBehind=!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
+    const leftBehind=handoff?handoff.group:!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
     const stayedAt=spotOf(state);
     if(leftBehind.length)sendAway(next,leftBehind,stayedAt);
     else if(!restoring&&!oocOnly&&spotOf(next)&&spotOf(next)!==stayedAt){const there=Object.values(next.npcs).filter(n=>n.offDuty?.stays&&n.offDuty.spot===spotOf(next));bringBack(next,there);for(const n of there)placeNpc(next,n.id,next.location.placeId,next.location.siteId);}
@@ -4009,6 +4025,19 @@ export function createEngine({ world, scenarios = [] }) {
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
+    let transition=null;
+    if(signal==='out'||handoff){next.history.focus=null;next.history.lastExchange=null;}
+    if(handoff){
+      const target=next.npcs[handoff.target.id],name=textOf(target.name,lang);
+      const found=physicallyHere(next).some(n=>n.id===target.id)&&!target.offDuty;
+      if(found){bringBack(next,[target]);next.history.focus=target.id;}
+      const lead=!found&&!target.offDuty&&target.status==='present'&&!target.shopKind&&!sameSpot(next,target)?knownLocation(next,target):null;
+      const where=lead?.site||lead?.place;
+      const names=leftBehind.map(n=>textOf(n.name,lang)).join(', ');
+      transition=lang==='es'
+        ? 'Te despides de '+names+'. '+(found?'Cuando se alejan, encuentras a '+name+'. Tienes su atención.':'Buscas a '+name+', pero no está aquí.'+(where?' Su última ubicación conocida es '+where+'.':''))
+        : 'You say goodbye to '+names+'. '+(found?'Once they leave, you find '+name+'. You have their attention.':'You look for '+name+', but they are not here.'+(where?' Last known location: '+where+'.':''));
+    }
     // Record only decided engine changes, not NPC promises or prose.
     const goalMessage=goalCommand?applyObjectiveCommand(next,goalCommand,turn):null;
     if(!restoring&&!oocOnly&&!direction){
@@ -4288,7 +4317,7 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
     }
     const narrated=async()=>{if(tableMark)next.history.tableRolls=tableMark;try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||'')||/^narrator_provider_/u.test(e.code))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
-    const told = dealMessage?{proposal:dealMessage}:shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrated();
+    const told = transition?{proposal:{narration:transition,speaker:null,speech:[],choices:[],proposals:[],summary:transition.slice(0,200)}}:dealMessage?{proposal:dealMessage}:shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrated();
     if(!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage&&told.usage)record.calls.push(told.usage);
     // A reply the engine has to discard is not a turn of the story when the player only spoke or tried something
     // undecided: it is held (see heldTurn). Whatever the engine had already resolved is committed and told.
@@ -4643,6 +4672,8 @@ export function createEngine({ world, scenarios = [] }) {
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
+    if(handoff)next.history.focus=canFocus(handoff.target.id)?handoff.target.id:null;
+    else if(signal==='out')next.history.focus=null;
     const finalSceneScope=sceneKey(next,next.history.focus??null);
     const replyStored=!restoring&&!oocOnly&&(!direction||signal)&&!selected?.dealStage&&String(nv.value.narration||'').replace(/\s+/gu,' ').trim().length>=40;
     if(restoring){delete next.history.replies;delete next.history.sceneFlow;delete next.history.requestStall;}
@@ -4657,7 +4688,7 @@ export function createEngine({ world, scenarios = [] }) {
     else if (!oocOnly&&!direction&&!['part','dismiss'].includes(selected?.kind)) next.history.lastExchange = { placeId: next.location.placeId, siteId: next.location.siteId ?? null, player: conversationExcerpt(action.type==='free'?ctx.input.inCharacter:selected?textOf(selected.label,lang):'',220), reply: conversationExcerpt(nv.value.aftermath&&nv.value.interlude?nv.value.aftermath:nv.value.narration,360) };
     // Keep an individual conversation's last beat through site changes, independent of the global recap.
     // Do not store a GM aside, movement, or unrelated actions as something the NPC heard.
-    if(!restoring&&!oocOnly&&!direction&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
+    if(!handoff&&!restoring&&!oocOnly&&!direction&&!ctx.input.outOfCharacter.length&&JSON.stringify(state.location)===JSON.stringify(next.location)){
       const partner=selected?.npc&&(['talk','quest','deal'].includes(selected.kind)||selected.examineItem||(selected.kind==='social'&&selected.check.skill!=='insight'))?selected.npc:!selected?(kept?.focus||ctx.conversation.addressed?.id||nv.value.speaker):null;
       if(canFocus(partner))next.npcs[partner].lastExchange={player:conversationExcerpt(next.history.lastExchange.player,180),reply:conversationExcerpt(next.history.lastExchange.reply,280)};
     }
