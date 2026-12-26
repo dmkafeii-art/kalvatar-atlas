@@ -107,4 +107,36 @@ for(const lang of ['es','en']){
   ok(!normal.state.history.focus&&normal.state.party.companions.every(id=>!normal.state.npcs[id].offDuty),lang+' generic scene break releases focus without sending friends away');
 }
 for(const hypothetical of ['¿Me despido de ellas y busco a Ruvan?', 'Si me despido de ellas y busco a Ruvan', 'No me despido de ellas y busco a Ruvan', 'I say goodbye to them and if they leave I look for Ruvan','«Me despido de ellas y busco a Ruvan»'])ok(!farewellSearch(hypothetical),'no forced parting: '+hypothetical);
+// A patio and the inn's counter are different scenes in the same district.
+for(const lang of ['es','en']){
+  const s=base(lang);
+  s.history.turns=5;
+  s.history.focus=null;
+  s.history.storyPlace={...s.location,turn:4,name:{en:'Courtyard',es:'Patio'},npc:null};
+  s.npcs[NELL].offDuty={placeId:s.location.placeId,until:s.time.elapsedMinutes+180,stays:true};
+  const add=name=>Object.assign(registerPerson(s,{name,...s.location,turn:1,limit:120}),{shopKind:'inn',role:{en:'Innkeeper',es:'Posadero'}});
+  const other=add('Wren March'),host=add('Tovan Ember');
+  host.venueName={en:'Brass Anchor',es:'Ancla de Latón'};
+  s.lodging={...s.location,paidBits:12,startAt:s.time.elapsedMinutes,expiresAt:s.time.elapsedMinutes+1440,inside:false,innId:host.id};
+  const search=t(lang,'*I look for Tovan Ember.*','*Busco a Tovan Ember.*');
+  const counter=t(lang,'I go to the inn counter.','Voy al mostrador de la posada.');
+  const saved=structuredClone(s);
+  saved.history.recent=[{turn:5,action:'free',summary:'Search'}];
+  saved.history.lastExchange={...s.location,player:search,reply:'Try the common room.'};
+  const option=E.playerView(saved).choices[0];
+  ok(option.id==='shop:inn'&&option.label.includes(host.name.en),lang+' saved search labels the correct counter');
+  for(const [before,action] of [[s,search],[s,counter],[saved,{type:'choice',choiceId:option.id}]]){
+    const r=await run(before,action),after=validateState(JSON.parse(JSON.stringify(r.state)),E.world);
+    ok(after.history.publicInn===host.id&&!after.history.storyPlace&&after.history.focus===host.id,lang+' actual transition to correct counter');
+    ok(after.lodging.innId===host.id&&after.lodging.expiresAt===s.lodging.expiresAt&&after.purse.bits===s.purse.bits&&after.npcs[NELL].offDuty?.stays,lang+' room, money and parting preserved');
+    ok(r.response.narration.includes(host.name.en)&&!r.response.narration.includes(other.name.en)&&r.response.speaker===host.id,lang+' known keeper answers');
+  }
+  const group=structuredClone(s);
+  delete group.npcs[NELL].offDuty;
+  group.history.focus=NELL;
+  const mate=registerPerson(group,{name:'Valen',...group.location,turn:2,limit:120,status:'companion'});
+  group.party.companions.push(mate.id);
+  const combined=await run(group,t(lang,'I say goodbye to them and look for Tovan','Me despido de ellas y cuando se van busco a Tovan'));
+  ok(combined.state.history.publicInn===host.id&&combined.state.history.focus===host.id&&combined.state.party.companions.every(id=>combined.state.npcs[id].offDuty?.stays),lang+' group goodbye reaches counter');
+}
 console.log(counter.count + ' presence assertions passed');
