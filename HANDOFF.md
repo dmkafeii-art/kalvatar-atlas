@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, help when stuck (`nova/solo-frustration`)
+
+- The third scene button opens a local search over actual actions. It starts with the draft or a recent free action and shows available reasons and checks. No action, diagnostics or report is sent on opening. Choosing follows the ordinary confirmation flow. Short payment retries now count in the existing scene detector.
+- A separate one-turn direction requests a concrete hint about the last turn. It uses the previous same-site attempt as context only. Never treat it as the exit signal. See server-told-check and ui-browser-check.
+
 ## 26 Dec 2026: Flare, the game's Atlas brought up to date (`flare/solo-atlas-sync`)
 
 - `main` merged into `nova/solo-rpg`. The game had 696 of the Atlas's 710 entries; it now has all of them, and every later edit. Each solo change to `entries*.json` was already on `main`, so `main`'s files were taken whole. No reference held by an old save disappears.

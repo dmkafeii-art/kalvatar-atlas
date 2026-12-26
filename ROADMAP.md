@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 26 Dec** Private help for stuck players and actionable repeat detection. `nova/solo-frustration`.
 - **In review — Flare (26 Dec):** the game's copy of the Atlas brought up to date with `main`. Branch `flare/solo-atlas-sync`.
 - **Merged — #280 — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
 - **Nova, 26 Dec** Remember the optional GM diagnostic checkbox by save in this browser. `nova/solo-remember-diagnostics`.

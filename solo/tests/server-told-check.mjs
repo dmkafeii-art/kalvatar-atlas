@@ -1,6 +1,10 @@
 // What the story told and the engine did not know: a breakfast priced in talk, a room let by word of mouth, a stranger
 // nobody named (owner playtest, 25 December). EN and ES. The DM is simulated.
 import assert from 'node:assert/strict';
+import { requestSignature } from '../server/lib/request-stall.mjs';
+assert.ok(requestSignature('Le pago.'));
+assert.equal(requestSignature('Le pago.'),requestSignature('Pago'));
+assert.equal(requestSignature('No pago.'),null);
 import { engine, CHARACTER } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
@@ -28,6 +32,16 @@ const T = {
     man: 'Un hombre de abrigo gris viene derecho hacia ustedes. «Es un pretendiente de mi hermana Merit», susurra Nell.', call: ['Me adelanto y hablo con el hombre', 'Me pongo frente a él: «¿Qué quieres con ella?»', 'DM: te saltaste la parte del hombre'], idle: ['Hablo con el capitán', 'Miro el mar con Nell'], label: 'Hombre', word: 'hombre', reveal: 'El hombre se detiene. «Me llamo Corvin», dice.', next: 'Le pregunto al hombre su nombre' },
 };
 for (const lang of ['en', 'es']) {
+  {
+    const start = make(lang), goal = lang === 'es' ? 'Busco a Relvin' : 'I look for Relvin';
+    const before = (await run(start, goal)).state;
+    const note = lang === 'es' ? 'Estoy frustrado.' : 'I am frustrated.';
+    const after = (await run(before, '', undefined, {action:{type:'direction', text:note}})).state;
+    ok(seen.resolution.signal?.includes('Private request for help') && seen.resolution.signal.includes('Relvin'), lang+' private hint keeps the goal');
+    eq(after.location,before.location,lang+' asking for help does not leave');
+    eq(after.purse.bits,before.purse.bits,lang+' asking for help does not pay');
+    eq(after.party.companions,before.party.companions,lang+' asking for help does not dismiss');
+  }
   const t = T[lang], s = make(lang);
   // Breakfast.
   const told = (await run(s, t.ask, t.told)).state;

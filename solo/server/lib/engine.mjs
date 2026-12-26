@@ -4284,7 +4284,13 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&(!direction||signal)&&ctx.sceneScope===narrateBase.sceneScope){
       const replies=sceneReplies(state,narrateBase.sceneScope);if(replies.length)narrateCtx.replies=replies;
     }
-    if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,sceneReplies(state,ctx.sceneScope));narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
+    if(signal==='stuck'&&!restoring){
+      const last=state.history.lastExchange;
+      narrateCtx.resolution.signal=signalRule(signal);
+      if(sameSpot(state,last)&&state.history.recent.at(-1)?.action==='free'&&last.player)
+        narrateCtx.resolution.signal+=' Previous attempt (context only): '+JSON.stringify(last.player.slice(0,220));
+      delete next.history.requestStall;
+    }else if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,sceneReplies(state,ctx.sceneScope));narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
     // Another night is paid downstairs; upstairs the narrator must not take it as paid.
     if(action.type==='free'&&!selected&&!restoring&&!oocOnly&&activeRoom(state)?.inside&&/(?<!\p{L})(?:(?:otra|una) noche(?: mas)?|another night|one more night|an extra night)(?!\p{L})/u.test(folded(ctx.input.inCharacter))&&/(?<!\p{L})(?:pag\p{L}*|alquil\p{L}*|reserv\p{L}*|pay\p{L}*|rent|book|extend|extiend\p{L}*)(?!\p{L})/u.test(folded(ctx.input.inCharacter)))narrateCtx.resolution.room_counter='Another night is paid to the innkeeper at the counter downstairs. Nothing has been charged or added yet: say so in passing.';
     if(noBed&&!restoring&&!oocOnly&&!direction)narrateCtx.resolution.no_bed=activeRoom(state)?'The player wants to sleep, but the room they have paid for is somewhere else: nobody has slept and it is still the same hour. Point them there, kindly.':'The player wants to sleep, but no room is paid for here: nobody has slept and it is still the same hour. Show it kindly, and the room that can be rented at the counter.';
