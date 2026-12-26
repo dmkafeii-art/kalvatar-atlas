@@ -78,9 +78,31 @@ for(const lang of ['es','en']){
     await run(after,t(lang,'How are you?','¿Cómo estás?'));
     ok(seen.conversation.focus?.id===target.id&&!here(),lang+' next reply belongs to the new person');
   }
+  const old=structuredClone(state);
+  const oldTarget=old.npcs[target.id];
+  oldTarget.status='away';
+  old.history.turns=42;
+  old.history.recent=[{turn:42,action:'free',summary:'Waiting.'}];
+  old.history.lastExchange={...old.location,player:ask,reply:'No sign of them.'};
+  old.history.storyPlace={...old.location,turn:40,name:{en:'Courtyard',es:'Patio'},npc:null};
+  const parted=await run(old,ask);
+  ok(parted.state.history.focus===target.id&&parted.state.npcs[target.id].status==='present',lang+' re-find a local after a long absence');
+  const prior=structuredClone(parted.state);
+  prior.npcs[target.id]=structuredClone(oldTarget);
+  prior.history.focus=null;
+  prior.history.lastExchange=old.history.lastExchange;
+  const option=E.playerView(prior).choices[0];
+  ok(option.id==='seek:'+target.id,lang+' previous version saves offer the named search first');
+  for(const act of [{type:'choice',choiceId:option.id},t(lang,'I look for Ruvan','Busco a Ruvan')]){
+    const again=await run(prior,act);
+    ok(again.state.history.focus===target.id&&again.state.party.companions.every(id=>again.state.npcs[id].offDuty),lang+' search from courtyard after farewell, no forced reunion');
+  }
+  prior.npcs[target.id].status='gone';
+  ok(!E.playerView(prior).choices.some(a=>a.id===option.id),lang+' no dismissed person resurrected');
   target.siteId='sovereign-harbor';
   const far=await run(state,ask);
   ok(!far.state.history.focus&&far.state.npcs[target.id].siteId===target.siteId&&!far.response.speaker,lang+' no remote speaker or teleport');
+  ok(far.response.choices[0].id==='move:'+target.siteId&&E.playerView(far.state).choices[0].id==='move:'+target.siteId,lang+' offer actual route after remote search and reload');
   const normal=await run(state,out);
   ok(!normal.state.history.focus&&normal.state.party.companions.every(id=>!normal.state.npcs[id].offDuty),lang+' generic scene break releases focus without sending friends away');
 }
