@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress, Nova, 26 Dec** Keep the intended conversation through group farewells and private scene breaks on `nova/solo-goodbye-focus`.
 - **In review — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
 - **In review, Nova, 26 Dec** Filter GM notebook entries by kind and completion in both languages on `nova/solo-notebook-filters`. Client only.
 - **Merged — #271 — Flare (26 Dec):** what stays after a private moment, and the day after. Branch `flare/solo-morning-after`.
