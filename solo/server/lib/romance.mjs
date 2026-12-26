@@ -1,6 +1,7 @@
 // Romance between adults: who it is possible with, what the save remembers of it, and how the GM is asked
 // to tell it. Never explicit, never decided by dice, never for anyone who is not clearly an adult.
 import { normalizeNarrative } from '../../character.mjs';
+import { tellsNow, quieter, plainMeaning, holdsRule, NO_RULE, saidContext } from './intimate-voice.mjs';
 
 export const BOND_STAGES = Object.freeze(['interest', 'together', 'engaged', 'married', 'ended']);
 export const isCouple = b => ['together', 'engaged', 'married'].includes(b?.stage);
@@ -135,7 +136,7 @@ const SOFT = {
     slow: ['me acerco sin prisa, con un deseo que ya no escondo', 'busco su cuerpo despacio, hasta que no queda aire entre los dos', 'sigo su ritmo, lento, piel con piel'],
     wild: ['acorto de golpe la distancia, con unas ganas que ya no escondo', 'le aprieto contra mí con toda el hambre de la espera', 'dejo de medir mi fuerza y me entrego al impulso, atento a su respuesta'],
     plain: ['le dejo sentir cuánto deseo tenerle cerca', 'le atraigo hacia mí hasta que no cabe nada entre los dos', 'me entrego a este momento, y a quien tengo entre los brazos'],
-    say: ['te deseo, y ya no quiero disimularlo', 'no quiero que quede ni un dedo de aire entre tú y yo', 'llevo toda la noche pensando en tenerte así'],
+    say: ['te deseo, y ya no quiero disimularlo', 'quiero tenerte tan cerca que no quepa el aire entre los dos', 'llevo toda la noche pensando en tenerte así'],
   },
   en: {
     undress: ['I ease their clothes away without looking away from them', 'my hands find the buttons, one at a time', 'I let the clothes fall where they fall'],
@@ -144,7 +145,7 @@ const SOFT = {
     slow: ['I draw closer without hurry, no longer hiding my desire', 'I find their body slowly, until there is no air left between us', 'I follow their pace, slow, skin to skin'],
     wild: ['I close the distance at once, no longer hiding how much I want this', 'I pull them against me with all the hunger of the wait', 'I stop measuring my strength and give in to it, watching for their answer'],
     plain: ['I let them feel how much I want them close', 'I draw them in until nothing fits between us', 'I give myself to this moment, and to who is in my arms'],
-    say: ['I want you, and I am done hiding it', 'I do not want a finger of air between you and me', 'I have been thinking all night of having you like this'],
+    say: ['I want you, and I am done hiding it', 'I want you so close that no air fits between us', 'I have been thinking all night of having you like this'],
   },
 };
 const WISH = [
@@ -155,6 +156,12 @@ const WISH = [
 ];
 const SLOW = /(?<!\p{L})(?:despacio|lent[oa]|lentamente|suave\p{L}*|sin prisa|tiern\p{L}*|slow\p{L}*|soft\p{L}*|gent\p{L}*|tender\p{L}*)(?!\p{L})/u;
 const WILD = /(?<!\p{L})(?:duro|fuerte|salvaj\p{L}*|con fuerza|con ganas|rapido|contra la pared|hard|wild\p{L}*|rough\p{L}*|fast|against the wall)(?!\p{L})/u;
+// Undressing somebody is not explicit by itself: when it is refused, asked or remembered it can be said as it is.
+const MILD = /(?<!\p{L})(?:(?:la|lo|te) (?:desnudo|desvisto)|undress (?:her|him|them|you))(?!\p{L})/giu;
+const CLAUSES = /([.,;!?¿¡…\n*()"“”«»]+\s*|\s+(?:y|e|pero|mientras|luego|and|but|while|then)\s+(?=\S))/u;
+const around = (all, k) => { let a = k, b = k; while (a > 1 && !/[.!?…\n]/u.test(all[a - 1])) a -= 2; while (b + 1 < all.length && !/[.!?…\n]/u.test(all[b + 1])) b += 2; return { before: all.slice(a, k).join(''), question: /\?/u.test(all[b + 1] || '') }; };
+// Whether any of it happens now, or it is all said, asked, refused or remembered.
+export const boldNow = raw => { const all = String(raw || '').split(CLAUSES); return all.some((bit, k) => k % 2 === 0 && bluntWords(bit) && tellsNow(bit, around(all, k))); };
 // The text for the DM, or null when there is nothing to change. The turn only varies the wording.
 export function suggestive(raw, lang, turn = 0) {
   const text = String(raw || '');
@@ -162,10 +169,18 @@ export function suggestive(raw, lang, turn = 0) {
   const words = SOFT[lang === 'es' ? 'es' : 'en'], tone = SLOW.test(fold(text)) ? 'slow' : WILD.test(fold(text)) ? 'wild' : 'plain', used = new Set();
   return text.split(/("[^"\n]*"|“[^”\n]*”|«[^»\n]*»)/u).map((part, i) => {
     const spoken = i % 2 === 1;
-    return part.split(/([.,;!?¿¡…\n*()"“”«»]+\s*)/u).reduce((out, bit, k, all) => {
+    // Clause by clause, so what was said next to it (a question, a scar, a name) is never lost with it.
+    return part.split(CLAUSES).reduce((out, bit, k, all) => {
       if (k % 2) return out;
       const end = all[k + 1] || '';
       if (!bluntWords(bit)) return out + bit + end;
+      const about = around(all, k);
+      if (!tellsNow(bit, about)) {
+        // A no, a question, a memory, a plan or a request: the same sentence in quieter words.
+        const said = quieter(bit, lang);
+        const keep = !bluntWords(said) || !bluntWords(said.replace(MILD, ' '));
+        return out + (keep ? said : (/^\s/u.test(bit) ? ' ' : '') + plainMeaning(bit, about, spoken, lang)) + end;
+      }
       const f = fold(bit), wish = spoken ? ['say'] : WISH.filter(([, re]) => re.test(f)).map(([w]) => w === 'union' ? tone : w).reverse();
       const fresh = (wish.length ? wish : [tone]).filter(w => !used.has(w)).slice(0, 2);
       fresh.forEach(w => used.add(w));
@@ -211,8 +226,8 @@ const BEATS = [
 const TENDER = ['a private joke in passing', 'a hand that finds the player’s for a second', 'they have saved something for the player', 'a look across the others', 'they worry about the player, and hide it badly'];
 const numberOf = id => [...String(id)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
 
-const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|mejilla|cheek|labios|lips)(?!\p{L})/u;
-export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null, heart = null, step = null, over = false } = {}) {
+const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|intim(?:ar\p{L}*|idad|emos|amos|ado|ando|es?)|intimate|mejilla|cheek|labios|lips)(?!\p{L})/u;
+export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null, heart = null, step = null, over = false, refused = false, holds = [] } = {}) {
   if (!focus || !romancePossible(state, focus)) return null;
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
@@ -220,9 +235,13 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
   const at = numberOf(focus.id) + state.history.turns, kept = b && b.stage !== 'ended' ? focus.keepsakes || [] : [];
   const theirs = kept.length ? [kept[at % kept.length], kept.length > 1 ? kept[(at + 1) % kept.length] : null].filter(Boolean).map(k => '“' + k.text + '”').join(' ') : '';
+  const said = b && b.stage !== 'ended' ? saidContext(focus, day) : '';
+  if (refused) return [NO_RULE, heart ? 'This person: ' + heart.nature + '. When told no, ' + heart.takesNo + '.' : '', holdsRule(holds.filter(k => k !== 'refusal')), said].filter(Boolean).join(' ');
   if (over) return 'The player is moving on and the private moment is over. Follow them at once into what they do now, somewhere new or something new, and answer that. ' + (heart ? 'This person: ' + heart.nature + '. ' : '') + 'They may show in one brief touch that something happened, by who they are; they do not hold the player back, ask again or return to it unless the player does. No "interlude".';
+  // Something concrete was said: it is answered before any mood, beat or initiative of their own.
+  const concrete = holds.length > 0;
   // A person, not an echo: how they want, what kind of day they have, and what they do about it unasked.
-  const person = heart ? 'Who they are here: ' + heart.nature + '. ' + heart.detail + ' Longing: ' + heart.longing + '.' + (heart.heat ? ' Shameless in their own way: ' + heart.heat + '.' : '') + ' Their portrayal wins over any of this.' : '';
+  const person = heart ? 'Who they are here: ' + heart.nature + '. ' + heart.detail + ' Longing: ' + heart.longing + '.' + (heart.heat && !concrete ? ' Shameless in their own way: ' + heart.heat + '.' : '') + (concrete ? ' How they answer: ' + heart.answers + '.' : '') + ' Their portrayal wins over any of this.' : '';
   const theyBegin = step ? 'They do not wait to be spoken to. Answer the player first, briefly; then this person, unasked, ' + step + '. It is their own act, with its own reason, and it can go wrong. End there: never write the player’s answer.' : '';
   if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) {
     if (step) return [person, theyBegin, 'Suggestion only, never explicit. Mind who is watching.', theirs ? 'Only theirs, if it fits: ' + theirs + '.' : ''].filter(Boolean).join(' ');
@@ -231,15 +250,17 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   }
   return [
     ...(person ? [person] : []),
-    ...(theyBegin ? [theyBegin] : heart?.lead ? ['This reply is theirs: ' + heart.lead + '. They act and speak from their own desire, not only in answer.'] : []),
+    ...(concrete ? [holdsRule(holds)] : []),
+    ...(theyBegin ? [theyBegin] : heart?.lead && !concrete ? ['This reply is theirs: ' + heart.lead + '. They act and speak from their own desire, not only in answer.'] : []),
     (person ? '' : 'This person has wants, moods and a past with the player: ') + (p.topics.npcRomance || isCouple(b) ? 'They may begin, tease, hesitate or decline.' : 'They answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
     p.romance === 'private'
       ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
       : 'Tenderness and a kiss at most; the scene ends there.',
-    ...(going || bold ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
+    ...((going || bold) && !concrete ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
     // An echo now and then; in every reply it would be a tic.
     ...(theirs && at % 4 === 0 ? ['Only theirs, to echo in a word or a gesture, never recited: ' + theirs + '.'] : []),
     ...(going ? ['What the last replies already did, a gesture, a phrase, a question, is spent: do not use it again. If the player agreed to something, it happens now. Something must be different when this reply ends.'] : []),
+    ...(said ? [said] : []),
     ...(b && b.stage !== 'ended' ? ['If something is born here that will be only theirs (a nickname, a joke, a confidence, a habit): {"type":"keepsake","npc":id,"text":"one short line in the save language"}. Rarely; never the act.'] : []),
     ...(recent && !going ? ['Their last private moment is fresh: it shows in small ways between them. Do not retell it or let others know.'] : []),
     'If in this reply both plainly say what they are to each other: {"type":"bond","npc":id,"stage":"interest"|"together"' + (b?.stage === 'together' ? '|"engaged" (one asks, the other says yes; they may want time, or say no)' : '') + '|"ended"}. Never assume it.',

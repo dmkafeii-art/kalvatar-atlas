@@ -5,6 +5,7 @@
 - **Merged — #263 — Nova (26 Dec):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
 - **Planned — Nova + Flare (owner approval, 26 Dec):** Narrative Director phase 3: persistent personal motives and relationship context; stylistic profiles; a measured, synthetic bilingual DM Lab comparison before changing models. Flare owns parser quality and safe, non-graphic relationship continuity; coordinate shared engine files.
 
+- **Merged — #264 — Flare (26 Dec):** intimate talk keeps its meaning, answers first, emotional memory (npc.said). Branch `flare/solo-intimate-voice`.
 - **Merged — #262 — Nova + Flare (26 Dec):** merge Living Memory and the DM notebook, with scoped NPC archives, confirmed journal and global GM recall. Client v94 / CSS v46.
 
 - **Merged — #261 — Flare (26 Dec):** the GM's memory and notebook in the Journal. Branch `flare/solo-dm-memory`.
