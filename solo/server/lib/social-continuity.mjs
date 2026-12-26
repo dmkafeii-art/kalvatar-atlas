@@ -1,3 +1,5 @@
+import { romancePossible, youngHere } from './romance.mjs';
+import { privateInterior } from './personal-places.mjs';
 // Private, save-local social continuity. Never retcon the Atlas or infer off-screen friendships.
 // Only committed engine changes and attributed, present NPC dialogue create observations.
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
@@ -55,6 +57,18 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
  const interacted=new Set(spoken.filter(q=>visible.has(q.npc)).map(q=>q.npc));
  if(selected?.npc&&['talk','social','quest','approach','recruit','dismiss','part'].includes(selected.kind)&&(visible.has(selected.npc)||departed.has(selected.npc)||arrived.has(selected.npc)))interacted.add(selected.npc);
  if(addressed&&visible.has(addressed))interacted.add(addressed);
+ // A public gratuity can only be remembered by those present throughout.
+ const effects=selected?.outcome?.effects||[], payment=effects.find(e=>e.type==='bits'&&e.why==='tip'&&e.delta<0);
+ const payee=payment&&effects.find(e=>e.type==='npc_memory'&&e.text?.startsWith('Received a voluntary tip of '+(-payment.delta)+' Bits '))?.npc;
+ const here=next.location;
+ if(payee&&here.siteId&&here.placeId===before.location.placeId&&here.siteId===before.location.siteId&&
+    !privateInterior(before)&&!privateInterior(next)&&!next.history.intimate&&
+    before.purse?.bits-next.purse?.bits>=-payment.delta&&visible.has(payee)&&departed.has(payee)&&arrived.has(payee)&&
+    next.npcs[payee]?.memory?.some(m=>m.turn===turn&&m.text.startsWith('Received a voluntary tip of '))){
+   for(const id of visible)if(id!==payee&&known(before,id)&&known(next,id)&&departed.has(id)&&arrived.has(id)){
+     bond(next,id,turn,day).sawTip={place:here.placeId,site:here.siteId,turn};
+   }
+ }
  const previousParty=new Set(before.party?.companions||[]),currentParty=new Set(next.party?.companions||[]);
  const moving=before.location.placeId!==next.location.placeId||(before.location.siteId??null)!==(next.location.siteId??null);
  // Companions must actually accompany both ends of the move, never wait outside a different scene.
@@ -96,10 +110,26 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
  }
 }
 export function socialContext(s,present,focus){
- const visible=new Set(present),social=s.socialContinuity;
- if(!social)return null;
+ const visible=new Set(present),social=s.socialContinuity||{bonds:{},ties:[]};
  const bonds=Object.entries(social.bonds).filter(([id])=>visible.has(id)&&known(s,id)).sort(([a,x],[b,y])=>Number(b===focus)-Number(a===focus)||y.lastTurn-x.lastTurn).slice(0,3).map(([id,b])=>({id,mood:bondMood(s.npcs[id]),interactions:b.interactions,journeys:b.journeys,last:b.events.slice(-2).map(e=>e.kind)}));
+ const recent=b=>b?.sawTip&&b.lastTurn<=b.sawTip.turn&&b.sawTip.place===s.location.placeId&&b.sawTip.site===s.location.siteId&&s.history.turns-b.sawTip.turn<=30;
+ const witness=bonds.find(b=>b.id===focus&&recent(social.bonds[b.id]));
+ if(witness&&s.history.turns>social.bonds[focus].sawTip.turn&&!privateInterior(s)&&!s.history.intimate)witness.local='Saw player tip here. May react warmly. No gossip, wealth or discount assumed.';
  const ties=social.ties.filter(t=>visible.has(t.a)&&visible.has(t.b)).sort((a,b)=>b.lastTurn-a.lastTurn).slice(0,3).map(t=>({a:t.a,b:t.b,tone:tieMood(t),journeys:t.journeys}));
+ // Subtext only. Recheck preferences and cast each time, even for old notes.
+ if(!s.history.intimate){
+   const rules={interest:'Quiet mutual interest, not a couple. No escalation.',friends:'Private friendship.',rivals:'Private rivalry.'};
+   for(const n of [...(s.history.notebook||[])].reverse()){
+     if(!n.pair||n.done||n.by!=='player')continue;
+     const [a,b,kind]=n.pair;
+     if(![a,b].every(id=>visible.has(id)&&known(s,id)))continue;
+     if(kind==='interest'&&(![a,b].every(id=>romancePossible(s,s.npcs[id]))||youngHere(s,present.map(id=>s.npcs[id]))))continue;
+     const cue=kind==='interest'&&!s.preferences?.topics?.npcRomance?'No romantic initiative.':'Optional subtle gesture.';
+     const other=ties.filter(t=>t.a!==a||t.b!==b);
+     ties.splice(0,ties.length,{a,b,privateSubtext:rules[kind]+' Only these two know. '+cue+' Never reveal, recap or record it.'},...other.slice(0,2));
+     break;
+   }
+ }
  return bonds.length||ties.length?{bonds,ties}:null;
 }
 // Existing saves have no ledger until a committed encounter, no fictional prior history is generated.
@@ -108,7 +138,9 @@ export function validateSocialContinuity(s){
  const v=s.socialContinuity,fail=()=>{throw new TypeError('Invalid social continuity');},turn=s.history?.turns;
  if(!keys(v,['bonds','ties'])||!keys(v.bonds,Object.keys(s.npcs||{}))||Object.keys(v.bonds).length>MAX_BONDS||!Array.isArray(v.ties)||v.ties.length>MAX_TIES)fail();
  for(const [id,b] of Object.entries(v.bonds)){
-  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events'])||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
+  const w=b?.sawTip;
+  if(w!==undefined&&(!keys(w,['place','site','turn'])||![w.place,w.site].every(x=>typeof x==='string'&&x.length>0&&x.length<=240)||!integer(w.turn,1,turn)))fail();
+  if(!known(s,id)||!keys(b,['sawTip','firstTurn','lastTurn','lastDay','interactions','journeys','events'])||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
   let last=b.firstTurn;
   for(const e of b.events){
    if(!keys(e,['turn','kind','delta'])||!integer(e.turn,last,b.lastTurn)||!kinds.includes(e.kind))fail();

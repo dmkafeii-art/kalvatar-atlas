@@ -28,7 +28,7 @@ import { isOwner, normalizeEmail, OWNER_LIMITS, BUDGET_MODES, MODE_KEY, GLOBAL_K
 import { PROVIDER_REFUSALS } from './narrator/provider.mjs';
 import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
-import { recallWords, addNote, closeNote, removeNote, NOTE_KINDS, NOTEBOOK_LIMITS } from './notebook.mjs';
+import { recallWords, addNote, setPrivatePair, closeNote, removeNote, NOTE_KINDS, NOTEBOOK_LIMITS } from './notebook.mjs';
 import { editNote, editTie } from './secret-ties.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
@@ -561,14 +561,14 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   // The GM's notebook, as the player sees and corrects it. No story turn and no model call.
   async function updateNotebook(request,id,user){
     const body=await readBody(request);
-    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!['add','done','open','remove'].includes(body.op)||(body.op==='add'?typeof body.text!=='string'||body.text.length>NOTEBOOK_LIMITS.text:!Number.isInteger(body.id)))return error(400,'invalid_note');
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!['add','pair','done','open','remove'].includes(body.op)||(body.op==='pair'?!Array.isArray(body.pair):body.op==='add'?typeof body.text!=='string'||body.text.length>NOTEBOOK_LIMITS.text:!Number.isInteger(body.id)))return error(400,'invalid_note');
     const s=await loadSave(id,user.userId);
     if(!s)return error(404,'not_found');
     if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
     if(s.state.pendingCheck)return error(409,'roll_required');
     if(s.state.status!=='active')return error(409,'save_ended');
     try{
-      const done=body.op==='add'?addNote(s.state,{kind:NOTE_KINDS.includes(body.kind)?body.kind:'fact',text:body.text,by:'player',day:engine.dayOf(s.state)})||'same':body.op==='remove'?removeNote(s.state,body.id):closeNote(s.state,body.id,body.op==='done');
+      const done=body.op==='pair'?setPrivatePair(s.state,body.pair,engine.dayOf(s.state)):body.op==='add'?addNote(s.state,{kind:NOTE_KINDS.includes(body.kind)?body.kind:'fact',text:body.text,by:'player',day:engine.dayOf(s.state)})||'same':body.op==='remove'?removeNote(s.state,body.id):closeNote(s.state,body.id,body.op==='done');
       if(!done)return error(404,'note_not_found');
       validateState(s.state,engine.world);
     }catch(e){return error(422,e?.code==='notebook_full'?'notebook_full':'invalid_note')}

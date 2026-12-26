@@ -1029,6 +1029,8 @@ $('placeForm').onsubmit=async e=>{
 function resetJournal(){
  journalMode='transcript';journalQuery=null;journalRows=[];journalNext=null;journalBusy=false;
  $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('notebookText').value='';set('notebookStatus','');resetNoteFilters();
+ $('pairEditor').open=false;set('pairStatus','');
+ for(const id of ['pairA','pairB','pairKind'])$(id).replaceChildren();
 }
 const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',notes:'journalNotes',quests:'journalQuests',characters:'journalCharacters'};
 function journalInput(r){return r.journal?.input||r.playtest?.input||null}
@@ -1099,7 +1101,7 @@ function renderJournal(){
  if(!view||!save)return;
  for(const [mode,id] of Object.entries(journalModes)){$(id).setAttribute('aria-pressed',String(mode===journalMode));$(id).disabled=journalBusy}
  const reading=journalMode==='transcript'||journalMode==='chronicle';
- $('journalFilters').hidden=!reading;$('noteFilters').hidden=$('notebookForm').hidden=journalMode!=='notes';
+ $('journalFilters').hidden=!reading;$('pairEditor').hidden=$('noteFilters').hidden=$('notebookForm').hidden=journalMode!=='notes';
  $('older').hidden=!reading||(journalQuery?journalNext:nextPage)===null;$('older').disabled=busy||journalBusy;
  if(!reading){
   if(journalMode==='notes')renderNotebook();else if(journalMode==='quests'){
@@ -1146,6 +1148,34 @@ function noteOptions(id,labels){
 $('noteSearch').oninput=renderNotebook;
 $('noteKind').onchange=$('noteState').onchange=renderNotebook;
 $('noteClear').onclick=()=>{resetNoteFilters();renderNotebook();$('noteSearch').focus()};
+const pairKinds={interest:['Interés mutuo incipiente','Budding mutual interest'],friends:['Amistad','Friendship'],rivals:['Rivalidad','Rivalry']};
+function pairText(n){
+ if(!n.pair)return n.text;
+ const [a,b,k]=n.pair;
+ return [a,b].map(id=>loc(view.npcs[id]?.name)||'?').join(' × ')+' · '+loc(pairKinds[k])+tr(' (privado)',' (private)');
+}
+function renderPairEditor(locked){
+ set('pairTitle',tr('Vínculo privado entre personajes','Private bond between characters'));
+ set('pairHint',tr('Solo para esta partida. La DM recibe una pista cuando ambos están presentes. Guardar de nuevo reemplaza el vínculo entre los dos.','Only for this save. The GM gets a hint when both are present. Saving again replaces their bond.'));
+ set('pairALabel',tr('Primer personaje','First character'));set('pairBLabel',tr('Segundo personaje','Second character'));
+ set('pairKindLabel',tr('Vínculo','Bond'));set('pairSave',tr('Guardar vínculo','Save bond'));
+ const pick=tr('Elegir…','Choose…'),people=Object.values(view.npcs||{}).filter(n=>n.met&&n.status!=='gone').sort((a,b)=>loc(a.name).localeCompare(loc(b.name)));
+ for(const id of ['pairA','pairB']){
+  const select=$(id),was=select.value;
+  select.replaceChildren(new Option(pick,''),...people.map(n=>new Option(loc(n.name)+' · '+loc(n.role),n.id)));
+  select.value=people.some(n=>n.id===was)?was:'';
+ }
+ noteOptions('pairKind',{'':pick,...pairKinds});
+ for(const id of ['pairA','pairB','pairKind'])$(id).disabled=locked;
+ $('pairSave').disabled=locked||people.length<2;
+}
+$('pairForm').onsubmit=async e=>{
+ e.preventDefault();
+ const pair=['pairA','pairB','pairKind'].map(id=>$(id).value);
+ if(pair[0]===pair[1]){set('pairStatus',tr('Elige dos personajes distintos.','Choose two different characters.'));return}
+ set('pairStatus','');
+ if(await changeNote({op:'pair',pair}))set('pairStatus',tr('Vínculo guardado.','Bond saved.'));
+};
 function renderNotebook(){
  set('noteSearchLabel',tr('Buscar en notas','Search notes'));
  set('noteKindLabel',tr('Tipo','Type'));set('noteStateLabel',tr('Estado','Status'));
@@ -1155,23 +1185,25 @@ function renderNotebook(){
  set('noteClear',tr('Quitar filtros','Clear filters'));
  $('noteClear').disabled=!(query||kind||state);
  const locked=busy||journalBusy||!!pending||!!view.pendingCheck||view.status!=='active',notes=view.history?.notebook||[];
- const list=notes.filter(n=>(!kind||n.kind===kind)&&(!state||!!n.done===(state==='done'))&&(!query||textFold(n.text).includes(query))).reverse();
+ renderPairEditor(locked);
+ const list=notes.filter(n=>(!kind||n.kind===kind)&&(!state||!!n.done===(state==='done'))&&(!query||textFold(pairText(n)).includes(query))).reverse();
  set('noteCount',list.length+tr(' de ',' of ')+notes.length+tr(' notas',' notes'));
  set('journalHint',tr('Lo que la DM tiene presente aunque pasen muchos turnos. Ella anota sola; tú puedes añadir algo o borrar lo que esté mal. También vale escribirle en el juego «(recuerda que…)».','What the GM keeps in mind however many turns go by. She takes notes herself; you can add something or delete what is wrong. Writing “(remember that…)” in the game works too.'));
  set('notebookLabel',tr('Pídele que recuerde algo','Ask her to remember something'));set('notebookSave',tr('Añadir','Add'));$('notebookSave').disabled=locked;$('notebookText').disabled=locked;
  textList('journal',[...list.filter(n=>!n.done),...list.filter(n=>n.done)].map(n=>{
   const card=el('article',null,'journal-entry'+(n.done?' note-done':''));
-  card.append(el('p',loc(noteKinds[n.kind])+' · '+tr('Día ','Day ')+n.day+(n.by==='player'?' · '+tr('Lo pediste tú','You asked for it'):'')+(n.done?' · '+tr('Cumplido','Done'):''),'journal-place'),el('p',n.text,'journal-prose'));
+  card.append(el('p',loc(noteKinds[n.kind])+' · '+tr('Día ','Day ')+n.day+(n.by==='player'?' · '+tr('Lo pediste tú','You asked for it'):'')+(n.done?' · '+tr('Cumplido','Done'):''),'journal-place'),el('p',pairText(n),'journal-prose'));
   const tools=el('div',null,'note-tools');
-  tools.append(btn(n.done?tr('Sigue pendiente','Still open'):tr('Ya se cumplió','Mark as done'),()=>changeNote({op:n.done?'open':'done',id:n.id}),locked),btn(tr('Borrar','Delete'),()=>changeNote({op:'remove',id:n.id}),locked));
+  if(!n.pair)tools.append(btn(n.done?tr('Sigue pendiente','Still open'):tr('Ya se cumplió','Mark as done'),()=>changeNote({op:n.done?'open':'done',id:n.id}),locked));
+  tools.append(btn(tr('Borrar','Delete'),()=>changeNote({op:'remove',id:n.id}),locked));
   card.append(tools);return card;
  }),notes.length?tr('Ninguna nota coincide con los filtros.','No notes match these filters.'):tr('Aún no hay notas. Irán apareciendo mientras juegas; lo anterior sigue en la transcripción y la DM también lo consulta.','No notes yet. They will appear as you play; earlier events are still in the journal, and the GM looks there too.'));
 }
 async function changeNote(change){
  if(busy||journalBusy||pending||!save||view?.pendingCheck)return false;
  busy=true;clearError();renderGame();let ok=false;
- try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;if(change.op==='add')resetNoteFilters();set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
- catch(e){if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 40 notas tuyas. Borra alguna para añadir otra.','You already have 40 notes. Delete one to add another.'));else error(e)}
+ try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;if(['add','pair'].includes(change.op))resetNoteFilters();set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
+ catch(e){if(change.op==='pair'&&e.code==='invalid_note')set('pairStatus',tr('Vínculo no disponible. El interés mutuo requiere romance activado y dos personajes locales adultos elegibles.','Bond unavailable. Mutual interest requires romance enabled and two eligible adult local characters.'));else if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 40 notas tuyas. Borra alguna para añadir otra.','You already have 40 notes. Delete one to add another.'));else error(e)}
  finally{busy=false;renderGame()}
  return ok;
 }

@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, private NPC bonds and local recognition (`nova/solo-local-ties`)
+
+- Client v96. GM notebook lets the player set or remove one private link per pair of known NPCs for this save only. Interest is tentative and uses existing eligibility and preference checks. No progression, intimacy state or Atlas edits. Pair notes stay outside generic notesFor. At most one optional cue is sent to narration when both are in the packed cast. A model instruction cannot guarantee discretion in generated prose.
+- NPCs present throughout a confirmed public tip may remember seeing it in the same district for up to 30 turns. No general gossip or automatic discount. Public routine hints include the hours of the current or upcoming shift. No schedule changes.
+- Keep optional pair and sawTip validation when deploying. No migration or edits to existing saves. Synthetic tests only.
+
 ## 26 Dec — Nova, notebook filters (`nova/solo-notebook-filters`)
 
 - Client v95. Search note text with accent folding, combine type and completion filters, clear on save switch or successful addition. Filters live in the UI only. No engine or storage changes.

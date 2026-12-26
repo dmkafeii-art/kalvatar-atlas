@@ -269,6 +269,11 @@ try{
  await click('#journalChronicle');check(await ev("document.querySelector('#journalChronicle').getAttribute('aria-pressed')==='true' && !document.querySelector('#journal .journal-player')"),'chronicle view');
  // Both memory systems share the Journal: notebook edits and historical NPC archives remain available.
  await click('#journalNotes');check(await ev("!document.querySelector('#notebookForm').hidden"),'GM notebook opens in merged journal');
+ await click('#pairTitle');
+ check(await ev("document.querySelector('#pairA option[value=\\\"local:contact:1\\\"]')!==null && document.querySelector('#pairKind option[value=interest]')!==null"),'private link editor offers known characters and interest');
+ await ev("for(const id of ['pairA','pairB'])document.getElementById(id).value='local:contact:1';document.querySelector('#pairKind').value='friends';document.querySelector('#pairForm').dispatchEvent(new Event('submit',{cancelable:true}));true");
+ check(await ev("document.querySelector('#pairStatus').textContent.includes('different')"),'cannot pair someone with themselves');
+ await click('#pairTitle');
  await ev("document.querySelector('#notebookText').value='Return the borrowed copper kettle.';true");
  await click('#notebookSave');await until(()=>ev("document.querySelector('#journal').textContent.includes('Return the borrowed copper kettle.') && !document.querySelector('#notebookSave').disabled"),'notebook entry saved');
  await click('#journal .note-tools button:first-child');await until(()=>ev("!!document.querySelector('#journal .note-done') && !document.querySelector('#notebookSave').disabled"),'notebook entry completed');

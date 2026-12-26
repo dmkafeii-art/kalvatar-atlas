@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10272c"><title>Kalvatar: Tales of the Isles</title>
 <link rel="stylesheet" href="/ui/alpha.css?v=46">
-<link rel="stylesheet" href="/origins.css?v=2"><script src="/origins.js?v=3"></script><script src="/soundtrack-data.js?v=1"></script><script type="module" src="/ui/alpha.mjs?v=95"></script></head>
+<link rel="stylesheet" href="/origins.css?v=2"><script src="/origins.js?v=3"></script><script src="/soundtrack-data.js?v=1"></script><script type="module" src="/ui/alpha.mjs?v=96"></script></head>
 <body>
 <header class="mast"><a class="brand" href="/"><span>KALVATAR</span><strong>Tales of the Isles</strong></a><div class="top-actions"><button id="lang" type="button" aria-label="Language">ES</button><button id="musicShortcut" type="button" aria-controls="soloMusic">♪</button><button id="adminOpen" type="button" hidden></button><button id="home" type="button" hidden></button><a id="logout" hidden></a></div></header>
 <main id="main">
@@ -27,6 +27,17 @@
 <button type="button" id="journalTranscript" data-i18n="journalTranscript"></button><button type="button" id="journalChronicle" data-i18n="journalChronicle"></button><button type="button" id="journalNotes" data-i18n="journalNotes"></button><button type="button" id="journalQuests" data-i18n="journalQuests"></button><button type="button" id="journalCharacters" data-i18n="journalCharacters"></button>
 </div>
 <form id="notebookForm" class="notebook-form" hidden><label for="notebookText" id="notebookLabel"></label><textarea id="notebookText" rows="2" maxlength="220" required></textarea><button type="submit" id="notebookSave" class="primary"></button><p id="notebookStatus" role="status" class="muted"></p></form>
+<details id="pairEditor" hidden>
+ <summary id="pairTitle"></summary>
+ <p id="pairHint" class="muted"></p>
+ <form class="journal-filters" id="pairForm">
+  <div><label for="pairA" id="pairALabel"></label><select id="pairA" required></select></div>
+  <div><label for="pairB" id="pairBLabel"></label><select id="pairB" required></select></div>
+  <div><label for="pairKind" id="pairKindLabel"></label><select id="pairKind" required></select></div>
+  <button type="submit" id="pairSave"></button>
+ </form>
+ <p id="pairStatus" role="status" class="muted"></p>
+</details>
 <div class="journal-filters" id="noteFilters" hidden>
  <div><label for="noteSearch" id="noteSearchLabel"></label><input type="search" id="noteSearch" maxlength="220"></div>
  <div><label for="noteKind" id="noteKindLabel"></label><select id="noteKind"></select></div>

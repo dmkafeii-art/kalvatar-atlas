@@ -68,6 +68,11 @@ function siteName(world,id){
   const s=world.siteOf(PLACE,id);
   return s?.name||s?.label||pair(id,id);
 }
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function hours(label,slot){
+  const range=' · '+hhmm(slot.start)+'–'+hhmm(slot.end);
+  return pair(label.en+range,label.es+range);
+}
 function hint(world,slot,prefix){
   const site=siteName(world,slot.siteId);
   return prefix==='current'
@@ -84,13 +89,13 @@ export function localRoutineView(world,state,clock){
     const slot=slotAt(slots,m);
     const present=n.status==='present'&&sameSite(state.location,n)&&!apart(state,n.id);
     if(present){
-      return [{id:n.id,name:n.name,present:true,activity:slot?.siteId===n.siteId?slot.activity:pair('Spending time here','Pasando el rato aquí')}];
+      return [{id:n.id,name:n.name,present:true,activity:slot?.siteId===n.siteId?hours(slot.activity,slot):pair('Spending time here','Pasando el rato aquí')}];
     }
     // The player explicitly parted ways; do not invite them back implicitly.
     if(n.status==='present'&&sameSite(state.location,n)&&apart(state,n.id))return [];
     const upcoming=nextSlot(slots,m);
     const availability=slot?hint(world,slot,'current'):upcoming?hint(world,upcoming.slot,'next'):null;
-    return availability?[{id:n.id,name:n.name,present:false,availability}]:[];
+    return availability?[{id:n.id,name:n.name,present:false,availability:hours(availability,slot||upcoming.slot)}]:[];
   });
 }
 // When the known person is not here, waiting for their next public shift is a
