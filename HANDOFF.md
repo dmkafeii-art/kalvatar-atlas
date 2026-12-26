@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, find the innkeeper at work (`nova/solo-keeper-search`)
+
+- Visit the actual saved keeper through the inn entry action when the player looks for them by name in this district. A counter request prefers the paid room's keeper. A previous search shows the name on the entry button. No new keeper, room purchase or forced reunion. Bilingual server-presence-check covers a courtyard, two inns, and a group farewell.
+
 ## 26 Dec — Nova, continue a named search (`nova/solo-find-person`)
 
 - For known improvised people who faded from the active cast, allow an explicit local search at their saved site via returnToScene. Do not bring a remote, dismissed or scheduled NPC into the scene. Show a known district even for an away NPC.
