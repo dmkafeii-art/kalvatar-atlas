@@ -50,6 +50,12 @@ export function rewindClock(state, minutes) {
   if (state.workDay?.day > day) state.workDay.day = day;
   if (state.lastWorkDay > day) state.lastWorkDay = day;
   for (const n of Object.values(state.npcs)) if (n.softDay > day) n.softDay = day;
+  // What two people lived stays lived: only its date follows the corrected clock.
+  for (const n of Object.values(state.npcs)) {
+    if (n.bond?.lastDay > day) n.bond.lastDay = day;
+    if (n.night?.day > day) n.night.day = day;
+    for (const x of Object.values(n.said || {})) { if (x.first > day) x.first = day; if (x.last > day) x.last = day; if (x.days > x.last - x.first + 1) x.days = x.last - x.first + 1; }
+  }
   for (const b of Object.values(state.socialContinuity?.bonds || {})) if (b.lastDay > day) b.lastDay = day;
   return state;
 }

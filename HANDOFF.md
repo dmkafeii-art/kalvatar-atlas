@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: what stays after a private moment (`flare/solo-morning-after`)
+
+- **Gap.** When the player faded to black, the GM wrote what the two said afterwards (a confidence, a plan), the player read it, and it was never sent back to the GM. Private scenes also stay out of recall and of the memory archive, on purpose.
+- **Now** (`night.mjs`): `npc.night = { day, text?, met? }` keeps only that `aftermath`, up to 420 characters in whole sentences, without any that names the act or the body. One per person, the latest. Leaving without fading keeps the day and no invented words. A no leaves nothing.
+- **Used** in `romanceRule`: the same night; at the first meeting of the next three days, once, with a gesture by nature (`MORNING`, eight of them); and later only when the player speaks of it. With others present, nothing is said aloud. Never after a no, on the way out, in business or a fight, near a young person, with romance off or an ended bond.
+- The fade also asks for a notebook `note` when a plan is made there.
+- `rewindClock` now moves the dates of `bond`, `night` and `said` back with the clock.
+- Recall, archive, budgets, models and client unchanged. No migration. `server-night-check.mjs`. Not tried with the live GM.
+
 ## 26 Dec — Nova, dialogue rhythm (`nova/solo-prose-rhythm`)
 
 - Based on Flare #268. No edits to scene state, romance, memory or consent. For free dialogue, prose.mjs checks up to four recent replies in the same scene for recurring narration and consecutive closing questions. Personal lines favor a direct answer with room for the player. Possible stops and pace changes suppress the hint.
