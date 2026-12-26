@@ -618,7 +618,7 @@ export function createEngine({ world, scenarios = [] }) {
     const current=publicKeeper(state),leave=get('shop:leave');
     // The last explicit clause may follow thanks or a farewell; never require the
     // player to repeat the exact name of the premises. A goodbye alone is not an exit.
-    const exit=/^(?:(?:i|we) )?(?:leave(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|exit(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|(?:step|walk|head|go) (?:outside|out(?: of (?:the|this) (?:shop|store|inn|tavern|building))?)|(?:salgo|salimos|salir)(?: (?:del local|de la (?:tienda(?: de ropa)?|posada|taberna|sastreria|armeria)|a la calle|afuera))?|(?:nos vamos|me voy)(?: (?:del local|de la (?:tienda|posada|taberna)|a la calle))?|vamonos|let's go outside)(?: together| juntos| juntas)?$/u;
+    const exit=/^(?:(?:i|we) )?(?:leave(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|exit(?: (?:the|this) (?:clothing shop|shop|store|inn|tavern|armou?ry|premises|building))?|(?:step|walk|head|go) (?:outside|out(?: of (?:the|this) (?:shop|store|inn|tavern|building))?)|(?:salgo|salimos|salir)(?: (?:del local|de la (?:tienda(?: de ropa)?|posada|taberna|sastreria|armeria)|a la calle|afuera))?|(?:nos vamos|me voy)(?: (?:del local|de la (?:tienda|posada|taberna)|a la calle))?|vamonos|let's go (?:outside|out))(?: together| juntos| juntas)?$/u;
     const clauses=t.split(/(?:[;.]+|\s+(?:and then|and|then|y luego|y|luego|despues)\s+|,\s*)/gu).map(x=>x.trim().replace(/^[*"“«]+|[.*"”»]+$/gu,'').trim()).filter(Boolean);
     if(current&&leave&&(exit.test(t)||clauses.length>1&&exit.test(clauses.at(-1))))return leave;
     const travel=/^(?:(?:i|we) (?:want to |will )?|i'll |let(?:'s| us) |(?:yo |nosotros )?|quiero |vamos a |vayamos a )?(?:go (?:back )?to|head to|walk (?:to|into)|step into|enter|visit|find|look for|return to|take (?:me|us) to|llevame a|llevanos a|voy a|vamos a|ir a|vayamos a|vamonos a|entro (?:a|en)|entramos (?:a|en)|entrar (?:a|en)|buscar|busco|buscamos|llego a|llegamos a|regreso a|regresamos a|regresar a|regresemos a|volvemos a|volver a|volvamos a|vuelvo a|entremos (?:a|en)|nos vamos a|we return to|we go back to|(?:walk|head|go|get) back (?:in)?to)\s+(.+)$/u;
@@ -791,8 +791,9 @@ export function createEngine({ world, scenarios = [] }) {
           if(a.good)return Boolean(world.good(a.good)?.arms)&&/^(?:(?:buenas? |nuevas? )?espadas? largas?(?: buenas?| nuevas?)?|(?:good |new )?long ?swords?)$/u.test(name);
           const item=world.item(a.item).item;
           return [productName(item.en),productName(item.es),plain(item.en),plain(item.es)].some(n=>n===name||singular(n)===singular(name))||
-            (/^(?:meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
-            (/^(?:mugs? of ale|ales?|small ales?|cervezas?|cervezas? floja?s?|jarras? de cerveza)$/.test(name)&&/^mug of small ale/i.test(item.en))||
+            (/^(?:(?:travel |road )?rations?|raciones|racion|raciones de (?:viaje|camino)|racion de (?:viaje|camino))$/.test(name)&&/^ship's rations/i.test(item.en))||
+            (/^(?:food|some food|something to eat|algo de comer|algo para comer|meals?|comidas?|plates? of food|platos? de comida|common.table meals?|comidas? de mesa comun)$/.test(name)&&/^a common-table meal/i.test(item.en))||
+            (/^(?:mugs? of ale|ales?|beers?|(?:mugs?|tankards?|pints?|jugs?) of beer|small ales?|cervezas?|cervezas? floja?s?|jarras? de cerveza)$/.test(name)&&/^mug of small ale/i.test(item.en))||
             (/^(?:oilskin coat|waxed coat|waterproof coat|abrigo encerado|abrigo impermeable|abrigo de hule)$/.test(name)&&/oilskin coat/i.test(item.en))||
             (/^(?:working clothes|work clothes|new clothes|dry clothes|clothes|ropa de trabajo|ropa nueva|ropa seca|ropa)$/.test(name)&&/^working clothes\b/i.test(item.en))||
             (/^(?:breads?|loaf of bread|loaves(?: of bread)?|pan|panes|hogazas? de pan)$/.test(name)&&/^a loaf of bread$/i.test(item.en))||

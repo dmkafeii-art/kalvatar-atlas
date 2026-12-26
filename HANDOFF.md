@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: sleep, ordinary words and long games (`flare/solo-long-play`)
+
+- Kafeii asked for a hunt for faults. About 1,700 random turns with a simulated GM found no crash, broken save, hidden charge or clock going back. The faults were in the words. A short version stays as `server-long-play-check.mjs`, with the same acts in English and Spanish.
+- **Sleep** (`bedtime.mjs`). In a paid room, "nos vamos a dormir", "me acuesto a dormir hasta mañana" or "good night, Nell. *I put out the lamp*" let 5 minutes pass, so the GM could tell a morning while the clock said night. They now use the room's own rest. At nightfall a night ends at the first bell, otherwise eight hours. A nap is an hour. Outside an inn the night goes by without the recovery of a paid bed. With no room paid (`resolution.no_bed`) nobody sleeps at the counter.
+- **Rooms.** Asking the price of a room anywhere in town answers it (it said "nobody here sells that"). "Alquilo una habitación para dos" rents. "Pago otra noche" from inside the room is told to be paid downstairs (`resolution.room_counter`).
+- **Words.** "Juego cartas por 20 Olas", "raciones de viaje", "I order two beers", "I want to buy food", "I look for a healer", "I try to pick his pocket", "I get up and go down to breakfast".
+- Includes #259 (a gesture after a line is not its owner).
+- No migration, prompt, budget or client change. Not tried with the live GM.
+
 ## 26 Dec — Nova, notebook filters (`nova/solo-notebook-filters`)
 
 - Client v95. Search note text with accent folding, combine type and completion filters, clear on save switch or successful addition. Filters live in the UI only. No engine or storage changes.

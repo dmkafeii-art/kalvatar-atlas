@@ -48,7 +48,7 @@ export function gameAction(state, id, { region, preview, dcs, coins, partner = n
 }
 export const gameChoices = region => gamesIn(region).flatMap(k => PLAY.stakes.map(n => `game:${k}:${n}`)).concat('game:nine-ports:0');
 
-const PLAYING = /\b(?:jug(?:amos|uemos|ar|ando)|juego (?:a|una|un)|echamos una partida|una partida|partida de|apuesto|apostamos|apostar|(?:i|we|let's|to) (?:play|bet)|play a (?:game|round)|a game of|a round of|(?:i|we) (?:bet|wager))\b/u;
+const PLAYING = /\b(?:jug(?:amos|uemos|ar|ando)|juego (?:a|al|una|un|cartas|naipes|consejo)|echamos una partida|una partida|partida de|apuesto|apostamos|apostar|(?:i|we|let's|to) (?:play|bet)|play a (?:game|round)|a game of|a round of|(?:i|we) (?:bet|wager))\b/u;
 const NOT = /\b(?:no|nunca|never|don't|do not|not|manana|tomorrow|luego|later|algun dia|someday|si|if|ayer|yesterday|juego de palabras|jugar con(?:tigo| fuego| mi| tu| su))\b/u;
 // "*apuesto 10 Olas a Nueve Puertos*", "¿jugamos una partida?": the id of the game asked for, or null.
 export function readGame(text, { region, judge, purse = 0 }) {
