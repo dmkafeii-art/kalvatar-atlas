@@ -47,6 +47,7 @@ import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NE
 import { signalOf, signalRule } from './signals.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { dialogueDirection } from './narrative-director.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -4053,7 +4054,7 @@ export function createEngine({ world, scenarios = [] }) {
       const who={id:partner,name:textOf(next.npcs[partner].name,lang)};
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
-    let sceneOver=false,tie=null;
+    let sceneOver=false,tie=null,dialogueRelationship=null,dialogueLeaving=false;
     // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
     narrateCtx.absent=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.status!=='gone'&&!leavingNow.has(n.id)&&!narrateCtx.npcs.some(x=>x.id===n.id)&&(n.offDuty||(next.history.sceneApart||[]).includes(n.id)||!isImprovised(next,n))).map(n=>({id:n.id,names:[...new Set([textOf(n.name,lang),n.name.en,n.name.es])]}));
@@ -4084,6 +4085,12 @@ export function createEngine({ world, scenarios = [] }) {
       const settled=!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
       const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
+      // The current reply has precedence over optional romantic beats. This is a
+      // tone hint only; it cannot open romance, assume consent or add an effect.
+      dialogueLeaving=Boolean(over||refused||unwilling);
+      if(rule&&!dialogueLeaving&&!nearYoung&&!special&&!busy&&next.preferences.romance==='private'&&loved&&romancePossible(next,loved)&&bondOf(next,loved)?.stage!=='ended'){
+        dialogueRelationship=loved.id;
+      }
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
       const own=talker&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
@@ -4104,6 +4111,17 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation.focus=targetNpc?{id:targetNpc.id,name:targetNpc.name}:null;
       narrateCtx.conversation.lastExchange=null;
       delete narrateCtx.conversation.previousWithFocus;
+    }
+    // Resolve against the final cast, after conversation and travel filters.
+    // The directive has no player text of its own and never selects an action.
+    if(!restoring&&!oocOnly&&!direction&&!signal&&!check&&!inFight(next)&&!lawStop(next)){
+      const direct=dialogueDirection(narrateCtx,{relationship:false,leaving:dialogueLeaving});
+      if(direct){
+        const relationship=direct.npc===dialogueRelationship;
+        narrateCtx.resolution.dialogue_director=relationship?dialogueDirection(narrateCtx,{relationship:true}):direct;
+        // Existing optional energy and pacing guidance must not displace a direct answer.
+        if(relationship&&narrateCtx.romanceRule)narrateCtx.romanceRule='Answer the actual player message first, as the named person (see dialogue_director). Optional beats and initiative only support that response; never replace it. '+narrateCtx.romanceRule;
+      }
     }
     if(!restoring&&!oocOnly){
       if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);

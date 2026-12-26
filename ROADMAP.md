@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (owner approval, 26 Dec):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
+- **Implemented — Nova (owner approval, 26 Dec; CI pending):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
+- **Planned — Nova + Flare (owner approval, 26 Dec):** Narrative Director progression/scene goals; persistent personal motives and relationship context; stylistic profiles; a measured, synthetic bilingual DM Lab comparison before changing models. Flare owns parser quality and safe, non-graphic relationship continuity; coordinate shared engine files.
 
 - **In review — #262 — Nova + Flare (26 Dec):** merge Living Memory and the DM notebook, with scoped NPC archives, confirmed journal and global GM recall. Client v94 / CSS v46. Publish after full server and Chromium checks.
 
