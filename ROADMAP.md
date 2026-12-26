@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (26 Dec):** Living Memory phase 1: archive committed NPC memories and outcomes in the existing journal, retrieve evidence by NPC ID, and preserve exact scene/transaction history. Branch `nova/solo-living-memory`; no production merge or new model calls.
+
 - **In review — Flare (25 Dec):** eating what is served and ordering more at a stall. Branch `flare/solo-stall-order`.
 - **Merged — #258 — Flare (25 Dec):** going to somebody's house in ordinary words, with company. Branch `flare/solo-visit-home`.
 - **In review — Flare (25 Dec):** a goodbye is only for the person it names, whoever is waited for comes, and people of a house stay in it. Branch `flare/solo-waiting`.
