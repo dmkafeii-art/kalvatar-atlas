@@ -8,7 +8,7 @@ Campaign drafts, DM notes, character uploads and credentials belong in the
 campaign app's private storage.
 
 - [Explore the public Atlas](https://dmkafeii-art.github.io/kalvatar-atlas/)
-- [Open the active campaigns](https://kalvatar-atlas.dmkafeii.chatgpt.site/#campaigns)
+- [Open the active campaigns](https://campaigns.kalvatar.com/#campaigns)
 
 Start with [AGENTS.md](AGENTS.md), [CANON.md](CANON.md), and [HANDOFF.md](HANDOFF.md).
 The [campaign server guide](server/README.md) covers local development, Google

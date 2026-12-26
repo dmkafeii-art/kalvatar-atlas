@@ -1,6 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
+- **In review — Flare (26 Dec):** the game's copy of the Atlas brought up to date with `main`. Branch `flare/solo-atlas-sync`.
+- **Merged — #280 — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
 - **In progress, Nova, 26 Dec** Pay a quoted meal separately from a settled stay. `nova/inn-meal-payment`.
 - **Merged — #277 — Flare (26 Dec):** pay for work done in the story; clearer investment account. Branch `flare/solo-wages`.
 - **Merged — #274 — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
@@ -237,11 +238,47 @@
 
 - **Implemented in review branch — Nova:** hosted solo scene continuity, OOC input separation and present interlocutor focus; seven parser/prompt checks passed, full server and browser QA pending. No deployment or new canon.
 
+- **Implemented — Nova (22 Dec, owner-approved):** approved-only local places/people directory in city articles. Branch `nova/atlas-local-discoveries`; CI/deploy pending.
+
+- **Done (source) — Nova (21 Dec):** owner-approved canonical Araye Moss portrait: young-appearing fae with star-black skin, platinum-white hair, cross-legged levitation and independent shadow. EN/ES entry, responsive art, and share previews updated; CI and live verification pending.
+
+- **Done (source) — Nova (21 Dec):** owner-requested Campaigns custom-domain cutover. Static Atlas, portal and README use `campaigns.kalvatar.com`; hosted packaging keeps same-origin nav. DNS/TLS active and anonymous hall verified. Seven route assertions and fixture package check passed. Pages deployment and owner sign-in verification pending.
+
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Origins UX/UI refinement: illustrated responsive choices, compact catalog navigation, accessible progress, sticky action bar, and redesigned review sheet. Branch `nova/atlas-origins-ux`.
+
+- **Implemented in review branch — Nova (20 Dec):** owner-approved Story Origins quiz, race and life choices, editable bilingual character summary, deterministic balanced training and no paid AI. Branch `nova/atlas-origins-quiz`.
+
+- **Done (source) — Nova:** recalibrated Ranking points while preserving all Thirty positions; updated EN/ES rules, example, ordered totals and regression check. Public-data integrity review and cache updates; live CI/deployment pending.
+
+- **Done (source) — Nova:** Nell Brackwater's approved portrait and bilingual public character entry, with responsive assets and share pages. Full CI and deployment validation pending.
+
+- **Implemented (branch) — Nova:** dedicated bilingual portal Campaigns section, existing public journal / member hall and invitation entry points, 90 static checks passed. `campaigns.kalvatar.com` requested on the existing host; DNS/TLS and signed-in permission validation pending before link cutover. No private campaign data or storage changes.
+
+- **Implemented in review branch — Nova:** bilingual public Dante Hunter profile. No private campaign details; no inferred affiliations, dates or location beyond owner-provided public facts.
+
+- **Implemented and preview live — Nova:** official Kalvatar portal at `https://atlas.kalvatar.com/portal/`, EN/ES, three destination URLs, original approved artwork and opt-in soundtrack. Standalone build, static checks, desktop browser QA and playback controls passed. Apex Cloudflare Pages attachment and mobile browser QA pending.
+
+- **Done (source) — Nova:** bilingual public RPG links now use owner-verified `https://play.kalvatar.com/`; offline mode and invitation gating unchanged. Pages/browser validation pending.
+
+- **Implemented (branch) — Nova:** The Sacred Orders: 49 bilingual records, 551 source checks passed; browser/deployment pending.
+
+- **Implemented (branch) — Nova:** sacred identities for 8 pantheons (vector marks, palettes, clothing, materials, architecture, recognition), 13 triad symbol concepts and individual canonical symbols. Source checks passed; visual browser QA pending.
+
+- **Implemented (branch) — Nova:** divine covenants and religious catalogue, 8 pantheons, 13 triads, 1 seasonal circle, 55 counterpart pairs covering all 81 individual powers; proposed affiliations explicitly labeled. Source checks passed; browser and hosted RPG integration pending.
+
+- **Implemented (branch) — Nova:** regional religious presence filters for Gods & Powers; 34 documented entries, unknowns kept explicit, EN/ES and regression assertions passed; browser/deployment pending.
+
+- **Implemented on main — Nova:** bilingual hosted RPG banner, standalone offline fallback and landing page; source checks passed, Pages/browser and Worker verification pending.
+
+- **Implemented — Nova:** Alpha 01.5 bilingual local RPG and pre-action dice disclosure; 86 regression checks passed; live browser QA pending.
+
 Claim a task before starting it (owner and **In progress**), commit and push. Kafeii approves anything that touches canon; Nova leads anything visual.
 
 Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 ## Active art task (Nova)
+- **Done (branch) — Nova:** Nell Brackwater: three owner-approved new gallery illustrations, retaining her official portrait and Flare’s revised entry.
+- **Done (branch) — Nova:** Seraphine Vasseur: curated owner-approved official portrait and three distinct gallery illustrations; repetitive variants kept as unlisted source assets.
 
 - **Done (branch)** — Sir Lachlan approved library cover with portrait framing; browser and deployment QA pending.
 
@@ -265,10 +302,13 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 
 | 14 | **Offline reading** | **Done** | `sw.js` + `offline.js`: pages, data and pictures already opened work without signal; online, everything still comes from the network first. |
 | 16 | **Share pages**: a link to an entry shows its own title, summary and picture in WhatsApp and other apps | **Done** | `e/<id>` and `es/<id>` (1,260 small pages) made by `node tools/share-pages.mjs`; the article's link button shares them (system share menu on phones). `tests/data-check.mjs` fails while they are out of date. |
-| 18 | **World data expansion, P1: noble houses** (members, kinship, seats, allies, rivals, heraldry, bannermen; confirmed vs rumour vs unknown; EN/ES) | **Done (data) — Flare** | `data/houses.json`: 21 houses, 92 people, 26 kinship lines, 32 unnamed kin, 7 ties, 95 bannermen, 124 rumours, every value with its source. `node tests/houses-check.mjs`. Open questions in `data/REVIEW.md`. |
+| 18 | **World data expansion, P1: noble houses** (members, kinship, seats, allies, rivals, heraldry, bannermen; confirmed vs rumour vs unknown; EN/ES) | **Done (data) — Flare** | `data/houses.json`: 21 houses, 92 people, 26 kinship lines, 32 unnamed kin, 7 ties, 95 bannermen, 124 rumours, every value with its source. `node tests/houses-check.mjs`. Open questions in `data/REVIEW.md`. | Identity disambiguation: **Implemented — Nova; regression checks passed**.
 | 19 | **World data expansion, P2: bestiary** (habitats, size, type, regions, keeping, uses, materials; gaps and inconsistencies apart) | **Done (data) — Flare** | `data/bestiary.json`: 85 creatures, 84 parsed stat blocks (all pass the arithmetic check), habitats and regions, keeping, 11 mounts, 14 draught beasts, 13 with products, prices; 70 gaps and 2 inconsistencies apart. `node tests/bestiary-check.mjs`. |
 | 20 | World data expansion, P3–P5: cartography inventory, regional adventurer tables, economy audit | **Done (data) — Flare** | `data/places.json` (places, existing coordinates, sea network, routes, hazards, map needs), `data/economy.json` (coins, Price List, 740 amounts, pay, fees, catalogue coverage, checks), `data/adventure-tables.json` (1,850 Atlas rows and 53 procedural rows by region). Checks: `places-check`, `economy-check`, `tables-check`. Questions in `data/REVIEW.md`. |
 | 21 | **Shared campaign ledger: offline safety, review and server plan** | **Review done — Flare; deployment and signed-in tests with Nova** | `sw.js` never keeps signed-in data; `tests/ledger-check.mjs`; findings, test plan and API plan in `CAMPAIGN-LEDGER.md`. |
+| 22 | **Old entries audit**: rewrite the entries imported from the Library (one Overview, label lines, no facts) from what the Atlas already says, EN/ES | **In progress — Flare** | Batch 1, the Hunters (crews, Sigil, Trials, iron, Citadel, lodge hound, Hunters, Eliol): PR `flare/atlas-entry-audit`. Next batches and questions for Kafeii in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`. |
+| 23 | **Krysta appraiser** in Adventurers (Crafting & downtime): price a stone from its size, craft, purity, color, maker and papers, from the Atlas prices and the color rules | **Done — Flare** | `adventurers-krysta.js`, `#adventurers/krysta`, check `tests/krysta-check.mjs`. Kafeii asked for it, 20 Dec |
+| 24 | **NPC personality pass**: a public "Personality" section (temperament, voice, habits, what wins or loses their respect) plus the inner side behind the secrets wall | **In progress — Flare** | Done: Albion, the Ranking Hunters with entries (Lactinius, Titania, Khaz'Aimar, Johann Faust, Bramgard, Avalan Grant, Cassius, Emma) and the Council (Halsof, Horace, Alina Fafner, Thessaly), approved by Kafeii 20 Dec. Next: the 16 captains |
 
 ## Look and exploration (Nova)
 
@@ -338,6 +378,8 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 | 47 | Whole-dungeon generator and private campaign session tabs | Nova | **Implemented** | Full delves and copyable routes in the Atlas. Private plans and Markdown import are ready in the standalone Campaigns Worker. |
 | 48 | Hellion Veyr and Evelyne Vaelmont: Kalvatar integration, Sevenfold Custody and Library tale | Nova | **Done — Nova** | Bilingual folk entries, four share pages and the Library tale *Seventy-Three Anchors* are ready on `nova/hellion-vaelmont`. |
 
+| 18 | Twist collection | **Implemented in main — persistent 20 singles and 5 bulks, manual registration; browser QA pending** |
+
 ## Decisions for Kafeii
 
 - Game Master secrets inside the public data (`CANON.md`, open questions).
@@ -398,3 +440,25 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (21 Dec; pending CI):** restore player-attested scene participants not registered by earlier narration; scoped confirmation, preserve pending dialogue, no party/quest/economy or canonical changes. Branch `nova/solo-scene-cast-repair`.
 
 - **Implemented — Nova (21 Dec; pending CI):** distinguish provider rate limits from provider billing exhaustion; bounded retries within reserved attempts, retry guidance and accessible recovery without changing model routing or budget caps. Branch `nova/solo-provider-recovery`.
+- Munitorum's canonical home is now Dominatus, by Kafeii's instruction. Keep this old copy as a fallback until the migration is verified; do not develop it here.
+- **Implemented — Nova**: Tales of the Isles public sidebar teaser beneath search, bilingual, using existing Atlas art; standalone preview page, no private alpha access or game code. 14 static checks passed; full browser/deployment QA pending.
+
+- **Implemented — Nova**: standalone Spanish RPG playtest published as `tales-playtest.html`, direct bilingual Atlas sidebar CTA and landing download. 13 source checks passed; live Pages verification pending. No server, paid API or private alpha publication.
+
+- **Implemented — Nova**: narrative playtest 01.1, expanded opening, six district arrival/observation scenes with quest/companion context, fuller dialogue, success/failure, voyage, collapsible journal. 1,191 simulated before/after action comparisons preserve mechanics. Browser/deployment QA pending.
+
+- **Implemented — Nova**: Alpha 01.2 Stories of the Ports: three optional encounters, 24 new action identifiers, local reputation, companions, economy, two-way passage, v1 save migration. 27 client simulation checks passed; real browser/deployment QA pending.
+
+- **Implemented — Nova**: Alpha 01.3 The Adventurer: two encounters, nonlethal practice, negotiation/retreat, companion assistance, three defeat modes, milestone XP and five talents, equipment and oilskin protection. 30 persistent regression assertions plus DOM validation; production browser QA pending.
+
+- **Implemented — Nova**: Alpha 01.4 Faces of Goldwind: Eryndor, optional folio quest, branching personal dialogue, four relationship measures, companion-specific solutions, two-person banter and companion profile UI. 55 regression assertions pass in JS isolate; production browser verification pending.
+
+- **Implemented — Nova**: Alpha 01.5.1 two-tap choice confirmation with gold pulse, cancel/switch, automatic scroll to page top, EN/ES and reduced motion. 100 simulated client regression assertions passed; live browser QA pending.
+
+- **Implemented — Nova**: Alpha 01.5.2 contextual movement encounters; seven initial events plus basket spill follow-up, day/night/terrain filters, cooldown, no repeats per timeline, skill/equipment options, saved pending encounter. 128 simulated regression assertions passed; browser QA pending.
+
+- **Implemented — Nova**: Alpha 01.6 A Living World (first daily-life pass): randomized starting possessions, sex selection, two-tap discard, food/rest status, rations, everyday actions, elapsed time and calendar. 156 simulated regression assertions pass; browser QA pending.
+
+- **Implemented — Nova (owner approval, 19 Dec):** test-merged Flare's Hunter-cluster audit (#100), synchronized the Iron price and bell counts in Anchors, Spanish contract Board terminology, rebuilt derived world data; full CI and publication pending.
+
+- **Implemented — Nova (20 Dec):** Living Origins, 39 extra bilingual choices and potential personal connections in dossier/export. 3,840 bilingual paths tested locally; CI/live pending.

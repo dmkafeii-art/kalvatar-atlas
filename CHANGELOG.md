@@ -1,6 +1,29 @@
 # CHANGELOG.md
 
+## 2026-12-18
+
+- Campaigns: a discovery preset for Our Way to the Top!, offered when charting a campaign. (Flare, at Kafeii's request)
+
+## 2026-12-15, Nova: Twist identity disambiguation
+
+- Twist identity disambiguation (EN/ES): Atlas documents Elowen Silverthorn / Elowen Espinaplata (necromancer of Briarcrown), not Elowen Lindholm. Random Hunter cards now explicitly marked generated; legacy generated card shapes recognized without altering storage, stats or names. New random draws retry exact readable folk title collisions, including both Elowen title spellings; bounded fallback is still labeled generated. Manual registration of the exact official Elowen title links to her public entry and identifies her role, without asserting a Ranking or inventing stats. Older ambiguous Elowen cards with no reliable origin say unverified. No new canon or art, odds tiers unchanged. Syntax and collection/identity regression checks passed; live browser QA pending.
+
+
+## 2026-12-15, Nova: Alpha 01.5 — dice disclosure and English
+
+- Alpha 01.5 local playtest: actions show d20 skill and actual DC before selection, with possible enemy roll or enemy-only roll noted. No dice badge on deterministic actions. Added English presentation of interface, choices, skills, journal, companion information and all 70 long narrative strings/outcomes; English wording is adapted, not a literal line-by-line translation. Same action IDs, mechanics, Spanish internal save state and v1 key; EN/ES links and Atlas language-aware entry links, revision 015. English typed actions recognize translated labels/aliases. Dictionary embedded so downloaded HTML remains standalone. 86 regression assertions passed using actual JS with deterministic dice and simulated DOM, including cross-language save equality and roll labels. Real browser/deployment QA and copyediting pending. Hosted alpha unchanged; no new canon or paid AI.
+
+
+## 2026-12-15 — Twist collection
+
+- Twist collection in Adventurers > Side Quests: prominent collection button with independent 20 single-card and 5 full five-card bulk slots; save a selected card from a new opening or archived bulk, save whole twist, remove entries, manually enter named/custom cards with finish and optional exact stats. Preserves the generated name, description, border, biography and stats; source label distinguishes manual entries from opened cards. Browser-local storage `kalvatar-twist-collection-v1`, no account sync; existing odds and opening mechanic unchanged. Capacity never silently evicts cards. Interpreted bulk as a full five-card twist. `adventurers.js?v=60`, `adventurers.css?v=26`; syntax and storage regressions passed against actual code, persistent `tests/twist-collection-check.mjs` added. Real browser and live deployment checks pending.
+
+
 Changes players would notice, newest first. Started 2026-12-07; earlier history is in the commit log.
+
+## 2026-12-15
+
+- Goldwind and the Heartland: cool rather than cold, snow almost never, a rainy season and a dry one, hops on the hillsides. House Aldermere: seven glasshouses of every climate, and half a hectare of Elyrian vines that are not doing well. (Flare, at Kafeii's request)
 
 ## 2026-12-14
 

@@ -44,7 +44,7 @@ function mountChart(page){
 const chartLayers={passages:false,hazards:false};
 let placesData;
 function loadPlaces(){
- placesData??=fetch('data/places.json?v=1').then(async response=>{
+ placesData??=fetch('data/places.json?v=3').then(async response=>{
   if(!response.ok)throw Error('Chart data unavailable');
   const data=await response.json();
   if(data.schema!==1||!Array.isArray(data.places)||!Array.isArray(data.hazards)||

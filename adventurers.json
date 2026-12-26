@@ -1324,12 +1324,22 @@
       {
        "t": "li",
        "level": 0,
+       "text": "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed."
+      },
+      {
+       "t": "li",
+       "level": 0,
        "text": "**The Draft.** You know when you are within 300 feet of a thin place, and in which direction it lies."
       },
       {
        "t": "li",
        "level": 0,
-       "text": "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take its color. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)"
+       "text": "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you."
+      },
+      {
+       "t": "li",
+       "level": 0,
+       "text": "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take one of its colors; pick the shade. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)"
       },
       {
        "t": "table",
@@ -1369,7 +1379,22 @@
          "*Silent Image*",
          "*Invisibility*"
         ]
+       ],
+       "tones": [
+        "bloom",
+        "crown",
+        "harvest",
+        "silence"
        ]
+      }
+     ]
+    },
+    {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
       }
      ]
     },
@@ -1586,6 +1611,11 @@
        "t": "li",
        "level": 0,
        "text": "**Factor's Ear.** When you make a Wisdom (Insight) or Charisma (Persuasion) check, you can give yourself Advantage on the roll; decide before you roll. You can do this a number of times equal to your Proficiency Bonus, and you regain all uses when you finish a Long Rest."
+      },
+      {
+       "t": "li",
+       "level": 0,
+       "text": "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you."
       }
      ]
     },
@@ -1881,6 +1911,20 @@
        "t": "li",
        "level": 0,
        "text": "**Trance.** You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you stay conscious."
+      },
+      {
+       "t": "li",
+       "level": 0,
+       "text": "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you."
+      }
+     ]
+    },
+    {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
       }
      ]
     },
@@ -2162,6 +2206,15 @@
      ]
     },
     {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
+      }
+     ]
+    },
+    {
      "title": "Heritage feat: Kindled Heart",
      "blocks": [
       {
@@ -2274,6 +2327,15 @@
          "*Darkness*"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
       }
      ]
     },
@@ -3542,6 +3604,15 @@
      ]
     },
     {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
+      }
+     ]
+    },
+    {
      "title": "Heritage feat: Deep Roots",
      "blocks": [
       {
@@ -3931,6 +4002,15 @@
          "*Darkness*"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
       }
      ]
     },
@@ -4447,6 +4527,15 @@
          "*Blindness/Deafness*"
         ]
        ]
+      }
+     ]
+    },
+    {
+     "title": "Species spells",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level."
       }
      ]
     },
@@ -32602,13 +32691,12 @@
   "**Dreamer's Guard.** You have Resistance to Psychic damage, and you have Advantage on saving throws you make to avoid or end the Charmed condition.": "**Guarda del Soñador.** Tienes Resistencia al daño Psíquico, y tienes Ventaja en las tiradas de salvación para evitar o terminar el estado Hechizado.",
   "**Short Sleep.** You can finish a Long Rest in 4 hours if you spend those hours asleep, and you dream every one of them.": "**Sueño Corto.** Puedes terminar un Descanso Largo en 4 horas si pasas esas horas dormido, y sueñas cada una de ellas.",
   "**The Draft.** You know when you are within 300 feet of a thin place, and in which direction it lies.": "**La Corriente.** Sabes cuándo estás a 300 pies o menos de un lugar delgado, y en qué dirección queda.",
-  "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take its color. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)": "**Estación del Errar.** Elige en la tabla de abajo la estación desde la que sueñas. Tus ojos toman su color. Conoces su truco, y aprendes sus conjuros en los niveles 3 y 5. (Ver Conjuros de especie.)",
   "Season": "Estación",
   "Eyes": "Ojos",
   "Level 1": "Nivel 1",
   "Level 3": "Nivel 3",
   "Level 5": "Nivel 5",
-  "**First Bloom**": "**Primera Floración**",
+  "**First Bloom**": "**Primera Flor**",
   "Green": "Verdes",
   "*Druidcraft*": "*Druidismo*",
   "*Charm Person*": "*Hechizar persona*",
@@ -32630,8 +32718,8 @@
   "Heritage feat: Road-Wise": "Dote de linaje: Sabio de los Caminos",
   "**Ability Score Increase.** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 20.": "**Aumento de puntuación de característica.** Aumenta en 1 tu puntuación de Inteligencia, Sabiduría o Carisma, hasta un máximo de 20.",
   "**Loud Mind.** When you use the Voice Without Ears, you can speak to a number of creatures equal to your Proficiency Bonus at once.": "**Mente Fuerte.** Cuando usas la Voz sin Oídos, puedes hablarles a la vez a tantas criaturas como tu Bonificador de Competencia.",
-  "**Meet Me Out There.** When you finish a Long Rest, you can name one creature you have met that is on the same plane of existence. You find it on a road in the Roam: you each give the other a message of twenty-five words or fewer, which it remembers on waking or receives at once as a daydream. An unwilling creature can refuse to hear you.": "**Encuéntrame Allá Afuera.** Cuando terminas un Descanso Largo, puedes nombrar a una criatura que hayas conocido y que esté en el mismo plano de existencia. La encuentras en un camino del Errar: cada uno le da al otro un mensaje de veinticinco palabras o menos, que recuerda al despertar o recibe al instante como un ensueño. Una criatura que no quiere puede negarse a oírte.",
-  "**A Second Season.** Choose a second season from your Season of the Roam trait. You learn its cantrip and the spell it grants at level 3, which you can cast once without a spell slot per Long Rest.": "**Una Segunda Estación.** Elige una segunda estación de tu rasgo Estación del Errar. Aprendes su truco y el conjuro que otorga en el nivel 3, que puedes lanzar una vez sin espacio de conjuro por Descanso Largo.",
+  "**Meet Me Out There.** When you finish a Long Rest, you can name one creature you have met that is on the same plane of existence. You find it on a road in the Roam: you each give the other a message of twenty-five words or fewer, which it remembers on waking or receives at once as a daydream. An unwilling creature can refuse to hear you.": "**Encuéntrame Allá Afuera.** Cuando terminas un Descanso Largo, puedes nombrar a una criatura que hayas conocido y que esté en el mismo plano de existencia. La encuentras en un camino de la Errancia: cada uno le da al otro un mensaje de veinticinco palabras o menos, que recuerda al despertar o recibe al instante como un ensueño. Una criatura que no quiere puede negarse a oírte.",
+  "**A Second Season.** Choose a second season from your Season of the Roam trait. You learn its cantrip and the spell it grants at level 3, which you can cast once without a spell slot per Long Rest.": "**Una Segunda Estación.** Elige una segunda estación de tu rasgo Estación de la Errancia. Aprendes su truco y el conjuro que otorga en el nivel 3, que puedes lanzar una vez sin espacio de conjuro por Descanso Largo.",
   "Shifters": "Cambiantes",
   "Shifters are born into ordinary families and carry the names of their region. A shifter of the tribes carries the tribe: choose a homeland.": "Los cambiantes nacen en familias comunes y llevan los nombres de su región. Un cambiante de las tribus lleva la tribu: elige una tierra natal.",
   "Born with a beast in the blood: a tail, fangs, a ridge of pelt, and a short while each day when the beast comes up.": "Nacidos con una bestia en la sangre: una cola, colmillos, una cresta de pelaje, y un rato cada día en que la bestia sube.",
@@ -33695,7 +33783,7 @@
   "A herd of ivory-kin has stopped on the road and will not say what it is waiting for.": "Una manada de la Gente de Marfil se detuvo en el camino y no dice qué está esperando.",
   "A centaur herd is running the wrong way round its circuit.": "Una manada de centauros recorre su circuito al revés.",
   "A cat-kin with one life left wants an escort to somewhere very safe.": "Un felino al que le queda una vida quiere escolta hasta algún lugar muy seguro.",
-  "A kalashtar woke up owing a debt to someone they met on a road in the Roam.": "Un kalashtar despertó debiéndole algo a alguien que conoció en un camino del Errar.",
+  "A kalashtar woke up owing a debt to someone they met on a road in the Roam.": "Un kalashtar despertó debiéndole algo a alguien que conoció en un camino de la Errancia.",
   "A warforged has remembered what a ruin was for, and wants company when it goes back.": "Un forjado recordó para qué servía una ruina, y quiere compañía cuando vuelva.",
   "The Quiet Auction has sent a black pearl to someone at your table.": "La Subasta Callada le mandó una perla negra a alguien de tu mesa.",
   "A door coin is missing from a lintel, and the house’s luck has turned.": "Falta una moneda de puerta en un dintel, y la suerte de la casa cambió.",
@@ -34525,7 +34613,12 @@
   "A binnacle compass wandering the moment a one-eyed Galven comes aboard.": "La brújula de la bitácora que se pone a vagar en cuanto sube a bordo un galven tuerto.",
   "A parrot in the rigging shouting orders, and a crew that obeys it.": "Un loro en la jarcia que grita órdenes, y una tripulación que lo obedece.",
   "A painted rose that is still wet a year later, and smells of spring.": "Una rosa pintada que sigue húmeda un año después, y huele a primavera.",
-  "Frost on a man's eyelashes in high summer.": "Escarcha en las pestañas de un hombre en pleno verano."
+  "Frost on a man's eyelashes in high summer.": "Escarcha en las pestañas de un hombre en pleno verano.",
+  "Species spells": "Conjuros de especie",
+  "When you choose this species, choose Intelligence, Wisdom, or Charisma as your spellcasting ability for its spells. Once you learn a level 3 or level 5 spell from your species, you always have it prepared. You can cast it once without a spell slot, and you regain the ability to do so when you finish a Long Rest. You can also cast it using any spell slots you have of the appropriate level.": "Al escoger esta especie, elige Inteligencia, Sabiduría o Carisma como aptitud mágica para sus conjuros. Cuando aprendes un conjuro de nivel 3 o de nivel 5 de tu especie, siempre lo tienes preparado. Puedes lanzarlo una vez sin gastar un espacio de conjuro, y recuperas la capacidad de hacerlo cuando terminas un Descanso Largo. También puedes lanzarlo con cualquier espacio de conjuro del nivel adecuado que tengas.",
+  "**Sleep at Will.** As an action, you can fall asleep, even in pain, noise, or danger. You are asleep in the ordinary way and can be woken as usual. Sleep taken this way drops you into the Roam alone and off the roads you know, and a Lull may be near: the GM decides, or rolls in secret. A kalashtar eaten by a Lull never sleeps again, and may become one of the Greyed.": "**Dormir a Voluntad.** Con una acción puedes quedarte dormido, incluso con dolor, ruido o peligro. Duermes de la manera normal y te pueden despertar como siempre. Este sueño te deja caer en la Errancia solo y lejos de los caminos que conoces, y puede haber un Arrullo cerca: el GM lo decide, o tira en secreto. Un kalashtar al que se come un Arrullo no vuelve a dormir nunca, y puede volverse uno de los Agrisados.",
+  "**Season of the Roam.** Choose the season you dream from the table below. Your eyes take one of its colors; pick the shade. You know its cantrip, and you learn its spells at levels 3 and 5. (See Species spells.)": "**Estación de la Errancia.** Elige en la tabla de abajo la estación desde la que sueñas. Tus ojos toman uno de sus colores; escoge el tono. Conoces su truco, y aprendes sus conjuros en los niveles 3 y 5. (Ver Conjuros de especie.)",
+  "**Ear for the Ummari.** You hear the Ummari, the tenants of masterpieces, as clearly as spoken words when you are in the same room, even when they are not speaking to you.": "**Oído para los Ummari.** Oyes a los ummari, los inquilinos de las obras maestras, tan claro como palabras habladas cuando estás en el mismo cuarto, aunque no te hablen a ti."
  },
  "credit": "Traits for dragonborn, dwarves, elves, gnomes, goliaths, halflings, humans, orcs, and tieflings follow the System Reference Document 5.2 by Wizards of the Coast LLC, used under the Creative Commons Attribution 4.0 International License. The other peoples are original to Kalvatar."
 }

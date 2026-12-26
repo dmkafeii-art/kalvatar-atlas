@@ -236,6 +236,17 @@
       "es": "Todos los puertos de las islas"
      },
      "ref": "lampet#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Okram",
+      "es": "Okram"
+     },
+     "ref": "lampet#/facts/2"
     }
    },
    "habitat": {
@@ -397,6 +408,17 @@
       "es": "Graneros, molinos y desvanes de faros; más común en el Corazón Central"
      },
      "ref": "lantern-mouse#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eo",
+      "es": "Eo"
+     },
+     "ref": "lantern-mouse#/facts/2"
     }
    },
    "habitat": {
@@ -560,6 +582,17 @@
       "es": "En todas partes a lo largo de las rutas comerciales; salieron primero de las Tierras Salvajes del Sur"
      },
      "ref": "pocket-rainfrog#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Veshanna the Two-Faced",
+      "es": "Veshanna la de Dos Caras"
+     },
+     "ref": "pocket-rainfrog#/facts/2"
     }
    },
    "habitat": {
@@ -721,6 +754,17 @@
       "es": "Setos, huertos y puertas traseras de sastres en todas partes"
      },
      "ref": "button-badger#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Sword",
+      "es": "La Espada"
+     },
+     "ref": "button-badger#/facts/2"
     }
    },
    "habitat": {
@@ -892,6 +936,17 @@
       "es": "Casas de té, garitas de guardia y alféizares en todas partes"
      },
      "ref": "teacup-moth#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Castellyn",
+      "es": "Castellyn"
+     },
+     "ref": "teacup-moth#/facts/2"
     }
    },
    "habitat": {
@@ -1075,6 +1130,17 @@
       "es": "Dos o tres pisos de altura"
      },
      "ref": "aurocs#/facts/3"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eo",
+      "es": "Eo"
+     },
+     "ref": "aurocs#/facts/4"
     }
    },
    "habitat": {
@@ -1569,6 +1635,17 @@
       "es": "Cada hogar de las islas"
      },
      "ref": "hearth-newt#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guardan"
+     },
+     "value": {
+      "en": "Eo and The Hunger That Warms",
+      "es": "Eo y El Hambre que Calienta"
+     },
+     "ref": "hearth-newt#/facts/2"
     }
    },
    "habitat": {
@@ -1728,6 +1805,17 @@
       "es": "Barcos, posadas y casas de té en todas partes"
      },
      "ref": "lullaby-cricket#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Skaia",
+      "es": "Skaia"
+     },
+     "ref": "lullaby-cricket#/facts/2"
     }
    },
    "habitat": {
@@ -1883,6 +1971,17 @@
       "es": "En todas partes; se regalan en bodas, sociedades y separaciones largas"
      },
      "ref": "promise-doves#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guardan"
+     },
+     "value": {
+      "en": "Liora of the Open Heart and Veriden the Oathkeeper",
+      "es": "Liora del Corazón Abierto y Veriden el Guardián de Juramentos"
+     },
+     "ref": "promise-doves#/facts/2"
     }
    },
    "habitat": {
@@ -2050,6 +2149,17 @@
       "es": "En todas partes, y raro"
      },
      "ref": "mirror-plover#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Memnara",
+      "es": "Memnara"
+     },
+     "ref": "mirror-plover#/facts/2"
     }
    },
    "habitat": {
@@ -2221,6 +2331,17 @@
       "es": "Barcos, muelles y cordelerías"
      },
      "ref": "knot-crab#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Rhor",
+      "es": "Rhor"
+     },
+     "ref": "knot-crab#/facts/2"
     }
    },
    "habitat": {
@@ -2381,6 +2502,17 @@
       "es": "Las sentinas de los barcos de todas partes"
      },
      "ref": "leak-rat#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Hask",
+      "es": "Hask"
+     },
+     "ref": "leak-rat#/facts/2"
     }
    },
    "habitat": {
@@ -2541,6 +2673,17 @@
       "es": "Refugios piratas y los puertos más bravos"
      },
      "ref": "gutter-parrot#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Liora of the Open Heart",
+      "es": "Liora del Corazón Abierto"
+     },
+     "ref": "gutter-parrot#/facts/2"
     }
    },
    "habitat": {
@@ -2700,6 +2843,17 @@
       "es": "Costas pesqueras de la Frontera del Norte al hielo"
      },
      "ref": "net-cormorant#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Okram",
+      "es": "Okram"
+     },
+     "ref": "net-cormorant#/facts/2"
     }
    },
    "habitat": {
@@ -2871,6 +3025,17 @@
       "es": "Las mesas nobles del Corazón; nacidos en las Tierras Salvajes del Sur"
      },
      "ref": "taster-bat#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Dhulvessa",
+      "es": "Dhulvessa"
+     },
+     "ref": "taster-bat#/facts/2"
     }
    },
    "habitat": {
@@ -3036,6 +3201,17 @@
       "es": "Los mercados del Corazón"
      },
      "ref": "counting-jackdaw#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Idel",
+      "es": "Idel"
+     },
+     "ref": "counting-jackdaw#/facts/2"
     }
    },
    "habitat": {
@@ -3208,6 +3384,17 @@
       "es": "Casas de cuentas y escritorios de escribientes en todos los puertos"
      },
      "ref": "ink-octopus#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eliol",
+      "es": "Eliol"
+     },
+     "ref": "ink-octopus#/facts/2"
     }
    },
    "habitat": {
@@ -3371,6 +3558,17 @@
       "es": "Talleres de velas y sastrerías, en el Corazón y más allá"
      },
      "ref": "darning-spider#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Nethis",
+      "es": "Nethis"
+     },
+     "ref": "darning-spider#/facts/2"
     }
    },
    "habitat": {
@@ -3534,6 +3732,17 @@
       "es": "Los balcones y techos de Ventoro"
      },
      "ref": "glider-squirrel#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Kessa of the Crossroads",
+      "es": "Kessa de las Encrucijadas"
+     },
+     "ref": "glider-squirrel#/facts/2"
     }
    },
    "habitat": {
@@ -3697,6 +3906,17 @@
       "es": "Puerto Plata, y todas las casas de juego del Corazón"
      },
      "ref": "fortune-gecko#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Fortura the Fickle",
+      "es": "Fortura la Voluble"
+     },
+     "ref": "fortune-gecko#/facts/2"
     }
    },
    "habitat": {
@@ -3861,6 +4081,17 @@
       "es": "La Universidad de Kalvatar, y todas las bibliotecas de las islas"
      },
      "ref": "bookmark-silverfish#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eliol",
+      "es": "Eliol"
+     },
+     "ref": "bookmark-silverfish#/facts/2"
     }
    },
    "habitat": {
@@ -4020,6 +4251,17 @@
       "es": "La Frontera del Norte"
      },
      "ref": "homeward-snail#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Wyrm in the Fold",
+      "es": "La Sierpe del Doblez"
+     },
+     "ref": "homeward-snail#/facts/2"
     }
    },
    "habitat": {
@@ -4179,6 +4421,17 @@
       "es": "La Frontera del Norte"
      },
      "ref": "drum-hare#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Kessa of the Crossroads",
+      "es": "Kessa de las Encrucijadas"
+     },
+     "ref": "drum-hare#/facts/2"
     }
    },
    "habitat": {
@@ -4338,6 +4591,17 @@
       "es": "La Frontera del Norte"
      },
      "ref": "echo-finch#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Memnara",
+      "es": "Memnara"
+     },
+     "ref": "echo-finch#/facts/2"
     }
    },
    "habitat": {
@@ -4497,6 +4761,17 @@
       "es": "Los setos de la Frontera del Norte"
      },
      "ref": "dreamcurl-hedgehog#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Skaia",
+      "es": "Skaia"
+     },
+     "ref": "dreamcurl-hedgehog#/facts/2"
     }
    },
    "habitat": {
@@ -4659,6 +4934,17 @@
       "es": "Las minas y aduanas de la Frontera del Norte"
      },
      "ref": "spark-ferret#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Galdrhun",
+      "es": "Galdrhun"
+     },
+     "ref": "spark-ferret#/facts/2"
     }
    },
    "habitat": {
@@ -4832,6 +5118,17 @@
       "es": "Las Tierras Salvajes del Sur, y sobre todo Jakupur"
      },
      "ref": "thumb-raptor#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Brother Dog",
+      "es": "Hermano Perro"
+     },
+     "ref": "thumb-raptor#/facts/2"
     }
    },
    "habitat": {
@@ -4994,6 +5291,17 @@
       "es": "Las Tierras Salvajes del Sur, dondequiera que el Feérico esté cerca"
      },
      "ref": "veil-butterfly#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Varneth",
+      "es": "Varneth"
+     },
+     "ref": "veil-butterfly#/facts/2"
     }
    },
    "habitat": {
@@ -5153,6 +5461,17 @@
       "es": "Las Tierras Salvajes del Sur"
      },
      "ref": "moss-sloth#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Maela the Mender",
+      "es": "Maela la Remendadora"
+     },
+     "ref": "moss-sloth#/facts/2"
     }
    },
    "habitat": {
@@ -5316,6 +5635,17 @@
       "es": "Las Tierras Salvajes del Sur"
      },
      "ref": "trail-mongoose#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Kessa of the Crossroads",
+      "es": "Kessa de las Encrucijadas"
+     },
+     "ref": "trail-mongoose#/facts/2"
     }
    },
    "habitat": {
@@ -5479,6 +5809,17 @@
       "es": "La Extensión Helada"
      },
      "ref": "scarf-stoat#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Morthryn",
+      "es": "Morthryn"
+     },
+     "ref": "scarf-stoat#/facts/2"
     }
    },
    "habitat": {
@@ -5642,6 +5983,17 @@
       "es": "La Extensión Helada, y los cementerios de todas partes"
      },
      "ref": "hush-owl#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Memnara",
+      "es": "Memnara"
+     },
+     "ref": "hush-owl#/facts/2"
     }
    },
    "habitat": {
@@ -5816,6 +6168,17 @@
       "es": "Los mares de niebla de la Extensión Helada"
      },
      "ref": "landfall-petrel#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Ezra",
+      "es": "Ezra"
+     },
+     "ref": "landfall-petrel#/facts/2"
     }
    },
    "habitat": {
@@ -5979,6 +6342,17 @@
       "es": "Los puertos de pescadores de perlas, y dondequiera que los Pueblos del Coral tengan amigos"
      },
      "ref": "bubble-seahorse#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Drowning Mother",
+      "es": "La Madre que Ahoga"
+     },
+     "ref": "bubble-seahorse#/facts/2"
     }
    },
    "habitat": {
@@ -6137,6 +6511,17 @@
       "es": "Los alféizares de los amigos de las Cortes de Coral en tierra"
      },
      "ref": "tide-anemone#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Drowning Mother",
+      "es": "La Madre que Ahoga"
+     },
+     "ref": "tide-anemone#/facts/2"
     }
    },
    "habitat": {
@@ -6303,10 +6688,21 @@
       "es": "Dónde se encuentra"
      },
      "value": {
-      "en": "The Hunters' Lodges, beside their Scouts and monster hunters",
-      "es": "Las Logias de los Cazadores, junto a sus Exploradores y cazadores de monstruos"
+      "en": "The Hunters' Lodges, beside their Pathfinders and monster hunters",
+      "es": "Las Logias de los Cazadores, junto a sus Rastreadores y cazadores de monstruos"
      },
      "ref": "lodge-hound#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Brother Dog",
+      "es": "Hermano Perro"
+     },
+     "ref": "lodge-hound#/facts/2"
     }
    },
    "habitat": {
@@ -6317,8 +6713,8 @@
        "es": "Dónde se encuentra"
       },
       "value": {
-       "en": "The Hunters' Lodges, beside their Scouts and monster hunters",
-       "es": "Las Logias de los Cazadores, junto a sus Exploradores y cazadores de monstruos"
+       "en": "The Hunters' Lodges, beside their Pathfinders and monster hunters",
+       "es": "Las Logias de los Cazadores, junto a sus Rastreadores y cazadores de monstruos"
       },
       "ref": "lodge-hound#/facts/1"
      }
@@ -6400,8 +6796,8 @@
       "es": "¿Puede tenerlo un aventurero?"
      },
      "text": {
-      "en": "Only for a Hunter of the Scout branch, or one who takes monster contracts, and only when the Lodge assigns one.",
-      "es": "Solo un Cazador de la rama de los Exploradores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
+      "en": "Only for a Hunter of the Pathfinder branch, or one who takes monster contracts, and only when the Lodge assigns one.",
+      "es": "Solo un Cazador de la rama de los Rastreadores, o uno que acepta contratos de monstruo, y solo cuando la Logia le asigna uno."
      },
      "ref": "lodge-hound#/sections/2"
     },
@@ -6438,7 +6834,7 @@
     {
      "text": {
       "en": "A lodge hound at the Jakupur Lodge has started tracking something the Board has not posted a contract for.",
-      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que la Junta no ha publicado ningún contrato."
+      "es": "Un sabueso de la Logia de Jakupur empezó a rastrear algo para lo que el Tablero no ha publicado ningún contrato."
      },
      "teller": {
       "en": "heard at the Jakupur Lodge",
@@ -6478,6 +6874,17 @@
       "es": "Las caravanas pocchin"
      },
      "ref": "roof-goats#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Cael the Vintner",
+      "es": "Cael el Vinatero"
+     },
+     "ref": "roof-goats#/facts/2"
     }
    },
    "habitat": {
@@ -6662,6 +7069,17 @@
       "es": "Todas las costas: los puestos de botes salvavidas y los grandes barcos de la Armada"
      },
      "ref": "tidehound#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Brother Dog",
+      "es": "Hermano Perro"
+     },
+     "ref": "tidehound#/facts/2"
     }
    },
    "habitat": {
@@ -6822,6 +7240,17 @@
       "es": "Todos los puertos con movimiento"
      },
      "ref": "roadstead-tern#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Wanderlight the Far-Strider",
+      "es": "Luzerrante"
+     },
+     "ref": "roadstead-tern#/facts/2"
     }
    },
    "habitat": {
@@ -6980,6 +7409,17 @@
       "es": "Los arrecifes y pasos difíciles de todas las regiones"
      },
      "ref": "pilot-dolphins#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Tholmar",
+      "es": "Tholmar"
+     },
+     "ref": "pilot-dolphins#/facts/2"
     }
    },
    "habitat": {
@@ -7139,6 +7579,17 @@
       "es": "Los puertos de la Resaca"
      },
      "ref": "courier-eel#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Sruth the Whisper-in-Coin",
+      "es": "Sruth el Susurro en la Moneda"
+     },
+     "ref": "courier-eel#/facts/2"
     }
    },
    "habitat": {
@@ -7298,6 +7749,17 @@
       "es": "Los puertos y lechos de algamiel del Corazón"
      },
      "ref": "wrack-cow#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eo",
+      "es": "Eo"
+     },
+     "ref": "wrack-cow#/facts/2"
     }
    },
    "habitat": {
@@ -7461,6 +7923,17 @@
       "es": "Los canales entre las islas del Corazón"
      },
      "ref": "ferry-turtle#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Okram",
+      "es": "Okram"
+     },
+     "ref": "ferry-turtle#/facts/2"
     }
    },
    "habitat": {
@@ -7625,6 +8098,17 @@
       "es": "Los almacenes de Ventoro y las bóvedas de la Casa de los Tesoreros"
      },
      "ref": "vault-geese#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Ezra",
+      "es": "Ezra"
+     },
+     "ref": "vault-geese#/facts/2"
     }
    },
    "habitat": {
@@ -7789,6 +8273,17 @@
       "es": "Las calles bajas de Ventoro"
      },
      "ref": "gutter-pigs#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Halvenir",
+      "es": "Halvenir"
+     },
+     "ref": "gutter-pigs#/facts/2"
     }
    },
    "habitat": {
@@ -7951,6 +8446,17 @@
       "es": "Las forjas de Aurelion, y las herrerías de todas partes"
      },
      "ref": "bellows-toad#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Rhor",
+      "es": "Rhor"
+     },
+     "ref": "bellows-toad#/facts/2"
     }
    },
    "habitat": {
@@ -8114,6 +8620,17 @@
       "es": "Las terrazas de hoja clara de Bastión del Sol"
      },
      "ref": "terrace-ducks#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Halvenir",
+      "es": "Halvenir"
+     },
+     "ref": "terrace-ducks#/facts/2"
     }
    },
    "habitat": {
@@ -8277,6 +8794,17 @@
       "es": "Las granjas de seda de Puerto Plata"
      },
      "ref": "silverport-silkmoth#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Iliriel",
+      "es": "Iliriel"
+     },
+     "ref": "silverport-silkmoth#/facts/2"
     }
    },
    "habitat": {
@@ -8447,6 +8975,17 @@
       "es": "La tierra tarvan y los páramos de Confín del Norte"
      },
      "ref": "moorhorn#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eo",
+      "es": "Eo"
+     },
+     "ref": "moorhorn#/facts/2"
     }
    },
    "habitat": {
@@ -8643,6 +9182,17 @@
       "es": "Los pueblos de pescadores de la Frontera del Norte"
      },
      "ref": "oilfleece-sheep#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Eo",
+      "es": "Eo"
+     },
+     "ref": "oilfleece-sheep#/facts/2"
     }
    },
    "habitat": {
@@ -8811,6 +9361,17 @@
       "es": "Las minas de Krysta"
      },
      "ref": "glint-mole#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Sleeping Giant",
+      "es": "El Gigante Dormido"
+     },
+     "ref": "glint-mole#/facts/2"
     }
    },
    "habitat": {
@@ -8973,6 +9534,17 @@
       "es": "Los ríos de las Nueve Bocas"
      },
      "ref": "herd-otter#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Aoifel",
+      "es": "Aoifel"
+     },
+     "ref": "herd-otter#/facts/2"
     }
    },
    "habitat": {
@@ -9136,6 +9708,17 @@
       "es": "La Extensión Helada"
      },
      "ref": "rimehound#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Oorah",
+      "es": "Oorah"
+     },
+     "ref": "rimehound#/facts/2"
     }
    },
    "habitat": {
@@ -9301,6 +9884,17 @@
       "es": "Bastión de Escarcha y los mares balleneros"
      },
      "ref": "whale-wolves#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Lilim",
+      "es": "Lilim"
+     },
+     "ref": "whale-wolves#/facts/2"
     }
    },
    "habitat": {
@@ -9464,6 +10058,17 @@
       "es": "Las Cortes de Coral, y los puertos de mercado que comercian con ellas"
      },
      "ref": "strider-crab#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Rhor",
+      "es": "Rhor"
+     },
+     "ref": "strider-crab#/facts/2"
     }
    },
    "habitat": {
@@ -9631,6 +10236,17 @@
       "es": "Las Cortes de Coral"
      },
      "ref": "tidesteed#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Lilim",
+      "es": "Lilim"
+     },
+     "ref": "tidesteed#/facts/2"
     }
    },
    "habitat": {
@@ -9797,6 +10413,17 @@
       "es": "Las calles de las ciudades de coral"
      },
      "ref": "lamp-shoal#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Nameless God",
+      "es": "El Dios sin Nombre"
+     },
+     "ref": "lamp-shoal#/facts/2"
     }
    },
    "habitat": {
@@ -9964,6 +10591,17 @@
       "es": "Los corrales de arrecife de los Pueblos del Coral, y las tintorerías de Surco de Perlas"
      },
      "ref": "reefpurple-whelk#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Iliriel",
+      "es": "Iliriel"
+     },
+     "ref": "reefpurple-whelk#/facts/2"
     }
    },
    "habitat": {
@@ -10145,6 +10783,17 @@
       "es": "Los túneles enanos, y las minas de la Frontera del Norte"
      },
      "ref": "haulbeetle#/facts/1"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "The Sleeping Giant",
+      "es": "El Gigante Dormido"
+     },
+     "ref": "haulbeetle#/facts/2"
     }
    },
    "habitat": {
@@ -10327,6 +10976,17 @@
       "es": "Agrimensores, notarios, sanadores"
      },
      "ref": "chartback-tortoise#/facts/2"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Veriden the Oathkeeper",
+      "es": "Veriden el Guardián de Juramentos"
+     },
+     "ref": "chartback-tortoise#/facts/3"
     }
    },
    "habitat": {
@@ -10499,6 +11159,17 @@
       "es": "Nunca se vende"
      },
      "ref": "grommoth#/facts/3"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Castellyn",
+      "es": "Castellyn"
+     },
+     "ref": "grommoth#/facts/4"
     }
    },
    "habitat": {
@@ -13780,6 +14451,17 @@
       "es": "Herbívoro"
      },
      "ref": "songcrest#/facts/2"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Khadras",
+      "es": "Khadras"
+     },
+     "ref": "songcrest#/facts/3"
     }
    },
    "habitat": {
@@ -14261,6 +14943,17 @@
       "es": "unas 20 Anclas; un Lomogreda cuesta 100"
      },
      "ref": "mirehorn#/facts/5"
+    },
+    "Kept by": {
+     "label": {
+      "en": "Kept by",
+      "es": "Lo guarda"
+     },
+     "value": {
+      "en": "Halvenir",
+      "es": "Halvenir"
+     },
+     "ref": "mirehorn#/facts/6"
     }
    },
    "habitat": {
@@ -14695,7 +15388,7 @@
       "en": null,
       "es": null
      },
-     "ref": "hill-beetle#/sections/4/list/0"
+     "ref": "hill-beetle#/sections/4/paragraphs/0"
     },
     {
      "text": {
@@ -14706,7 +15399,7 @@
       "en": null,
       "es": null
      },
-     "ref": "hill-beetle#/sections/4/list/1"
+     "ref": "hill-beetle#/sections/4/paragraphs/1"
     }
    ],
    "gaps": [
@@ -14808,7 +15501,7 @@
       "en": null,
       "es": null
      },
-     "ref": "blade-mantis#/sections/3/list/0"
+     "ref": "blade-mantis#/sections/3/paragraphs/0"
     },
     {
      "text": {
@@ -14819,7 +15512,7 @@
       "en": null,
       "es": null
      },
-     "ref": "blade-mantis#/sections/3/list/1"
+     "ref": "blade-mantis#/sections/3/paragraphs/1"
     }
    ],
    "gaps": [
@@ -14921,7 +15614,7 @@
       "en": null,
       "es": null
      },
-     "ref": "spore-wasp#/sections/3/list/0"
+     "ref": "spore-wasp#/sections/3/paragraphs/0"
     },
     {
      "text": {
@@ -14932,7 +15625,7 @@
       "en": null,
       "es": null
      },
-     "ref": "spore-wasp#/sections/3/list/1"
+     "ref": "spore-wasp#/sections/3/paragraphs/1"
     }
    ],
    "gaps": [

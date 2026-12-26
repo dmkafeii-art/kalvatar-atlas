@@ -38,7 +38,7 @@ function articleCard(e,illustrated=false){
  const glyph=e.id==='aethyn'?'wing':e.id==='lampet'?'lampet':e.id==='florians'?'flower':categories[e.category].icon;
  const art=e.illustration||((illustrated||e.category==='houses')?articleImages(e).find(a=>a.kind!=='plate'):null);
  const visual=art?`<div class="entry-illustration has-art"><img src="${esc(art.thumb)}" alt="" loading="lazy" decoding="async" width="480" height="320"></div>`:illustrated?`<div class="entry-illustration ${e.category}">${icon(glyph)}<span class="mono">FIELD NOTES / ${esc(e.region.toUpperCase())}</span></div>`:'';
- return `<a class="entry-card" href="#entry/${e.id}">${visual}<div class="entry-card-copy"><span class="entry-type">${e.creatureKind?(e.creatureKind==='working'?'Working beast':e.creatureKind==='companion'?'Companion':'Saurian'):categories[e.category].short}</span><h3>${esc(e.title)} ${Pack2.newBadge(e.id)}</h3>${e.saurianParent?`<span class="entry-native">${esc(e.aliases?.[0]||e.subtitle.split(' · ')[0])}</span>`:''}<p>${esc(e.summary)}</p><div class="entry-card-bottom"><span>${esc(e.region)}</span><span aria-hidden="true">↗</span></div></div></a>`;
+ return `<a class="entry-card" href="#entry/${e.id}">${visual}<div class="entry-card-copy"><span class="entry-type">${e.creatureKind?(e.creatureKind==='working'?'Working beast':e.creatureKind==='companion'?'Companion':'Saurian'):categories[e.category].short}</span><h3>${esc(e.title)} ${Pack2.newBadge(e.id)}</h3>${e.saurianParent?`<span class="entry-native">${esc(e.aliases?.[0]||e.subtitle.split(' · ')[0])}</span>`:''}<p>${esc(e.summary)}</p><div class="entry-card-bottom"><span>${esc(e.category==='gods'&&currentCategory==='gods'?godWorshipLabel(e):e.region)}</span><span aria-hidden="true">↗</span></div></div></a>`;
 }
 // Existing portraits and seats are explicitly labelled as related artwork, never as replacement heraldry.
 const houseRelatedArt={"house-alastor":["hyacinth-alastor"],"house-blackstrand":["maera-blackstrand"],"house-faust":["johann-faust"],"house-holst":["edran-holst","reinhardt-holst"],"house-kaldmark":["kaldmark","runa-kaldmark"],"house-sunforge":["aurelion"],"house-veldane":["ottilie-veldane"],"house-wingate":["thorne-estate"]};
@@ -164,26 +164,249 @@ function directoryFrontispiece(cat){
 // Search lives in search.js (ranking, aliases, accents, typos, names in the other language).
 function matches(e,q){return AtlasSearch.matches(e,q)}
 const regionNames=['Northern Frontier','Central Heartland','Southern Wilds','Icy Expanse','The Sea','Below'];
+// Documented regional religious associations, not divine residence or exclusive worship.
+// Source: public Atlas articles named by each key; all-land associations are used only for explicitly widespread traditions.
+// Volvieg includes historic worship and warding, not a claim of modern popularity; Mhavros is feared and worshipped in the deeps.
+const pantheonWorshipRegions={
+ "abysm": [
+  "Southern Wilds"
+ ],
+ "cael-the-vintner": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "castellyn-the-open-hearth": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "drowning-mother": [
+  "Icy Expanse",
+  "The Sea"
+ ],
+ "elcifer": [
+  "Central Heartland"
+ ],
+ "eliol": [
+  "Central Heartland"
+ ],
+ "eo": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "ezra": [
+  "The Sea"
+ ],
+ "green-fire": [
+  "Southern Wilds"
+ ],
+ "hunger-that-warms": [
+  "Southern Wilds"
+ ],
+ "idel": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "iliriel-the-perfect-form": [
+  "Central Heartland"
+ ],
+ "khagun-the-rotmother": [
+  "Central Heartland"
+ ],
+ "law-the-sun-king": [
+  "Northern Frontier"
+ ],
+ "lilim": [
+  "The Sea"
+ ],
+ "liora-of-the-open-heart": [
+  "Central Heartland"
+ ],
+ "maela-the-mender": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "magnus": [
+  "Northern Frontier",
+  "Central Heartland"
+ ],
+ "memnara-the-unbroken-thread": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "mhavros": [
+  "The Sea"
+ ],
+ "okram": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse",
+  "The Sea"
+ ],
+ "oorah": [
+  "Icy Expanse"
+ ],
+ "quiet-door": [
+  "Below"
+ ],
+ "rhor": [
+  "Central Heartland"
+ ],
+ "sevrin-the-chainbreaker": [
+  "Southern Wilds"
+ ],
+ "sruth-the-whisper-in-coin": [
+  "Northern Frontier",
+  "Central Heartland",
+  "Southern Wilds",
+  "Icy Expanse"
+ ],
+ "stormcaller-vael": [
+  "The Sea"
+ ],
+ "tholmar-the-star-wake": [
+  "Southern Wilds",
+  "The Sea"
+ ],
+ "veriden-the-oathkeeper": [
+  "Central Heartland"
+ ],
+ "volvieg": [
+  "Icy Expanse"
+ ],
+ "kyrrathul": [
+  "Central Heartland"
+ ],
+ "galdrhun": [
+  "Central Heartland"
+ ],
+ "zhaimorra": [
+  "Southern Wilds"
+ ],
+ "rhazgaul": [
+  "Southern Wilds"
+ ]
+};
+function godWorshipRegions(e){return Object.hasOwn(pantheonWorshipRegions,e.id)?pantheonWorshipRegions[e.id]:[]}
+function directoryRegionMatches(e,region,category){
+ if(!region)return true;
+ if(category==='gods')return region==='@undocumented'?godWorshipRegions(e).length===0:godWorshipRegions(e).includes(region);
+ return e.region===region||e.region==='All regions'||!!e.regions?.includes(region);
+}
+function godWorshipLabel(e){
+ const regions=godWorshipRegions(e);
+ return regions.length?Pack2.text('Documented: ','Documentado: ')+regions.map(r=>Pack2.text(r)).join(' · '):Pack2.text('Regional presence not recorded','Presencia regional sin registrar');
+}
 const creatureKinds={companion:'Companions',working:'Working beasts',saurian:'Saurians'};
+
+const divineData=window.AtlasDivinityData||{groups:[],rivals:[],types:{}};
+const divineTypeNames={overview:['Reference','Referencia'],greater:['Greater God','Dios mayor'],aspect:['Primordial Aspect','Aspecto primordial'],archfey:['Archfey','Archifata'],dragon:['First Dragon','Primer dragón'],named:['Named God','Dios nombrado']};
+const divT=(en,es)=>Pack2.text(en,es);
+const divLoc=o=>divT(o.en,o.es);
+const divFact=(e,re)=>String((e.facts||[]).find(([k])=>re.test(k))?.[1]||'').replace(/\[\[([^|\]]+)(?:\|[^\]]+)?\]\]/g,'$1');
+const divFields=e=>({alignment:divFact(e,/^(Alignment|Alineamiento)$/i),domain:divFact(e,/^(Domains|Dominios|It holds|Holds|Abarca)$/i),people:divFact(e,/(?:people$|^Su gente$|^Sus fieles$|^Seguidores$)/i),worship:divFact(e,/^(Worship|Culto|Veneración)$/i)});
+function divineTypes(e){const ts=Object.keys(divineData.types).filter(k=>divineData.types[k].includes(e.id));return ts.length?ts:['named']}
+function divineWorship(e){
+ if(e.id==='hask-the-red-hand')return 'none';
+ if(e.id==='sevrin-the-chainbreaker')return 'regional';
+ if(['asmodul','naxithe-the-dream-eater','ungoreth-the-hollow-hunger'].includes(e.id))return 'forbidden';
+ if(['abysm','elisse','elros','korthax-the-iron-crown','saelthar-the-cold-throne','sruth-the-whisper-in-coin','vautun-the-ledger-keeper','venkovolkos'].includes(e.id))return 'hidden';
+ if(['chaos','orphanos','mhavros','volvieg','khagun-the-rotmother'].includes(e.id))return 'feared';
+ return 'unrecorded';
+}
+const divineWorshipNames={regional:['Regionally forbidden (Imperium)','Prohibido regionalmente (Imperio)'],forbidden:['Explicitly forbidden','Explícitamente prohibido'],hidden:['Private or hidden worship','Culto privado u oculto'],feared:['Feared, warded against or appeased','Temido, conjurado o apaciguado'],none:['No worship','Sin culto'],unrecorded:['No special restriction recorded','Sin restricción especial registrada']};
+const divReadable=id=>!!byId[id]&&Pack2.canRead(id);
+const divGroups=()=>divineData.groups.filter(g=>g.members.every(divReadable)&&(!g.source||divReadable(g.source)));
+const divRivals=()=>divineData.rivals.filter(r=>divReadable(r.a)&&divReadable(r.b));
+const divLinks=ids=>ids.filter(divReadable).map(id=>'<a class="wiki-link" href="#entry/'+esc(id)+'">'+esc(byId[id].title)+'</a>').join(' · ');
+const divStatus=status=>status==='documented'?divT('Documented association','Asociación documentada'):status==='counterpart'?divT('Thematic counterpart','Contraparte temática'):divT('Proposed affinity','Afinidad propuesta');
+const divOppositionStatus=status=>status==='documented'?divT('Documented opposition','Oposición documentada'):divStatus(status);
+const divKind=kind=>kind==='pantheon'?divT('Pantheon','Panteón'):kind==='alliance'?divT('Alliance / affinity','Alianza / afinidad'):divT('Court circle','Círculo de cortes');
+let divineFilters={};
+function divineFilterMatches(e,filters){
+ const f=divFields(e);
+ return (!filters.alignment||f.alignment===filters.alignment)&&(!filters.domain||fold(f.domain).includes(fold(filters.domain)))&&(!filters.people||fold(f.people).includes(fold(filters.people)))&&(!filters.type||divineTypes(e).includes(filters.type))&&(!filters.worship||divineWorship(e)===filters.worship)&&(!filters.group||divGroups().some(g=>g.id===filters.group&&g.members.includes(e.id)))&&(!filters.relation||divRivals().some(r=>(r.a===e.id||r.b===e.id)&&r.status===filters.relation));
+}
+function divineControls(){
+ const visible=entries.filter(e=>e.category==='gods'&&divReadable(e.id));
+ const opts=(items)=>items.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('');
+ const select=(k,label,items)=>'<label>'+esc(label)+'<select data-divine-filter="'+k+'" aria-label="'+esc(label)+'"><option value="">'+esc(divT('Any','Cualquiera'))+'</option>'+opts(items)+'</select></label>';
+ const input=(k,label)=>'<label>'+esc(label)+'<input type="search" data-divine-filter="'+k+'" aria-label="'+esc(label)+'"></label>';
+ const align=[...new Set(visible.map(e=>divFields(e).alignment).filter(Boolean))].sort().map(x=>[x,x]);
+ return '<div class="directory-refinements divine-filters">'+select('alignment',divT('Alignment','Alineamiento'),align)+input('domain',divT('Domain','Dominio'))+input('people',divT('Followers / peoples','Seguidores / pueblos'))+select('type',divT('Type of power','Tipo de poder'),Object.entries(divineTypeNames).map(([k,v])=>[k,divT(...v)]))+select('worship',divT('Worship status','Estado del culto'),Object.entries(divineWorshipNames).map(([k,v])=>[k,divT(...v)]))+select('group',divT('Pantheon or alliance','Panteón o alianza'),divGroups().map(g=>[g.id,divLoc(g.name)]))+select('relation',divT('Opposition','Oposición'),['documented','counterpart','proposed'].map(k=>[k,divOppositionStatus(k)]))+'</div>';
+}
+const sacredIdentity=window.AtlasSacredIdentity||{pantheons:{},triads:{}};
+function sacredMark(g){
+ const v=sacredIdentity.pantheons[g.id];if(!v)return '';
+ return '<div class="sacred-mark" aria-label="'+esc(divLoc(v.symbol))+'" role="img"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#D5B779" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+v.glyph+'</svg></div>';
+}
+function sacredGuide(g){
+ const v=sacredIdentity.pantheons[g.id]||sacredIdentity.triads[g.id];if(!v)return '';
+ const fields=[['Symbol','Símbolo','symbol'],['Ceremonial colors','Colores ceremoniales','colors'],['Vestments','Vestimentas','vestments'],['Materials','Materiales','materials'],['Sacred architecture','Arquitectura sagrada','architecture'],['Recognizing a devotee','Reconocer a un devoto','recognition']];
+ const colors=v.palette?'<div class="sacred-palette" aria-hidden="true">'+v.palette.map(c=>'<span style="background-color:'+esc(c)+'"></span>').join('')+'</div>':'';
+ return '<details class="sacred-guide"><summary>'+esc(divT('Sacred visual identity','Identidad visual sagrada'))+'</summary><p class="sacred-note">'+esc(divT('Proposed design vocabulary; not proof of a shared clergy or new historical sites.','Vocabulario visual propuesto; no demuestra la existencia de un clero común ni de nuevos sitios históricos.'))+'</p>'+colors+'<dl>'+fields.filter(x=>v[x[2]]).map(([en,es,k])=>'<dt>'+esc(divT(en,es))+'</dt><dd>'+esc(divLoc(v[k]))+'</dd>').join('')+'</dl></details>';
+}
+function divineGroupCard(g){return '<article class="entry-card divine-group">'+sacredMark(g)+'<div class="entry-card-copy"><span class="entry-type">'+esc(divKind(g.kind))+' · '+esc(divStatus(g.status))+'</span><h3>'+esc(divLoc(g.name))+'</h3><p>'+esc(divLoc(g.description))+'</p><p class="divine-members">'+divLinks(g.members)+'</p>'+(g.source?'<p>'+esc(divT('Source: ','Fuente: '))+divLinks([g.source])+'</p>':'')+sacredGuide(g)+'<button type="button" class="text-link" data-divine-group="'+esc(g.id)+'">'+esc(divT('Explore members','Explorar miembros'))+' →</button></div></article>'}
+const sacredOrders=window.AtlasSacredOrders||{version:1,records:[]};
+const sacredRecordKinds={order:['Orders, clergy & fellowships','Órdenes, clero y cofradías'],rite:['Ceremonies & holy days','Ceremonias y días sagrados'],journey:['Pilgrimages & sacred journeys','Peregrinaciones y viajes sagrados'],object:['Ritual objects & relic concepts','Objetos rituales y conceptos de reliquias'],dispute:['Doctrinal disputes, taboos & prohibitions','Disputas doctrinales, tabúes y prohibiciones']};
+const sacredFieldNames={ranks:['Ranks & roles','Rangos y funciones'],initiation:['Initiation','Iniciación'],duties:['Duties','Deberes']};
+function sacredRecords(id){
+ return sacredOrders.records.filter(r=>r.patrons.every(divReadable)&&r.sources.every(divReadable)&&(!id||r.patrons.includes(id)||r.sources.includes(id)));
+}
+function sacredRecordCard(r){
+ return '<article class="entry-card sacred-record"><div class="entry-card-copy"><span class="entry-type">'+esc(r.status==='documented'?divT('Documented basis','Base documentada'):divT('Proposed lore','Lore propuesto'))+'</span><h3>'+esc(divLoc(r.name))+'</h3><p>'+esc(divLoc(r.description))+'</p>'+(r.patrons.length?'<p>'+esc(divT('Patrons / associated powers: ','Patrones / poderes asociados: '))+divLinks(r.patrons)+'</p>':'')+(r.fields.length?'<dl>'+r.fields.map(f=>'<dt>'+esc(divT(...sacredFieldNames[f.key]))+'</dt><dd>'+esc(divLoc(f.value))+'</dd>').join('')+'</dl>':'')+'<p class="sacred-source">'+esc(divT('Atlas references: ','Referencias del Atlas: '))+divLinks(r.sources)+'</p></div></article>';
+}
+function sacredOrdersCatalogue(id){
+ const records=sacredRecords(id);if(!records.length)return '';
+ return '<section class="section sacred-orders"><details class="sacred-orders-root"><summary>'+esc(divT('The Sacred Orders · Faith in practice','Las Órdenes Sagradas · La fe en práctica'))+'</summary><p>'+esc(divT('The islands share no single clerical hierarchy. Existing institutions, customary rites and theological proposals are distinguished here. A proposed rank, relic or journey is not a recorded fact, and a dispute is not automatically a heresy or crime.','Las islas no comparten una sola jerarquía sacerdotal. Aquí se distinguen instituciones existentes, ritos tradicionales y propuestas teológicas. Un rango, reliquia o viaje propuesto no es un hecho registrado, y una disputa no constituye automáticamente herejía ni delito.'))+'</p>'+Object.entries(sacredRecordKinds).map(([k,label])=>{const rows=records.filter(r=>r.kind===k);return rows.length?'<details class="sacred-orders-category"><summary>'+esc(divT(...label))+' ('+rows.length+')</summary><div class="entry-grid">'+rows.map(sacredRecordCard).join('')+'</div></details>':''}).join('')+'</details></section>';
+}
+function divineCatalogue(){
+ const groups=divGroups(),rivals=divRivals();
+ return '<section class="section divine-catalogue"><details><summary>'+esc(divT('The divine covenants · Pantheons & alliances','Los pactos divinos · Panteones y alianzas'))+'</summary><p>'+esc(divT('These are overlapping traditions and theological groupings. New names and proposed affinities are editorial proposals, not established divine treaties.','Son tradiciones y agrupaciones teológicas que pueden superponerse. Los nuevos nombres y afinidades propuestas son propuestas editoriales, no tratados divinos establecidos.'))+'</p>'+['pantheon','alliance','circle'].map(k=>'<h2>'+esc(k==='pantheon'?divT('Pantheons','Panteones'):k==='alliance'?divT('Alliances and affinities','Alianzas y afinidades'):divT('Other circles','Otros círculos'))+'</h2><div class="entry-grid">'+groups.filter(g=>g.kind===k).map(divineGroupCard).join('')+'</div>').join('')+'</details><details><summary>'+esc(divT('Divine oppositions & counterparts','Oposiciones y contrapartes divinas'))+'</summary><p>'+esc(divT('Opposed domains do not always imply personal enmity.','Los dominios opuestos no siempre implican enemistad personal.'))+'</p><div class="divine-rivals">'+rivals.map(r=>'<p><strong>'+divLinks([r.a])+' ↔ '+divLinks([r.b])+'</strong><br><small>'+esc(divOppositionStatus(r.status))+'</small> · '+esc(divLoc(r.reason))+'</p>').join('')+'</div></details></section>'+sacredOrdersCatalogue();
+}
+function divineProfile(e){
+ if(e.category!=='gods'||!divReadable(e.id))return '';
+ const f=divFields(e),gs=divGroups().filter(g=>g.members.includes(e.id)),rs=divRivals().filter(r=>r.a===e.id||r.b===e.id);
+ const facts=[[divT('Individual sacred symbol','Símbolo sagrado individual'),divFact(e,/^(Symbol|Símbolo)$/i)],[divT('Nature','Naturaleza'),divineTypes(e).map(k=>divT(...divineTypeNames[k])).join(' · ')],[divT('Regional presence','Presencia regional'),godWorshipLabel(e)],[divT('Alignment','Alineamiento'),f.alignment],[divT('Domains','Dominios'),f.domain],[divT('Followers','Seguidores'),f.people],[divT('Worship','Culto'),f.worship||divT(...divineWorshipNames[divineWorship(e)])]];
+ return '<section class="section divine-profile"><div class="section-title"><div><p class="eyebrow">'+esc(divT('RELIGIOUS INFLUENCE','INFLUENCIA RELIGIOSA'))+'</p><h2>'+esc(divT('Faith & divine ties','Fe y vínculos divinos'))+'</h2></div><a class="text-link" href="#category/gods">'+esc(divT('Explore the pantheon','Explorar el panteón'))+' →</a></div><div class="article-facts"><dl>'+facts.filter(x=>x[1]).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></div>'+(gs.length?'<h3>'+esc(divT('Pantheons and affinities','Panteones y afinidades'))+'</h3>'+gs.map(g=>'<p><strong>'+esc(divLoc(g.name))+'</strong> · '+esc(divStatus(g.status))+'<br>'+divLinks(g.members.filter(id=>id!==e.id))+'</p>'+sacredGuide(g)).join(''):'')+(rs.length?'<h3>'+esc(divT('Oppositions and counterparts','Oposiciones y contrapartes'))+'</h3>'+rs.map(r=>'<p>'+divLinks([r.a===e.id?r.b:r.a])+' · '+esc(divOppositionStatus(r.status))+'<br>'+esc(divLoc(r.reason))+'</p>').join(''):'<p>'+esc(divT('No counterpart recorded yet.','Sin contraparte registrada por ahora.'))+'</p>')+'</section>'+sacredOrdersCatalogue(e.id);
+}
+// Public structured data can also be consumed by future RPG integrations.
+window.AtlasDivinity={data:divineData,visualIdentity:sacredIdentity,sacredOrders,sacredRecords,profile:id=>{const e=byId[id];if(!e||e.category!=='gods'||!divReadable(id))return null;return {id,regions:godWorshipRegions(e),types:divineTypes(e),...divFields(e),worshipStatus:divineWorship(e),groups:divGroups().filter(g=>g.members.includes(id)),oppositions:divRivals().filter(r=>r.a===id||r.b===id)}}};
+
 let directoryGallery=false;
 function renderDirectory(cat='all',query='',savedOnly=false){
  directoryGallery=!savedOnly&&['creature','houses'].includes(cat);
- currentCategory=cat;directoryQuery=query;limit=18;directorySort=['people','creature','houses'].includes(cat)?'illustrated':'az';directorySortChosen=false;directoryKind='';directoryRegion='';
+ divineFilters={};currentCategory=cat;directoryQuery=query;limit=18;directorySort=['people','creature','houses'].includes(cat)?'illustrated':'az';directorySortChosen=false;directoryKind='';directoryRegion='';
  const title=savedOnly?'Your reading list':cat==='all'?'The collected atlas':categories[cat]?.name||'The collected atlas';
  const description=savedOnly?'Keep the threads you want to follow. Your reading list is saved in this browser.':cat==='all'?'An index of places, peoples, creatures, and customs. Every name is a way into another story.':categories[cat].description;
  setNavigation(savedOnly?'saved':cat);
  $('#breadcrumb').innerHTML='<a href="#">The world</a> <span>/</span> '+esc(title);
  const categoryNav=savedOnly?'':'<nav class="filter-row" aria-label="Article categories"><a href="#browse" class="'+(cat==='all'?'active':'')+'">All entries</a>'+visibleCategories().map(([id,c])=>'<a href="#category/'+id+'" class="'+(cat===id?'active':'')+'">'+c.name+'</a>').join('')+'</nav>';
  const kindFilter=cat==='creature'?'<label>Creature kind<select id="directory-kind" aria-label="Creature kind"><option value="">All creatures</option>'+Object.entries(creatureKinds).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>':'';
- const refinements='<div class="directory-refinements">'+kindFilter+'<label>Region<select id="directory-region" aria-label="Region"><option value="">All regions</option>'+regionNames.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('')+'</select></label><button id="reset-filters" type="button" disabled>Reset filters</button></div>';
+ const regionTitle=cat==='gods'?Pack2.text('Regional religious presence','Presencia religiosa regional'):'Region';
+ const refinements='<div class="directory-refinements">'+kindFilter+'<label>'+esc(regionTitle)+'<select id="directory-region" aria-label="'+esc(regionTitle)+'"><option value="">'+esc(Pack2.text('All regions'))+'</option>'+regionNames.map(name=>'<option value="'+esc(name)+'">'+esc(Pack2.text(name))+'</option>').join('')+(cat==='gods'?'<option value="@undocumented">'+esc(Pack2.text('Not regionally documented','Sin región documentada'))+'</option>':'')+'</select></label><button id="reset-filters" type="button" disabled>Reset filters</button></div>'+(cat==='gods'?'<p>'+esc(Pack2.text('Filter by documented worship, rites or religious traditions, not where a power lives. A deity may be honored elsewhere; unrecorded does not mean absent.','Filtra por culto, ritos o tradiciones religiosas documentadas, no por el lugar donde reside un poder. Una deidad puede ser honrada en otras regiones; sin registrar no significa ausente.'))+'</p>':'');
  const sortOptions=(['people','creature','houses'].includes(cat)?'<option value="illustrated">Illustrated first</option>':'')+'<option value="az">Title A to Z</option><option value="region">By region</option><option value="relevance">Best match</option>';
- $('#content').innerHTML='<div class="content-wrap"><div class="directory-heading">'+(savedOnly?'':directoryFrontispiece(cat))+'<div class="page-intro"><p class="eyebrow">THE LIVING ATLAS / '+(savedOnly?'YOUR FIELD NOTES':'ENCYCLOPEDIA')+'</p><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div><div class="directory-tools"><label class="directory-search"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" aria-label="Filter the article index" placeholder="Search by name, region, or something you remember…" value="'+esc(query)+'"></label>'+categoryNav+refinements+'</div><div class="directory-status"><span class="mono" id="result-count" role="status" aria-live="polite"></span><label><span class="sr-only">Sort articles</span><select id="directory-sort" aria-label="Sort articles">'+sortOptions+'</select></label></div><div class="directory-view-toggle" role="group" aria-label="'+Pack2.text('Catalogue layout','Diseño del catálogo')+'"><button type="button" data-directory-view="standard" aria-pressed="'+String(!directoryGallery)+'">'+Pack2.text('Standard','Estándar')+'</button><button type="button" data-directory-view="gallery" aria-pressed="'+String(directoryGallery)+'">'+Pack2.text('Illustrated','Ilustrado')+'</button></div><div id="directory-results"></div></div>';
+ $('#content').innerHTML='<div class="content-wrap"><div class="directory-heading">'+(savedOnly?'':directoryFrontispiece(cat))+'<div class="page-intro"><p class="eyebrow">THE LIVING ATLAS / '+(savedOnly?'YOUR FIELD NOTES':'ENCYCLOPEDIA')+'</p><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div></div><div class="directory-tools"><label class="directory-search"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" aria-label="Filter the article index" placeholder="Search by name, region, or something you remember…" value="'+esc(query)+'"></label>'+categoryNav+refinements+(cat==='gods'?divineControls():'')+'</div>'+(cat==='gods'?divineCatalogue():'')+'<div class="directory-status"><span class="mono" id="result-count" role="status" aria-live="polite"></span><label><span class="sr-only">Sort articles</span><select id="directory-sort" aria-label="Sort articles">'+sortOptions+'</select></label></div><div class="directory-view-toggle" role="group" aria-label="'+Pack2.text('Catalogue layout','Diseño del catálogo')+'"><button type="button" data-directory-view="standard" aria-pressed="'+String(!directoryGallery)+'">'+Pack2.text('Standard','Estándar')+'</button><button type="button" data-directory-view="gallery" aria-pressed="'+String(directoryGallery)+'">'+Pack2.text('Illustrated','Ilustrado')+'</button></div><div id="directory-results"></div></div>';
  document.querySelectorAll('[data-directory-view]').forEach(b=>b.addEventListener('click',()=>{directoryGallery=b.dataset.directoryView==='gallery';document.querySelectorAll('[data-directory-view]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.directoryView==='gallery')===directoryGallery)));drawDirectory(savedOnly)}));
  $('#directory-search').addEventListener('input',event=>{directoryQuery=event.target.value;limit=18;drawDirectory(savedOnly)});
  $('#directory-sort').addEventListener('change',event=>{directorySort=event.target.value;directorySortChosen=true;drawDirectory(savedOnly)});
  $('#directory-region').addEventListener('change',event=>{directoryRegion=event.target.value;limit=18;drawDirectory(savedOnly)});
  if($('#directory-kind'))$('#directory-kind').addEventListener('change',event=>{directoryKind=event.target.value;limit=18;drawDirectory(savedOnly)});
- $('#reset-filters').addEventListener('click',()=>{directoryQuery='';directoryRegion='';directoryKind='';limit=18;$('#directory-search').value='';$('#directory-region').value='';if($('#directory-kind'))$('#directory-kind').value='';drawDirectory(savedOnly)});
+ document.querySelectorAll('[data-divine-filter]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{divineFilters[el.dataset.divineFilter]=el.value;limit=18;drawDirectory(savedOnly)}));
+ document.querySelectorAll('[data-divine-group]').forEach(el=>el.addEventListener('click',()=>{const select=document.querySelector('[data-divine-filter="group"]');if(select){select.value=el.dataset.divineGroup;divineFilters.group=select.value;limit=18;drawDirectory(savedOnly);$('#directory-results').scrollIntoView({block:'start'})}}));
+ $('#reset-filters').addEventListener('click',()=>{divineFilters={};document.querySelectorAll('[data-divine-filter]').forEach(el=>el.value='');directoryQuery='';directoryRegion='';directoryKind='';limit=18;$('#directory-search').value='';$('#directory-region').value='';if($('#directory-kind'))$('#directory-kind').value='';drawDirectory(savedOnly)});
  drawDirectory(savedOnly);
 }
 function drawDirectory(savedOnly=false){
@@ -191,8 +414,8 @@ function drawDirectory(savedOnly=false){
  const sort=directoryQuery.trim()&&!directorySortChosen?'relevance':directorySort;
  if($('#directory-sort')&&$('#directory-sort').value!==sort)$('#directory-sort').value=sort;
  const rank=new Map(sort==='relevance'&&directoryQuery.trim()?entries.map(e=>[e,searchRank(e,directoryQuery)]):[]);
- const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&(!directoryRegion||e.region===directoryRegion||e.region==='All regions'||e.regions?.includes(directoryRegion))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(Pack2.canRead(b.id)&&articleImages(b).some(x=>x.kind!=='plate'))-Number(Pack2.canRead(a.id)&&articleImages(a).some(x=>x.kind!=='plate')):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
- const hasFilters=!!(directoryQuery||directoryKind||directoryRegion);
+ const filtered=entries.filter(e=>(currentCategory==='all'||e.category===currentCategory)&&(currentCategory!=='foes'||!e.foeParent||!!directoryQuery||!!directoryRegion)&&(!savedOnly||saved.has(e.id))&&(!directoryKind||e.creatureKind===directoryKind)&&directoryRegionMatches(e,directoryRegion,currentCategory)&&(currentCategory!=='gods'||!Object.values(divineFilters).some(Boolean)||divReadable(e.id)&&divineFilterMatches(e,divineFilters))&&(!directoryQuery||Pack2.canRead(e.id))&&matches(e,directoryQuery)).sort((a,b)=>Number(Pack2.canRead(b.id))-Number(Pack2.canRead(a.id))||(sort==='relevance'?(rank.get(b)||0)-(rank.get(a)||0):0)||(sort==='illustrated'?Number(Pack2.canRead(b.id)&&articleImages(b).some(x=>x.kind!=='plate'))-Number(Pack2.canRead(a.id)&&articleImages(a).some(x=>x.kind!=='plate')):0)||(sort==='region'?a.region.localeCompare(b.region):0)||a.title.localeCompare(b.title));
+ const hasFilters=!!(directoryQuery||directoryKind||directoryRegion||Object.values(divineFilters).some(Boolean));
  $('#reset-filters').disabled=!hasFilters;
  $('#result-count').textContent=filtered.length+' '+(filtered.length===1?'ENTRY':'ENTRIES')+' '+(hasFilters?'FOUND':'TO EXPLORE');
  if(!filtered.length){$('#directory-results').innerHTML='<div class="empty-state"><span>✦</span><h2>'+(savedOnly&&!hasFilters?'A little room for curiosity.':'No trail by that name.')+'</h2><p>'+(savedOnly&&!hasFilters?'Open an article and choose Save for later. It will be waiting here.':'Try a shorter name or broaden the region and creature filters.')+'</p><a class="button" href="#browse">Explore the entries <span>→</span></a></div>';return}
@@ -277,11 +500,15 @@ function articleSectionTitle(title){
 function renderArticleSection(s,i,current,art=''){
  if(s.title==='Rumors'||s.title==='Rumores')return Pack2.rumorSection(s,i,current);
  linkScope=new Set();
- let body=(s.paragraphs||[]).map(p=>'<p>'+linkify(p,current)+'</p>').join('');
+ let body=s.boons&&window.KalvatarBoons?'':(s.paragraphs||[]).map(p=>'<p>'+linkify(p,current)+'</p>').join('');
+ if(s.boons&&window.KalvatarBoons){
+  body=KalvatarBoons.section(s,x=>linkify(x,current));linkScope=null;
+  return '<section id="article-section-'+i+'"><h2>'+esc(s.title)+'</h2>'+art+body+'</section>';
+ }
  if(s.list?.length)body+='<ul>'+s.list.map(p=>'<li>'+linkify(p,current)+'</li>').join('')+'</ul>';
  if(s.table){
   const t=s.table;
-  body+='<div class="article-table-wrap" role="region" aria-label="'+esc(t.caption)+'" tabindex="0"><table class="article-table'+(t.headers.length>3?' article-table-wide':'')+'" role="table"><caption>'+esc(t.caption)+'</caption><thead role="rowgroup"><tr role="row">'+t.headers.map(h=>'<th scope="col" role="columnheader">'+esc(h)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+t.rows.map(row=>'<tr role="row">'+row.map((cell,j)=>j===0?'<th scope="row" role="rowheader">'+linkify(cell,current)+'</th>':'<td role="cell" data-column="'+esc(t.headers[j]||'')+'">'+linkify(cell,current)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  body+='<div class="article-table-wrap" role="region" aria-label="'+esc(t.caption||t.headers.join(', '))+'" tabindex="0"><table class="article-table'+(t.headers.length>3?' article-table-wide':'')+'" role="table">'+(t.caption?'<caption>'+esc(t.caption)+'</caption>':'')+'<thead role="rowgroup"><tr role="row">'+t.headers.map(h=>'<th scope="col" role="columnheader">'+esc(h)+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+t.rows.map(row=>'<tr role="row">'+row.map((cell,j)=>j===0?'<th scope="row" role="rowheader">'+linkify(cell,current)+'</th>':'<td role="cell" data-column="'+esc(t.headers[j]||'')+'">'+linkify(cell,current)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
  linkScope=null;
  const box={'Game Master’s secrets':'secret','The Code':'verse','Adventure hooks':'hooks','Tips':'tips','Did you know?':'curio','Ganchos de aventura':'hooks','Consejos':'tips','¿Sabías que?':'curio'}[s.title];
@@ -289,6 +516,12 @@ function renderArticleSection(s,i,current,art=''){
 }
 function mapRegionFor(entry){
  return regions.find(r=>r.id===entry.id) || regions.find(r=>byId[r.id]?.region===entry.region);
+}
+// Peoples whose game traits are linked from the top of their article.
+const traitEntries=new Set(['kalashtar']);
+function entryTraitsAction(entry){
+ if(entry.id==='houses-and-rents')return `<a class="quick-action" href="#adventurers/homes">${Pack2.text('Price calculator','Calculadora de precios')}</a>`;
+ return traitEntries.has(entry.id)?`<a class="quick-action" href="#adventurers/traits/${entry.id}">${Pack2.text('Game traits','Rasgos de juego')}</a>`:'';
 }
 function entryMapAction(entry){
  const chart=AtlasCharts.chartFor(entry.id,Pack2.canRead);
@@ -346,7 +579,8 @@ function renderArticle(id){
  const titleContent=`<div class="article-title-copy"><p class="eyebrow">${categories[e.category].short.toUpperCase()} / ${esc(e.region.toUpperCase())}</p><h1 class="atlas-cartela">${esc(e.title)}</h1></div>`;
  const coverArt=art.cover?`<button class="article-cover-art" type="button" data-open-art="${e.id}" data-art-index="${art.cover.index}" aria-label="${Pack2.text('Enlarge illustration of','Ampliar ilustración de')} ${esc(e.title)}"><img ${articleArtSources(art.cover.a)} alt="" decoding="async" fetchpriority="high"></button>`:'';
  const titleBlock=`<div class="article-cover${art.cover?' article-cover--illustrated':''}${art.cover?.a.full.endsWith('-hires.webp')?' table-twelve-cover':''}${art.cover?.a.height>art.cover?.a.width?' portrait-cover':''}">${coverArt}${titleContent}</div>`;
- $('#content').innerHTML=`<article class="content-wrap article-wrap"><header class="article-header">${titleBlock}<div class="article-intro">${Pack2.header(e)}<p class="article-subtitle">${esc(e.subtitle)}</p><p class="article-lead">${esc(e.summary)}</p></div><div class="article-actions"><button id="save-article" data-save="${e.id}" class="${saved.has(e.id)?'saved':''}" aria-pressed="${saved.has(e.id)}"><span aria-hidden="true">${saved.has(e.id)?'◆':'◇'}</span>${saved.has(e.id)?'Saved to reading list':'Save for later'}</button><button id="copy-link"><span aria-hidden="true">⧉</span> Copy article link</button>${e.category==='place'?`<button id="open-quick-reference" aria-expanded="false" aria-controls="quick-reference">${Pack2.text('Quick reference','Consulta rápida')}</button>`:''}${entryMapAction(e)}<span class="mono">THE CHARTED ISLES / 175 EC</span></div></header>${quickReference(e)}${window.NotableFolk?.articleLinks(e)||''}${Pack2.music(e)}${articleCollection(e)}<div class="article-layout"><div class="article-prose">${e.sections.map((s,i)=>renderArticleSection(s,i,e.id,art.sections.get(i))).join(atlasOrnament())}<div class="article-source"><strong>FROM THE WORLD REFERENCE</strong>${esc(e.source)}<br>An explorer’s account of Kalvatar, set in 175 EC.</div></div><aside class="article-side" aria-label="Article reference"><div class="article-facts"><span class="mono">AT A GLANCE</span><dl>${e.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><nav class="article-toc" aria-label="On this page"><span class="mono">ON THIS PAGE</span>${e.sections.map((s,i)=>`<button data-scroll-to="article-section-${i}">${esc(articleSectionTitle(s.title))}</button>`).join('')}${art.gallery.length?`<button data-scroll-to="article-gallery">${Pack2.text('Gallery','Galería')}</button>`:''}${art.plates.length?`<button data-scroll-to="article-plates">${Pack2.text('Field guide','Guía de campo')}</button>`:''}</nav></aside></div>${articleFieldPlates(e,art.plates)}${articleGallery(e,art.gallery)}${Pack2.notePanel(e)}<section class="article-related"><div class="section-title"><div><p class="eyebrow">ANOTHER THREAD TO FOLLOW</p><h2>Connected to this story.</h2></div></div><div class="related-links">${e.related.map(id=>{const r=byId[id];if(!Pack2.canRead(id))return '<span class="related-link">'+Pack2.text('Uncharted','Sin cartografiar')+'</span>';return `<a class="related-link" href="#entry/${id}"><span><small>${categories[r.category].short} / ${esc(r.region)}</small>${esc(r.title)}</span><span aria-hidden="true">↗</span></a>`}).join('')}</div></section><div class="article-back"><a href="${esc(categoryHref)}">← Back to ${e.foeParent?esc(byId[e.foeParent].title):categories[e.category].name.toLowerCase()}</a><button class="text-link" data-random>Another discovery ⤨</button></div></article>`;
+ $('#content').innerHTML=`<article class="content-wrap article-wrap"><header class="article-header">${titleBlock}<div class="article-intro">${Pack2.header(e)}<p class="article-subtitle">${esc(e.subtitle)}</p><p class="article-lead">${esc(e.summary)}</p></div><div class="article-actions"><button id="save-article" data-save="${e.id}" class="${saved.has(e.id)?'saved':''}" aria-pressed="${saved.has(e.id)}"><span aria-hidden="true">${saved.has(e.id)?'◆':'◇'}</span>${saved.has(e.id)?'Saved to reading list':'Save for later'}</button><button id="copy-link"><span aria-hidden="true">⧉</span> Copy article link</button>${e.category==='place'?`<button id="open-quick-reference" aria-expanded="false" aria-controls="quick-reference">${Pack2.text('Quick reference','Consulta rápida')}</button>`:''}${entryTraitsAction(e)}${entryMapAction(e)}<span class="mono">THE CHARTED ISLES / 175 EC</span></div></header>${quickReference(e)}${divineProfile(e)}${window.NotableFolk?.articleLinks(e)||''}${Pack2.music(e)}${articleCollection(e)}<div class="article-layout"><div class="article-prose">${e.sections.map((s,i)=>renderArticleSection(s,i,e.id,art.sections.get(i))).join(atlasOrnament())}<div class="article-source"><strong>FROM THE WORLD REFERENCE</strong>${esc(e.source)}<br>An explorer’s account of Kalvatar, set in 175 EC.</div></div><aside class="article-side" aria-label="Article reference"><div class="article-facts"><span class="mono">AT A GLANCE</span><dl>${e.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><nav class="article-toc" aria-label="On this page"><span class="mono">ON THIS PAGE</span>${e.sections.map((s,i)=>`<button data-scroll-to="article-section-${i}">${esc(articleSectionTitle(s.title))}</button>`).join('')}${art.gallery.length?`<button data-scroll-to="article-gallery">${Pack2.text('Gallery','Galería')}</button>`:''}${art.plates.length?`<button data-scroll-to="article-plates">${Pack2.text('Field guide','Guía de campo')}</button>`:''}</nav></aside></div>${articleFieldPlates(e,art.plates)}${articleGallery(e,art.gallery)}${Pack2.notePanel(e)}<section class="article-related"><div class="section-title"><div><p class="eyebrow">ANOTHER THREAD TO FOLLOW</p><h2>Connected to this story.</h2></div></div><div class="related-links">${e.related.map(id=>{const r=byId[id];if(!Pack2.canRead(id))return '<span class="related-link">'+Pack2.text('Uncharted','Sin cartografiar')+'</span>';return `<a class="related-link" href="#entry/${id}"><span><small>${categories[r.category].short} / ${esc(r.region)}</small>${esc(r.title)}</span><span aria-hidden="true">↗</span></a>`}).join('')}</div></section><div class="article-back"><a href="${esc(categoryHref)}">← Back to ${e.foeParent?esc(byId[e.foeParent].title):categories[e.category].name.toLowerCase()}</a><button class="text-link" data-random>Another discovery ⤨</button></div></article>`;
+ if(e.category==='place')window.AtlasLocalDiscoveries?.mount($('#content .article-wrap'),e.id,e.title,Pack2.text('en','es'));
  const quick=$('#quick-reference'),quickButton=$('#open-quick-reference');
  if(quick&&quickButton){
   quickButton.addEventListener('click',()=>{
@@ -576,6 +810,8 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(
 $('#search-dialog').addEventListener('click',e=>{if(e.target===$('#search-dialog')){const r=$('#search-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#search-dialog').close()}});
 window.addEventListener('hashchange',route);
 const entryIllustrations = {
+ "seraphine-vasseur": ["folk","Seraphine Vasseur, with jet-black hair, emerald-green eyes and ruby jewelry.","Seraphine Vasseur, de cabello negro azabache, ojos verdes esmeralda y joyas de rubí.","seraphine-vasseur-portrait-approved-v1",{"width":1086,"height":1448}],
+ "nell-brackwater": ['folk', "Nell Brackwater at the Sentinel Docks in Goldwind.", "Nell Brackwater en los Muelles del Centinela de Ventoro.", "nell-brackwater-portrait-approved-v1", {width:1086, height:1448}],
  "emma-lindholm": ['folk', "Emma Lindholm smiles at a sunlit terrace in Goldwind, wearing blue and cream with delicate jewelry.", "Emma Lindholm sonríe en una terraza soleada de Ventoro, vestida de azul y crema con delicadas joyas.", "emma-lindholm-portrait-approved-v1", {width:1086, height:1448}],
  "possum": ['folk', "Possum, a young goblin druid, stands in a misty woodland with his wooden right arm and bandaged left arm.", "Possum, un joven druida goblin, se encuentra en un bosque neblinoso con su brazo derecho de madera y el izquierdo vendado.", "possum-portrait-v1", {width:1024, height:1536}],
 
@@ -668,7 +904,7 @@ const entryIllustrations = {
  "nameless-god": ["scenes", "A hermit keeps the silent hour with a prisoner beside the faceless image of the Nameless God.", "Un ermitaño comparte la hora de silencio con una prisionera junto a la imagen sin rostro del Dios Sin Nombre.", "nameless-god-silent-hour-v1", {width:1086,height:1448}],
  "coats-and-ranks-of-the-armada": ["powers", "A Grey Coat receives a blue coat at an Armada muster in Goldwind harbor.", "Un Recluta de Abrigo Gris recibe su abrigo azul durante una revista de la Armada en el puerto de Ventoro.", "armada-coats-ranks-muster-v1", {height:864}],
  "kaida-dragonfire": ["folk", "Kaida Dragonfire commands the pursuit of an Imperial ship as black fire burns across the wet rail.", "Kaida Dragonfire dirige la persecución de una nave imperial mientras su fuego negro arde sobre la baranda mojada.", "kaida-dragonfire-chase-v1", {height:864}],
- "araye-moss": ["folk", "Araye Moss makes ships, monsters, and kings walk across a sailcloth in a midnight shadow tale.", "Araye Moss hace caminar barcos, monstruos y reyes por una lona con su teatro de sombras a medianoche.", "araye-moss-shadow-theater-v1", {height:864}],
+ "araye-moss": ["folk", "Araye Moss floats cross-legged above the deck while his shadow stands and tells a midnight tale across the sailcloth.", "Araye Moss flota con las piernas cruzadas sobre la cubierta, mientras su sombra cuenta de pie una historia de medianoche sobre la lona.", "araye-moss-fae-approved-v1", {width:1086,height:1448}],
  "maela-the-mender": ["scenes", "A healer offers tea after an all-night watch in a hospice of Maela.", "Una sanadora ofrece té tras pasar la noche velando en un hospicio de Maela.", "maela-hospice-watch-v1", {height:864}],
  "returned-crown-and-the-tollmen": ["scenes", "Northern gentry of the Returned Crown pass their pamphlets around a parlor table.", "Los nobles norteños de la Corona Retornada se pasan sus panfletos en una reunión de salón.", "returned-crown-pamphlets-v1", {height:864}],
  "naxithe-the-dream-eater": ["scenes", "Three neighbors wake from the same nightmare beneath the weeping eye of Naxithe.", "Tres vecinos despiertan de la misma pesadilla bajo el ojo lloroso de Naxithe.", "naxithe-shared-nightmare-v1", {width:1086,height:1448}],
@@ -756,7 +992,7 @@ const entryIllustrations = {
  "sea-customs": ["scenes", "A sailor slips a silver Tide into a boot before sailing south.", "Un marinero guarda una moneda de plata en la bota antes de zarpar hacia el sur.", "sea-customs-tide-in-a-boot-approved-v1"],
  "festivals-of-the-ice": ["scenes", "Families gather on the ice to watch the aurora at the Ghostlight Vigil.", "Las familias se reúnen sobre el hielo para ver la aurora durante la vigilia.", "festivals-of-the-ice-ghostlight-vigil-approved-v1"],
  "xathnatraz": ["scenes", "A ship keeps its distance from the black cliffs of Xathnatraz and the lights of Valengrad.", "Un barco guarda distancia de los acantilados negros de Xathnatraz y las luces de Valengrad.", "xathnatraz-valengrad-offshore-approved-v1"],
- "kalashtar": ["scenes", "A woman wakes from a true dream of the First Bloom, with a faint green glow in her eyes.", "Una mujer despierta de un sueño verdadero de la Primera Floración con un tenue brillo verde en los ojos.", "kalashtar-first-bloom-approved-v1"],
+ "kalashtar": ["scenes", "A woman wakes from a true dream of the First Bloom, with a faint green glow in her eyes.", "Una mujer despierta de un sueño verdadero de la Primera Flor con un tenue brillo verde en los ojos.", "kalashtar-first-bloom-approved-v1"],
  "dress-and-the-five-glance-read": ["scenes", "Three travelers on the Goldwind quay wear colors, metals and fabrics that tell where they come from.", "En el muelle de Ventoro, la ropa, los metales y los colores de tres viajeros dan pistas sobre su procedencia.", "five-glance-goldwind-quay-approved-v1"],
  "karn-sorroch": ["scenes", "Carts of raw Krysta leave the fortified mining camp at Karn Sorroch as the blue lamps light the river gate.", "Carros de Krysta en bruto salen del campamento minero de Karn Sorroch mientras las lámparas azules iluminan la puerta junto al río.", "karn-sorroch-river-gate-approved-v1"],
  "frost-elves": ["scenes", "Two Frost Elves return from fishing to a hall of bone, hide and packed snow.", "Dos elfos de la Escarcha regresan de pescar a un salón de hueso, piel y nieve apisonada.", "frost-elves-long-night-fishing-approved-v1"],
@@ -890,6 +1126,16 @@ const entryIllustrations = {
  "evelyne-vaelmont": ['folk', "Magister Evelyne Vaelmont in a violet scholar’s robe, her chin resting on her hand, in a candlelit study beside an armillary sphere.", "La magíster Evelyne Vaelmont con una túnica violeta de erudita, la barbilla apoyada en la mano, en un estudio iluminado por velas junto a una esfera armilar.", "evelyne-vaelmont-portrait-v2", {width:1024, height:1536}]
 };
 const galleryScenes = {
+ "nell-brackwater": [
+  ["nell-brackwater-apple-approved-v1","A dockside break","Un descanso en los muelles","Nell takes a break on a crate with a green apple and a mischievous smile.","Nell descansa sobre un cajón con una manzana verde y una sonrisa pícara.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
+  ["nell-brackwater-mooring-approved-v1","At work beneath the Sentinel","Al trabajo bajo el Centinela","Nell braces herself as she hauls a thick mooring rope along the docks.","Nell se afianza mientras tira de un grueso cabo de amarre en los muelles.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
+  ["nell-brackwater-hazel-gaze-approved-v1","Hazel eyes","Ojos avellana","A close-up of Nell’s freckled face, hazel eyes and knowing smile.","Un primer plano del rostro pecoso de Nell, sus ojos avellana y su sonrisa cómplice.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}]
+ ],
+ "seraphine-vasseur": [
+  ["seraphine-vasseur-candlelight-approved-v1","Crimson candlelight","Velas carmesí","Seraphine looks back over her shoulder, with a red rose in her dark hair.","Seraphine mira por encima del hombro, con una rosa roja entre su cabello oscuro.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}],
+  ["seraphine-vasseur-lanternlight-approved-v1","Lanternlight","Luz de faroles","Seraphine reclines amid red lanternlight, with crimson velvet and delicate gold jewelry.","Seraphine recostada entre faroles rojos, con terciopelo carmesí y delicadas joyas de oro.",{"directory":"folk","presentation":"gallery","width":1199,"height":1312}],
+  ["seraphine-vasseur-rosewater-approved-v1","Rosewater","Agua de rosas","Seraphine in a candlelit bath scattered with rose petals.","Seraphine en un baño iluminado por velas y cubierto de pétalos de rosa.",{"directory":"folk","presentation":"gallery","width":1086,"height":1448}]
+ ],
  "emma-lindholm": [
   ["emma-lindholm-balcony-approved-v1", "Overlooking Goldwind", "Con vistas a Ventoro", "Emma Lindholm leans against a stone balustrade holding a book in the late afternoon light.", "Emma Lindholm se apoya en una balaustrada de piedra con un libro, a la luz de la tarde.", {directory:'folk', presentation:'gallery', width:1024, height:1536}],
   ["emma-lindholm-songbird-approved-v1", "A song by the fountain", "Un canto junto a la fuente", "Emma Lindholm smiles at a songbird beside a garden fountain in Goldwind.", "Emma Lindholm sonríe a un pájaro junto a una fuente en un jardín de Ventoro.", {directory:'folk', presentation:'gallery', width:1024, height:1536}]
@@ -1101,7 +1347,7 @@ function applyEntryIllustrations(entries) {
  }
 }
 (async()=>{try{
- const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=129'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
+ const [response,tableTwelveResponse]=await Promise.all([fetch('entries.json?v=185'),fetch('data/table-of-twelve-public.json?v=2').catch(()=>null)]);if(!response.ok)throw new Error('Atlas unavailable');const input=await response.json();
  let tableTwelve=null;
  if(tableTwelveResponse?.ok){try{tableTwelve=await tableTwelveResponse.json();const known=new Set(input.map(entry=>entry.id));for(const entry of tableTwelve.entries||[]){if(entry?.id&&!known.has(entry.id)){input.push(entry);known.add(entry.id)}}}catch(error){console.warn('Table of Twelve public pack unavailable',error)}}
  availableGoldwindArt = new Set((await Promise.all(galleryScenes.goldwind.map(async ([filename])=>{
@@ -1111,7 +1357,7 @@ function applyEntryIllustrations(entries) {
  if(tableTwelve?.entries_es&&Pack2.data?.entries_es)Object.assign(Pack2.data.entries_es,tableTwelve.entries_es);
  addFishbreadEntry(input, Pack2.data.entries_es);
  applyEntryIllustrations(input);entries=await Pack2.prepare(input);await window.AtlasLibrary?.ready;byId=Object.fromEntries(entries.map(e=>[e.id,e]));
- const optional=async name=>{try{const r=await fetch(name+'?v=93');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
+ const optional=async name=>{try{const r=await fetch(name+'?v=94');const data=r.ok?await r.json():[];return Array.isArray(data)?data:[]}catch{return []}};
  [rumors,timeline]=await Promise.all([optional('rumors.json'),optional('timeline.json')]);
  for(const e of entries)e.searchText=fold([e.title,e.summary,e.subtitle,e.region,categories[e.category].name,...(e.aliases||[]),...e.sections.flatMap(s=>[s.title,...(s.paragraphs||[]),...(s.list||[]),...(s.table?[s.table.caption,...s.table.headers,...s.table.rows.flat()]:[])]),...e.facts.flat(),creatureKinds[e.creatureKind]||''].join(' '));
  AtlasSearch.index(entries);

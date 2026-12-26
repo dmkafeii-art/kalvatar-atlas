@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, the game's Atlas brought up to date (`flare/solo-atlas-sync`)
+
+- `main` merged into `nova/solo-rpg`. The game had 696 of the Atlas's 710 entries; it now has all of them, and every later edit. Each solo change to `entries*.json` was already on `main`, so `main`'s files were taken whole. No reference held by an old save disappears.
+- **Do this again whenever `main` gains entries**: merge `main`, take its `entries.json` and `entries_es.json` after checking that the solo branch holds nothing newer, run `node solo/server/prepare-site.mjs`, then the checks.
+- Ages: everybody the Atlas gives an age under eighteen (Pip, Tavi, Andy of the Lodge, Ivo and others) is now protected by entry, as Didi was by name. `learnAges` in `romance.mjs` reads it from the Atlas, so new children need no code. Tob and Emmet by name.
+- What was lived in a save wins: an Atlas entry that shares a name with somebody the player knows reaches the GM with that note. Local Nell answers questions about herself from her published entry (`loreFor` in `engine.mjs`). A birthday asked for goes first in the summary.
+- `krysta-appraisal.mjs` read the Krysta article by line position; it now looks for the dark-glass line.
+- Check: `node solo/tests/server-atlas-sync-check.mjs`. Simulated GM only.
+
 ## 26 Dec 2026: Flare, the Working Account in the solo RPG (`flare/solo-working-account`)
 
 - Kafeii asked to invest and found nothing to press. The rules were already in the Atlas (`working-account`, approved 21 December, on `main`; the solo branch's copy of the Atlas does not have that entry yet). They are now in the game, in `solo/server/lib/working-account.mjs`: ten books, 250 Anchors to open and 50 in each book, 2d6 per book at the two Share-outs (last Coinsday of Idel and of Okram, noon), the Hall's tenth, the eleven agents with their gifts, the letters, taking money out free at a Share-out or in ten days for one in ten, and the "under 250" rule.
@@ -1054,6 +1063,389 @@ Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/
 - Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
 
 
+## 2026-12-25, Flare: houses and rents
+
+- New tool **Houses and rents / Casas y alquileres** at `#adventurers/homes`, in Crafting & downtime, at Kafeii's request: rent, house or bare lot, by town (and district in Goldwind), kind, condition and extras. Module `adventurers-homes.js` (`window.KalvatarHomes`), styles at the end of `adventurers.css`, check `tests/homes-check.mjs`.
+- New entry `houses-and-rents`. Goldwind's prices were approved by Kafeii on 25 Dec: they start from the Price List, a house costs fifteen years of its rent, and a lot a third of the house. The other towns' factors and every percentage are a table rule by Flare, and the tool says so.
+- What a town cannot have (`CANNOT` in the module) comes from its own entry: the ice, the high towns, the fen, the tree, the places the Registry hardly reaches. The tool hides those extras and says why. If a town's entry changes, change it there too.
+- Upper-ring ground (Vol Kaern) and the Rose District are not for sale, as their own entries say.
+- Versions: `entries.json` v185, `pack2` 189 / v197, `app.js` v329, `adventurers.js` v71, `adventurers.css` v29, `adventurers-homes.js` v1, expedition data v44 / js v46.
+
+## 2026-12-25, Flare: birth patrons, short and symbolic
+
+- Kafeii's correction: the animals had too much of the stage. They are now only the patron of a birth. **A birthday is written `Liora · Dove · 18th` / `Liora · Paloma · 18`:** god of the month, animal, day. If that day is another god's feast, it is added: `Eliol · Cicada · 30th · Skaia rising` / `Eliol · Cigarra · 30 · ascendente Skaia`. This replaces every earlier format in this file.
+- The animal goes by the day: first from 1 to 12, second from 13 to 24, third from 25 to 36. Rising gods come from the fixed feasts in `calendar.json` and the holy days of the dragon gods. Both tables are in `birth-signs`.
+- Removed: the tales on the pages of the gods, the omens, the shared animals and the faces. `beasts-of-the-gods` is a plain list, and the gods' pages carry only the names.
+- **Nova:** no animals beside the gods in art or in the RPG unless Kafeii asks for one.
+- Versions: `entries.json` v184, `pack2` 188 / v196, `app.js` v328, expedition data v43 / js v45.
+
+## 2026-12-25, Flare: a god has more than one animal
+
+- Kafeii's rule: a god may keep several animals, each for a different face. `beasts-of-the-gods` now gives every god but Chaos at least two, with what each stands for, and the fact on their pages is `Animals` / `Animales`. The additional animals and their faces are Flare's, open to his corrections.
+- The ten gods of the months and Law have a section on their own page with a short tale for each animal. The entry also explains shared animals, how to read a visit (d8), and choosing the face a character follows, with no change to the rules.
+- **Nova:** when an animal appears beside a god in art or in the RPG, choose the one for the face the scene is about.
+- Versions: `entries.json` v183, `pack2` 187 / v195, `app.js` v327, expedition data v42 / js v44.
+
+## 2026-12-25, Flare: everybody's birthday, and the beasts of the gods
+
+- 171 published characters now carry a `Birthday` / `Cumpleaños` fact, at Kafeii's request. Days chosen by Flare to fit each one's character, awaiting his corrections. Those who cannot have one say so instead (the Shroud, the Registrar, the cat).
+- Player characters have provisional dates: their players may want to choose. Months and days live only in the entry's facts.
+- New `beasts-of-the-gods`: one animal for each god, as an `Animal` fact on every god's page, and a `Kept by` / `Lo guarda` fact on 63 companions and working beasts. From Kafeii: Liora's macaws, Okram's turtles, Eo's ox, Law's phoenix and the lampets being Okram's. The rest is Flare's. The older `Bird` facts (promise dove, mirror plover, net cormorant) stay as they were.
+- `birth-signs` has a new section with each month's beast.
+- Versions: `entries.json` v182, `pack2` 186 / v194, `app.js` v326, expedition data v41 / js v43.
+
+## 2026-12-25, Flare: birthdays, birth-signs and a family at home
+
+- **Standing rule from Kafeii (25 Dec): every new entry about a person carries a `Birthday` / `Cumpleaños` fact,** written as `Idel 22nd, under the Full Hold` / `22 de Idel, bajo la Bodega Llena`. Months run from 1 to 36. Older entries have none yet.
+- New `birth-signs`: ten signs from the months, the Open Door for the Still Days, the moon's thirds, facing signs, birthday customs and use at the table. From Kafeii: the idea, that Eo is helpful and compassionate, and that Liora is passionate. The rest is Flare's, built on the calendar and on what the docks say in `month-names`, awaiting his yes or no.
+- New `house-of-four-chairs`: one ordinary day of Didi's family. `marit` rewritten so that she covers her face outside and sweeps for a living, both from Kafeii. The father is left open on purpose.
+- Fixed: tables without a caption (prices, coins, the cycle and others) showed the word undefined as their heading. `app.js` now leaves the heading out.
+
+## 2026-12-25, Flare: Marit
+
+- New bilingual folk entry `marit`, Didi's older sister, at Kafeii's request, with a Game Master's secrets wall. `didi` gains a paragraph on taking whatever work the day brings, a link to her, and one line behind the wall.
+- From Kafeii: her age, her beauty, the jobs lost to harassment, the coin she adds now and then, and what is new behind the wall about the two of them. Written by Flare, awaiting Kafeii's yes or no: her look, the nine days, the skiff, the walk with Nell Brackwater, the rumors, the epigraph and the rest behind the wall.
+- **Nova:** no portrait yet. Brief: medium shot, eye level, 2:3. A woman of nineteen at a window, mending in her lap, looking up from a column of figures as if interrupted. Dark hair pinned with a pencil, plain grey dress buttoned to the neck with mended cuffs, ink on one finger. Morning light. Dignified, never a pin-up. No lettering.
+- Versions: `entries.json` v181, `pack2` 185 / v193, `app.js` v325, expedition data v40 / js v42.
+
+## 2026-12-24, Flare: Didi's family
+
+- From Kafeii: a mother too ill to work, a nineteen-year-old sister counted among the most beautiful women of the harbor who loses jobs to harassment, two little brothers, and Didi holding the house up. New section Five at the table in `didi`, one rumor, one fact, and more behind the wall, EN and ES.
+- Written by Flare, awaiting Kafeii's yes or no: the names Adda, Marit, Tob and Emmet, the mother's trade, Marit's gift for ledgers and her three dismissals, and the details behind the wall. The illness is left for the Game Master to name.
+- Also from Kafeii: Didi greatly admires Idem, Kafeii's own character, and he looks on Didi as family, a younger sibling he never had. Never anything else. The lunches and the single step ahead are Flare's.
+- Versions: `entries.json` v180, `pack2` 184 / v192, `app.js` v324, expedition data v39 / js v41.
+
+## 2026-12-24, Flare: Didi
+
+- New bilingual folk entry `didi`, at Kafeii's request: a guide in Goldwind. Five public sections, three rumors and a Game Master's secrets wall. Read the wall before writing about Didi, and keep what is there out of the public text, of rumors and of notes like this one.
+- From Kafeii: the height, the leather cap, the worn, oversized and clean clothes, the guide work, the family short of money, and the core of what is behind the wall. Written by Flare, awaiting Kafeii's yes or no: the way of working, the half lunch, the link with Nell Brackwater, the rumors, the epigraph and the remaining details behind the wall.
+- **Nova:** Didi is a minor in every story, picture and game. Never a romance, never sensual art. The solo RPG gets a lock by name.
+- No portrait yet. Brief: medium shot, eye level, 2:3. A slight youngster of about fourteen at the mouth of a Goldwind alley, already turning to go, looking back over one shoulder to see if the customer is following. Old cracked leather boy's cap pulled low, clean mended shirt buttoned to the neck, loose coat, oversized trousers held with a knotted cord. Morning light, wet stone. No lettering.
+- Versions: `entries.json` v179, `pack2` 183 / v191, `app.js` v323, expedition data v38 / js v40.
+
+## 2026-12-23, Flare: elfoescarcha
+
+- From Kafeii: in Spanish both names are used, and "elfoescarcha" is the more common and colloquial one. The Spanish `frost-elves` entry says so. "Elfos de la Escarcha" stays as the full name in titles, cards and narration.
+- Rumors and quoted speech in Spanish now say "elfoescarcha", plural "elfoescarchas", the same for any gender. Three aliases added, so it links and can be searched. English is unchanged.
+- `data/adventure-tables.json` and `data/bestiary.json` rebuilt. Versions: `pack2.js` data v182, rumors v94.
+
+## 22 Dec — Nova: local discoveries
+
+Owner-approved lightweight public city catalog: captures only named save-local people and active clothing/inn keepers from the owner's committed public scenes. No old transcript backfill, other-player capture, or automatic canon. Provisional bilingual headings/descriptions, optional editorial owner/staff/specialty/attributed quote. Owner review in RPG administration; approved records exposed by public GET /api/solo/discoveries?place=<id>, private queue stored under atlas.discovery: in existing D1 settings. Approved inns/clothing shops are authoritative named engine destinations, including multiple venues in one district, with persistent keepers. NPC directory facts are lore, not automatic NPC spawns. Synthetic SQLite/privacy/API and EN/ES engine regression passed; full CI and deployments pending.
+
+## 2026-12-22, Flare: the Ummari among themselves
+
+- Canon from Kafeii: no Ummar quarrels with another; one forced against another refuses and holds a grudge, forgiven by a geas or an atonement according to the insult. New section Among themselves in `tenants`, two rumors, and Game Master material behind its wall. Elves and half-elves hear the Ummari too (entries and traits).
+- Written by Flare and approved by Kafeii on 22 December: the four steps of forgiveness, what a grudge does, and the details behind the wall. The Game Master material was rewritten the same day at Kafeii's direction.
+
+## 2026-12-22, Flare: who hears the Ummari
+
+- Canon from Kafeii: the kalashtar and the fae hear the Ummari clearly, and so does anything fae-touched, such as a Warlock of an Archfey. New section Who can hear them in `tenants`, a line in `fae`, and a trait in `kalashtar` and `adventurers.json`, EN and ES.
+- One paragraph behind the secrets wall of `kalashtar` was revised at Kafeii's request.
+- Written by Flare, awaiting Kafeii's yes or no: what everyone else hears, that it works in the same room without a roll, and the Fey Touched feat counting.
+
+## 2026-12-22, Flare: kalashtar eye shades
+
+- From Kafeii: each season has a range of eye colors (Long Silence also blue, grey, electric blue; Burning Crown honey, amber, yellow). Six shades a season; the season cards have buttons that recolor the eyes. Shades live in `boons.js`.
+- Written by Flare, awaiting Kafeii's yes or no: the other shades, and one new paragraph behind the secrets wall.
+
+## 2026-12-22, Flare: cards for what a people gives you
+
+- At Kafeii's request, What the season gives in `kalashtar` is drawn as cards: shared traits with a line icon, and four night cards with the dreamer's eyes in the season's color. The season cards also replace the table on `#adventurers/traits/kalashtar`.
+- New `boons.js` and `boons.css`, tokens only, paper and lantern, reduced motion respected. Data-driven: add `"boons": {"icons": [...], "tones": [...]}` to a section that has paragraphs, list and table, or `"tones"` to a traits table. The text stays in the usual fields, so search and Spanish work as before. **Nova:** yours to restyle.
+- Versions: `entries.json` v173, `pack2` 176 / v184, `app.js` v315, `adventurers.json` v39 / js v67.
+
+## 2026-12-21, Flare: kalashtar sleep at will
+
+- Canon from Kafeii: a kalashtar can fall asleep at will, and lives with the chance of becoming a Grey. Added to The touch and What the season gives in `kalashtar`, and to the traits in `adventurers.json`, EN and ES.
+- Written by Flare, awaiting Kafeii's yes or no: why it is dangerous (a dreamer who drops into sleep lands off the roads they know, alone) and that it takes an action. No odds are published; the GM decides.
+- Versions: `entries.json` v172, `pack2` 175 / v183, `app.js` v314, `adventurers.json` v38 / js v66, expedition data v35 / js v37.
+
+## 2026-12-21, Flare: the kalashtar entry rewritten, and Species spells
+
+- `kalashtar` rewritten in EN and ES at Kafeii's request, 14 sections. New: What follows them home, A dreamer in the house, The four seasons, Did you know. "Only humans" and "Halfwake and the Lulls" are folded into the first sections; "At the table" is now Adventure hooks. Rumors and Game Master's secrets are unchanged.
+- From the Atlas: the Roam, Halfwake, Lulls, tells, Roam-salt, the Posting Wall. Written by Flare, awaiting Kafeii's yes or no: the temperament of each season's dreamers, how families and employers treat a dreamer, and the second sentence of three adventure hooks.
+- **Species spells** (approved by Kafeii, the 2024 rule: Int, Wis or Cha, each level 3 and 5 spell once per Long Rest without a slot) now sits under the traits of kalashtar, elves, cindren, coral-peoples, liriath, marked and sporrn in `adventurers.json`. This closes the open point in the note below.
+- Spanish traits: "el Errar" is now "la Errancia", as in the entries.
+- Versions: `entries.json` v171, `pack2` 174 / v182, `app.js` v313, `adventurers.json` v37 / js v65, expedition data v34 / js v36. Checks as below; Chromium at 1280x800 and 390x844, EN and ES.
+
+## 2026-12-21, Flare: kalashtar traits in their entry
+
+- At Kafeii's request, `kalashtar` has a new section, **What the season gives / Lo que da la estación**, after Playing a kalashtar: the shared traits and the four-season table, taken from `adventurers.json`. If those traits change, change both.
+- A **Game traits / Rasgos de juego** button at the top of the entry opens `#adventurers/traits/kalashtar`. Add a people's id to `traitEntries` in `app.js` to give it the same button.
+- Spanish traits table: "Primera Floración" is now "Primera Flor", as in the entries.
+- Open: the traits say "See Species spells", but the site has no such rule (casting ability, uses per rest). Waiting on Kafeii.
+- Versions: `entries.json` v170, `pack2` 173 / v181, `app.js` v312, `adventurers.json` v36 / js v64, expedition data v33 / js v35. Checks pass except `campaign-migration-check` on local Node 22 (it fails the same way without this change; CI uses Node 24). Chromium at 1280x800 and 390x844, EN and ES.
+
+## 2026-12-21, Nova: Araye Moss official Fae portrait
+
+- Owner approved the final illustration: Araye appears about fourteen (actual age unspecified), with dark star-like skin, platinum-white hair, a distant fae demeanor, and cross-legged levitation while his shadow tells the tale independently. Replaced the incompatible human depiction with the approved vertical portrait. Old artwork is unlisted, not deleted or reassigned.
+- Added owner-confirmed appearance in EN/ES; reconciled the existing hammock detail with constant levitation by placing him over his hammock. No other character or campaign changes. Three uncropped responsive WebPs (480 × 640, 960 × 1280, native 1086 × 1448); srcset, bilingual captions and share previews; entries data v169/172, app v311 and pack2 v180. Targeted validation and full CI before merge.
+
+## 2026-12-21, Nova: Campaigns custom-domain cutover
+
+- Owner requested that Campaigns stay within the Kalvatar domain. Existing Site `campaigns.kalvatar.com` reports active DNS and TLS; anonymous campaign hall and sign-in action load on the custom origin. Public Atlas metadata and initial sidebar, portal hall and invitation links, and README updated. Standalone campaign packager normalizes the initial sidebar and hydrated navigation to `#campaigns`.
+- Seven targeted route assertions and standalone fixture package check passed. Public Pages rollout and signed-in owner/player/DM permission verification remain pending. No private records, ownership, invitations, account authentication or storage bindings were changed. Keep the former host available as a fallback until signed-in testing succeeds.
+
+## 2026-12-21, Flare: the Working Account and the Krysta checkbook
+
+- New bilingual trade entry `working-account` / La Cuenta que Trabaja, at Kafeii's request, and four lines added to `reckoners-hall`.
+- From Kafeii: investment accounts at the Reckoners' Hall, 250 Anchors (25 Orsals) to open, a broad portfolio (ships, grain, livestock, stocks), a dedicated agent for 1 Anchor a month, a checkbook of Krysta-imbued paper at 1 Orsal for 50 leaves, ten portfolios, and a custom signet ring at 20 Orsals that replaces the checkbook and is offered only to nobles and important people.
+- From the Atlas: deposits cost 1 in 100 a year, reckonings 2 in 100, the Board of Parts and its Share-out in Idel and Okram, ledger ink, brittle colored Krysta. It sits beside the Coinsday Reading and changes none of its rules.
+- Invented by Flare and approved by Kafeii on 21 December: the Gallery (168 EC), what is in the ten books, the eleven agents, the 2d6 return table, the d10 letters, how the paper works, how the black signet works and ends, and everything behind the secrets wall.
+- Numbers, after the Hall's tenth and before any agent: steady about 5 in 100 a year, lively 7.5, wild 11.5 with a loss in about four rolls of ten.
+- Versions: `entries.json` v168, `pack2` 171 / v179, `app.js` v310, expedition data v32 / js v34. All 25 checks pass; Chromium at 1280x800 and 390x844, EN and ES.
+
+## 2026-12-21, Flare: the Silk Ring
+
+- New bilingual place entry `silk-ring` / El Anillo de Seda, at Kafeii's request: the high-society street of Goldwind, a daytime mirror to the Rose District. One row added to Goldwind's table of parts, EN and ES.
+- From the Atlas: the townhouses of the upper rings, Aldermere House and its glasshouses, Vellune's prices, the Seventh Bell's claim to be the finest tavern in Goldwind (Kafeii, 21 December: it is the best; respectable nobles go in secret and say they were at the Second Best), and Seraphine Vasseur's Turning Tide.
+- Invented by Flare and approved by Kafeii on 21 December: the street and its name, Ombeline, Marivelle, Tuck & Daughter, the House of the Ninth Tail, Lumley's, Hester Kettle and the Last Ration, Peregrine Lackland and the Second Best, the Dowager Augusta Merriwane, the mustard coat, the Descent, and everything behind the secrets wall.
+- No illustration yet.
+- Versions: `entries.json` v167, `pack2` 170 / v178, `app.js` v309, expedition data v31 / js v33. All 25 checks pass; Chromium at 1280x800 and 390x844, EN and ES, secrets revealed.
+
+## 2026-12-21, Flare: Kiera Tallis
+
+- New bilingual folk entry `kiera-tallis`, at Kafeii's request: taster and bargainer for the Tallis vintners of Sunhold. Six public sections, four rumors and a Game Master's secrets wall. The alias "Tallis vintners" / "viñateros Tallis" now links from Sunhold and Horace Goldspire's pages to hers.
+- From the Atlas: the Tallises as Goldspire bannermen, their wine under the Goldspire seal, the banks judging Sunhold's wine by taste, the apology bottle, the terrace ducks. Invented by Flare and approved by Kafeii on 21 December: Kiera's age and looks, her grandmother Benna, her brother Joss, the twelve rows and the eleven bottles, the unnamed cask, and everything behind the wall.
+- Nothing from any RPG save is in the entry. **Nova:** an exact-name personal connection in the game will match this entry by title; it is context only and should not become an automatic encounter.
+- No portrait yet. Brief: medium shot, eye level, 2:3. A woman of 31 at a scarred tasting table on a white terrace above the sea just after dawn, watching the viewer over the rim of a cup she has not drunk from, one eyebrow up, the start of a smile. Loose black curls tied with a strip of sacking, sun-browned skin, fingers stained purple to the second knuckle around the cup. Linen shirt with rolled sleeves, a corkscrew on a cord. Low sun from behind the hills, vine rows out of focus, one unlabelled bottle at her elbow. Must have: the stained fingers, the full cup, the look. No lettering or seals.
+- Versions: `entries.json` v166, `pack2` 169 / v177, `app.js` v308, expedition data v30 / js v32. All 25 checks pass; Chromium at 1280×800 and 390×844, EN and ES, secrets revealed.
+## 2026-12-20, Flare: NPC personality, Ranking Hunters and the Council
+
+- Kafeii approved Flare's proposals, drawn from what the entries, rumors and Library already say, and rewrote one: Khaz'Aimar is cold and calculating, with dry, sarcastic humor and a somewhat arrogant charm.
+- **Personality / Personalidad** added before Rumors to `lactinius-windcaller`, `titania-and-the-iron-swan`, `khaz-aimar-maa-iq`, `johann-faust`, `captain-bramgard`, `avalan-grant`, `halsof-varselis`, `horace-goldspire`, `arios-and-alina-fafner` (Alina only; nothing invented about Arios), `thessaly-kane`. `cassius` and `emma-lindholm` already had their personality written, so they get only the short list.
+- Secrets: one or two paragraphs each, added to the existing wall; `johann-faust`, `captain-bramgard`, `halsof-varselis` and `arios-and-alina-fafner` get a new Game Master's secrets section. Lactinius's nature stays hidden: his secrets only say there is more to keep.
+- Next, same method: the 16 captains (proposal first, Kafeii answers yes or no).
+- Versions: `entries.json` v165, `pack2` 168 / v176, `app.js` v307, expedition data v29 / js v31 (adventure-table refs moved). All 25 checks pass; Chromium 1280×800 and 390×844, EN and ES, secrets revealed.
+
+
+## 2026-12-20 — Origins UX/UI refinement (Nova)
+
+- Kafeii requested a more polished quiz. Shared `origins.js?v=2` and `origins.css?v=2`: six-option catalog pagination with accent-insensitive bilingual search; illustrated race/place cards; clear selection, segmented progress, editable answer history, sticky action controls, two-column review dossier with homeland art, readable attributes and proficiencies, compact mobile stack, parchment and dark colors. Manual/PDF entry and existing final handoff remain available.
+- Editing an earlier answer preserves the remaining valid answers; any invalidated dependent choice is requested again. No rules, canon, saves, model usage, or server contract changed. Local checks: 1,400 bilingual paths plus seven paging/search assertions. Atlas route remains `#adventurers/origins`. Full branch CI and production verification pending.
+## 2026-12-20, Flare: NPC personality, Albion first
+
+- Kafeii approved a mold for NPC personality: a public **Personality / Personalidad** section with what anyone can see (temperament, how they speak, what draws them out, what people say), closed by a short list (voice, hands, humor, never, wins their respect, loses it). The inner side (motives, fears, who they are with the few they let in) goes behind the secrets wall, added to the entry's existing secret.
+- Done: `albion-tempest`, section placed before Rumors, five new secret paragraphs (EN and ES). Next, per Kafeii: the ten Platinum, the known captains, the Council.
+- Watch out: `tools/world-data/build.mjs` reads "tide" and "marea" as coin mentions, so "as plain as a tide table" landed in `data/economy.json`. The metaphor is now "a ship's log" / "una bitácora".
+- The secrets wall waits on the outside counter (abacus.jasoncameron.dev) before it shows anything; to test it offline, block that host.
+- Versions: `entries.json` v164, `pack2` 167 / v175, `app.js` v306, expedition data v28 / js v30 (adventure-table refs to Albion's rumors moved by one section). All 24 checks pass; Chromium 1280×800 and 390×844, EN and ES, secrets revealed in both languages.
+
+## 2026-12-20, Flare: Krysta appraiser
+
+- New tool **Krysta appraiser / Tasador de Krysta** at `#adventurers/krysta`, in Crafting & downtime next to the Workshop. Module `adventurers-krysta.js` (`window.KalvatarKrysta`), styles at the end of `adventurers.css`, check `tests/krysta-check.mjs` (CI runs it with the others).
+- Rule, approved by Kafeii in chat: a first-circle refined clear stone is 30 Anchors (the price list's small battery), each circle doubles it; craft ×0.2 raw, ×1 refined, ×3 worked, ×30 masterpiece; purity (clear only) ×1, ×0.75, ×0.5; full colors ×0.1 (×0.2 to a buyer who works that element), intermediate ×0.05 and capped at the third circle; maker ×1.5 known, ×2 famous; the Registry's tenth on legal sales; dark glass ×1.5 to ×3 on a d6; a shop pays half. The check ties these to the price list's own Krysta figures in `trade-catalog.js`.
+- Options are toggle chips; the sheet shows price, the sum, what it holds, how long, the sale price, wages, and appraisal DCs. "A random stone" rolls a find. State is kept in `kalvatar-krysta-v1`.
+- Its data attributes are all `data-kr-…`: `app.js` catches `[data-random]` and `[data-region]` anywhere on the page.
+- Versions: `adventurers.js` v62, `adventurers.css` v27, `adventurers-krysta.js` v1. All 24 checks pass. Chromium at 1280×800 and 390×844, EN and ES, day and lantern themes: no console errors, no horizontal scroll.
+
+## 2026-12-20, Flare: Krysta colors
+
+- Kafeii's new canon: Krysta can carry a natural color, and colored Krysta is low grade.
+  - Added the section "Stones that carry a color" / "Las piedras de color" to `krysta`, plus one line in "In the islands" and two facts. EN and ES match.
+  - Kafeii's rules: pure colors limit the stone to their magic and lift a matching working one circle (a Third Circle Fireball in red comes out as Fourth). Intermediate colors only limit; they splinter easily, only small pieces (Second or Third Circle) come out whole, and a masterpiece almost never. Only clear stone is robust; pure colors are only slightly less brittle than intermediates.
+  - Naming: "pure" already means clear stone, so Kafeii's pure colors are called **full colors / colores plenos** (red, yellow, blue) in the Atlas.
+  - Proposed by Flare and approved by Kafeii: the color table (red fire; yellow lightning, thunder, light; blue water, ice, cold; orange fire and fury; green life and venom; violet mind and sleep), the colorless magics only clear stone holds (force, protection, divination, necromancy), and a matching working making the whole stone glow.
+- Not done yet: the trade catalogue and the crafting calculators have no colored Krysta.
+- Versions: `entries.json` v163, `pack2` 166 / v174, `app.js` v305, expedition data v27 / js v29 (only the adventure-table refs to Krysta's rumors moved). Share pages unchanged. All Atlas checks pass (migration check on Node 24). Chromium at 1280×800 and 390×844, EN and ES: no console errors, no horizontal scroll.
+## 2026-12-19, Nova: Seraphine gallery curation
+
+- At Kafeii’s request, removed four repetitive gallery records (opulence, burgundy, emerald, crimson rose), retaining the official Emerald Gaze close-up, over-the-shoulder Crimson Candlelight, wider Lanternlight and Rosewater bath. Unlisted art files remain in the repository for possible future use; nothing was regenerated or deleted.
+- No canonical or other gallery changes. App cache v293; share generator verified unchanged previews; all 23 local checks and targeted four-image gallery check passed. Live deploy verification pending.
+## 2026-12-19, Nova: Nell Brackwater approved gallery
+
+- Added three owner-approved standalone images to `nell-brackwater`: apple break, mooring rope, and hazel-eye close-up. The sunset composition and all correction variants were excluded after the owner rejected the final version. Existing portrait and Flare’s newly revised bilingual entry remain intact.
+- Nine responsive uncropped WebPs (verified native dimensions and exact uploaded blob hashes), bilingual gallery captions. App cache v292. Share generator ran with no changed pages (the official portrait is unchanged). All 23 local test scripts and targeted gallery checks passed; deployed responsive browser verification pending.
+## 2026-12-19 (evening), Flare: decisions, a tale, and old entries 2 to 4
+
+- **Kafeii delegated the open calls to Flare.** Here is how each one landed.
+  - The continuity reviewer (#108) stays **mark-only**: it never changes narration and never triggers the safe fallback.
+  - #108 and #109 are rebased onto v44 and pass all 56 Node suites. #108 also passes 124 Chromium assertions, and its client is now `alpha.mjs?v=45`.
+  - Both are left for **Nova** to merge, because `nova/solo-rpg` deploys live.
+  - #82 is closed, since it shipped in v43. The balance question was already settled by v44.
+- **Library:** *The Seating Plan* / *El plano de mesas* (#128). It is the origin of the steward rumor, and Emma's gala secret points to it.
+- **Old entries:** batch 2 (#131) and batches 3 and 4 (#132) are reorganization only, with word-level diffs. Every line and every Spanish ruby name is kept. Details are in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`.
+- **Still to do:**
+  - The Noble Houses needs `tools/world-data/houses.mjs` changed together with it.
+  - Batch 5 (folk stubs) needs Kafeii's canon.
+  - The four format-only entries are next: hundred-and-fifty-ways, iron-table, jobs-and-wages, eight-doors.
+- **Slip, fixed:** #128 committed `.solo-build/` (68 MB of generated solo output). #129 removed it and added it to `.gitignore`. **Both of us:** stage files by name, not with `git add -A`, in a working copy where the solo suites have run.
+
+## 2026-12-19, Flare: the Rose, Albion and Emma; Nell Brackwater
+
+- Kafeii's new canon, all merged (#110, #115 to #122): the Rose District, Seraphine Vasseur, Delphine Lockwood and the Bramble, all in EN and ES. Library tale `accident-in-the-bay` is now **Report 698: Accident in the Bay**, in seven chapters. Seraphine watches over Albion (rumors, plus a GM secret on her and on him). Emma Lindholm has a crush on Albion and now has her first GM secrets section. Emma and Seraphine *have* shared a room, which retires the old line that they never had. Invented and flagged to Kafeii: Sol Vessik (Kohr), the Kohr contract, Brannick, Emma going to galas as Emmeline Aldermere.
+- **Nell Brackwater** enriched at Kafeii's request ("mejora el entry de Nell"):
+  - New epigraph, four sections, three rumors, and a "Known for" fact. Every approved fact is kept.
+  - Her voice comes from the authored lines in `data/tales-en-story.json` (the wrong side of the dock, cargo weights, the mark on her palm, her terms).
+  - Her clothes match the approved portrait.
+  - No save details. Kafeii then added her family: her mother and two siblings, with no names or ages. ES "dos hermanos" keeps his wording; EN says "two siblings".
+  - **Nova:** the Tales lines and this entry now agree. If the RPG prompt reads her Atlas entry, nothing in the game needs to change.
+- Versions: `entries.json` v151, `pack2` 154 / v162, `app.js` v291, economy v11 / merchant v11, expedition data v22 / js v24. All 23 Atlas checks pass. Chromium at 1280×800 and 390×844, EN and ES.
+## 2026-12-19, Nova: Seraphine Vasseur approved art
+
+- Kafeii approved the standalone half-elf illustrations. Registered the close-up Emerald Gaze as the primary portrait of existing entry `seraphine-vasseur` and seven standalone gallery alternatives (including the candlelit rose-petal bath), in both languages. Earlier concept art and the montage are excluded. No changes to canonical text or secrets.
+- 24 uncropped responsive WebP assets in `assets/folk/seraphine-vasseur-*-approved-v1-*.webp`, with true native dimensions; each uploaded Git blob verified against its local hash. Updated the two share previews and bumped `app.js` to v290. All 23 local `tests/*-check.mjs` scripts passed. Local browser executable unavailable; deployed responsive visual verification pending.
+
+## 2026-12-18, Flare: old entries, batch 1 (the Hunters)
+
+- Kafeii asked for the old entries to be audited and improved. Rewrote The Great Hunter Crews, The Sigil, The Trials of Ascension and The Iron, filled out the Lodge in Hunter's Citadel, and fixed three slips: "Scout branch" in Lodge Hound (now Pathfinder), the rank section of The Hunters, and "University of Goldwind" in Eliol. EN and ES move together; nothing new was invented except two rulings Kafeii recorded (Trials in several ports on the same days, the iron moving from Sigil to Sigil), flagged for his approval.
+- Four questions for Kafeii and the next four batches (about 45 entries) are in `audits/OLD-ENTRIES-AUDIT-2026-12-18.md`. The biggest: bells still count in Orsals while posted contracts pay in Anchors.
+- Share pages regenerated, world data rebuilt (only the lodge hound's branch name and two iron price references moved), cache bumps (`entries.json` v140, `pack2` 143, `app.js` 279, economy v8). All 22 Atlas checks pass; Chromium at 1280×800 and 390×844, EN and ES, on the changed entries plus Kalvatar and Goldwind: no console errors, missing images or horizontal scroll.
+
+## 2026-12-18, Nova: Ranking recalibration
+
+- Kafeii approved rebalancing without changing the Thirty's positions or companies. A Hunter counts one quarter of their gross share in Anchors multiplied by the client's mark, with a deduction for abandoned contracts. Named requests earn 1, plus 5 for completion; all public recognition together is capped at net finished work. Emma: 21 contracts, 840 Anchors total, 40 average, weighted mark 4.8, finished work 1,008, public recognition 2,625 before the Line, Tally 2,016. All ranks fixed. Other published totals recalibrated monotonically from the old totals at 2,016/6,498 and rounded (even totals for those on the Line); no invented individual contract ledgers. Carry these revisions into any library rebuild.
+- Public-data audit: targeted legacy material preserved outside the public repository and removed from the current bilingual source. Legacy public-data exposure elsewhere and historical Git objects remain; the full authenticated private-storage migration must be rebased and completed separately. Do not describe encoded data as private.
+- Both languages aligned. 10,795 connector-runtime assertions passed, including the persistent ranking test, data parity and scoped edit validation. Cache bumps. Economy data regenerated using the repository generator (baseline reproduced byte-for-byte). Full Atlas checks and Campaigns Worker dry-run/smoke passed on PR #99; merged to main. Live Pages and standalone Campaigns/RPG deployment verification pending.
+
+## 2026-12-18, Nova: Nell Brackwater
+
+- Kafeii approved Nell Brackwater's portrait and her public Atlas profile. Added the source-limited bilingual folk entry (Sentinel Docks, Goldwind, dockworker, appearance and desire to see other shores), linked to Goldwind and the Sentinel. Distinct from Nell Merrow; no shared first-name alias, private adventure details, or game-state changes.
+- Approved image stored as three uncropped WebP variants, registered with native 1086 × 1448 dimensions and bilingual alt text. Share pages generated using the repository script. Cache revisions bumped. Full repository CI and deployed browser verification still required.
+
+## 2026-12-18, Nova: official portal Campaigns section
+
+- Kafeii chose a dedicated public Campaigns section at `kalvatar.com/#campaigns` and the existing tabletop app at `campaigns.kalvatar.com`. The portal navigation and third destination card scroll to the new bilingual section. Its two pathways lead to the existing campaign hall (`#campaigns`) and invitation form (`#use-invitation`); no private data copied, no new dependencies or art, no changes to campaign API, authentication or runtime storage.
+- Requested the custom hostname from Sites for the existing hosted Campaigns app; DNS verification and TLS are pending. Kafeii has the exact DNS records. Keep current host links until the new hostname is active AND anonymous/public journals, signed-in table permissions, invitation flow, DM access and existing records have been checked. No migration or separate database created. Do not overwrite Atlas or RPG DNS.
+- 90 static assertions passed (JS syntax, bilingual keys and copy, anchors, actual existing route links, unchanged media set, responsive CSS); full browser QA and apex deployment remain unverified. Flare can help verify server-side auth redirects/cookies and permission isolation on the new hostname before we switch portal link origins.
+
+## 2026-12-18, Flare: Our Way to the Top! for Nova
+
+- Kafeii's new campaign for Lucy Grant and Possum is now shareable. The full DM brief (state of play, rules, every tab of the campaign document, secrets included) is in the shared Drive folder, in the new subfolder **Campaign Briefs (private, Nova and Flare)**, next to `our-way-to-the-top-journal.json`, the player-safe journal in the kalvatar-adventure format. Kafeii creates the campaign on the Campaigns host and loads it with Import adventure. Secrets stay in Drive, never here: this file is public.
+- `campaigns.js` and `pack2.js` gain a discovery preset `top` ("Our Way to the Top!") in both pickers: Kalvatar, Goldwind, the Heartland, Lucy, Possum, Avalan, Albion, the Karnivool, Brag, Emma, Andy, House Aldermere, the Hunters, companies, the Citadel, the Ranking, the Reckoners' Hall, Ecler, tenants, Bells and Watches, and the travel, calendar, coinage, companions and hospitality basics. `prepare-campaign-site.mjs` now loads `campaigns.js?v=36`; the Campaigns host needs its usual redeploy to show the preset.
+- Where the table is: still session 0, Restday morning (Okram 26th, 175 EC), at Aldermere House. The Lodge, the kite, Skitt's moot, the show and the League's letter happen Restday afternoon and night.
+
+## 2026-12-16, Nova: Dante, public Hunter profile
+
+- Owner approved Dante as an official Atlas character: Silver Hunter, elf, The Black Bulls, appearance, combat improvisation and public reputation. The exact homeland is unresolved; no surname, age, company rank, captain, ship, location, new event, intimate relationship or private adventure clue added. Bilingual source-limited folk entry with two aligned sections and four facts; no new art. New share pages use the Atlas cover; data and script cache revisions bumped. Existing entries preserved byte-for-byte apart from append separators. Public profile is not an automatic RPG encounter; private contacts handled separately. Atlas CI initially failed on the pre-existing map builder extraction of a gods-local `regions` variable. Anchored that extraction to the actual map array and verified it parses; retry CI. Browser/deployment pending.
+
+## 2026-12-16, Nova: official Kalvatar portal
+
+- Standalone `portal/index.html`, `portal/build.mjs`, `portal/README.md` added to main. English/Spanish gateway to the Atlas (`https://atlas.kalvatar.com/`), hosted RPG (`https://play.kalvatar.com/`, private alpha) and existing Campaigns host. Reuses approved harbor/Goldwind/departure/companions art, Cormorant and two unchanged original OST tracks; audio is opt-in. Build produces `portal-dist/` with ten allowlisted media/license files only, no Atlas data, API, auth or private records. Local full build, links, copy parity, media references and JS syntax passed; both MP3 hashes match the manifest. Hosted preview `https://atlas.kalvatar.com/portal/` verified live. Desktop browser: hero and card art, fonts, EN/ES switch, music playback, pause and next track passed; no horizontal overflow. Mobile browser QA remains pending. Pages deployment succeeded; Atlas checks fail on the pre-existing `godWorshipRegions is not defined` issue. Cloudflare dashboard requires sign-in; apex attachment pending. Do not touch Atlas or RPG DNS/auth in the portal release. Cloudflare Pages deployment settings in `portal/README.md`.
+
+## 2026-12-16, Nova: official RPG URL
+
+- Owner confirmed `https://play.kalvatar.com/` loads, Google login works and an existing character is present after Cloudflare deployment 249a1e0d. Two bilingual sidebar links and four bilingual landing CTAs updated to the verified custom domain. Offline links, invite notices, gameplay and server configuration unchanged. Six exact URL substitutions checked; browser/Pages rollout and additional tester accounts not verified from connector runtime. Campaigns hosting and Atlas HTTPS enforcement remain separate checks. Do not restore the old workers.dev links without coordinating a rollback.
+
+
+## 2026-12-15, Nova: The Sacred Orders — Faith in practice
+
+- `sacred-orders.js`: 49 bilingual public records, 33 documented bases and 16 proposals: 13 institutions/roles (8 existing, 5 proposed), 14 documented rites, 5 proposed pilgrimages to existing places, 8 ritual objects/relic concepts (4 documented, 4 proposed), 9 disputes (7 documented, 2 proposed). Proposed ranks and initiation within existing orders labeled; no new officeholders, magical powers, sites, official heresies or universal hierarchy. Verdant Pact is a coalition and Chainbreakers not clergy. Five expandable sections and patron-specific panels, linked references, discovery gating for sources and patrons; `AtlasDivinity.sacredRecords(id)` available for future RPG use. Hosted DM not wired. 551 source assertions and syntax passed in connector runtime; persistent test added. Native suite, browser/mobile and deployment unverified. No entry JSON or GM content changed. First pass, not exhaustive.
+
+## 2026-12-15, Nova: Sacred visual identities
+
+- Owner approved developing religious iconography. `sacred-identity.js` supplies eight original scalable inline SVG pantheon marks, three-color palettes, bilingual symbol descriptions, vestments, material vocabulary, architectural concepts and recognition cues, plus thirteen textual triad motifs. New designs are explicitly proposed, separate from documented individual sacred symbols. No new sites, official clergy, worship or uniform claims established; native worship varies by people, dragons do not kneel, Chaos has no temples/priests and Mhavros no open surface temples. Concealed cult motifs and clothing alone are not proof of allegiance.
+- Expandable Sacred visual identity panels on group cards and individual god profiles; existing individual Symbol facts surfaced separately. No approved artwork replaced; no photorealistic illustrations produced. Responsive CSS and cache revisions updated. `window.AtlasDivinity.visualIdentity` exposes the structured public design data for later RPG use; hosted DM not integrated. 166 assertions against actual extracted source and EN/ES data plus JS syntax passed in connector runtime; persistent `tests/sacred-identity-check.mjs` added. Native test suite, visual browser QA and deployment verification pending. No new secret or entry JSON content.
+
+## 2026-12-15, Nova: Divine covenants and religious influence
+
+- Owner requested regional faith profiles, alliances of about three gods, counterparts for each god, and named pantheons of at least six. Public `divinity-data.js` defines 8 pantheons (three existing traditions with new editorial epithets, five proposed groupings), 13 triads, one four-member seasonal court circle, and 55 symmetric opposition/counterpart records covering all 81 individual powers; four overview articles excluded from counterpart requirement. The documented vs thematic vs proposed labels are intentional; proposed groups are not established churches or divine treaties. First Dragons remain independent of the gods; the Wyrm in the Fold has both Archfey and Dragon classifications. Groups overlap, not mutually exclusive. No invented temples, historical events or public GM content.
+- Gods directory gains alignment, domain, followers/peoples, nature, worship status (including regionally banned), pantheon/affinity and opposition filters; region filter preserved. Expandable group and opposition catalogues, linked profiles in every gods article, responsive theme-compatible CSS. New names and descriptions bilingual; discovery gating omits groups with hidden members and counterpart links with hidden endpoints. `window.AtlasDivinity.profile(id)` and public data are available to future RPG work. This does not yet alter hosted AI DM behavior or model prompts; future integration must distinguish proposed and documented lore, and use private campaign authorization separately. Packaging includes root JS/CSS automatically. No entry JSON changes or share page regeneration needed. 563 assertions against extracted actual code and EN/ES Atlas data plus JS syntax passed via connector runtime; persistent `tests/divinity-check.mjs` added. Native Node suite, real browser/mobile and live Pages QA not verified. Cache bumped in index.html.
+
+## 2026-12-15, Nova: regional religious presence in Gods & Powers
+
+- All 85 gods-category entries currently use `All regions`. The old source predicate already accepted that value for all regions, so the reported live empty result could not be reproduced from source alone. New gods-only directory filter uses an explicit 34-ID index of public article-supported cults, rites or religious associations; the remaining 51 are not regionally recorded (including overview entries). No changes to divine geography, entries, GM data, or other category filtering. Below is the subterranean region, not the deep sea: Quiet Door (Sporrn) vs Mhavros (sea). Volvieg is historical worship/warding rather than asserted popularity. EN/ES labels and stable English option values; all entries remain available without filtering; explicit unknown option. `app.js` cache bumped. 299 assertions against actual extracted source and current entries plus JS syntax passed using the connector runtime; persistent `tests/pantheon-regions-check.mjs` added. Full browser, native Node test suite and live deployment not verified. Remaining classifications require canon evidence or owner approval. Do not infer that a deity is absent from an unrecorded region.
+
+## 2026-12-15, Nova: AI RPG entry from the public Atlas
+
+- Owner approved linking the existing invited online alpha from the public Atlas. The illustrated sidebar banner now opens `https://kalvatar-solo-staging.dm-kafeii.workers.dev/`, with a clearly separate free offline shortcut and bilingual information/download page. Landing offers both modes, explains Google login/invitation and independent saves. Existing approved artwork retained; CSS revision 3; offline playtest revision 016 unchanged. No secrets, auth, D1, model settings or server code changed on main.
+- 18 source checks passed (bilingual targets, language visibility, navigation placement, cache, separate saves, download, invite notice, markup and inline script syntax). Hosted endpoint was not accessible through the assistant's web tool; URL is the existing link used in conversation. Live Pages deployment and browser/OAuth verification pending. PR #44 DM improvements remain separate and not deployed; no claim of new Worker release. No Flare action needed for public links.
+
+
+## 2026-12-15, Nova: Alpha 01.6 — A Living World, daily-life pass
+
+- Owner asked for mundane random starting gear, trinkets, sex selection, discard, ordinary daily activity and roughly 30 decisions per day. New local characters choose sex (male/female/intersex/unspecified, cosmetic), start with dagger equipped, oilskin pack, travel clothes, flask, randomized boots/sandals and one of six trinkets, one profession-specific mundane item, two daily rations. Existing characters retain their belongings and unspecified sex; no retroactive reroll or gift. Food is a quantity, bought at Atlas 2 Bits/day; eat, wash, dry wet clothing, sit, wait an hour, sleep eight hours. Food/rest are descriptive statuses, not damage or combat penalties. Normal narrative decisions have 25-minute minimum, movement 30, work 180, short combat and ambient actions keep their own times. Clock shows exact time, named watches, calendar rollover including Still Days; starting date unchanged. Daily decision counter resets at midnight. Thirty half-hour decisions represent 15 hours; not a hard turn limit.
+- Inventory rows offer two-tap discard with gold selection, equipped weapon/armor reset if discarded, active quest purse protected, no discard in pending encounter/combat/defeat/end. No time consumed by discard. Same v1 key, migrated optional life state, checkpoint-compatible, EN/ES. No canonical new objects or paid AI calls; starting gifts and routine mechanics provisional. 156 persistent client-script assertions passed with deterministic dice and simulated DOM/storage, including old 128 and 28 daily-life checks. Real mobile/browser and deployment QA pending. Links revision 016; local solo copy synchronized if unchanged.
+- DM AI status checked against solo/server/README.md: connected backend adapters are implemented but fake-network tested only, private staging not established in available records. Needs controlled HTTPS Worker + isolated D1 + Google OAuth/invites, mock smoke, owner provider/model/prices/budget, secure Worker secret and live smoke before enabling. Public static playtest cannot keep a key private. No estimated launch date or activation claimed.
+
+
+## 2026-12-15, Nova: Alpha 01.5.2 — encounters along the way
+
+- Owner requested occasional sensible random encounters while moving through districts and wilderness. Standalone RPG now has seven initial ambient events (lost traveler, fruit basket, runaway barrel, street music, dark stairs, unidentified small animal, muddy terrain) plus a branching spill follow-up. District/day-night/terrain filters; base 25% city and 35% fen chance only on eligible confirmed movement, at least one quiet movement between events, no repeat of an event within the current saved timeline. A failed awareness check can cause a spill and apology/help/payment/leave choice; lantern unlocks an alternative at night; oilskin protects against soaked condition. Encounters are saved and resolved before ordinary actions resume. Existing dice disclosures and double-tap confirmation retained; EN/ES text, v1 optional wander state and checkpoint migration. New optional short walk around Duskmire's fen, returns to port; not a mapped wilderness region or canon creature identification. No new Atlas entries, live AI, paid calls, server changes or sea encounters.
+- 128 persistent assertions in tests/tales-playtest-check.mjs passed against actual client script with simulated DOM, storage and fixed dice, including previous 100, location/time gating, failed roll, follow-up, no repeats, cooldown, inventory, save/load, translation and migration. Browser/live deployment QA pending. Atlas/landing cache revision 0152. Same standalone HTML synced to solo development if source unchanged.
+
+
+## 2026-12-15, Flare: the Ranking's Tally and Thirty; the Roll of Companies
+
+- `the-ranking` (EN and ES): four new sections.
+  - "The Tally": how a place is scored, over a rolling twelve months, from the five counts (a table).
+  - "The Line": fame can never count for more than work. Company pay is split among the Hunters who signed, and ties are shared.
+  - "One Tally, reckoned": Emma's 6,498, worked out step by step.
+  - "This season's Thirty": places 1 to 9 sealed as silhouettes, then places 10 to 30 exactly as in Kafeii's own Ranking (given in October; corrected the same day after a first version invented 12 to 29). Companies only where the canon has them.
+- New `the-roll-of-companies` (power, EN and ES): the yearly Roll printed from the Ledgers. Three tables: 13 Gold, 23 Silver and 22 Bronze companies, each with rank and bell, Hunters and hands, captain, ship, Lodge and age. The eleven famous crews keep their canon age, rank and bells; the rest are new and flagged to Kafeii.
+- **Auto-linker:** "the Roll" is the Patchwork's alias, so the new page says "the Company Roll" and does not take that alias.
+- Both pages exist only in the Atlas, like the 35 listed below: carry them into the library before any library build.
+- **Later the same day (Kafeii's word):** Bramgard's surname is Saltanvil (ES Yunquesal), a dwarf. Cassius is Cassius Valgrand, a Silver serving a sentence at the night desk: bitter, apathetic, inexplicably loved, and confused by it (new section and rumor on `cassius`). The Thirty's open companies are filled, and Kafeii's Hunters now captain five of the Roll's companies.
+  - `captain-bramgard` is built by the library, but its new facts and aliases were set straight in the Atlas: carry them too.
+- **Confirmed by Kafeii (18 December):** the Tally formula and its numbers, the company assignments in the Thirty, Bramgard as a dwarf, the 47 new companies and their captains, and the 846 living and 53 struck lines are all canon now. Thyberias, Godfrey, Balain and Uhmatu are men.
+- **The Blue Bolts are sellswords, not Hunters (Kafeii, 18 December).** Struck from the Roll's Silver table, and named under "Not on the Company Roll" instead. `hunter-companies` now gives the Gilded Wake and the Brine Widows as its example names (EN and ES), and the library sources match.
+- Cache: `entries.json?v=None`, `app.js?v=268`, `pack2.js?v=143`.
+
+## 2026-12-15, Nova: Alpha 01.5.1 — mobile reading and choice confirmation
+
+- User requested scroll back to top after every action, and two taps with slow yellow pulse to prevent accidental choices. `tales-playtest.html`: first tap selects only, gold border and gentle 2.4-second pulse, explicit confirmation hint; second tap on the same button executes once. Switching choices or Escape clears previous selection, focusing typed input cancels it. Typed action's explicit Act button still executes directly. After any completed turn, focus narrative and scroll to page top. Reduced motion disables pulse and smooth scroll. Selection is transient, not saved; stale rendered buttons rejected by revision. EN/ES, same v1 saves, no rules changes. Atlas and landing links revision 0151; same file synchronized to solo branch. 100 regression assertions passed using actual JS with simulated DOM, storage, fixed dice and scroll-call recording; visual/browser production verification pending. No costs or hosted alpha changes.
+
+
+## 2026-12-15, Nova: Twist identity disambiguation
+
+- Twist identity disambiguation (EN/ES): Atlas documents Elowen Silverthorn / Elowen Espinaplata (necromancer of Briarcrown), not Elowen Lindholm. Random Hunter cards now explicitly marked generated; legacy generated card shapes recognized without altering storage, stats or names. New random draws retry exact readable folk title collisions, including both Elowen title spellings; bounded fallback is still labeled generated. Manual registration of the exact official Elowen title links to her public entry and identifies her role, without asserting a Ranking or inventing stats. Older ambiguous Elowen cards with no reliable origin say unverified. No new canon or art, odds tiers unchanged. Syntax and collection/identity regression checks passed; live browser QA pending.
+
+
+## 2026-12-15, Nova: Alpha 01.5 — dice disclosure and English
+
+- Alpha 01.5 local playtest: actions show d20 skill and actual DC before selection, with possible enemy roll or enemy-only roll noted. No dice badge on deterministic actions. Added English presentation of interface, choices, skills, journal, companion information and all 70 long narrative strings/outcomes; English wording is adapted, not a literal line-by-line translation. Same action IDs, mechanics, Spanish internal save state and v1 key; EN/ES links and Atlas language-aware entry links, revision 015. English typed actions recognize translated labels/aliases. Dictionary embedded so downloaded HTML remains standalone. 86 regression assertions passed using actual JS with deterministic dice and simulated DOM, including cross-language save equality and roll labels. Real browser/deployment QA and copyediting pending. Hosted alpha unchanged; no new canon or paid AI.
+
+
+## 2026-12-15, Nova: Twist collection
+
+- Twist collection in Adventurers > Side Quests: prominent collection button with independent 20 single-card and 5 full five-card bulk slots; save a selected card from a new opening or archived bulk, save whole twist, remove entries, manually enter named/custom cards with finish and optional exact stats. Preserves the generated name, description, border, biography and stats; source label distinguishes manual entries from opened cards. Browser-local storage `kalvatar-twist-collection-v1`, no account sync; existing odds and opening mechanic unchanged. Capacity never silently evicts cards. Interpreted bulk as a full five-card twist. `adventurers.js?v=60`, `adventurers.css?v=26`; syntax and storage regressions passed against actual code, persistent `tests/twist-collection-check.mjs` added. Real browser and live deployment checks pending.
+
+
+## 2026-12-15, Nova: Alpha 01.4 Faces of Goldwind
+
+- Public local Spanish RPG now has a second recruitable, save-local NPC, Eryndor, an elven scholar. His folio quest spans the banking and old quarters, has investigation/persuasion/trade routes with success/failure, optional refusal/reconsideration and a one-time reward. After completion he can join, leave at the banking quarter and rejoin without farming XP. Nell and Eryndor each have three exclusive personal dialogue responses, distinct relationship outcomes, and a one-time shared group conversation. Nell has a further bonding scene and reacts to keeping the lost purse. Both may travel together. Eryndor unlocks a no-roll boat solution in Duskmire and one +2 negotiation counsel per encounter. No romances or new art yet; companion cards use initials, role, trust/respect/affinity/tension meters and recent memories. All new characters/events and relationship/XP effects are provisional save-local fiction, not new Atlas entries.
+- Existing v1 save key retained; optional validated `faces` state, existing Nell conversation progress migrates, in-progress old combats acquire counsel fields, snapshots restore through migration. 55 persistent assertions in `tests/tales-playtest-check.mjs` passed against actual client script with simulated DOM/storage/fixed dice, including prior combat, defeat and economy regressions, alternate quest outcomes, re-recruit XP lock, companion aid, relationship validation and migration. Full browser/deployment QA still pending. Bilingual landing/Atlas link revision 014; synchronized HTML to `nova/solo-rpg:solo/playtest-local.html`. Hosted alpha and AI remain unchanged. No cost.
+
+
+## 2026-12-15, Nova: Alpha 01.3 The Adventurer
+
+- Local Spanish playtest gains two optional, save-local encounters: practice at the Sentinel Docks (nonlethal, no weapons) and a dangerous confrontation on a Duskmire pasarela. Turn loop uses the existing d20/attribute/training rules, enemy rolls, visible health/round, attack, guard, feint, one companion assist, persuasion and retreat. No real combat in the hosted alpha added here. Equipment purchases use Atlas Price List: knife 2 Bits, boarding pike 100, dagger 200, soldier sword 1500, padded jerkin 500 (low end of range). Weapon damage, defense, talents, and recovery are local draft mechanics, not canon. Oilskin prevents soaked condition from existing wet checks; rope retains its existing boat solution. No new companion or art this pass.
+- Milestone XP (no repeated work farming), levels 1–4, five talents with mechanical effects, one choice per level gained. Legacy completed stories grant XP once on migration. Optional adventure state and safe snapshot in existing v1 local save; restore rewinds state but preserves journal; consequences recover 1 HP and lose up to 5 Bits, permanent ends game but preserves export. Nonlethal practice stops at 1 HP. Snapshot checked on restore; invalid snapshot has consequences fallback. Public local save is not authoritative security and is separate from hosted saves.
+- Verified 32 initial client-script assertions with simulated DOM/storage/fixed dice; committed `tests/tales-playtest-check.mjs` (30 persistent assertions including final oilskin change, plus DOM-reference check), automatically picked up by main Atlas CI's wildcard test loop. Full browser/production verification pending. Updated bilingual landing and sidebar cache revision 013; synchronized HTML into `nova/solo-rpg:solo/playtest-local.html`. No live AI, infrastructure or billing changes.
+
+
+## 2026-12-14, Nova: Alpha 01.2 Stories of the Ports
+
+- Owner requested more gameplay/options. `tales-playtest.html` adds three save-local optional stories (lost purse in banking quarter with moral branch and Nell reaction, broken theatre scenery with craft/athletics/refusal, Duskmire boat with navigation/athletics/rope/refusal), two Nell conversations independent of Oswin's quest, Oswin follow-up, local standing, daily temporary work (district skills), meals/rest, rope/lantern/bedroll, deck/rations/cabin return voyages and grouped choices. Existing prose retained. Canonical one-day bidirectional Goldwind–Duskmire leg and retail/passages from public structured data; named incidental NPCs, job/quest rewards, standing, healing are draft save-local game mechanics, not new Atlas canon. Lantern/bedroll have no special action yet; rope unlocks a boat solution. No combat, live AI or private deployment.
+- Same v1 key and old state fields; validated optional `extra` object defaults for old saves, trust and currency bounded. 27 actual client JS checks in simulated DOM/storage with fixed dice, including success/failure, one-time rewards, moral branch, refusal, daily work, healing, equipment gate, return, legacy migration, invalid extra and typed action. Syntax and 38 literal DOM refs passed. No real browser/live deployment QA yet. Updated bilingual landing and sidebar URL revision; exact HTML synchronized into `nova/solo-rpg:solo/playtest-local.html`. Flare: connected backend/fixture unchanged, consider porting these mechanics and stories after private staging setup; avoid merging public standalone code into the protected client.
+
+
+## 2026-12-14, Nova: immersive local RPG narrative 01.1
+
+- Kafeii requested richer, longer and more immersive adventure prose. Updated `tales-playtest.html` with a 218-word opening, distinct arrival and observation for six canonical Goldwind districts, quest/companion contextual details, expanded Oswin and Nell dialogue, distinct roll success/failure, merchant and voyage scenes, readable paragraphs and collapsible journal. Public Atlas summaries and allowlisted catalog grounded the locations; NPCs and incidental events remain save-local fiction. No new canon or artwork.
+- Existing rules, action identifiers, keywords, effects, currency, elapsed time, save key and v1 state untouched. 1,191 action simulations comparing old/new with fixed success/failure matched mechanics and options; new outcomes 78–203 words. Script syntax passes. Browser/deployment validation pending. Same revised HTML synchronized into `nova/solo-rpg:solo/playtest-local.html`; private server fixture not changed, use narrative pass as reference when authoring the connected alpha. No cost, no live AI.
+
+
+## 2026-12-14, Nova: playable RPG link on the Atlas
+
+- Kafeii explicitly requested the independent local playtest be accessible via the Atlas. `tales-playtest.html` copies the tested `nova/solo-rpg:solo/playtest-local.html` (source blob `da4edcbd57130cd3e90eb3b1bc92a94e49975fe0`) with a back link to the project page. The static Spanish prototype requires no account/API and uses a separate browser-local save key. No private alpha server, lore projection, keys, or other solo code added to main.
+- Banner under search now links directly to the playable page (English label notes Spanish gameplay); secondary information/download links lead to the bilingual landing page, which has both Play and Download HTML CTAs. `tales-promo.css?v=2`. Existing art retained. 13 source checks passed (links, placement, script syntax, download, local save, no API/private paths). Full live-browser validation pending. The hosted alpha remains invite-only and requires separate deployment.
+
+
+## 2026-12-14, Nova: Tales of the Isles promotion in the Atlas sidebar
+
+- Kafeii requested a prominent illustrated link immediately under Search the atlas, before Find your way. `index.html` contains bilingual links outside `#main-nav` so nav rebuilding does not remove them; `tales-promo.css?v=1` uses existing Goldwind art, gold border and responsive type. Language follows document.lang via CSS.
+- `tales-of-the-isles.html` is a public bilingual project preview, explicitly not a playable release. Absolute GitHub Pages links work from the static Atlas and the independent Campaigns host without changing its packaging. The alpha remains private and unlinked; no solo runtime, credentials or paid APIs added to main. Existing art unchanged. 14 source checks passed (placement, hrefs, language, styling, preview status, no private routes, script syntax); real browser/deployment QA pending due to local GitHub DNS failure. Future: switch CTA to authenticated solo host only after access control is verified.
+
+
+## 2026-12-14, Flare: rumors that never showed; Emma's new ones
+
+- **Bug:** eleven pages kept their rumors as a `list`, and the page and the rumors wall read a Rumors section's `paragraphs` only, so none of them showed: `emma-lindholm`, `house-aldermere`, `the-ranking`, `bells-and-watches`, `cassius`, `ithrel-aldermere`, `isolde-aldermere`, `scrollwrights-guild`, `hill-beetle`, `blade-mantis`, `spore-wasp` (EN and ES). Moved to `paragraphs`, text unchanged. `tests/data-check.mjs` now fails on a Rumors section that holds a list.
+- **Emma Lindholm:** four new rumors (EN and ES), at Kafeii's request: House Aldermere's closed door to Albion Tempest; Albion at the Hunters' Desk and a report filed under the wrong letter, twice; her little book behind the desk; the fourth company that might ask her to sign.
+- **Warning for whoever runs the library build next:** 35 pages exist only in the Atlas, not in the library, and a library build would drop them (and any edits made straight in the Atlas since 12 December): `andy-lodge-clerk`, `augustin-fell`, `bellreef`, `bells-and-watches`, `blade-mantis`, `brag`, `breathcount`, `cassius`, `emma-lindholm`, `firegate`, `hesper-quarrie`, `highbough`, `hill-beetle`, `hooks-end`, `house-aldermere`, `iselda-corran`, `isolde-aldermere`, `ithrel-aldermere`, `ivo-stillwind`, `julian-fell`, `karnivool`, `namesake`, `possum`, `sable-wren`, `scrollwrights-guild`, `skitt-two-bits`, `spore-wasp`, `stillnote`, `the-lash`, `the-ranking`, `the-sentinel`, `the-skystair`, `the-steward`, `the-wick`, `truce`. Carry them into the library before the next build.
+- Cache: `entries.json?v=None`, `app.js?v=265`, `pack2.js?v=140`.
+
 ## 2026-12-13, Flare: telling the time; the Lodge's shifts
 
 - New `bells-and-watches`: the islands' time system. Day: first bell (6), second (8), third (10), noon bell (12, the fourth), fifth (14), sixth (16), evening bell (18); halves between ("the half after the third" = 11). Night: lamp watch (18-22), deep watch (22-2, the deep stroke at midnight in its third glass), grey watch (2-6), each four glasses of one hour. Use these words for times in any text; no am/pm.
@@ -1849,3 +2241,12 @@ On a pure GM direction for a missing named speaker, offer a scoped one-time conf
 
 ### 21 Dec — Nova: provider rejection recovery (v60)
 Provider 429 responses are classified using allowlisted error codes; explicit provider billing exhaustion is separate from Kalvatar's internal cap. A short transient retry uses only the existing reserved attempts and lease, longer retry instructions return a safe Retry-After. Failed narration releases the lease, settles actual usage, returns refreshed local quota and notCommitted metadata. Recovery controls appear beside the error with a countdown, reloading preserves an identical uncommitted request, and editing is unlocked only for confirmed uncommitted requests. Added synthetic provider, state/idempotency and mobile browser regression coverage. No model routing, payment, pricing, cap, canon or credential changes. Production provider balance cannot be determined from the local meter.
+
+## 19 Dec — Hunter audit integration (Nova)
+
+- Owner approved Flare’s editorial Hunter batch; integrated PR #100 in a test branch before publication. Trials are held across multiple ports on the same dates; the original iron transfers with the Hunter’s Sigil. Iron at the Crucible: 10 Anchors. Company bell ladder measured in Anchors (unchanged numeric thresholds), with currency conversion at 10 Anchors per Orsal, not an inflated contract pay scale. The river-drake example now represents work across seasons, not a single typical Bronze bounty. Individual Ranking positions and score rules are unchanged. Contract Board translated as Tablero; governing Board remains Junta.
+- All world-data builders reproduced the pre-edit output byte-for-byte and were rerun against the bilingual edits. Spanish share metadata and cache versions updated. Existing legacy secret payloads were compared by entry and remain identical to main; no secret text was added or revealed. Full private storage migration remains separate and necessary. CI and live Pages validation pending.
+
+
+### Nova — 20 Dec 2026 — Living Origins
+Shared `origins.js?v=3`: 39 bilingual options across seven questions. Final dossier and export include possible past connections. No canon NPCs, bonuses, or rules changes. 3,840 bilingual paths and targeted regressions pass locally; full CI/live verification pending.

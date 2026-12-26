@@ -123,7 +123,7 @@ window.Campaigns=(()=>{
   return `<div class="campaign-account"><span>${H(session.user.name)}${session.can_manage_campaigns?` · <small class="campaign-role">${L('Campaign DM','DM de campañas')}</small>`:''}</span><a href="#account">${L('My profile','Mi perfil')}</a>${signOut}</div>`;
  }
  const isStormCampaign=c=>c.id==='table_year_of_the_storm';
- const presets={goldwind:['kalvatar','goldwind','merla-ciel-tealeaf','mako-rodis-patches','coralie-calloway','heartland','humans','travel','calendar','coinage','hunters','companions','hospitality'],storm:['robin-faust','crys','araye-moss','kalvatar','travel','calendar','coinage','king-tide','hunters','companions','hospitality','sea-pacts']};
+ const presets={goldwind:['kalvatar','goldwind','merla-ciel-tealeaf','mako-rodis-patches','coralie-calloway','heartland','humans','travel','calendar','coinage','hunters','companions','hospitality'],top:['kalvatar','goldwind','heartland','lucy-grant','possum','avalan-grant','albion-tempest','karnivool','brag','emma-lindholm','andy-lodge-clerk','house-aldermere','hunters','hunter-companies','hunters-citadel','the-ranking','reckoners-hall','ecler','tenants','bells-and-watches','travel','calendar','coinage','companions','hospitality'],storm:['robin-faust','crys','araye-moss','kalvatar','travel','calendar','coinage','king-tide','hunters','companions','hospitality','sea-pacts']};
  function directoryCard(c,publicEntry=null){
   const member=c.role==='dm'||c.role==='player';
   const root='#table/'+H(c.id);
@@ -160,7 +160,7 @@ window.Campaigns=(()=>{
    <label>${L('A few words for the invitation','Unas palabras para la invitación')}<textarea name="description" rows="3" maxlength="3000"></textarea></label>
    <label>${L('First discoveries','Primeros descubrimientos')}<select name="preset">
     <option value="goldwind">${L('Begin in Goldwind','Comenzar en Goldwind')}</option>
-    <option value="storm">The Year of the Storm</option>
+    <option value="storm">The Year of the Storm</option>     <option value="top">Our Way to the Top!</option>
     <option value="empty">${L('An uncharted beginning','Un comienzo sin cartografiar')}</option>
     ${Pack2.campaign&&!Pack2.campaign.server?`<option value="legacy">${L('Use my current discovery list','Usar mi lista actual de descubrimientos')}</option>`:''}
    </select></label>${formStatus()}<button class="button" type="submit">${L('Create my table','Crear mi mesa')}</button></form>

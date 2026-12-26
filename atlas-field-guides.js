@@ -58,7 +58,7 @@ const states={finder:{q:'',region:'',finderUse:'',movement:'',selected:new Set()
 const cache=new Map();
 function load(kind){
  const key=kind==='houses'?'houses':'bestiary';
- if(!cache.has(key))cache.set(key,fetch('data/'+key+'.json?v=2').then(r=>{if(!r.ok)throw Error('World data');return r.json()}).then(d=>{if(d.schema!==1||!Array.isArray(d[kind==='houses'?'houses':'creatures'])||!d.vocab)throw Error('Unsupported schema');return d}).catch(e=>{cache.delete(key);throw e}));
+ if(!cache.has(key))cache.set(key,fetch('data/'+key+'.json?v=3').then(r=>{if(!r.ok)throw Error('World data');return r.json()}).then(d=>{if(d.schema!==1||!Array.isArray(d[kind==='houses'?'houses':'creatures'])||!d.vocab)throw Error('Unsupported schema');return d}).catch(e=>{cache.delete(key);throw e}));
  return cache.get(key)
 }
 let rawBlocks;

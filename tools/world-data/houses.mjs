@@ -67,26 +67,23 @@ const surnames = Object.fromEntries(entries.filter(e => e.category === 'houses' 
   .map(e => [e.title.replace(/^House /, ''), es[e.id].title.replace(/^Casa /, '')]));
 const toSpanishName = n => n && Object.entries(surnames).reduce((s, [a, b]) => s.replace(new RegExp(`\\b${a}\\b`, 'g'), b), n);
 
-// The overview names the Five, the Highlords, the Marchlords and the Warden.
+// The Noble Houses names the Five, the Highlords, the Marchlords and the Warden, one section each
+// (a list of houses, or a paragraph naming them). The Spanish label is the Spanish section title.
+const RANK_SECTIONS = [['five', 'The Five'], ['highlords', 'The Highlords'], ['marchlords', 'The Marchlords'], ['warden', 'The Warden']];
 function rankGroups() {
   const id = 'noble-houses', out = {};
-  const en = byId[id].sections[0], sp = es[id].sections[0];
-  const groups = [];
-  const lines = [...(en.paragraphs || [])].map((p, k) => ({ en: p, es: sp.paragraphs[k], k }));
   const houseNames = entries.filter(e => e.category === 'houses' && e.id !== 'noble-houses').map(e => [e.title.replace(/^House /, ''), e.id]);
-  let current = null;
-  for (const l of lines) {
-    const t = plain(l.en);
-    if (/^There are twenty Major Houses/.test(t)) current = { key: 'five', label: { en: 'The Five', es: 'Las Cinco' }, k: l.k };
-    else if (/^The Highlords:/.test(t)) current = { key: 'highlords', label: { en: 'The Highlords', es: plain(l.es).split(':')[0] }, k: l.k };
-    else if (/^The Marchlords:/.test(t)) current = { key: 'marchlords', label: { en: 'The Marchlords', es: plain(l.es).split(':')[0] }, k: l.k };
-    else if (/^The Warden:/.test(t)) current = { key: 'warden', label: { en: 'The Warden', es: plain(l.es).split(':')[0] }, k: l.k };
-    else if (/^The bannermen:|^Knightly orders:|^Grand Dame/.test(t)) current = null;
-    if (!current) continue;
-    for (const [n, hid] of houseNames) if (new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, 'u').test(t) && !out[hid]) out[hid] = { group: current.key, ref: `${id}#/sections/0/paragraphs/${l.k}` };
-    groups.push(current);
-  }
-  for (const g of groups) vocab.rankGroups[g.key] = [g.label.en, g.label.es];
+  byId[id].sections.forEach((section, k) => {
+    const key = RANK_SECTIONS.find(([, title]) => title === section.title)?.[0];
+    if (!key) return;
+    vocab.rankGroups[key] = [section.title, plain(es[id].sections[k].title)];
+    const lines = [...(section.paragraphs || []).map((p, i) => [p, `paragraphs/${i}`]), ...(section.list || []).map((p, i) => [p, `list/${i}`])];
+    for (const [line, at] of lines) {
+      const t = plain(line);
+      for (const [n, hid] of houseNames) if (new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, 'u').test(t) && !out[hid]) out[hid] = { group: key, ref: `${id}#/sections/${k}/${at}` };
+    }
+  });
+  for (const [key] of RANK_SECTIONS) if (!vocab.rankGroups[key]) throw Error(`noble-houses has no "${key}" section`);
   return out;
 }
 
