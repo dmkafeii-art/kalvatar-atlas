@@ -65,6 +65,7 @@ function openGameSection(pane,id){
  target.scrollIntoView({block:'start',behavior:motion()});
 }
 function resetWorkspace(){
+ closeHelp();
  $('actionSearch').value='';$('showUnavailable').checked=false;$('inventorySearch').value='';actionGroupsOpen.clear();actionGroupsInitialized=false;actionFilterWasSearching=false;showGamePane('story',{scroll:false,clear:false});
 }
 function measureDock(){
@@ -824,6 +825,52 @@ function renderLivingOrigins(locked){
  for(const tie of profile.ties)contacts.append(btn(tie.role,()=>{$('connectionsPanel').open=true;openContact();$('contactKind').value=tie.kind;$('contactRole').value=tie.role.slice(0,100);$('contactNotes').value=tie.notes;$('contactLead').value=tie.lead;$('contactName').focus();$('contactForm').scrollIntoView({block:'nearest'})},locked||(view.personalConnections||[]).length>=6));
  root.append(contacts);
 }
+// The help panel only searches actions already offered by the server. Opening
+// it never submits a turn, sends a report or replays the player's words.
+function closeHelp(){
+ $('stuckPanel').hidden=true;$('stuckPanel').replaceChildren();
+ $('signalStuck').setAttribute('aria-expanded','false');
+}
+function helpMatches(goal){
+ const words=s=>textFold(s).match(/[\p{L}\p{N}]+/gu)||[];
+ const skip=new Set('the and for with from una las los por del con para que quiero busco find want please favor'.split(' '));
+ const keys=new Set(words(goal).filter(w=>w.length>=3&&!skip.has(w)));
+ const pay=/\b(?:pag\w*|cobr\w*|pay|paid|bill)\b/u.test(textFold(goal));
+ const inn=/\b(?:posada|taberna|mostrador|inn|tavern|counter)\b/u.test(textFold(goal))||Object.values(view.npcs||{}).some(n=>n.met&&n.shopKind==='inn'&&n.placeId===view.location.placeId&&n.siteId===view.location.siteId&&keys.has(textFold(loc(n.name)).split(' ')[0]));
+ return (view.actions||[]).map(a=>{
+   const label=words(loc(a.label));
+   let score=label.filter(w=>keys.has(w)).length;
+   if(pay&&a.id==='bill:pay')score+=3;
+   if(inn&&a.id==='shop:inn')score+=2;
+   return {a,score};
+ }).filter(r=>r.score>0&&(r.a.available||actionReasons[r.a.reason]))
+   .sort((x,y)=>y.score-x.score||Number(y.a.available)-Number(x.a.available)).slice(0,4);
+}
+function openHelp(){
+ if($('signalStuck').disabled)return;
+ clearChoice();
+ const panel=$('stuckPanel'),input=el('input'),results=el('div',null,'choices');
+ panel.hidden=false;$('signalStuck').setAttribute('aria-expanded','true');
+ input.id='stuckGoal';input.type='search';input.maxLength=500;
+ input.placeholder=tr('Ej. Relvin, posada, pagar','E.g. Relvin, inn, pay');
+ const last=turns.slice(0,3).map(journalInput).find(i=>i?.type==='free'&&i.text);
+ input.value=$('freeText').value.trim()||last?.text||'';
+ const label=el('label',tr('¿Qué intentabas hacer?','What were you trying to do?'));label.htmlFor=input.id;
+ function search(){
+   clearChoice();const hits=helpMatches(input.value);
+   results.replaceChildren(...hits.map(({a})=>composeActionRow(a,false)));
+   if(!hits.length)results.append(el('small',tr('Prueba con un nombre o una palabra del lugar.','Try a name or a word from the location.'),'muted'));
+ }
+ input.oninput=search;
+ const close=()=>{clearChoice();closeHelp();$('signalStuck').focus()};
+ panel.onkeydown=e=>{if(e.key==='Escape')close()};
+ const hint=btn(tr('Pedir pista al DM sobre el último turno · 1 turno','Ask the GM about the last turn · 1 turn'),()=>act({type:'direction',text:tr('Estoy frustrado.','I am frustrated.')}));
+ hint.id='stuckHint';
+ panel.replaceChildren(label,input,el('small',tr('Buscar aquí es gratis. Toca una opción para revisarla y otra vez para confirmar.','Searching here is free. Tap an option to review it and again to confirm.'),'muted'),results,
+   btn(tr('Ver todas las acciones','View all actions'),()=>{closeHelp();$('actionSearch').value='';renderActionGroups();showGamePane('actions')}),
+   hint,btn(tr('Cerrar','Close'),close));
+ search();panel.scrollIntoView({block:'nearest'});
+}
 function renderRequestStall(locked){
  const root=$('requestStallPanel');root.replaceChildren();
  const n=view.history?.requestStall?.count||0;root.hidden=n<2||view.status!=='active';
@@ -957,7 +1004,12 @@ $('relationshipShortcut').onclick=()=>openGameSection('character','relationships
 function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const v=view;const actual=v.language==='es'?'es':'en';if(lang!==actual){lang=actual;translate()}syncSoundtrack(v.place?.region||starts.find(s=>s.id===v.place?.id)?.region,lang);renderPortrait('game',currentPortrait);const c=v.character,waitingRoll=v.pendingCheck,locked=busy||!!pending||!!waitingRoll||v.status==='ended';
  const defeated=v.status==='defeated',ended=v.status==='ended',cp=v.checkpoint;
  const retconEnabled=!!session?.features?.retcon,canUndo=!!save.retconAvailable&&!waitingRoll&&!busy&&!pending; $('retconPanel').hidden=!retconEnabled;set('retconOpen',tr('Deshacer último turno','Retcon last turn'));$('retconOpen').disabled=!canUndo;set('retconInfo',save.retconAvailable?tr('Solo el último turno confirmado.','Last committed turn only.'):tr('Disponible tras un nuevo turno confirmado, sin cambios posteriores.','Available after a new committed turn, with no later edits.'));set('retconLabel',tr('¿Qué salió mal? (opcional)','What went wrong? (optional)'));set('retconHint',tr('Restaurarás el estado anterior y podrás corregir tu acción. El turno descartado no contará en el diario. El gasto de IA no se devuelve.','Restore the previous state and edit your action. The discarded turn will not count in the journal. AI usage is not refunded.'));set('retconConfirm',tr('Confirmar Retcon','Confirm retcon'));set('retconCancel',tr('Cancelar','Cancel'));$('retconReason').disabled=busy;$('retconConfirm').disabled=!canUndo;$('retconCancel').disabled=busy;if(!retconEnabled||waitingRoll||!save.retconAvailable)$('retconForm').hidden=true;
- const canSignal=view.status!=='dead'&&!busy&&!pending&&!reloadRequired;set('signalRepeat',tr('↻ Se repite','↻ Repeating'));set('signalOut',tr('⇥ Sácame de aquí','⇥ Get me out'));$('signalRow').setAttribute('aria-label',tr('Señales al DM','Signals to the DM'));for(const id of ['signalRepeat','signalOut'])$(id).disabled=!canSignal;$('signalRepeat').classList.toggle('signal-on',!!view.circling);set('signalHint',view.circling?tr('Esto suena repetido. Un toque y la DM cambia el rumbo.','This sounds repeated. One tap and the DM changes course.'):tr('Señal privada: tu personaje no dice nada.','Private signal: your character says nothing.'));
+ const stuck=$('signalStuck'),stall=(view.history?.requestStall?.count||0)>=2;
+ stuck.disabled=locked||reloadRequired||v.status!=='active';
+ if(stuck.disabled&&!$('stuckPanel').hidden)closeHelp();
+ stuck.classList.toggle('signal-on',stall||!!v.circling);
+ set('signalStuck',tr('Estoy frustrado','I’m frustrated'));
+ const canSignal=view.status!=='dead'&&!busy&&!pending&&!reloadRequired;set('signalRepeat',tr('↻ Se repite','↻ Repeating'));set('signalOut',tr('⇥ Sácame de aquí','⇥ Get me out'));$('signalRow').setAttribute('aria-label',tr('Señales al DM','Signals to the DM'));for(const id of ['signalRepeat','signalOut'])$(id).disabled=!canSignal;$('signalRepeat').classList.toggle('signal-on',!!view.circling);set('signalHint',stall?tr('¿Sigues atascado? «Estoy frustrado» muestra opciones sin gastar turno.','Still stuck? “I’m frustrated” shows options without spending a turn.'):view.circling?tr('Esto suena repetido. Un toque y la DM cambia el rumbo.','This sounds repeated. One tap and the DM changes course.'):tr('Señal privada: tu personaje no dice nada.','Private signal: your character says nothing.'));
  const reportTurn=lastTurn?.turn||0;$('reportPanel').hidden=!session?.features?.report;$('reportOpen').disabled=!reportTurn||busy||!!pending;
  if(!reportTurn||$('reportForm').dataset.turn!==String(reportTurn)){$('reportForm').hidden=true;$('reportOpen').setAttribute('aria-expanded','false');if(reportTurn)set('reportStatus','')}
  set('reportOpen',tr('Esto salió mal','This went wrong'));set('reportInfo',reportTurn?tr('Avisa del turno ','Report turn ')+reportTurn+'.':tr('Disponible después de un turno.','Available after a turn.'));set('reportLabel',tr('¿Qué esperabas que pasara? (opcional)','What did you expect to happen? (optional)'));set('reportHint',tr('Se envía a quien dirige el juego solo este turno: lo que escribiste, la respuesta, cómo la leyó el motor y tu nota. No cambia tu partida ni gasta IA.','Only this turn goes to whoever runs the game: what you wrote, the reply, how the engine read it and your note. It does not change your game or use AI.'));set('reportConfirm',tr('Enviar aviso','Send report'));set('reportCancel',tr('Cancelar','Cancel'));
@@ -1629,6 +1681,7 @@ mountSheet('create');mountSheet('edit');
 $('reconnect').onclick=boot;$('newGame').onclick=newGame;$('home').onclick=()=>{if(!busy&&!pending){$('lang').disabled=false;library()}};$('cancel').onclick=library;$('createForm').onsubmit=createSave;$('reset').onclick=()=>{attributes={...DEFAULT_ATTRIBUTES};drawStats()};
 for(const id of ['people','profession','background'])$(id).onchange=professionChange;
 $('purseUnit').onchange=()=>{const value=Number($('purseUnit').value);if(!coinUnits.some(([unit])=>unit===value))return;purseUnit=value;try{localStorage.setItem(purseUnitKey,String(value))}catch{}renderPurse()};
+$('signalStuck').onclick=()=>{if($('stuckPanel').hidden)openHelp();else{clearChoice();closeHelp()}};
 $('signalRepeat').onclick=()=>act({type:'direction',text:tr('Te estás repitiendo.','You are repeating yourself.')});$('signalOut').onclick=()=>act({type:'direction',text:tr('Sácame de aquí.','Get me out of here.')});
 const directionPresets={directorAdvance:['Lleva esta escena a un punto en el que pueda tomar una decisión significativa, sin actuar por mí.','Bring this scene to a meaningful decision point without acting for me.'],directorComplicate:['Introduce una complicación natural que encaje con la escena y deje espacio para mi reacción.','Introduce a natural complication that fits this scene and leaves room for my reaction.'],directorLead:['Introduce una pista o una oportunidad concreta que encaje con la escena.','Introduce a concrete lead or opportunity that fits the scene.']};
 for(const [id,phrases] of Object.entries(directionPresets))$(id).onclick=()=>{$('directorText').value=phrases[lang==='es'?0:1];$('directorText').focus()};$('directorForm').onsubmit=e=>{e.preventDefault();const text=$('directorText').value.trim();if(text)act({type:'direction',text})};
