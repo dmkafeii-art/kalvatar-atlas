@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress, Nova, 26 Dec** Route named innkeeper searches to the correct counter from the courtyard on `nova/solo-keeper-search`.
 - **In progress, Nova, 26 Dec** Continue a search for a known person after parting, including recovery on existing saves. `nova/solo-find-person`.
 - **In progress, Nova, 26 Dec** Keep the intended conversation through group farewells and private scene breaks on `nova/solo-goodbye-focus`.
 - **In review — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
