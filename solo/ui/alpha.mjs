@@ -1032,7 +1032,7 @@ function resetJournal(){
 }
 const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',quests:'journalQuests',characters:'journalCharacters'};
 function journalInput(r){return r.journal?.input||r.playtest?.input||null}
-function journalLocation(r){const j=r.journal?.start;return j?[loc(j.place),loc(j.site)].filter(Boolean).join(' / '):r.turn?.delta?.location?.placeId?loc(starts.find(x=>x.id===r.turn.delta.location.placeId)?.name||r.turn.delta.location.placeId):''}
+function journalLocation(r){const j=r.journal?.start;return j?[loc(j.place),loc(j.site),loc(j.interior)].filter(Boolean).join(' / '):r.turn?.delta?.location?.placeId?loc(starts.find(x=>x.id===r.turn.delta.location.placeId)?.name||r.turn.delta.location.placeId):''}
 function journalDay(q){return q.clock?.dayOfStory!=null?tr('Día ','Day ')+q.clock.dayOfStory:'—'}
 function journalTextFor(r){
  const q=r.turn||r,i=journalInput(r);
@@ -1043,13 +1043,16 @@ function journalTextFor(r){
 }
 function journalFilterOptions(){
  const people=new Map(Object.values(view?.npcs||{}).map(n=>[n.id,n.name]));
- for(const r of [...turns,...journalRows])for(const n of [r.turn?.speaker,...(r.turn?.speech||[])])if(n?.id&&n.name)people.set(n.id,n.name);
+ for(const r of [...turns,...journalRows]){
+  for(const n of [r.turn?.speaker,...(r.turn?.speech||[])])if(n?.id&&n.name)people.set(n.id,n.name);
+  for(const m of r.journal?.memories||[])if(m.npc&&m.name)people.set(m.npc,m.name);
+ }
  const npcs=[...people].sort((a,b)=>loc(a[1]).localeCompare(loc(b[1])));
  const places=new Map(starts.map(s=>[s.id,s.name]));
  if(view?.place?.id)places.set(view.place.id,view.place.name);
  for(const r of [...turns,...journalRows])for(const j of [r.journal?.start,r.journal?.end])if(j?.placeId)places.set(j.placeId,j.place);
  const currentNpc=$('journalNpc').value,currentPlace=$('journalPlace').value;
- fill('journalNpc',npcs,tr('Todos','All speakers'));fill('journalPlace',[...places],tr('Todos','All locations'));
+ fill('journalNpc',npcs,tr('Todos','All people'));fill('journalPlace',[...places],tr('Todos','All locations'));
  if(currentNpc&&!npcs.some(n=>n[0]===currentNpc)){$('journalNpc').value=''}
  if(currentPlace&&places.has(currentPlace))$('journalPlace').value=currentPlace;
 }
@@ -1059,18 +1062,26 @@ function journalCard(r,chronicle){
  head.append(el('strong',tr('Turno ','Turn ')+q.turn+' · '+(q.clock?clockText(q.clock):journalDay(q))),btn(marked?'★':'☆',()=>toggleBookmark(q.turn,!marked),busy||journalBusy||!!pending||!!view.pendingCheck,'journal-star'));
  head.lastChild.setAttribute('aria-label',marked?tr('Quitar marcador','Remove bookmark'):tr('Marcar escena','Bookmark scene'));head.lastChild.setAttribute('aria-pressed',String(marked));card.append(head);
  const location=journalLocation(r);if(location)card.append(el('p',location,'journal-place'));
+ const end=r.journal?.end,destination=end?[loc(end.place),loc(end.site),loc(end.interior)].filter(Boolean).join(' / '):'';
+ if(destination&&destination!==location)card.append(el('p',tr('Destino: ','Destination: ')+destination,'journal-place'));
  if(q.restored)card.append(el('p',tr('Checkpoint restaurado · turno ','Checkpoint restored · turn ')+q.restored.turn,'journal-note'));
  if(q.action?.kind==='ooc')card.append(el('p',tr('Fuera de personaje','Out of character'),'journal-note'));
  if(q.action?.kind==='inventory-correction')card.append(el('p',tr('Corrección de inventario · sin coste','Inventory correction · no cost'),'journal-note'));
  if(q.action?.kind==='continuity')card.append(el('p',tr('Corrección de continuidad · sin coste','Continuity correction · no cost'),'journal-note'));
  if(q.action?.kind==='direction')card.append(el('p',tr('Sugerencia privada al DM','Private GM suggestion'),'journal-note'));
  if(chronicle){
-   const summary=r.journal?.summary||q.summary||q.narration||'';
-   card.append(el('p',summary.length>320?summary.slice(0,317)+'…':summary,'journal-prose'));
+   const confirmed=loc(r.journal?.confirmed?.text),summary=r.journal?.summary||q.summary||q.narration||'';
+   if(confirmed)card.append(el('p',tr('Hechos confirmados: ','Confirmed outcomes: ')+confirmed,'journal-events'));
+   if(summary&&summary!==confirmed)card.append(el('p',(confirmed?tr('Relato del DM: ','GM recap: '):'')+(summary.length>320?summary.slice(0,317)+'…':summary),'journal-prose'));
  }else{
    const player=el('div',null,'journal-player');player.append(el('small',q.action?.kind==='direction'?tr('Tu sugerencia','Your suggestion'):tr('Tú','You')),el('p',journalTextFor(r),'journal-prose'));card.append(player);
    const dm=el('div',null,'journal-dm');dm.append(el('small',q.speaker?.name?'DM · '+loc(q.speaker.name):'DM'),el('p',q.narration||q.summary||'','journal-prose'));card.append(dm);
    if(q.interlude&&view?.preferences?.romance==='private')card.append(el('p',[q.interlude,q.aftermath].filter(Boolean).join('\n'),'journal-prose'));
+ }
+ if(r.journal?.memories?.length){
+   const notes=el('details');notes.append(el('summary',tr('Recuerdos registrados','Recorded memories')));
+   for(const m of r.journal.memories)notes.append(el('p',loc(m.name||view.npcs?.[m.npc]?.name||m.npc)+' · '+m.text,'journal-prose'));
+   card.append(notes);
  }
  if(q.action?.steps?.length){const steps=el('details');steps.append(el('summary',q.action.steps.length+' '+tr('acciones realizadas','actions completed')));const list=el('ol');for(const s of q.action.steps)list.append(el('li',loc(s.label)+(s.bits?' · '+signed(s.bits)+' '+tr('Olas','Bits'):'')));steps.append(list);card.append(steps)}
  const events=[];if(q.check)events.push(loc(CHECKS[q.check.skill]?.label||q.check.skill)+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?tr('Éxito','Success'):tr('Fallo','Failure')));
@@ -1105,7 +1116,7 @@ function renderJournal(){
      const card=el('article',null,'journal-entry');card.append(el('strong',loc(n.name)),el('p',loc(n.role),'journal-place'));
      card.append(el('p',tr('Confianza ','Trust ')+(n.relationship?.trust||0)+' · '+tr('Respeto ','Respect ')+(n.relationship?.respect||0)+' · '+tr('Afecto ','Affection ')+(n.relationship?.affection||0),'journal-events'));
      for(const m of (n.memory||[]).slice().reverse())card.append(el('p',m.text,'journal-prose'));
-     card.append(btn(tr('Ver conversaciones','Read conversations'),()=>{journalMode='transcript';journalFilterOptions();$('journalText').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('journalNpc').value=n.id;searchJournal()},busy||journalBusy,'journal-conversations'));
+     card.append(btn(tr('Ver conversaciones y recuerdos','Read conversations and memories'),()=>{journalMode='transcript';journalFilterOptions();$('journalText').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('journalNpc').value=n.id;searchJournal()},busy||journalBusy,'journal-conversations'));
      return card;
    }));
   }
@@ -1113,7 +1124,7 @@ function renderJournal(){
  }
  const rows=journalQuery?journalRows:turns,chronicle=journalMode==='chronicle';
  journalFilterOptions();
- set('journalHint',chronicle?tr('Recapitulaciones guardadas del DM (o extractos de turnos antiguos), de lo más reciente a lo más antiguo.','Saved GM recaps (or excerpts from older turns), newest first.'):tr('Turnos confirmados, de lo más reciente a lo más antiguo. El diario es privado de esta partida.','Committed turns, newest first. This journal is private to your save.'));
+ set('journalHint',chronicle?tr('Hechos confirmados y relatos del DM separados, de lo más reciente a lo más antiguo.','Confirmed outcomes and GM recaps shown separately, newest first.'):tr('Turnos confirmados, de lo más reciente a lo más antiguo. El diario es privado de esta partida.','Committed turns, newest first. This journal is private to your save.'));
  const entries=[];let prev='';
  for(const r of rows){
    const q=r.turn||r,key=journalDay(q)+' · '+journalLocation(r);

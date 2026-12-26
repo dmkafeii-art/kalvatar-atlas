@@ -1,3 +1,4 @@
+import { archiveMemory, archivedOutcome, attributedReply, recallArchived } from './living-memory.mjs';
 import { publicDiscoveries, reviewDiscoveries, captureDiscoveries, changeDiscovery } from './discoveries.mjs';
 import { saveReport, listReports, resolveReport, dropReports, REPORT_LIMITS } from './reports.mjs';
 import { normalizeCorrection } from './inventory-corrections.mjs';
@@ -419,7 +420,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const location=state=>{
       const loc=state.location,home=activePersonalPlace(state);
       const town=engine.world.entry(loc.placeId),site=loc.siteId?engine.world.siteOf(loc.placeId,loc.siteId):null;
-      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:home?{en:home.name,es:home.name}:site?.name||site?.label||null};
+      const here=n=>n&&n.placeId===loc.placeId&&(n.siteId??null)===(loc.siteId??null);
+      const keeper=[state.history.clothingShop,state.history.publicInn,state.history.armory].map(id=>state.npcs[id]).find(n=>here(n)&&n.status==='present');
+      const story=state.history.storyPlace;
+      const interior=home?{en:home.name,es:home.name}:state.lodging?.inside?{en:'Private rented room',es:'Habitación privada alquilada'}:keeper?(keeper.venueName||keeper.name):here(story)?story.name:null;
+      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:site?.name||site?.label||null,interior};
     };
     const start=location(before),end=location(after);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
@@ -428,8 +433,10 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const summary=after.history.held?.turn===q.turn?'':after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
     // Fold both languages for accent-insensitive search. No hidden audit data is indexed.
-    const search=foldJournal([input.text,input.label,q.narration,summary,...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es')].filter(Boolean).join(' '));
-    return {input,start,end,participants,summary,era:after.history.restores||0,hasOoc:parsed.outOfCharacter.length>0,search};
+    const hasOoc=parsed.outOfCharacter.length>0;
+    const memories=archiveMemory(before,after,q,hasOoc),confirmed=archivedOutcome(after,q,start,end);
+    const search=foldJournal([input.text,input.label,q.narration,summary,confirmed?.search,...memories.flatMap(m=>[m.text,shown(m.name,'en'),shown(m.name,'es')]),...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es'),shown(start.interior,'en'),shown(start.interior,'es'),shown(end.interior,'en'),shown(end.interior,'es')].filter(Boolean).join(' '));
+    return {input,start,end,participants,summary,era:after.history.restores||0,hasOoc,search,...(memories.length?{memories}:{}),...(confirmed?{confirmed}:{})};
   }
 
   const journalSearchSql = `COALESCE(json_extract(response,'$.journal.search'),lower(
@@ -453,7 +460,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(raw.length>120||npc.length>96||place.length>96)return error(400,'invalid_journal_filter');
     const where=['save_id = ?','base_version < ?',liveTurnSql],args=[id,before];
     if(raw){where.push(`(instr(${journalSearchSql},?)>0 OR instr(${journalSearchSql},?)>0)`);args.push(foldJournal(raw),raw.toLowerCase())}
-    if(npc){where.push(participantSql);args.push(npc,npc)}
+    if(npc){where.push(`(${participantSql} OR EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=?))`);args.push(npc,npc,npc)}
     if(place){where.push(`(json_extract(response,'$.journal.start.placeId')=? OR json_extract(response,'$.journal.end.placeId')=? OR json_extract(response,'$.turn.delta.location.placeId')=?)`);args.push(place,place,place)}
     if(url.searchParams.get('marked')==='1'){where.push(`json_extract(response,'$.turn.turn') IN (SELECT value FROM json_each(?))`);args.push(JSON.stringify(JSON.parse(own.state).history.bookmarks||[]))}
     // Stable cursor is the database version, not the story turn; profile edits and rolls can leave gaps.
@@ -496,26 +503,49 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
   // previously attributed speaker, same timeline, non-OOC, and older relevant exchanges.
   async function recallJournal(id,state,ctx){
     if(state.history.turns<5||ctx.input.oocOnly||ctx.input.outOfCharacter.length)return [];
-    const npc=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget);
-    if(!npc||!state.npcs[npc]?.met||!ctx.npcs.some(n=>n.id===npc))return [];
+    const candidate=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget);
+    const npc=candidate&&state.npcs[candidate]?.met&&ctx.npcs.some(n=>n.id===candidate)?candidate:null;
     const speakerWords=new Set(journalTerms(ctx.npcs.find(n=>n.id===npc)?.name));
     const terms=journalTerms(ctx.input.inCharacter).filter(t=>!speakerWords.has(t));
     if(!terms.length)return [];
-    const rows=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=?
-      AND ${liveTurnSql} AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+    // The actual window is in story turns. The coarse indexed version floor is safe because
+    // versions can increase faster than story turns (profile/bookmark edits), never slower.
+    const scope=`save_id=? AND base_version>=? AND ${liveTurnSql} AND ${turnSql} BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
       AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
-      AND json_extract(response,'$.turn.interlude') IS NULL
-      AND ${participantSql}
-      AND (${terms.map(()=>`instr(${journalSearchSql},?)>0`).join(' OR ')}) ORDER BY base_version DESC LIMIT 12`,
-      id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0,npc,npc,...terms).all()).results||[];
-    return rows.map(r=>JSON.parse(r.response)).filter(r=>{
+      AND json_extract(response,'$.turn.interlude') IS NULL`;
+    const args=[id,Math.max(0,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0];
+    const contains=expr=>terms.map(()=>`instr(${expr},?)>0`).join(' OR ');
+    // Match the owner of the actual memory, not the name anywhere in someone else's scene.
+    const archiveMatch=npc?` OR EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=? AND (${contains("json_extract(mem.value,'$.search')")}))`:'';
+    const archive=(await stmt(`SELECT response FROM solo_turns WHERE ${scope} AND
+      ((${contains("json_extract(response,'$.journal.confirmed.search')")})${archiveMatch}) ORDER BY base_version DESC LIMIT 24`,
+      ...args,...terms,...(npc?[npc,...terms]:[])).all()).results||[];
+    const recovered=recallArchived(archive.map(r=>JSON.parse(r.response)),{npc,terms,lang:state.language,knownMemory:ctx.npcs.find(n=>n.id===npc)?.memory||[],knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)});
+    // Legacy saves already have real deltas. Read a small candidate set only when
+    // the new archive could not answer, then rank against the deterministic delta.
+    if(!recovered.facts.length){
+      const legacy=(await stmt(`SELECT response FROM solo_turns WHERE ${scope}
+        AND json_extract(response,'$.journal.confirmed') IS NULL
+        AND (${contains(journalSearchSql)}) ORDER BY base_version DESC LIMIT 12`,...args,...terms).all()).results||[];
+      recovered.facts=recallArchived(legacy.map(r=>JSON.parse(r.response)),{npc:null,terms,lang:state.language,knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)}).facts;
+    }
+    const facts=recovered.facts.map(f=>({...f,kind:'confirmed-outcome'}));
+    if(!npc||recovered.memories.length>=2)return [...facts,...recovered.memories];
+    const rows=(await stmt(`SELECT response FROM solo_turns WHERE ${scope} AND ${participantSql}
+      AND (${contains(journalSearchSql)}) ORDER BY base_version DESC LIMIT 12`,
+      ...args,npc,npc,...terms).all()).results||[];
+    const dialogue=rows.map(r=>JSON.parse(r.response)).filter(r=>{
       const input=actualInput(r);
       return input?.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length;
     }).map(r=>{
-      const q=r.turn,player=actualInput(r).text,search=r.journal?.search||foldJournal(player+' '+q.narration);
-      return {turn:q.turn,npc,player:safeExcerpt(player,140),reply:safeExcerpt(q.narration,240),score:terms.filter(t=>search.includes(t)).length};
-    }).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,2).map(({score,...x})=>x);
+      const q=r.turn,reply=attributedReply(q,npc),multi=new Set([q.speaker?.id,...(q.speech||[]).map(s=>s.id)].filter(Boolean)).size>1;
+      // A multi-speaker scene may contain another NPC's private exchange. Replay only
+      // the selected NPC's attributed words, never the full narration or player line.
+      const player=multi||(!reply&&/["“«]/u.test(q.narration||''))?'':actualInput(r).text,search=foldJournal(player+' '+reply);
+      return {turn:q.turn,npc,player:safeExcerpt(player,140),reply:safeExcerpt(reply,240),score:terms.filter(t=>search.includes(t)).length};
+    }).filter(r=>(r.reply||r.player)&&r.score>0).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,2-recovered.memories.length).map(({score,...x})=>x);
+    return [...facts,...recovered.memories,...dialogue];
   }
 
   async function exportSave(id, user, url) {
@@ -528,11 +558,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const lines=[s.state.character.name+' — Kalvatar: Tales of the Isles',es?'Diario privado de campaña':'Private campaign journal',''];
       for(const r of entries){
         const q=r.turn,input=actualInput(r),j=r.journal,clock=q.clock;
-        lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language)].filter(Boolean).join(' / '):'')); 
+        lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language),shown(j.start.interior,q.language)].filter(Boolean).join(' / '):'')); 
         if(q.action?.kind==='continuity')lines.push(es?'Corrección de continuidad (sin coste)':'Continuity correction (no cost)');
         if(q.restored)lines.push((es?'Checkpoint restaurado: turno ':'Checkpoint restored: turn ')+q.restored.turn);
         lines.push((input?.type==='direction'?(es?'Sugerencia privada al DM: ':'Private GM suggestion: '):(es?'Tú: ':'You: '))+(['free','direction'].includes(input?.type)?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
         lines.push('DM: '+q.narration);
+        if(j?.confirmed?.text)lines.push((es?'Hechos confirmados: ':'Confirmed outcomes: ')+shown(j.confirmed.text,q.language));
+        if(j?.end&&JSON.stringify(j.start)!==JSON.stringify(j.end))lines.push((es?'Destino: ':'Destination: ')+[shown(j.end.place,q.language),shown(j.end.site,q.language),shown(j.end.interior,q.language)].filter(Boolean).join(' / '));
         if(q.check)lines.push(q.check.skill+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?(es?'Éxito':'Success'):(es?'Fallo':'Failure')));
         if(q.delta?.bank&&!q.restored)lines.push((es?'Saldo de ahorro en los Tesoreros: ':'Reckoners savings balance: ')+q.delta.bank.balanceBits+' Bits');
         if(q.delta?.bits&&!q.restored)lines.push((es?'Bolsa: ':'Purse: ')+(q.delta.bits>0?'+':'')+q.delta.bits+' Bits');
