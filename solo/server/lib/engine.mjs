@@ -43,8 +43,9 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
+import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
+import { lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { dialogueDirection } from './narrative-director.mjs';
@@ -3300,7 +3301,7 @@ export function createEngine({ world, scenarios = [] }) {
       const said=splitPlayerInput(action.text||'');
       const who=said.oocOnly?null:boldWith(state,npcsHere(state).filter(n=>n.met),action.text),soft=who?suggestive(action.text,state.language,state.history.turns):null;
       if(soft&&youngHere(state,npcsHere(state)))action={...action,text:modest(action.text)||(state.language==='es'?'*le tomo la mano a '+who.name.es+'; lo demás puede esperar*':'*I take '+who.name.en+' by the hand; the rest can wait*')};
-      else if(soft){action={...action,text:soft};bold=who.id;state.history.focus=who.id;}
+      else if(soft){if(boldNow(action.text)&&!refusesCloseness(soft))bold=who.id;action={...action,text:soft};state.history.focus=who.id;}
     }
     // "You are repeating yourself", "get me out of here": a tap or a private note. Out of a room means out of the room.
     let signal=null;
@@ -4068,11 +4069,15 @@ export function createEngine({ world, scenarios = [] }) {
       // Nobody in particular was spoken to: whoever shares the player's life may speak first.
       const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>isCouple(bondOf(next,n))))||null;
       sceneOver=over;
+      const nearYoungNow=youngHere(next,here);
       const busy=Boolean(over||special||check||inFight(next)||fightEnd||unwilling||selected?.price!=null||selected?.dealStage||['buy','sell','work','quest','service','pay'].includes(selected?.kind)||lawStop(next));
-      const refused=loved&&action.type==='free'&&saysNotNow(ctx.input.inCharacter)&&bondOf(next,loved);
-      const nearYoung=youngHere(next,here),step=loved&&!special&&!nearYoung?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
+      const refused=loved&&action.type==='free'&&(saysNotNow(ctx.input.inCharacter)||refusesCloseness(ctx.input.inCharacter,{going}))&&(was||bondOf(next,loved));
+      if(refused&&was)sceneOver=true;
+      // What the line holds is answered first; a first step of their own waits for another reply.
+      const holds=loved&&action.type==='free'&&!nearYoungNow&&(going||bondOf(next,loved)||speaksOfCloseness(said))?lineHolds(said,{going}):[],concrete=holds.some(k=>k!=='question'&&k!=='request')||holds.length>0&&(going||speaksOfCloseness(said));
+      const nearYoung=nearYoungNow,step=loved&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
       if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
-      const heart=loved&&!special&&!refused&&!nearYoung?heartOf(next,loved,{day,going}):null;
+      const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
       const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
       if(away){
@@ -4083,8 +4088,10 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
       const settled=!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
-      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over,bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=rule;
+      // Kept as a fact with its day, only between two who already have a bond and only for what the player said.
+      if(holds.length&&!unwilling&&!nearYoung&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended')rememberSaid(next.npcs[loved.id],holds,day);
       // The current reply has precedence over optional romantic beats. This is a
       // tone hint only; it cannot open romance, assume consent or add an effect.
       dialogueLeaving=Boolean(over||refused||unwilling);
