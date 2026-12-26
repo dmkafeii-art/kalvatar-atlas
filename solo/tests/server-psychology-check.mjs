@@ -44,6 +44,27 @@ for(const lang of ['en','es']){
  x.time.elapsedMinutes+=1440;
  x=(await play(x,words)).state;
  ok(x.npcs[NELL].said.confidence.days===2,lang+' separate days');
+ // A private, ordinary conversation the next day. Hold the existing
+ // romantic first step on cooldown to exercise the ordinary initiative slot.
+ const room=structuredClone(x);
+ room.time.elapsedMinutes+=1440;
+ const startAt=room.time.elapsedMinutes;
+ room.lodging={...room.location,paidBits:5,startAt,expiresAt:startAt+1440,inside:true,guestId:NELL};
+ let offered=false;
+ for(let i=0;i<4&&!offered;i++){
+   const test=structuredClone(room);
+   test.history.turns+=i;
+   test.history.desire={npc:NELL,turn:test.history.turns};
+   reply.interlude='privacy';
+   const result=await play(test,t(lang,'"The morning is quiet."','«La mañana está tranquila.»'));
+   if(seen?.resolution.unasked?.includes('Keep the confidence private')){
+     offered=true;
+     ok(result.state.npcs[NELL].said.confidence.offered&&!result.state.history.intimate,lang+' private follow-up cannot open intimacy');
+     validateState(JSON.parse(JSON.stringify(result.state)),E.world);
+   }
+ }
+ delete reply.interlude;
+ ok(offered,lang+' private opportunity');
  const ask=t(lang,'"What are you thinking?"','«¿Qué estás pensando?»');
  await play(x,ask);
  const prompt=buildPrompt('narrate',seen),director=JSON.parse(prompt.turn).state.resolution.dialogue_director;

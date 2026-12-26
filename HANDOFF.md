@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, personal initiative (`nova/solo-emotional-initiative`)
+
+- Replace an existing ownMove slot only for an established adult couple alone in a private interior, private romance enabled. The last confidence, apology or declaration can shape one optional follow-up within the next three story days. No assumed loose end, escalation or action. Direct questions, requests, pauses, ties in dates and newer refusals suppress it.
+- Optional npc.said[k].offered marks a chance given to a speaking partner, never a claim the model mentioned it. A fresh statement resets that topic. Old saves load as usual. Keep the validator when deploying saves with this field. No changes to romance.mjs, model, calls or system text.
+- Synthetic EN/ES engine scenario in server-psychology-check and isolated server-personal-initiative-check. No live narration or player saves.
+
 ## 26 Dec — Nova, dialogue rhythm (`nova/solo-prose-rhythm`)
 
 - Based on Flare #268. No edits to scene state, romance, memory or consent. For free dialogue, prose.mjs checks up to four recent replies in the same scene for recurring narration and consecutive closing questions. Personal lines favor a direct answer with room for the player. Possible stops and pace changes suppress the hint.
