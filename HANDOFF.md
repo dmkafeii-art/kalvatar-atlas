@@ -11,7 +11,7 @@
 
 ## 26 Dec — Nova, paying a separate lunch at the inn (`nova/inn-meal-payment`)
 
-- At the counter, a simple payment after a single meal total takes the existing bill path before the old lodging receipt. After the old nights refusal, retry with an explicit matching amount and meal. Added the missing spoken teens in both languages. See server-deals-check.
+- At the counter, a simple payment after a single meal total takes the existing bill path before the old lodging receipt. After the old nights refusal or a board shortfall, retry with an explicit matching amount and meal. Check the original quote and rejected tender. Count servings of lunch and porciones del almuerzo in both languages. Added the missing spoken teens in both languages. See server-deals-check.
 
 ## 26 Dec — Nova, continue a named search (`nova/solo-find-person`)
 
