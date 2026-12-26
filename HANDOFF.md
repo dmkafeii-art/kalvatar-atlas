@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, wait for the group and recover invalid turns (`nova/solo-wait-recovery`)
+
+- A free wait until the group arrives, including a private pacing note after a brief wait line, uses the existing local join transition for companions temporarily apart in the same town. No new people or generated reply. See server-presence-check.
+- Both narrator validation errors already released the lease before writing. Return notCommitted so the client keeps the draft and offers editing or the same retry. Provider usage can still apply. No save migration.
+
 ## 26 Dec — Nova, help when stuck (`nova/solo-frustration`)
 
 - The third scene button opens a local search over actual actions. It starts with the draft or a recent free action and shows available reasons and checks. No action, diagnostics or report is sent on opening. Choosing follows the ordinary confirmation flow. Short payment retries now count in the existing scene detector.
