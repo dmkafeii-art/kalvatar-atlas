@@ -17,7 +17,7 @@ import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
-import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
+import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, openedBy, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
 import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, atTheTable, billRule, keepGoods } from './receipts.mjs';
@@ -1828,7 +1828,12 @@ export function createEngine({ world, scenarios = [] }) {
     const cards=[...prose.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],around=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
     const named=quoteNames(prose),spokeAt=i=>{const q=named.find(x=>x.index===i),hit=q?knownAs(next,q.name):[];return hit.length===1?hit[0].id:(nv.value.speech||[]).find(x=>x.index===i)?.npc||null;};
     const nextBeat=q=>{const c=cards[q.index],p=cards[q.index-1];if(!c||saidBy(prose.slice(c.index+c[0].length)))return false;const before=prose.slice(p?p.index+p[0].length:0,c.index),said=knownAs(next,q.name)[0],who=turnedVoice(before,c[0],around)||said&&openingVoice(before,c[0],prose.slice(c.index+c[0].length,cards[q.index+1]?.index),said.id,around,spokeAt(q.index-1));return Boolean(who)&&!knownAs(next,q.name).some(n=>n.id===who);};
-    const quotes=quoteNames(prose).filter(q=>!nextBeat(q)).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
+    // A guess never overrules the label the DM gave; with no label, a gesture that leads into the next line names nobody
+    // here, unless the prose had already turned to one person before it.
+    const labelled=i=>(nv.value.speech||[]).some(x=>x.index===i&&around.some(p=>p.id===x.npc));
+    const beforeOf=i=>prose.slice(i?cards[i-1].index+cards[i-1][0].length:0,cards[i].index);
+    const reads=q=>{if(!q.guess)return !nextBeat(q)?[q]:[];if(labelled(q.index))return [];const t=openedBy(beforeOf(q.index),cards[q.index][0],around);if(t)return [{index:q.index,name:t.name}];return nextBeat(q)||q.leads&&around.length>1?[]:[q];};
+    const quotes=quoteNames(prose).flatMap(reads).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
     if(quotes.length){
       const owner=new Map([...(nv.value.speech||[]).map(x=>[x.index,x.npc]),...quotes.map(q=>[q.index,q.npc])]);
       if(quotes.some(q=>(nv.value.speech||[]).some(x=>x.index===q.index&&x.npc!==q.npc)))rejected.push({stage:'narrate',why:'quote attribution corrected from the prose'});

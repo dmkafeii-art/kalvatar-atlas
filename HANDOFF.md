@@ -97,6 +97,12 @@
 - "Deme dos más", "para llevar", "otra ronda", "bring us two more" now let the DM price it as a bill. Nothing is charged without the player's yes.
 - "Raciones de viaje" matches the rations carried. No migration, prompt or client change. `server-stall-order-check.mjs`. Not tried with the live DM.
 
+## 25 Dec — Flare: the gesture after a line is not its owner (`flare/solo-voices`)
+
+- Owner report: Nell's line shown as Merit's. `quoteNames` read "«…» Merit se ríe. «…»" as Merit owning the first line, and that overruled the DM's own label. A gesture beside a line is now marked `guess`: it never overrules a label, and with none it names nobody when it leads into the next line. "Dice Merit" still settles it.
+- `openedBy`: "A tu lado, Nell levanta la mano. «…»" counts as Nell's, not only a sentence that starts with her name.
+- No save field or client change. The scene is in `server-household-check.mjs`, EN/ES. Lines already in a journal keep their old label.
+
 ## 25 Dec — Flare: going to somebody's house (`flare/solo-visit-home`)
 
 - Owner screenshot: "Lilibeth's house isn't currently available as a travel destination, so the journey hasn't begun." The DM itself says "Lilibeth's", but the readers only knew "Lilibeth's house" with a few verbs. Of 160 tries in ten situations, 110 stayed put.

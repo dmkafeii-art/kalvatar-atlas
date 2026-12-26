@@ -8,6 +8,7 @@
 //
 // Hard limits, by construction: nothing here can add or remove coins, items, health, quests, rewards,
 // standing or time. A recovered agreement is recorded as already settled, so it can never be charged twice.
+import { saidBy } from './bound.mjs';
 import { foldNpcName, canonIdentity } from './npc-names.mjs';
 
 export const fold = v => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’]/g, "'").trim();
@@ -253,9 +254,11 @@ export function quoteNames(narration) {
   const text = String(narration || ''), out = [];
   [...text.matchAll(QUOTED)].forEach((q, index) => {
     const tail = text.slice(q.index + q[0].length, q.index + q[0].length + 90), head = text.slice(Math.max(0, q.index - 90), q.index);
-    const m = tail.match(OWNS.after) || tail.match(OWNS.between) || head.match(OWNS.before);
+    const says = tail.match(OWNS.after), beside = !says && tail.match(OWNS.between), m = says || beside || head.match(OWNS.before);
     const name = m && properName(m[1]);
-    if (name) out.push({ index, name });
+    // "«…» Merit se ríe. «…»": a gesture, or a verb that leads into the next line, is only a guess at whose line this was.
+    const gap = beside && text.slice(q.index + q[0].length).split(/["“«]/u), guess = Boolean(beside) && (!saidBy(tail) || gap.length > 1 && /:\s*$/u.test(gap[0]));
+    if (name) out.push({ index, name, ...(guess ? { guess, leads: gap.length > 1 && !/\n\s*\S/u.test(gap[0].trim()) } : {}) });
   });
   return out;
 }
