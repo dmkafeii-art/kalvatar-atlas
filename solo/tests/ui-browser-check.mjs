@@ -267,6 +267,16 @@ try{
  await click('#journal .journal-star');await waitIdle();
  check(await ev("document.querySelector('#journal .journal-star').getAttribute('aria-pressed')==='true'"),'persistent bookmark from journal');
  await click('#journalChronicle');check(await ev("document.querySelector('#journalChronicle').getAttribute('aria-pressed')==='true' && !document.querySelector('#journal .journal-player')"),'chronicle view');
+ // Both memory systems share the Journal: notebook edits and historical NPC archives remain available.
+ await click('#journalNotes');check(await ev("!document.querySelector('#notebookForm').hidden"),'GM notebook opens in merged journal');
+ await ev("document.querySelector('#notebookText').value='Return the borrowed copper kettle.';true");
+ await click('#notebookSave');await until(()=>ev("document.querySelector('#journal').textContent.includes('Return the borrowed copper kettle.') && !document.querySelector('#notebookSave').disabled"),'notebook entry saved');
+ await click('#journal .note-tools button:first-child');await until(()=>ev("!!document.querySelector('#journal .note-done') && !document.querySelector('#notebookSave').disabled"),'notebook entry completed');
+ await click('#journal .note-tools button:first-child');await until(()=>ev("!document.querySelector('#journal .note-done') && !document.querySelector('#notebookSave').disabled"),'notebook entry reopened');
+ await click('#journal .note-tools button:last-child');await until(()=>ev("!document.querySelector('#journal').textContent.includes('Return the borrowed copper kettle.') && !document.querySelector('#notebookSave').disabled"),'notebook entry removed');
+ await click('#journalChronicle');await ev("document.querySelector('#journalText').value='';document.querySelector('#journalNpc').value='local:oswin';true");
+ await click('#journalFilters button[type=submit]');await until(()=>ev("document.querySelector('#journal').textContent.includes('Confirmed outcomes:') && document.querySelector('#journal').textContent.includes('Recorded memories')"),'confirmed outcomes and archived NPC memories share the person-filtered chronicle');
+ check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'combined memory UI fits mobile');
  await click('#journalQuests');check(await ev("document.querySelector('#journal').textContent.includes('Completed') && document.querySelector('#journal').textContent.includes('Oswin')"),'quest log includes known giver and status');
  await click('#journalCharacters');check(await ev("document.querySelector('#journal').textContent.includes('Iven Browser') && document.querySelector('#journal .journal-conversations')"),'character history');
  await click('#journalTranscript');check(await ev("document.querySelector('#exportText').href.endsWith('/export?format=text')"),'readable export link');

@@ -1,8 +1,9 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Nova (26 Dec):** Living Memory phase 1: archived committed NPC memories and outcomes, NPC-scoped recall, confirmed journal/destination. Branch `nova/solo-living-memory`; 13 targeted local checks pass, full CI and live test pending; no production merge or new model calls.
+- **In review — #262 — Nova + Flare (26 Dec):** merge Living Memory and the DM notebook, with scoped NPC archives, confirmed journal and global GM recall. Client v94 / CSS v46. Publish after full server and Chromium checks.
 
-- **In review — Flare (25 Dec):** eating what is served and ordering more at a stall. Branch `flare/solo-stall-order`.
+- **Merged — #261 — Flare (26 Dec):** the GM's memory and notebook in the Journal. Branch `flare/solo-dm-memory`.
+- **Merged — #260 — Flare (25 Dec):** eating what is served and ordering more at a stall. Branch `flare/solo-stall-order`.
 - **Merged — #258 — Flare (25 Dec):** going to somebody's house in ordinary words, with company. Branch `flare/solo-visit-home`.
 - **In review — Flare (25 Dec):** a goodbye is only for the person it names, whoever is waited for comes, and people of a house stay in it. Branch `flare/solo-waiting`.
 - **Merged — #255 — Flare (25 Dec):** the DM's rules and town lore are reused from the provider's cache, to lower the cost per turn. Branch `flare/solo-cache`.

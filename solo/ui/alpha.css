@@ -107,7 +107,9 @@
 .journal-exports{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}.journal-exports a{font-size:.85rem}
 @media(max-width:620px){.campaign-log{padding:.75rem}.journal-filters{grid-template-columns:1fr 1fr}.journal-filters>div:first-child{grid-column:1/-1}.journal-tabs button{flex:1 1 42%;min-width:0}.journal-entry{padding:.75rem}.journal-player,.journal-dm{padding:.55rem}.journal-exports{gap:.75rem}}
 
-.journal-filters[hidden]{display:none}
+.journal-filters[hidden],.notebook-form[hidden]{display:none}
+.notebook-form{display:grid;gap:.5rem;margin-bottom:1rem}.notebook-form textarea{width:100%;min-width:0;box-sizing:border-box}.notebook-form button{justify-self:start}.notebook-form p{margin:0}
+.note-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.note-done .journal-prose{text-decoration:line-through;opacity:.7}
 
 /* Visible, compact skill checks and player-selected proficiencies. */
 .choice-check{display:block;font:600 12px/1.45 Arial,sans-serif;color:#d9b77b;margin-top:4px;overflow-wrap:anywhere}

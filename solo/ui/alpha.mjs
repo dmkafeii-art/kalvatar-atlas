@@ -12,7 +12,7 @@ const words={
  sheetImport:['Importar ficha (PDF)','Import character sheet (PDF)'],sheetImportHint:['Lee una ficha de D&D o personalizada en este dispositivo. Revisa cada propuesta antes de aplicarla. Hasta 15 MB y 30 páginas; requiere texto o campos rellenables.','Read a D&D or custom sheet on this device. Review every proposed change before applying. Up to 15 MB and 30 pages; requires text or fillable fields.'],sheetEditHint:['Importa solo los datos que elijas. No cambia la identidad, atributos, inventario, dinero, relaciones ni progreso de esta partida.','Import only chosen details. This does not change this save’s identity, attributes, inventory, money, relationships or progress.'],sheetPick:['Elegir archivo PDF','Choose PDF'],sheetReferenceLabel:['Notas privadas de la ficha para el DM','Private sheet notes for the GM'],sheetReferenceHint:['Referencia narrativa revisable. Equipo, dinero, atributos y conjuros de la ficha original no conceden objetos, recursos ni poderes en el juego.','Editable narrative reference. Original equipment, money, scores and spells do not grant game items, resources or powers.'],
  directorTitle:['Sugerir al DM','Suggest to the GM'],directorHint:['Si escribes lo que haces («Vamos a la zapatería», «Compramos unas botas»), ocurre. Si pides algo para la historia, el DM lo adapta a la escena y tú decides cómo reaccionar.','Write what you do (“Let’s go to the shoe shop”, “We buy some boots”) and it happens. Ask something of the story and the GM adapts it to the scene; you decide how to react.'],directorNote:['¿Qué te gustaría que ocurriera?','What would you like to happen?'],directorAdvance:['Avanzar la escena','Advance the scene'],directorComplicate:['Introducir una complicación','Introduce a complication'],directorLead:['Un nuevo descubrimiento','A new lead'],directorSend:['Enviar sugerencia','Send suggestion'],
  skillSheet:['Habilidades y competencias','Skills and proficiencies'],
-campaignJournal:['Diario de campaña','Campaign journal'],journalTranscript:['Transcripción','Adventure journal'],journalChronicle:['Crónica','Chronicle'],journalQuests:['Misiones','Quest log'],journalCharacters:['Personajes','Character history'],journalSearch:['Buscar texto o acontecimiento','Search text or event'],journalNPC:['Interlocutor','Speaker'],journalPlace:['Lugar','Location'],journalBookmarks:['Solo marcados','Bookmarks only'],journalFind:['Buscar','Search'],journalClear:['Limpiar','Clear'],journalTextExport:['Descargar diario (.txt)','Download journal (.txt)'],journalSaveExport:['Exportar partida (.json)','Export save (.json)'],
+campaignJournal:['Diario de campaña','Campaign journal'],journalTranscript:['Transcripción','Adventure journal'],journalChronicle:['Crónica','Chronicle'],journalNotes:['Memoria de la DM','GM’s memory'],journalQuests:['Misiones','Quest log'],journalCharacters:['Personajes','Character history'],journalSearch:['Buscar texto o acontecimiento','Search text or event'],journalNPC:['Interlocutor','Speaker'],journalPlace:['Lugar','Location'],journalBookmarks:['Solo marcados','Bookmarks only'],journalFind:['Buscar','Search'],journalClear:['Limpiar','Clear'],journalTextExport:['Descargar diario (.txt)','Download journal (.txt)'],journalSaveExport:['Exportar partida (.json)','Export save (.json)'],
 
 adventureClass:['Clase de aventura (opcional)','Adventure class (optional)'],adventureLevel:['Nivel (1–20)','Level (1–20)'],adventureCapabilities:['Capacidades y entrenamiento','Capabilities and training'],adventureHint:['El DM usa tu experiencia y capacidades como contexto; no cambia tus atributos ni te concede equipo o poderes automáticamente.','Your GM uses experience and capabilities as context; this does not change attributes or automatically grant equipment or powers.'],editProfile:['Editar ficha e historia','Edit profile and backstory'],saveProfile:['Guardar ficha','Save profile'],
 suggestions:['Acciones sugeridas','Suggested actions'],portraitTitle:['Retrato del personaje (opcional)','Character portrait (optional)'],portraitHint:['Sube una ilustración o crea un prompt a partir de tu apariencia. El retrato se guarda solo en este navegador; no se envía al servidor ni consume IA.','Upload an illustration or create a prompt from your appearance. Your portrait is saved only in this browser; it is not uploaded to the server or charged to AI.'],portraitUpload:['Elegir imagen (JPG, PNG o WebP)','Choose image (JPG, PNG or WebP)'],portraitPrompt:['Crear prompt de retrato','Create portrait prompt'],portraitRemove:['Quitar retrato','Remove portrait'],
@@ -1028,9 +1028,9 @@ $('placeForm').onsubmit=async e=>{
 };
 function resetJournal(){
  journalMode='transcript';journalQuery=null;journalRows=[];journalNext=null;journalBusy=false;
- $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;
+ $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('notebookText').value='';set('notebookStatus','');
 }
-const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',quests:'journalQuests',characters:'journalCharacters'};
+const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',notes:'journalNotes',quests:'journalQuests',characters:'journalCharacters'};
 function journalInput(r){return r.journal?.input||r.playtest?.input||null}
 function journalLocation(r){const j=r.journal?.start;return j?[loc(j.place),loc(j.site),loc(j.interior)].filter(Boolean).join(' / '):r.turn?.delta?.location?.placeId?loc(starts.find(x=>x.id===r.turn.delta.location.placeId)?.name||r.turn.delta.location.placeId):''}
 function journalDay(q){return q.clock?.dayOfStory!=null?tr('Día ','Day ')+q.clock.dayOfStory:'—'}
@@ -1099,10 +1099,10 @@ function renderJournal(){
  if(!view||!save)return;
  for(const [mode,id] of Object.entries(journalModes)){$(id).setAttribute('aria-pressed',String(mode===journalMode));$(id).disabled=journalBusy}
  const reading=journalMode==='transcript'||journalMode==='chronicle';
- $('journalFilters').hidden=!reading;
+ $('journalFilters').hidden=!reading;$('notebookForm').hidden=journalMode!=='notes';
  $('older').hidden=!reading||(journalQuery?journalNext:nextPage)===null;$('older').disabled=busy||journalBusy;
  if(!reading){
-  if(journalMode==='quests'){
+  if(journalMode==='notes')renderNotebook();else if(journalMode==='quests'){
    set('journalHint',tr('Estado actual y pasos registrados de cada misión.','Current status and recorded quest steps.'));
    textList('journal',Object.values(view.quests||{}).map(q=>{
      const card=el('article',null,'journal-entry');card.append(el('strong',loc(q.title)),el('p',loc(statusLabels[q.status]||q.status),'journal-place'));
@@ -1133,6 +1133,29 @@ function renderJournal(){
  }
  textList('journal',entries,journalQuery?tr('No hay coincidencias.','No matching turns.'):tr('Tu aventura aún no tiene turnos guardados.','Your adventure has no saved turns yet.'));
 }
+// What the GM keeps in mind for many turns. The player may add, correct or cross out.
+const noteKinds={promise:['Promesa','Promise'],plan:['Plan','Plan'],clue:['Pista','Clue'],person:['Persona','Person'],place:['Lugar','Place'],fact:['Dato','Fact']};
+function renderNotebook(){
+ const locked=busy||journalBusy||!!pending||!!view.pendingCheck||view.status!=='active',list=(view.history?.notebook||[]).slice().reverse();
+ set('journalHint',tr('Lo que la DM tiene presente aunque pasen muchos turnos. Ella anota sola; tú puedes añadir algo o borrar lo que esté mal. También vale escribirle en el juego «(recuerda que…)».','What the GM keeps in mind however many turns go by. She takes notes herself; you can add something or delete what is wrong. Writing “(remember that…)” in the game works too.'));
+ set('notebookLabel',tr('Pídele que recuerde algo','Ask her to remember something'));set('notebookSave',tr('Añadir','Add'));$('notebookSave').disabled=locked;$('notebookText').disabled=locked;
+ textList('journal',[...list.filter(n=>!n.done),...list.filter(n=>n.done)].map(n=>{
+  const card=el('article',null,'journal-entry'+(n.done?' note-done':''));
+  card.append(el('p',loc(noteKinds[n.kind])+' · '+tr('Día ','Day ')+n.day+(n.by==='player'?' · '+tr('Lo pediste tú','You asked for it'):'')+(n.done?' · '+tr('Cumplido','Done'):''),'journal-place'),el('p',n.text,'journal-prose'));
+  const tools=el('div',null,'note-tools');
+  tools.append(btn(n.done?tr('Sigue pendiente','Still open'):tr('Ya se cumplió','Mark as done'),()=>changeNote({op:n.done?'open':'done',id:n.id}),locked),btn(tr('Borrar','Delete'),()=>changeNote({op:'remove',id:n.id}),locked));
+  card.append(tools);return card;
+ }),tr('Aún no hay notas. Irán apareciendo mientras juegas; lo anterior sigue en la transcripción y la DM también lo consulta.','No notes yet. They will appear as you play; earlier events are still in the journal, and the GM looks there too.'));
+}
+async function changeNote(change){
+ if(busy||journalBusy||pending||!save||view?.pendingCheck)return false;
+ busy=true;clearError();renderGame();let ok=false;
+ try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
+ catch(e){if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 40 notas tuyas. Borra alguna para añadir otra.','You already have 40 notes. Delete one to add another.'));else error(e)}
+ finally{busy=false;renderGame()}
+ return ok;
+}
+$('notebookForm').onsubmit=async e=>{e.preventDefault();const text=$('notebookText').value.trim();if(text&&await changeNote({op:'add',text}))$('notebookText').value=''};
 async function loadHistory(reset=false){
  if(reset){turns=[];nextPage=null}
  const q=reset?'':'&before='+encodeURIComponent(nextPage),data=await api('saves/'+save.id+'/turns?limit=20'+q);

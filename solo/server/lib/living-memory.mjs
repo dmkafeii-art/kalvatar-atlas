@@ -2,22 +2,6 @@
 // Never synthesise a missing memory from prose. NPC identity is the persistent save-local ID.
 export const foldMemory = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const shown = (v, lang) => typeof v === 'string' ? v : v?.[lang] || v?.en || v?.es || '';
-const quotes = text => [...String(text || '').matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)].map(m => m[0]);
-
-// Use only the quotes actually attributed to this NPC. Old single-speaker turns may
-// have no quote map; a single unambiguous quote is safe, an entire multi-person scene is not.
-export function attributedReply(q, npc) {
-  const all = quotes(q.narration);
-  if (Array.isArray(q.speech) && q.speech.length) {
-    const own = q.speech.filter(s => s.id === npc && Number.isInteger(s.index) && all[s.index]).map(s => all[s.index]);
-    return [...new Set(own)].join(' ');
-  }
-  if (q.speaker?.id !== npc) return '';
-  if (all.length === 1) return all[0];
-  // Legacy unquoted prose is GM context only; never treat it as the NPC's own words.
-  return '';
-}
-
 // Archive only newly committed memories, not guesses from the transcript or historical
 // reconciliation. Non-story, mixed private notes and restore turns never teach NPCs here.
 export function archiveMemory(before, after, q, hasOoc) {

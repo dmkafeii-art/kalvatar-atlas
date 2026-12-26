@@ -2,7 +2,7 @@
 import {makeService,signIn,client,CHARACTER,rid,makeCounter} from './server-helpers.mjs';
 import {createMockNarrator} from '../server/lib/narrator/mock.mjs';
 import {buildPrompt,BUDGET} from '../server/lib/narrator/prompt.mjs';
-import {archiveMemory,archivedOutcome,attributedReply,recallArchived,legacyOutcome} from '../server/lib/living-memory.mjs';
+import {archiveMemory,archivedOutcome,recallArchived,legacyOutcome} from '../server/lib/living-memory.mjs';
 const counter=makeCounter(),ok=counter.assert;
 const npc='local:oswin',other='local:nell',secret='The player prefers a moonstone compass from Café Miramar.';
 const mock=createMockNarrator();let interpreted, narrated;
@@ -29,17 +29,25 @@ const first=await play({type:'choice',choiceId:'beat:oswin-ask'});
 ok(first.journal.confirmed?.turn===first.turn.turn&&first.journal.confirmed.text.en.includes('Quest:'),'journal has actual committed quest outcome');
 const old=await play(free('I tell Oswin about my moonstone compass from Café Miramar.'));
 ok(old.journal.memories?.some(m=>m.npc===npc&&m.text===secret),'archive created from committed NPC memory');
-for(let i=0;i<22;i++)await play(free('I tell Oswin about fishing marker '+i+'.'));
+for(let i=0;i<42;i++)await play(free('I tell Oswin about fishing marker '+i+'.'));
 let state=JSON.parse(db.sql.prepare('SELECT state FROM solo_saves WHERE id=?').get(id).state);
-ok(!state.npcs[npc].memory.some(m=>m.text===secret)&&state.npcs[npc].memory.length===20,'old memory evicted from bounded hot state');
+ok(!state.npcs[npc].memory.some(m=>m.text===secret)&&state.npcs[npc].memory.length===40,'old memory evicted from bounded hot state');
 // Simulate the ledger rolling over, without inventing any historical journal entries.
 state.history.outcomes=[];
 db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(state),id);
+// The old conversation was with a different NPC; Oswin was a witness and owns his
+// separate recorded recollection. Use the synthetic saved row to verify both kinds.
+const sharedRow=db.sql.prepare(`SELECT turn_id,response FROM solo_turns WHERE save_id=? AND json_extract(response,'$.turn.turn')=?`).get(id,old.turn.turn);
+const shared=JSON.parse(sharedRow.response);shared.turn.speaker={id:other,name:{en:'Nell',es:'Nell'}};shared.turn.speech=[{id:other,index:0,name:{en:'Nell',es:'Nell'}}];shared.turn.narration='“The moonstone compass is lovely,” says Nell.';
+db.sql.prepare('UPDATE solo_turns SET response=? WHERE save_id=? AND turn_id=?').run(JSON.stringify(shared),id,sharedRow.turn_id);
 await play(free('I ask Oswin about my moonstone compass.'));
 ok(interpreted.journalRecall?.some(r=>r.kind==='npc-memory'&&r.memory===secret&&r.npc===npc),'old private memory recalled from archive');
 ok(narrated.journalRecall?.some(r=>r.memory===secret),'memory reaches narrator for same present NPC');
+ok(narrated.journalRecall?.some(r=>r.kind==='gm-dialogue'&&r.npc===other&&r.with.includes('Nell')),'cross-speaker GM dialogue survives and records who spoke');
+ok(narrated.journalRecall.length<=3,'combined recall shares the three-slot cap');
 const prompt=buildPrompt('narrate',narrated);
 ok(prompt.turn.length<=BUDGET.narrate.turn&&JSON.parse(prompt.turn).state.journalRecall?.some(r=>r.memory===secret),'bounded prompt retains exact archive memory');
+ok(JSON.parse(prompt.turn).state.journalRecall.some(r=>r.kind==='gm-dialogue'&&r.with.includes('Nell')),'reserved past packs both NPC archive and global dialogue');
 await play(free('What do I know about the tally-satchel?'));
 ok(interpreted.confirmedOutcomes.some(f=>f.turn===first.turn.turn&&f.text.includes('Quest:')),'old confirmed outcome retrieved independent of recent ledger');
 ok(narrated.confirmedOutcomes.some(f=>f.turn===first.turn.turn),'confirmed outcome also reaches narration');
@@ -63,11 +71,6 @@ state=JSON.parse(db.sql.prepare('SELECT state FROM solo_saves WHERE id=?').get(i
 db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(state),id);
 await play(free('I ask Oswin about the moonstone compass.'));
 ok(!interpreted.journalRecall?.some(r=>r.memory===secret),'discarded timeline memory never recalled');
-// Attribution is by quote index, not the primary speaker or a name appearing in the prose.
-const q={turn:5,narration:'“The ruby belongs to Nell.” Oswin smiles. «The pearl is my secret.»',speaker:{id:npc},speech:[{index:0,id:other},{index:1,id:npc}]};
-ok(attributedReply(q,npc)==='«The pearl is my secret.»'&&!attributedReply(q,npc).includes('ruby'),'multi-speaker recall isolates NPC lines');
-ok(attributedReply(q,other)==='“The ruby belongs to Nell.”','other speaker receives only their quote');
-ok(attributedReply({...q,speech:undefined},npc)==='','ambiguous legacy multispeaker narration not attributed');
 const records=[{turn:{turn:5},journal:{memories:[{npc,text:secret},{npc:other,text:'moonstone belongs to Nell'}]}}];
 const filtered=recallArchived(records,{npc,terms:['moonstone'],lang:'en'});
 ok(filtered.memories.length===1&&filtered.memories[0].memory===secret,'memory recall isolates persistent NPC IDs');

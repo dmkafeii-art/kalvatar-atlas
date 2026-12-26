@@ -1,3 +1,4 @@
+import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } from './notebook.mjs';
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
@@ -1639,7 +1640,7 @@ export function createEngine({ world, scenarios = [] }) {
     const contactOf=name=>(state.personalContacts||[]).find(c=>castNames({en:c.name,es:c.name},folded(name)));
     const personOf=name=>{const hits=knownAs(state,name);return hits.length===1?hits[0]:null;};
     const mine=n=>Boolean(n&&(isImprovised(state,n)||(state.personalContacts||[]).some(c=>c.id===n.id)));
-    const remember=(n,line)=>{const row=(HISTORY+line).slice(0,LIMITS.memoryText);if(!n.memory.some(m=>m.text===row)){n.memory.push({turn,text:row});if(n.memory.length>LIMITS.npcMemory)n.memory.shift();}};
+    const remember=(n,line)=>{const row=(HISTORY+line).slice(0,LIMITS.memoryText);if(!n.memory.some(m=>m.text===row)){n.memory.push({turn,text:row});trimMemories(n.memory,LIMITS.npcMemory);}};
     const person=(name,tie,line)=>{
       let n=personOf(name);
       if(n){if(!mine(n))return null;if(tie&&isImprovised(state,n)&&!n.service)n.role={...tie};if(line)remember(n,line);return n;}
@@ -2307,7 +2308,7 @@ export function createEngine({ world, scenarios = [] }) {
           const m = s.npcs[e.npc].memory;
           if(m.some(old=>memoryKey(old.text)===memoryKey(e.text)))break;
           m.push({ turn, text: e.text });
-          if (m.length > LIMITS.npcMemory) m.shift();
+          trimMemories(m, LIMITS.npcMemory);
           break;
         }
         case 'meet': s.npcs[e.npc].met = true; break;
@@ -2484,8 +2485,9 @@ export function createEngine({ world, scenarios = [] }) {
       affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
       lore,
-      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-4),
+      recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-7),
       summary: state.history.summary,
+      ...((about=>{const notes=notesFor(state,about).map(n=>({...n,text:suggestive(n.text,lang)||n.text})),old=oldRecaps(state.history.summary,about);return {notebook:notes,...(old.length?{earlier:old}:{})};})([input.inCharacter,...input.outOfCharacter,focus?textOf(focus.name,lang):''].join(' '))),
       ...(fightContext(state,lang)?{fight:fightContext(state,lang)}:{}),
       ...(lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)?{law:lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)}:{}),
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
@@ -4105,8 +4107,9 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(!restoring&&!oocOnly){
       if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);
-      if(ctx.journalRecall?.length&&narrateCtx.conversation.focus&&narrateCtx.npcs.some(n=>n.id===narrateCtx.conversation.focus.id)){
-        narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.npc===narrateCtx.conversation.focus.id);
+      if(ctx.journalRecall?.length){
+        // GM dialogue may concern anybody. Only private NPC recollections are filtered by owner and actual presence.
+        narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.kind!=='npc-memory'||narrateCtx.npcs.some(n=>n.id===r.npc)&&(!narrateCtx.conversation.focus||narrateCtx.conversation.focus.id===r.npc));
       }
     }
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
@@ -4384,8 +4387,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(kept&&!direction)for(const id of kept.seen)if(!state.npcs[id]?.met||state.npcs[id].status!==next.npcs[id].status)objectiveMet(next,next.npcs[id],turn);
     const guestRequests=nv.value.proposals.filter(p=>p.type==='room_guest');
     const joinRequests=nv.value.proposals.filter(p=>p.type==='companion_join');
-    const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie');
-    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='bond'&&p.type!=='keepsake'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='time'&&spent)&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
+    const tieRequests=nv.value.proposals.filter(p=>p.type==='npc_tie'),noteRequests=nv.value.proposals.filter(p=>p?.type==='note');
+    const remaining=nv.value.proposals.filter(p=>p.type!=='room_guest'&&p.type!=='companion_join'&&p.type!=='npc_tie'&&p.type!=='note'&&p.type!=='bond'&&p.type!=='keepsake'&&p.type!=='crime'&&p.type!=='renown'&&p.type!=='fight'&&!(p.type==='time'&&spent)&&!(p.type==='harm'&&(branch?.fight||inFight(state))));
     const invitedContact=selected?.kind==='recruit'&&mayJoin(next,next.npcs[selected.npc]);
     if(!restoring&&!oocOnly&&!direction&&invitedContact&&next.npcs[selected.npc].status==='present'){
       const accepted=joinRequests.length===1&&joinRequests[0].npc===selected.npc&&npcsHere(next).some(n=>n.id===selected.npc)&&checkEffect(next,{type:'recruit',npc:selected.npc},scenario);
@@ -4535,6 +4538,12 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const summaryLine = oocOnly ? ('OOC: ' + ctx.input.outOfCharacter.join(' ')).slice(0, 200) : (direction ? conversationExcerpt(nv.value.narration,200) : nv.value.summary || (selected ? textOf(selected.label, lang) : ctx.input.inCharacter.slice(0, 120)));
     next.history.turns = turn;
+    // What must outlive the last few turns: the GM's own notes, and whatever the player dictated in an aside.
+    if(!restoring){
+      if(!oocOnly&&noteRequests.length)record.rejected.push(...takeNotes(next,noteRequests,{day:clockOf(next).dayOfStory,soften:x=>suggestive(x,lang)||x}).map(r=>({stage:'notebook',...r})));
+      const dictated=action.type==='free'?dictatedNote(ctx.input.outOfCharacter):null;
+      if(dictated)try{addNote(next,{kind:'fact',text:dictated,by:'player',day:clockOf(next).dayOfStory})}catch(e){record.rejected.push({stage:'notebook',why:e.code||'invalid_note'})}
+    }
     if(next.history.bill&&(restoring||!openBill(next)))delete next.history.bill;
     next.history.continuity = turn;
     delete next.history.held;

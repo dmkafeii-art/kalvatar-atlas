@@ -53,7 +53,7 @@ for (const lang of ['en', 'es']) {
   let r = await play(s, t('I look at the sea', 'Miro el mar')), waited = 0; ok(/neither understands/.test(seen.tieRule), lang + ' the DM knows');
   while (!r.state.secretTies[0].shown && waited++ < 4) r = await play(r.state, t('I look at the sea', 'Miro el mar'));
   ok(/neither understands/.test(seen.tieRule) && /Nobody names it/.test(seen.tieRule) && /in passing/.test(seen.tieRule), lang + ' one small thing');
-  const sent = buildPrompt('narrate', seen), body = JSON.stringify(sent); ok(body.includes('tie_rule') && body.includes('notesRule') && estimateTokens(sent.system + sent.scene + sent.turn) < 6000, lang + ' and it fits'); ok(!JSON.stringify(buildPrompt('interpret', seen)).includes('tie_rule'), 'only where it is told');
+  const sent = buildPrompt('narrate', seen), body = JSON.stringify(sent); ok(body.includes('tie_rule') && body.includes('notesRule') && estimateTokens(sent.system + sent.scene + sent.turn) < 7200, lang + ' and it fits'); ok(!JSON.stringify(buildPrompt('interpret', seen)).includes('tie_rule'), 'only where it is told');
   ok(r.state.secretTies[0].shown === 1 && r.state.secretTies[0].turn === r.state.history.turns, 'counted');
   r = await play(r.state, t('I look at the sky', 'Miro el cielo')); ok(/Do not show it again/.test(seen.tieRule) && r.state.secretTies[0].shown === 1, lang + ' and not twice running');
   // Family company: nothing shows.

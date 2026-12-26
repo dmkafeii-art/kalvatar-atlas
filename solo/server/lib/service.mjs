@@ -1,4 +1,4 @@
-import { archiveMemory, archivedOutcome, attributedReply, recallArchived } from './living-memory.mjs';
+import { archiveMemory, archivedOutcome, recallArchived } from './living-memory.mjs';
 import { publicDiscoveries, reviewDiscoveries, captureDiscoveries, changeDiscovery } from './discoveries.mjs';
 import { saveReport, listReports, resolveReport, dropReports, REPORT_LIMITS } from './reports.mjs';
 import { normalizeCorrection } from './inventory-corrections.mjs';
@@ -28,6 +28,7 @@ import { isOwner, normalizeEmail, OWNER_LIMITS, BUDGET_MODES, MODE_KEY, GLOBAL_K
 import { PROVIDER_REFUSALS } from './narrator/provider.mjs';
 import { editPersonalPlace, activePersonalPlace } from './personal-places.mjs';
 import { editContact } from './contacts.mjs';
+import { recallWords, addNote, closeNote, removeNote, NOTE_KINDS, NOTEBOOK_LIMITS } from './notebook.mjs';
 import { editNote, editTie } from './secret-ties.mjs';
 import { worstCaseTurn } from './narrator/index.mjs';
 import { splitPlayerInput } from './narrator/prompt.mjs';
@@ -41,7 +42,7 @@ const MAX_ACTION_TEXT = 500;
 const RETCON_ALPHA = true, MAX_RETCON_BYTES = 512 * 1024;
 const liveTurnSql = "COALESCE(json_extract(response,'$.retconned'),0)=0";
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,64}$/;
-const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/retcon|\/continuity|\/inventory|\/report)?$/;
+const SAVE_PATH = /^\/api\/solo\/saves\/(s_[0-9a-f]{32})(\/turns|\/export|\/preferences|\/language|\/contacts|\/locations|\/profile|\/bookmarks|\/notebook|\/retcon|\/continuity|\/inventory|\/report)?$/;
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'private, no-store',
@@ -53,7 +54,6 @@ const HEADERS = {
 const json = (status, body, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } });
 const error = (status, code, extra = {}, headers = {}) => json(status, { error: code, ...extra }, headers);
 const foldJournal = text => String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const journalTerms = text => [...new Set((foldJournal(text).match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!new Set('about what when where could would should have this that with from want tell remember speak talk please again people your their there before after porque como cuando donde quiero puedes podria deberia recuerda recordar habla hablar quien sobre esto esta este esos esas antes despues gracias'.split(' ')).has(w)))].sort((a,b)=>b.length-a.length).slice(0,5);
 const actualInput = row => row.journal?.input||row.playtest?.input||null;
 const shown = (value, lang='en') => typeof value==='string'?value:value?.[lang]||value?.en||value?.es||'';
 const safeExcerpt = (value, limit) => String(value||'').slice(0,limit);
@@ -499,53 +499,85 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
-  // Exact prior dialogue as private GM recall, not a new world fact. Only the same
-  // previously attributed speaker, same timeline, non-OOC, and older relevant exchanges.
+  // Older moments of this save the player's words are about, as private GM recall and never a new world fact. Anybody
+  // may have been there: `with` says who spoke. Same timeline only, never asides, notes to the GM or private scenes.
   async function recallJournal(id,state,ctx){
     if(state.history.turns<5||ctx.input.oocOnly||ctx.input.outOfCharacter.length)return [];
-    const candidate=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget);
-    const npc=candidate&&state.npcs[candidate]?.met&&ctx.npcs.some(n=>n.id===candidate)?candidate:null;
-    const speakerWords=new Set(journalTerms(ctx.npcs.find(n=>n.id===npc)?.name));
-    const terms=journalTerms(ctx.input.inCharacter).filter(t=>!speakerWords.has(t));
+    const npc=ctx.conversation.addressed?.id||ctx.conversation.visit?.id||(!ctx.conversation.newAddressee?ctx.conversation.focus?.id:ctx.conversation.roleTarget)||null;
+    const present=new Set(ctx.npcs.flatMap(n=>[...recallWords(n.name)]));
+    // The names of those present are in every other turn: they say nothing about which moment is meant.
+    const terms=[...recallWords(ctx.input.inCharacter)].filter(t=>!present.has(t)).sort((a,b)=>b.length-a.length).slice(0,6);
     if(!terms.length)return [];
-    // The actual window is in story turns. The coarse indexed version floor is safe because
-    // versions can increase faster than story turns (profile/bookmark edits), never slower.
-    const scope=`save_id=? AND base_version>=? AND ${liveTurnSql} AND ${turnSql} BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+    const hits=terms.map(()=>`(instr(s,?)>0)`).join('+');
+    const rows=(await stmt(`SELECT response, ${hits} AS hits FROM (SELECT response, base_version, ${journalSearchSql} AS s FROM solo_turns WHERE save_id=? AND base_version>=?
+      AND ${liveTurnSql} AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
       AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
-      AND json_extract(response,'$.turn.interlude') IS NULL`;
-    const args=[id,Math.max(0,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-4),state.history.restores||0];
-    const contains=expr=>terms.map(()=>`instr(${expr},?)>0`).join(' OR ');
-    // Match the owner of the actual memory, not the name anywhere in someone else's scene.
-    const archiveMatch=npc?` OR EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=? AND (${contains("json_extract(mem.value,'$.search')")}))`:'';
-    const archive=(await stmt(`SELECT response FROM solo_turns WHERE ${scope} AND
-      ((${contains("json_extract(response,'$.journal.confirmed.search')")})${archiveMatch}) ORDER BY base_version DESC LIMIT 24`,
-      ...args,...terms,...(npc?[npc,...terms]:[])).all()).results||[];
-    const recovered=recallArchived(archive.map(r=>JSON.parse(r.response)),{npc,terms,lang:state.language,knownMemory:ctx.npcs.find(n=>n.id===npc)?.memory||[],knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)});
-    // Legacy saves already have real deltas. Read a small candidate set only when
-    // the new archive could not answer, then rank against the deterministic delta.
-    if(!recovered.facts.length){
-      const legacy=(await stmt(`SELECT response FROM solo_turns WHERE ${scope}
-        AND json_extract(response,'$.journal.confirmed') IS NULL
-        AND (${contains(journalSearchSql)}) ORDER BY base_version DESC LIMIT 12`,...args,...terms).all()).results||[];
-      recovered.facts=recallArchived(legacy.map(r=>JSON.parse(r.response)),{npc:null,terms,lang:state.language,knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)}).facts;
+      AND json_extract(response,'$.turn.interlude') IS NULL) WHERE hits>0 ORDER BY hits DESC, base_version DESC LIMIT 24`,
+      ...terms,id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-6),state.history.restores||0).all()).results||[];
+    const candidates=rows.map(r=>JSON.parse(r.response));
+    const owner=npc&&state.npcs[npc]?.met&&ctx.npcs.some(n=>n.id===npc)?npc:null;
+    const options={npc:owner,terms,lang:state.language,knownMemory:ctx.npcs.find(n=>n.id===owner)?.memory||[],knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)};
+    const recovered=recallArchived(candidates,options);
+    if(owner&&!recovered.memories.length){
+      const match=terms.map(()=>"instr(json_extract(mem.value,'$.search'),?)>0").join(' OR ');
+      const stored=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=? AND ${liveTurnSql}
+        AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+        AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
+        AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0 AND json_extract(response,'$.turn.interlude') IS NULL
+        AND EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=? AND (${match}))
+        ORDER BY base_version DESC LIMIT 12`,id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-6),state.history.restores||0,owner,...terms).all()).results||[];
+      recovered.memories=recallArchived(stored.map(r=>JSON.parse(r.response)),options).memories;
     }
-    const facts=recovered.facts.map(f=>({...f,kind:'confirmed-outcome'}));
-    if(!npc||recovered.memories.length>=2)return [...facts,...recovered.memories];
-    const rows=(await stmt(`SELECT response FROM solo_turns WHERE ${scope} AND ${participantSql}
-      AND (${contains(journalSearchSql)}) ORDER BY base_version DESC LIMIT 12`,
-      ...args,npc,npc,...terms).all()).results||[];
-    const dialogue=rows.map(r=>JSON.parse(r.response)).filter(r=>{
+    const found=candidates.filter(r=>{
       const input=actualInput(r);
-      return input?.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length;
+      return input&&(input.type==='choice'||input.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length);
     }).map(r=>{
-      const q=r.turn,reply=attributedReply(q,npc),multi=new Set([q.speaker?.id,...(q.speech||[]).map(s=>s.id)].filter(Boolean)).size>1;
-      // A multi-speaker scene may contain another NPC's private exchange. Replay only
-      // the selected NPC's attributed words, never the full narration or player line.
-      const player=multi||(!reply&&/["“«]/u.test(q.narration||''))?'':actualInput(r).text,search=foldJournal(player+' '+reply);
-      return {turn:q.turn,npc,player:safeExcerpt(player,140),reply:safeExcerpt(reply,240),score:terms.filter(t=>search.includes(t)).length};
-    }).filter(r=>(r.reply||r.player)&&r.score>0).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,2-recovered.memories.length).map(({score,...x})=>x);
-    return [...facts,...recovered.memories,...dialogue];
+      const q=r.turn,input=actualInput(r),player=input.text||input.label||'',search=r.journal?.search||foldJournal(player+' '+q.narration);
+      return {turn:q.turn,r,q,player,has:terms.filter(t=>search.includes(t))};
+    });
+    // A word that is in every moment found weighs less than the one that names this one.
+    const weight=Object.fromEntries(terms.map(t=>[t,1/(1+found.filter(x=>x.has.includes(t)).length)]));
+    const dialogue=found.map(x=>{
+      const people=[x.q.speaker,...(x.q.speech||[])].filter(p=>p?.id),here=npc&&people.some(p=>p.id===npc);
+      return {turn:x.turn,day:x.q.clock?.dayOfStory,npc:here?npc:x.q.speaker?.id||null,with:[...new Set(people.map(p=>shown(p.name,state.language)).filter(Boolean))].slice(0,4),player:safeExcerpt(x.player,140),reply:around(x.q.narration,x.has,300),score:x.has.reduce((n,t)=>n+weight[t],0)*(here?1.5:1)};
+    }).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,3).map(({score,...x})=>({...x,kind:'gm-dialogue'}));
+    const memories=recovered.memories;
+    // A scoped memory is useful even in the one-slot interpreter. In narration, reserve
+    // one of the three slots for the best global dialogue whenever both types exist.
+    const recall=memories.length?[memories[0],...dialogue.slice(0,1),...memories.slice(1),...dialogue.slice(1)].slice(0,3):dialogue;
+    return [...recovered.facts.map(f=>({...f,kind:'confirmed-outcome'})),...recall];
+  }
+  // The part of an old reply that has the words asked about, not just its beginning.
+  function around(text,terms,max){
+    const t=String(text||'').replace(/\s+/gu,' ').trim();
+    if(t.length<=max)return safeExcerpt(t,max);
+    const parts=t.split(/(?<=[.!?…]["”»]?) /u),score=parts.map(p=>{const f=foldJournal(p);return terms.filter(w=>f.includes(w)).length});
+    let from=score.indexOf(Math.max(...score)),to=from,size=parts[from].length;
+    for(;;){if(to+1<parts.length&&size+parts[to+1].length+1<=max)size+=parts[++to].length+1;else if(from>0&&size+parts[from-1].length+1<=max)size+=parts[--from].length+1;else break;}
+    return safeExcerpt((from?'… ':'')+parts.slice(from,to+1).join(' ')+(to+1<parts.length?' …':''),max+6);
+  }
+
+  // The GM's notebook, as the player sees and corrects it. No story turn and no model call.
+  async function updateNotebook(request,id,user){
+    const body=await readBody(request);
+    if(!Number.isInteger(body?.expectedVersion)||body.expectedVersion<1||!['add','done','open','remove'].includes(body.op)||(body.op==='add'?typeof body.text!=='string'||body.text.length>NOTEBOOK_LIMITS.text:!Number.isInteger(body.id)))return error(400,'invalid_note');
+    const s=await loadSave(id,user.userId);
+    if(!s)return error(404,'not_found');
+    if(s.row.version!==body.expectedVersion)return error(409,'stale_version',{currentVersion:s.row.version});
+    if(s.state.pendingCheck)return error(409,'roll_required');
+    if(s.state.status!=='active')return error(409,'save_ended');
+    try{
+      const done=body.op==='add'?addNote(s.state,{kind:NOTE_KINDS.includes(body.kind)?body.kind:'fact',text:body.text,by:'player',day:engine.dayOf(s.state)})||'same':body.op==='remove'?removeNote(s.state,body.id):closeNote(s.state,body.id,body.op==='done');
+      if(!done)return error(404,'note_not_found');
+      validateState(s.state,engine.world);
+    }catch(e){return error(422,e?.code==='notebook_full'?'notebook_full':'invalid_note')}
+    const changed=await stmt(`UPDATE solo_saves SET state=?, version=version+1, updated_at=?, lease_token=NULL, lease_until=NULL
+      WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until < ?)`,
+      JSON.stringify(s.state),iso(),id,user.userId,body.expectedVersion,secs()).run();
+    if(!changed.meta.changes)return error(409,'stale_version');
+    const row=await stmt('SELECT * FROM solo_saves WHERE id=? AND owner_id=?',id,user.userId).first();
+    return json(200,{save:meta(row),view:await view(JSON.parse(row.state))});
   }
 
   async function exportSave(id, user, url) {
@@ -973,6 +1005,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
         if (sub === '/language' && method === 'POST') return await updateLanguage(request,id,user);
         if (sub === '/report' && method === 'POST') return await reportTurn(request,id,user);
         if (sub === '/bookmarks' && method === 'POST') return await bookmarkTurn(request,id,user);
+        if (sub === '/notebook' && method === 'POST') return await updateNotebook(request,id,user);
         if (sub === '/profile' && method === 'POST') return await updateProfile(request,id,user);
         if (sub === '/locations' && method === 'POST') return await updatePersonalPlace(request,id,user);
         if (sub === '/contacts' && method === 'POST') return await updateContact(request,id,user);
