@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, Merit's full name in the game (`flare/solo-merita`)
+
+- `main` merged again: Didi and Merit's newest entries and the family name. From Kafeii: in the game too, her real name is Merita Threadgold (Hilodoro) and Merit is what people call her.
+- `loreFor` in `engine.mjs` now matches people of a save to Atlas folk by alias as well as by title, tells the GM the full name, and brings the entry when somebody is asked their name, family or birthday. What happened in the save still wins.
+- Check: `node solo/tests/server-atlas-sync-check.mjs`.
+
 ## 26 Dec — Nova, help when stuck (`nova/solo-frustration`)
 
 - The third scene button opens a local search over actual actions. It starts with the draft or a recent free action and shows available reasons and checks. No action, diagnostics or report is sent on opening. Choosing follows the ordinary confirmation flow. Short payment retries now count in the existing scene detector.
@@ -1071,6 +1077,12 @@ Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/
 - `solo/index.html`: bilingual standalone scripted interface, four verified starts (Goldwind, Duskmire Haven, Slatemouth and Kaskan), approved existing art, five profession bonuses plus untrained, backstory, d20, three turns, limited keyword input and local save/resume. No AI, deployment, combat, travel or recruitment yet. No Atlas navigation or canonical entries changed. Browser QA pending; serve the branch checkout locally and open `/solo/`.
 - Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
 
+
+## 2026-12-26, Flare: Merita Threadgold
+
+- From Kafeii: Didi's sister is Merita, called Merit by everybody (she was published as Marit), and the family name is Threadgold, Hilodoro in Spanish. Changed in every entry, rumor and wall. The entry id stays `marit`, so old links keep working.
+- Titled in full; `Merit` is an alias, so both link and both are found by search. `merit` joins the everyday words that only link with a capital.
+- Versions: `entries.json` v187, `pack2` 191 / v199, `app.js` v331, expedition data v46 / js v48, economy v15.
 
 ## 2026-12-26, Flare: Didi and Marit, second draft
 
