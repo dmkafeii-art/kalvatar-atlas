@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In review, Nova, 26 Dec** Filter GM notebook entries by kind and completion in both languages on `nova/solo-notebook-filters`. Client only.
 - **In review — Flare (26 Dec):** what stays after a private moment, and the day after. Branch `flare/solo-morning-after`.
 - **Implemented, Nova, 26 Dec** Personal initiative grounded in shared history on `nova/solo-emotional-initiative`.
 - **Implemented, Nova, 26 Dec** Scene-aware prose rhythm and bilingual Lab on `nova/solo-prose-rhythm`.
