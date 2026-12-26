@@ -1,5 +1,6 @@
 // Exact, save-local Reckoners deposits and coin change. The integer Bits ledger
 // remains authoritative; individual coin counts must always add up to it.
+import { applyInvestment, investmentView, validateWorkingAccount } from './working-account.mjs';
 export const COIN_VALUES=Object.freeze({orsals:1000,anchors:100,tides:10,bits:1});
 const names=Object.keys(COIN_VALUES),ascending=[...names].reverse();
 const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -47,29 +48,19 @@ export function validateBanking(s,limits){
  if(s.purse.coins!=null&&coinTotal(s.purse.coins,limits.bits)!==s.purse.bits)throw new TypeError('Invalid state: purse coin denominations');
  const a=s.reckonersAccount;
  if(a!=null&&(!a||a.institution!=='reckoners-hall'||!integer(a.balanceBits,limits.bits)||!integer(a.openedTurn,s.history.turns)||a.openedTurn<1||!integer(a.lastTurn,s.history.turns)||a.lastTurn<a.openedTurn))throw new TypeError('Invalid state: Reckoners account');
- // Registration only until the Atlas supplies authorized investment products.
- // The strict shape prevents a narrator or stale save from inventing a position.
- const i=s.reckonersInvestmentAccount;
- if(i!=null&&(!i||typeof i!=='object'||Array.isArray(i)||Object.keys(i).length!==2||i.institution!=='reckoners-hall'||!integer(i.registeredTurn,s.history.turns)||i.registeredTurn<1))throw new TypeError('Invalid state: Reckoners investment registration');
+ validateWorkingAccount(s,limits,m=>{throw new TypeError('Invalid state: '+m)});
 }
 export const bankChoice=id=>typeof id==='string'&&id.startsWith('bank:');
 export function bankAccess(world,s){
  return s.status==='active'&&!s.pendingCheck&&s.location.placeId==='goldwind'&&s.location.siteId==='banking-quarter'&&!s.lodging?.inside&&!(s.personalPlaces||[]).some(p=>p.inside)&&Boolean(world.entry('reckoners-hall'));
 }
 export function bankView(world,s){
- return {available:bankAccess(world,s),opened:Boolean(s.reckonersAccount),balanceBits:s.reckonersAccount?.balanceBits||0,coins:s.purse.coins||coinsForBits(s.purse.bits),tracked:Boolean(s.purse.coins),investment:{registered:Boolean(s.reckonersInvestmentAccount),investedBits:0,subscriptionsAvailable:false}};
+ return {available:bankAccess(world,s),opened:Boolean(s.reckonersAccount),balanceBits:s.reckonersAccount?.balanceBits||0,coins:s.purse.coins||coinsForBits(s.purse.bits),tracked:Boolean(s.purse.coins),investment:investmentView(s)};
 }
-const coinMoney=(bits,lang)=>[...Object.entries(coinsForBits(bits))].filter(([,n])=>n).map(([k,n])=>n+' '+(lang==='es'?({orsals:n===1?'Orsal':'Orsales',anchors:n===1?'Ancla':'Anclas',tides:n===1?'Marea':'Mareas',bits:n===1?'Ola':'Olas'})[k]:({orsals:n===1?'Orsal':'Orsals',anchors:n===1?'Anchor':'Anchors',tides:n===1?'Tide':'Tides',bits:n===1?'Bit':'Bits'})[k])).join(' · ')||(lang==='es'?'0 Olas':'0 Bits');
+export const coinMoney=(bits,lang)=>[...Object.entries(coinsForBits(bits))].filter(([,n])=>n).map(([k,n])=>n+' '+(lang==='es'?({orsals:n===1?'Orsal':'Orsales',anchors:n===1?'Ancla':'Anclas',tides:n===1?'Marea':'Mareas',bits:n===1?'Ola':'Olas'})[k]:({orsals:n===1?'Orsal':'Orsals',anchors:n===1?'Anchor':'Anchors',tides:n===1?'Tide':'Tides',bits:n===1?'Bit':'Bits'})[k])).join(' · ')||(lang==='es'?'0 Olas':'0 Bits');
 export function applyBanking(world,s,id,turn,limits){
  if(!bankAccess(world,s))return {error:'bank_unavailable'};
- // No funding, redemption, profit, loss or charge until approved Atlas terms
- // have been mapped into deterministic rules. Registration changes no money.
- if(id==='bank:investment:register'){
-  if(s.reckonersInvestmentAccount)return {error:'bank_investment_already_registered'};
-  s.reckonersInvestmentAccount={institution:'reckoners-hall',registeredTurn:turn};
-  return {label:pair('Register investment account','Registra una cuenta de inversión'),fact:pair('Your investment account is registered separately from savings. No capital has been invested or deducted. Investment terms are not yet available.','Tu cuenta de inversión queda registrada por separado de los ahorros. No se ha invertido ni descontado capital. Las condiciones de inversión aún no están disponibles.')};
- }
- if(id.startsWith('bank:investment:'))return {error:'bank_investment_terms_pending'};
+ if(id.startsWith('bank:investment:'))return applyInvestment(s,id,turn,{limits,money:coinMoney,spendPurse:bits=>{s.purse.coins=changeCoins(s.purse.coins||coinsForBits(s.purse.bits),-bits);s.purse.bits-=bits;}});
  const transfer=/^bank:(deposit|withdraw):(\d{1,10})$/u.exec(id);
  const exchange=/^bank:change:(\d{1,10}):(\d{1,10}):(\d{1,10}):(\d{1,10})$/u.exec(id);
  if(exchange){

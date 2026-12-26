@@ -2,7 +2,8 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } f
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
-import { bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
+import { runShareOuts, investmentContext } from './working-account.mjs';
+import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -2585,7 +2586,7 @@ export function createEngine({ world, scenarios = [] }) {
       quests,
       purse: state.purse.bits,
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
-      ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:{registered:Boolean(state.reckonersInvestmentAccount),investedBits:0,subscriptionsAvailable:false}}:{}),
+      ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:investmentContext(state,lang,state.location.siteId==='banking-quarter')}:{}),
       ...(activeShop(state)||clothingTopic(input.inCharacter||input.outOfCharacter.join(' '))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
@@ -3407,7 +3408,7 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, catalog = [] }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, catalog = [], fate = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
@@ -4646,6 +4647,11 @@ export function createEngine({ world, scenarios = [] }) {
         nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
       }
     }
+    // Whatever fell due at the Reckoners' Hall while time went by.
+    const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney});
+    if(share){
+      billNotice=billNotice?{en:billNotice.en+' '+share.en,es:billNotice.es+' '+share.es}:share;
+    }
     if(billNotice){
       const notice=textOf(billNotice,lang);
       nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
@@ -4843,7 +4849,9 @@ export function createEngine({ world, scenarios = [] }) {
       recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected});
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
-      const outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
+      let outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
+      // One outcome per turn: the Share-out goes first, in whatever else happened.
+      if(share)outcome={turn,placeId:next.location.placeId,siteId:next.location.siteId,...outcome,text:{en:[share.en,outcome?.text.en].filter(Boolean).join(' ').slice(0,LIMITS.outcomeText),es:[share.es,outcome?.text.es].filter(Boolean).join(' ').slice(0,LIMITS.outcomeText)}};
       // "-20 Bits" alone tells nobody what was paid.
       if(outcome&&tableChange?.event==='served')for(const l of ['en','es'])outcome.text[l]=(tableText(tableChange,l)+' '+outcome.text[l]).slice(0,LIMITS.outcomeText);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);

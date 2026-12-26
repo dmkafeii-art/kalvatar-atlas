@@ -22,6 +22,7 @@ import { TurnError } from './engine.mjs';
 import { ANCHOR_WORDS, ANCHOR_ROWS, MENTION_ROWS } from './continuity.mjs';
 import { objectiveCommand } from './objectives.mjs';
 import { epochAt } from './calendar.mjs';
+import { RULES } from './working-account.mjs';
 import { turnDice, diceRoller, newSeed, newId, sha256Hex, canonical } from './rng.mjs';
 import { validateState, migrateState, newSecret, rebaseProfileHealth } from './state.mjs';
 import { isOwner, normalizeEmail, OWNER_LIMITS, BUDGET_MODES, MODE_KEY, GLOBAL_KEY } from './budget.mjs';
@@ -838,7 +839,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, basis));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
+      result = await engine.playTurn({ fate: save.state.reckonersInvestmentAccount?.books ? await turnDice(save.secret.seed, 'reckoners:'+id, basis, RULES.dice) : [], catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
     } catch (e) {
       await release();
       // A refusal at the provider's door has no usage of its own. Leave a zero-cost mark for the owner's panel.
