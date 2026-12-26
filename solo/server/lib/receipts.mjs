@@ -48,8 +48,17 @@ export function answersBill(text, bill, { judge, latest }) {
 // The price was already said: by the player in this line, or in the reply just before.
 export const priceIsClear = (bits, text, reply) => coinAmounts(text).includes(bits) || coinAmounts(reply || '').includes(bits);
 
+// Eating what the scene has already served is told, not looked up in the pack. Only one plain thing, by itself, that
+// nobody has put on the table is something to look for: "me como una manzana".
+export function atTheTable(text, heard = []) {
+  const f = fold(text).trim(), said = fold(heard.join(' '));
+  const m = f.match(/^(?:me |nos |we |i )?(?:las |los |la |lo )?\p{L}+\s+((?:una?|unos|unas|el|la|los|las|mi|mis|dos|tres|some|an?|the|my|two|three) [\p{L} '-]{3,50})$/u);
+  if (!m) return !/^(?:me |nos )?(?:l[oa]s? )\p{L}+$|^\p{L}+ (?:it|them|that)$/u.test(f);
+  return m[1].split(/[^\p{L}]+/u).some(w => w.length > 3 && said.includes(w.slice(0, Math.max(4, w.length - 1))));
+}
+
 // When it is worth telling the narrator that it may write one. Keeps ordinary turns free of the rule.
-const TRADE = /\b(?:cuanto|cuanta|precio|cuesta|cobr\w+|pag(?:o|a|ar\w*|amos|are)|compr\w+|contrat\w+|alquil\w+|encarg\w+|pid[oe]\w*|pedir\w*|quier[oe]\w*|queremos|quisier\w+|necesit\w+|me gustaria|nos gustaria|how much|price|cost|pay|buy|hire|rent|order|want|need|would like|i'd like)\b/u;
+const TRADE = /\b(?:cuanto|cuanta|precio|cuesta|cobr\w+|pag(?:o|a|ar\w*|amos|are)|compr\w+|contrat\w+|alquil\w+|encarg\w+|pid[oe]\w*|pedir\w*|quier[oe]\w*|queremos|quisier\w+|necesit\w+|me gustaria|nos gustaria|(?:de(?:n|me|nos)|dame|danos|ponme|ponganos|pongame|sirv(?:e|a|en)(?:me|nos)|traiga(?:me|nos)|trae(?:me|nos))|me (?:da|das|pone|pones|sirve|trae|llevo)|nos (?:da|das|pone|pones|sirve|trae|llevamos)|para llevar|otra ronda|otr[oa]s? (?:dos|tres|jarras?|platos?|cervezas?)|(?:give|bring|get) (?:me|us)|ask (?:\S+ ){1,5}for|to go|to take away|another (?:round|one|two)|(?:two|three) more|how much|price|cost|pay|buy|hire|rent|order|want|need|would like|i'd like)\b/u;
 export const mayBill = text => TRADE.test(fold(text));
 export const billRule = (rates, lang) => ({
   use: 'Only if someone here sells or does a small thing the player asks for that no offered action covers. Name its price in the story and add ONE proposal {"type":"bill","name":short name in the story language,"bits":integer,"kind":"service"|"goods","npc":id|null}. Allowed even when oocOnly. The engine charges, never you: do not say that coins changed hands. No rooms, meals, travel, hired hands, weapons, gems or magic.',
