@@ -196,11 +196,16 @@ try{
  await click('#gameActionsNav');await ev("(()=>{const t=document.querySelector('#actionSearch');t.value='move:';t.dispatchEvent(new Event('input'));return true})()");await click('#actionGroups [data-action-id=\"move:sentinel-docks\"]');await click('#actionsConfirm');await waitIdle();check(await ev("!document.querySelector('#gameStoryPane').hidden && document.querySelector('#error').hidden"),'explicit confirmation performs movement and returns to story');await click('#clearActionSearch');await action('beat:satchel-search',true);
  check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden && document.querySelector('#freeForm').hidden"),'check waits for player, no result or second action');
  check(await ev("document.querySelector('#rollButton').textContent==='Roll the dice' && !document.querySelector('#rollButton').disabled"),'roll button is ready');
+ check(await ev("!document.querySelector('#playtestConsent').checked"),'diagnostics start off for a new save');
+ await click('#playtestConsent');
  const beforeRollStory=await ev("document.querySelector('#story').textContent"),beforeRollBits=await ev("document.querySelector('#bits').textContent");
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
  check(await ev("!document.querySelector('#rollPanel').hidden && document.querySelector('#check').hidden"),'pending check survives reload');
  check(await ev("document.querySelector('#story').textContent")===beforeRollStory&&await ev("document.querySelector('#bits').textContent")===beforeRollBits,'no result or effects before Roll');
+ check(await ev("document.querySelector('#playtestConsent').checked"),'diagnostics consent survives reopening after reload');
  await click('#rollButton');await waitIdle();
+ check(await ev("document.querySelector('#playtestConsent').checked"),'diagnostics remain enabled across turns');
+ await click('#playtestConsent');
  check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden && !document.querySelector('#directorPanel').hidden"),'dice result visible only after Roll');
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
@@ -227,6 +232,7 @@ try{
  if(await ev("!!document.querySelector('[data-action-id=\"travel:duskmire-haven:deck\"]:not(:disabled)')")){await action('travel:duskmire-haven:deck');check(await ev("document.querySelector('#place').textContent.includes('Duskmire')"),'travel rendered')}
  const savedPlace=await ev("document.querySelector('#place').textContent"),savedBits=await ev("document.querySelector('#bits').textContent");
  await rpc('Page.reload');await waitVisible('library');await click('.save-card .primary');await waitVisible('game');await waitIdle();
+ check(await ev("!document.querySelector('#playtestConsent').checked"),'diagnostics stay off after opt-out and reload');
  check(await ev("document.querySelector('#place').textContent")===savedPlace,'location persists');check(await ev("document.querySelector('#bits').textContent")===savedBits,'purse persists');
  check(await ev("!document.querySelector('#gamePortraitPreview').hidden && document.querySelector('#gamePortraitPreview').src.startsWith('data:image/jpeg;')"),'local portrait survives reload');
  check(await ev("document.documentElement.lang==='en'"),'saved language survives reload');

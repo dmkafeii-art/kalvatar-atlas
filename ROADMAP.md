@@ -2,6 +2,8 @@
 
 - **In review — Flare (26 Dec):** the game's copy of the Atlas brought up to date with `main`. Branch `flare/solo-atlas-sync`.
 - **Merged — #280 — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
+- **Nova, 26 Dec** Remember the optional GM diagnostic checkbox by save in this browser. `nova/solo-remember-diagnostics`.
+- **In review — Flare (26 Dec):** the Working Account (investments), by the Atlas entry `working-account`. Branch `flare/solo-working-account`.
 - **In progress, Nova, 26 Dec** Pay a quoted meal separately from a settled stay. `nova/inn-meal-payment`.
 - **Merged — #277 — Flare (26 Dec):** pay for work done in the story; clearer investment account. Branch `flare/solo-wages`.
 - **Merged — #274 — Flare (26 Dec):** sleep and ordinary words, long random games as a test; includes #259. Branch `flare/solo-long-play`.
