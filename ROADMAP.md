@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress, Nova, 26 Dec** Personal initiative grounded in shared history on `nova/solo-emotional-initiative`.
 - **Implemented, Nova, 26 Dec** Scene-aware prose rhythm and bilingual Lab on `nova/solo-prose-rhythm`.
 - **Merged #268, Flare (26 Dec):** natural invitations and pauses, EN/ES. Branch `flare/solo-resume-scene`.
 - **Merged #267, Nova, 26 Dec** Distinct NPC voices and bilingual dialogue comparison on `nova/solo-dialogue-voices`.
