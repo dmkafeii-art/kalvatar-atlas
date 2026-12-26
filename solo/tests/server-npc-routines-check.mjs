@@ -62,6 +62,7 @@ ok(wait.response.narration.includes('no longer here'),'mock narration reports ob
 s=fresh('es');nell(s).met=true;at(s,18,0,'sentinel-docks');
 ok(!actions(s,'talk:local:nell')&&E.playerView(s).localScene.routines.find(n=>n.id==='local:nell').availability.es.includes('habitual'),'off-duty hint localized and no absent dialogue');
 ok(E.playerView(s).localScene.routines.find(n=>n.id==='local:nell').availability.en.includes('Usual'),'same availability in English');
+ok(E.playerView(s).localScene.routines.find(n=>n.id==='local:nell').availability.es.includes('18:00–21:00'),'public window follows current shift');
 const ctx=E.contextFor(s,{type:'free',text:'¿Dónde está Nell?'},E.affordances(s),[]);
 const prompt=buildPrompt('interpret',ctx);
 ok(prompt.scene.includes('routine')&&prompt.scene.includes('habitual'),'grounded usual-location hint reaches the DM');
@@ -94,3 +95,23 @@ ok(!actions(s,'talk:local:oswin')&&actions(s,'routine:wait:local:oswin'),'active
 const qBefore=structuredClone(s.quests),ow=await play(s,'routine:wait:local:oswin');
 ok(JSON.stringify(ow.state.quests)===JSON.stringify(qBefore)&&actions(ow.state,'talk:local:oswin'),'waiting never reassigns/completes or pays quest');
 console.log(counter.count+' NPC routine assertions passed');
+
+{
+ const duo=fresh('es');
+ duo.preferences={...duo.preferences,adultCharacter:true,romance:'light'};
+ at(duo,11);
+ const a=nell(duo),b=oswin(duo);
+ a.met=b.met=true;b.siteId=a.siteId;
+ const {setPrivatePair,notesFor,removeNote}=await import('../server/lib/notebook.mjs');
+ const note=setPrivatePair(duo,[b.id,a.id,'interest'],1);
+ const scene=()=>E.contextFor(duo,{type:'free',text:'Buenos días'},E.affordances(duo),[]);
+ const hasCue=kind=>buildPrompt(kind,{...scene(),resolution:{authored:'Buenos días.'}}).scene.includes('privateSubtext');
+ ok(hasCue('narrate')&&!hasCue('interpret'),'only the narrator gets subtext');
+ ok(!notesFor(duo,'Nell').length,'private pair outside generic recall');
+ b.siteId='sovereign-harbor';
+ ok(!hasCue('narrate'),'offscene partner suppresses private subtext');
+ b.siteId=a.siteId;duo.preferences.romance='off';
+ ok(!hasCue('narrate'),'preferences checked again at recall');
+ duo.preferences.romance='light';removeNote(duo,note.id);
+ ok(!hasCue('narrate'),'deleting the note stops the cue');
+}
