@@ -18,6 +18,10 @@
 - Bank panel: the investment account now says that it is registered in person at the banking quarter, and that it moves no money until Kafeii approves the Atlas terms. There are no such terms in the Atlas yet.
 - `server-wages-check.mjs`. Not tried with the live GM.
 
+## 26 Dec — Nova, remember GM diagnostics (`nova/solo-remember-diagnostics`)
+
+- The client now remembers the optional diagnostic checkbox by save ID in this browser. Off by default. Only an on flag is stored. Other tabs update on change. No change to server data or pending request retries. Browser checks cover opt-in, a roll, and opt-out across reloads.
+
 ## 26 Dec — Nova, paying a separate lunch at the inn (`nova/inn-meal-payment`)
 
 - At the counter, a simple payment after a single meal total takes the existing bill path before the old lodging receipt. After the old nights refusal or a board shortfall, retry with an explicit matching amount and meal. Check the original quote and rejected tender. Count servings of lunch and porciones del almuerzo in both languages. Added the missing spoken teens in both languages. See server-deals-check.
