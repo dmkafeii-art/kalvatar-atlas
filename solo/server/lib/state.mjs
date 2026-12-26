@@ -1,3 +1,4 @@
+import { validNotebook } from './notebook.mjs';
 import { validateFight } from './fight.mjs';
 import { validateLaw } from './crime.mjs';
 import { validateBond, validateKeepsakes } from './romance.mjs';
@@ -30,7 +31,7 @@ export const LIMITS = Object.freeze({
   inventory: 200,
   stack: 9999,
   npcs: 200,
-  npcMemory: 20,
+  npcMemory: 40,
   memoryText: 240,
   companions: 3,
   quests: 100,
@@ -209,6 +210,7 @@ export function validateState(state, world) {
     if(!r||typeof r.signature!=='string'||!/^([0-9a-f]{8}):[0-9]{1,3}$/.test(r.signature)||!isInt(r.count,1,9)||!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId)))fail('request stall');
   }
   if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
+  if(!validNotebook(hist.notebook,hist.turns))fail('notebook');
   if(hist.castOffer!=null){
     const q=hist.castOffer;
     if(!q||!isInt(q.turn,1,hist.turns)||!world.isPlace(q.placeId)||(q.siteId!=null&&!world.siteOf(q.placeId,q.siteId))||!isText(q.name,120)||!q.name.trim()||!isText(q.note,500)||!q.note.trim()||!isText(q.candidateId,96)||!ID.test(q.candidateId))fail('scene cast offer');
