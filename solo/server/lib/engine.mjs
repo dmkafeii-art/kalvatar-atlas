@@ -48,6 +48,7 @@ import { signalOf, signalRule } from './signals.mjs';
 import { asksToResume, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { voiceDirection } from './dialogue-voice.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
 import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection } from './scene-flow.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
@@ -4147,7 +4148,9 @@ export function createEngine({ world, scenarios = [] }) {
         if(person&&!dialogueLeaving&&!ctx.input.outOfCharacter.length){
           const social=state.socialContinuity?.bonds?.[person.id];
           const prior=state.preferences.romance==='private'&&!youngHere(next,npcsHere(next))&&isCouple(bondOf(state,person))?person.said:null;
-          narrateCtx.resolution.dialogue_director.motive=personalDirection({nature:natureOf(state,person),mood:bondMood(person),journeys:social?.journeys,said:prior,kinds,day:clockOf(state).dayOfStory});
+          const nature=natureOf(state,person);
+          narrateCtx.resolution.dialogue_director.voice=voiceDirection(narrateCtx,person.id,nature,kinds);
+          narrateCtx.resolution.dialogue_director.motive=personalDirection({nature,mood:bondMood(person),journeys:social?.journeys,said:prior,kinds,day:clockOf(state).dayOfStory});
           if(kinds.length)delete narrateCtx.resolution.unasked;
         }
         // Existing optional energy and pacing guidance must not displace a direct answer.
