@@ -55,7 +55,7 @@ export function dealMeals(text) {
 export function dealServings(text) {
   const t = fold(text), out = {};
   for (const k of MEALS) {
-    const m = t.match(new RegExp(`(?<![\\p{L}\\p{N}])${N} (?:(?:buen(?:os|as)?|good|hot) )?${MEAL_WORDS[k]}(?![\\p{L}])`, 'u'));
+    const m = t.match(new RegExp(`(?<![\\p{L}\\p{N}])${N} (?:porciones (?:de la |del? )|servings of )?(?:(?:buen(?:os|as)?|good|hot) )?${MEAL_WORDS[k]}(?![\\p{L}])`, 'u'));
     if (m && !/^(?:a|an|un|una)$/u.test(m[1])) { const n = /^\d/.test(m[1]) ? Number(m[1]) : NUM[m[1]]; if (n >= 1 && n <= 60) out[k] = n; }
   }
   return out;

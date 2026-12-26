@@ -4,7 +4,7 @@ import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, S
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
-import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
+import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
@@ -1201,7 +1201,42 @@ export function createEngine({ world, scenarios = [] }) {
     const answer=answersBill(raw,b,{judge:notAnAct,latest:b.turn===state.history.turns});
     return answer==='pay'?payBill(state,b):null;
   }
-  const directDealOf=(state,offered,raw)=>(asksToWed(raw)&&!inFight(state)?offered.find(a=>a.wed&&a.available):null)||fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw)||toldRequest(state,offered,raw);
+  // A new meal at the counter is separate from a paid stay. Only use the
+  // keeper's latest quote, or one explicit retry after the old rent refusal.
+  function counterMeal(state,raw){
+    const h=state.history,host=activeInn(state);
+    if(!host||h.focus!==host.id||!sameSpot(state,h.lastExchange)||state.status!=='active'||state.pendingCheck||inFight(state)||state.table||openDeal(state)||openBill(state)||h.purchaseOffer?.turn===h.turns)return null;
+    const t=folded(raw).replace(/[*.!]/gu,'').trim();
+    const simple=/^(?:(?:le |te )?pago|(?:i |we )?pay(?: him| her| them)?)$/u.test(t);
+    const explicit=/^(?:(?:le |te )?pago \d+ olas? por (?:el |la |las |los )?|(?:i |we )?pay(?: him| her| them)? \d+ bits? for (?:the )?)(?:(?:\d+|\p{L}+) (?:porciones (?:del? |de la )?|servings of ))?(?:almuerzos?|comidas?|cenas?|desayunos?|lunch(?:es)?|meals?|dinners?|breakfasts?)$/u.test(t);
+    if(!simple&&!explicit)return null;
+    const last=folded(h.lastExchange.reply);
+    const short=/(?:no alcanza\. no ha cambiado de manos ninguna moneda|does not cover it\. no coin has changed hands)/u.test(last);
+    const retry=explicit&&(/ya me pagaste, \d+ noches?|you.ve paid already, \d+ nights?/u.test(last)||short);
+    // Deal refusals replace lastExchange but are not appended to replies.
+    const quote=retry?h.replies?.at(-1):h.lastExchange.reply;
+    const clarify=()=>({id:'look:told-price',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Check the meal bill',es:'Revisa la cuenta de la comida'},outcome:{text:{en:'Ask the keeper for the meal total again. Nothing was charged.',es:'Pide de nuevo el total de la comida al posadero. No se cobró nada.'},effects:[]}});
+    if(explicit&&h.recent.at(-1)?.action==='bill:pay'){
+      const receipt=clarify();
+      receipt.outcome.text={en:'The last bill was settled. Nothing more was charged.',es:'La última cuenta ya está saldada. No se cobró nada más.'};
+      return receipt;
+    }
+    if(!quote||ROOM.test(folded(quote))||/\b(?:no cobro|gratis|incluid[oa]s?|included|free|no charge|pagad[oa]s?|paid|cada|each|por persona|per person)\b/u.test(folded(quote)))return explicit?clarify():null;
+    const food=toldPrice([quote],FOOD),p=toldPayment(raw,{replies:[quote],judge:notAnAct});
+    if(!food||food.each||food.bits<1||food.bits>BILL.service||p?.kind!=='meal'||explicit&&p.bits!==food.bits||coinAmounts(quote).length!==1)return explicit?clarify():null;
+    const meals=dealMeals(quote).add,counts=dealServings(quote),ordered=dealServings(t);
+    if(explicit&&(dealMeals(t).add.some(m=>!meals.includes(m))||Object.keys(ordered).some(m=>counts[m]&&counts[m]!==ordered[m])))return clarify();
+    if(retry&&short){
+      // An older client priced the meal as board. The rejected tender must
+      // match the actual meal quote, never the larger lodging calculation.
+      const amounts=coinAmounts(last);
+      if(amounts.length!==2||amounts[1]!==food.bits||amounts[0]<=food.bits)return clarify();
+    }
+    const board=activeRoom(state)?.meals;
+    if(board&&meals.some(m=>board[m]>0))return explicit?clarify():null;
+    return payBill(state,{turn:h.turns+1,placeId:state.location.placeId,siteId:state.location.siteId??null,name:mealName(raw,state.language).slice(0,60),kind:'service',bits:food.bits,npc:host.id});
+  }
+  const directDealOf=(state,offered,raw)=>(asksToWed(raw)&&!inFight(state)?offered.find(a=>a.wed&&a.available):null)||fightRequest(state,raw)||(inFight(state)?null:lawRequest(state,raw))||billRequest(state,raw)||gameRequest(state,raw)||packRequest(state,offered,raw)||healerRequest(state,offered,raw)||counterMeal(state,raw)||mealRequest_(state,offered,raw)||basketDeal(state,offered,raw)||dealRequest(state,raw)||roomRequest(state,raw)||toldRequest(state,offered,raw);
   // The last replies, without those from before the latest payment: a price that was paid is not owed again.
   function heardLately(state){
     const paid=state.history.recent.findLast?.(x=>['bill:pay','lodging:rent'].includes(x.action))?.turn??-1,since=state.history.turns-paid;

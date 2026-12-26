@@ -40,6 +40,34 @@ for (const lang of ['es', 'en']) {
   ok(r.response.speaker?.id === base.history.publicInn && /“/.test(r.response.narration) && r.response.delta.bits === -70, 'the keeper answers and the receipt matches' + tag);
   ok(s.history.outcomes.at(-1).text[lang].includes('-70'), 'the payment is on the record' + tag);
   ok(!s.history.deal && s.history.settled.total === 70, 'the deal is closed' + tag);
+  {
+    const es = lang === 'es', meal = reload(s), h = meal.history;
+    const quote = es ? '«¡Ah, las seis porciones del almuerzo! Dieciocho Olas, claro.» El posadero extiende la mano.' : '“The six servings of lunch! Eighteen Bits, of course.” The keeper holds out a hand.';
+    const again = es ? 'Le pago 18 olas por las seis porciones del almuerzo.' : 'I pay 18 Bits for the six servings of lunch.';
+    h.focus = h.publicInn;
+    h.lastExchange = { ...meal.location, player: es ? 'El almuerzo' : 'Lunch', reply: quote };
+    h.replies = [quote];
+    const payMeal = (state, line) => play(state, line, { narrator: mock });
+    const paid = await payMeal(meal, es ? 'le pago.' : 'I pay him.');
+    ok(paid.response.delta.bits === -18 && paid.state.history.recent.at(-1).action === 'bill:pay', 'meal quote takes priority over old receipt' + tag);
+    ok(JSON.stringify(paid.state.lodging) === JSON.stringify(meal.lodging), 'no change to room or board' + tag);
+    const retry = structuredClone(meal);
+    retry.history.lastExchange.reply = es ? '«Ya me pagaste, 7 noches. Guarda eso.»' : '“You’ve paid already, 7 nights. Put that away.”';
+    ok(readDeal(again).servings.lunch === 6, 'count servings even with intervening words' + tag);
+    const short = structuredClone(meal);
+    short.purse.bits = 6831;
+    short.history.lastExchange.player = again;
+    short.history.lastExchange.reply = es ? '«Son 2 Mareas y 4 Olas, y 1 Marea y 8 Olas no alcanza. No ha cambiado de manos ninguna moneda.»' : '“That comes to 2 Tides and 4 Bits, and 1 Tide and 8 Bits does not cover it. No coin has changed hands.”';
+    const fixed = await payMeal(reload(short), again);
+    ok(fixed.state.purse.bits === 6813 && fixed.response.delta.bits === -18, 'honor original lunch total after board shortfall' + tag);
+    ok(JSON.stringify(fixed.state.lodging) === JSON.stringify(short.lodging), 'do not buy board on retry' + tag);
+    ok((await payMeal(short, again.replace(es ? 'seis' : 'six', '5'))).state.purse.bits === 6831, 'different serving count needs a fresh price' + tag);
+    ok((await payMeal(short, again.replace('18','24'))).state.purse.bits === 6831, 'do not pay the lodging calculation' + tag);
+    const recovered = await payMeal(retry, again);
+    ok(recovered.response.delta.bits === -18, 'explicit retry after rejected payment' + tag);
+    ok((await payMeal(recovered.state, again)).state.purse.bits === recovered.state.purse.bits, 'meal retry only once' + tag);
+    ok((await payMeal(retry, again.replace('18', '19'))).state.purse.bits === meal.purse.bits, 'mismatched amount does not buy board' + tag);
+  }
   // Loops: the same words again, or a coin offered again, never charge again.
   for (const line of [say.seven, say.again]) { const x = await play(s, line); ok(x.state.purse.bits === s.purse.bits && x.state.lodging.nights === 7, 'already paid, not charged twice: ' + line); s = x.state; }
   // 2. A jornada, like a Cycle, is ten days, never seven.
