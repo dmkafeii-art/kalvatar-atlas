@@ -278,6 +278,9 @@ export function buildPrompt(kind, ctx) {
     ...(kind==='narrate'&&ctx.inventoryCorrectionRequest?{inventoryCorrectionRequest:ctx.inventoryCorrectionRequest}:{}),
     player_action: { type: ctx.action.type, ...(ctx.action.type==='direction'?{director_note:String(ctx.action.text).slice(0,500)}:ctx.action.text != null && !ctx.input?.outOfCharacter?.length ? { text: String(ctx.action.text).slice(0, 500) } : {}), ...(ctx.action.choiceId ? { choice: ctx.action.choiceId } : {}), ...(ctx.input?.outOfCharacter?.length ? { in_character: ctx.input.inCharacter, out_of_character: ctx.input.outOfCharacter, ooc_only: ctx.input.oocOnly, ...(kind==='narrate'&&!ctx.input.oocOnly?{out_of_character_rule:'Answer it as GM, briefly and from state, only in an extra JSON field "aside":string. Never in narration or by an NPC.'}:{}) } : {}) },
   };
+  // Pack voice last so an optional delivery cue cannot displace facts or actions.
+  const voice=head.resolution?.dialogue_director?.voice;
+  if(voice)head.resolution={...head.resolution,dialogue_director:{...head.resolution.dialogue_director,voice:undefined}};
   let headText = JSON.stringify(head);
   // The pack goes first when space is short; the rules, the resolution and the player's words stay.
   // Between two people the last words matter more than what is in the pack: a private scene lets go of that first.
@@ -306,7 +309,16 @@ export function buildPrompt(kind, ctx) {
   const economicalRoom=Math.floor(5900*CHARS_PER_TOKEN)-system.length-scene.length-headText.length-40;
   const offered = fit(ctx.affordances, Math.max(0, Math.min(b.turn - headText.length - 40,economicalRoom)), a => JSON.stringify(a));
   const past = JSON.stringify(packPast(kind, ctx, limits.past - 20));
-  const turn = `{"state":${headText.slice(0, -1)},${past.slice(1)},"offered":[${offered.join(',')}]}`;
+  let turn = `{"state":${headText.slice(0, -1)},${past.slice(1)},"offered":[${offered.join(',')}]}`;
+  if(voice){
+    const extra=JSON.stringify({voice}).length;
+    if(headText.length+extra<=b.turn && turn.length+extra<=limits.turn &&
+       estimateTokens(system+scene+turn)+Math.ceil(extra/CHARS_PER_TOKEN)<7200){
+      const packed=JSON.parse(turn);
+      packed.state.resolution.dialogue_director.voice=voice;
+      turn=JSON.stringify(packed);
+    }
+  }
   return {
     kind, system, scene, reusable, turn, maxOutputTokens: b.maxOutputTokens,
     estimate: { inputTokens: estimateTokens(system + scene + turn), outputTokens: b.maxOutputTokens },

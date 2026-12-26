@@ -10,6 +10,12 @@
 - "Más despacio / slow down" is now `pace`, not a refusal: the scene goes on at that pace.
 - No migration, prompt, budget or client change. `server-resume-scene-check.mjs`. Not tried with the live GM.
 
+## 26 Dec — Nova, dialogue voices
+
+- Branch `nova/solo-dialogue-voices` from #266. In free dialogue the resolved speaker gets a short delivery cue in `resolution.dialogue_director.voice`. Fourteen authored cues cover twelve approved Atlas identities plus local Nell and Oswin. Personal contacts use atlasRef. Never match display names. Others follow the eight existing natures. Adapts to narrator style and serious messages. No cue on a refusal, check, direction or ambiguous speaker.
+- Pack voice only in spare narration space after journal, dialogue and actions. System text, limits, saved state, romance gates and provider call count unchanged. Optional cue adds a small amount of input when it fits.
+- Two synthetic Lab fixtures share the ferry question. Compare reserved and playful runs using the same language, narrator style and model. Check the direct answer, distinct cadence, no forced departure and no invented facts. The 52 offline assertions verify cues and equivalent inputs across both languages and five styles. Actual listener recognition and live model quality remain unmeasured. Flare may continue work on intimate-voice independently.
+
 ## 26 Dec — Nova, NPC psychology and continuity
 
 - Branch `nova/solo-npc-psychology` from #265. Per-person reply priorities use the existing eight natures, trust and journeys. Only the present addressed partner's prior emotional facts influence private relationship direction. The current message comes first. No extra model call or system prompt change.
