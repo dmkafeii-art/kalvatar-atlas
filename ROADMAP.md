@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (owner approval, 26 Dec):** Phase 2, scene progression and scoped anti-loop signals; keep narrative suggestions separate from engine outcomes, silence false repetition on venue or interlocutor changes, protect leisure and player agency. Branch `nova/solo-scene-progression`. No edits to `romance.mjs` or `heart.mjs`.
+
 - **Implemented — Nova (owner approval, 26 Dec; CI pending):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
 - **Planned — Nova + Flare (owner approval, 26 Dec):** Narrative Director progression/scene goals; persistent personal motives and relationship context; stylistic profiles; a measured, synthetic bilingual DM Lab comparison before changing models. Flare owns parser quality and safe, non-graphic relationship continuity; coordinate shared engine files.
 
