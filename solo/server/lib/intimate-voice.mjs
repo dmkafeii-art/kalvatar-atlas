@@ -51,6 +51,7 @@ const NEAR = "intim\\p{L}*|bes\\p{L}*|toqu\\p{L}*|toc(?:ar|arte|arme|arnos)|desn
 const NO = new RegExp("(?<!\\p{L})(?:no quiero|no queremos|no me apetece|no tengo ganas|no deberiamos|no vamos a|no voy a|prefiero no|preferiria no|mejor no|no estoy (?:list|segur)[oa]|no (?:la|lo|le|te|me|nos)|todavia no|aun no|i (?:don'?t|do not) (?:want|feel like)|i'?d rather not|let'?s not|we shouldn'?t|i'?m not (?:ready|sure)|not yet|i (?:won'?t|don'?t))(?!\\p{L})(?:[^.,;!?]{0,60}?(?<!\\p{L}))?(?:" + NEAR + ")(?!\\p{L})", 'u');
 const NOT_READY = word("(?:hoy|esta noche|ahora) no|no (?:esta noche|estoy list[oa]|sigas|sigamos|me toques|me beses)|necesito (?:parar|un momento)|vamos mas (?:despacio|lento)|dejemoslo (?:aqui|ahi)|quiero parar|para, por favor|me detengo|not (?:tonight|now)|i'?m not ready|(?:please|can we) stop|i (?:want|need) to stop|let'?s stop|slow down|don'?t (?:touch|kiss) me");
 export function refusesCloseness(text, { going = false } = {}) {
+  if (going && /^(?:no|stop|para|basta|not yet|todavia no)(?:[,.! ]+(?:please|por favor))?$/u.test(fold(text).replace(/[“”«»"*¡!.]/gu, "").trim())) return true;
   return fold(text).split(/(?<=[.!?;\n])/u).some(s => {
     if (/\?/u.test(s) && !/(?<!\p{L})(?:can we|please|podemos) (?:stop|parar)/u.test(s)) return false;
     const bare = s.replace(new RegExp(EAGER.source, 'gu'), ' ');
@@ -84,7 +85,12 @@ export function rememberSaid(n, kinds, day) {
   const now = kinds.filter(k => SAID.includes(k));
   if (!now.length) return false;
   const said = { ...(n.said || {}) };
-  for (const k of now) said[k] = { first: said[k]?.first ?? day, last: day };
+  for (const k of new Set(now)) {
+    const prev = said[k];
+    const days = prev?.days ?? (prev ? 1 + Number(prev.first !== prev.last) : 0);
+    said[k] = { first: prev?.first ?? day, last: day, days: Math.min(999, days + Number(prev?.last !== day)),
+      ...(k === 'refusal' ? { paused: true } : {}) };
+  }
   n.said = said;
   return true;
 }
@@ -98,5 +104,16 @@ export function saidContext(n, day) {
 export function validateSaid(n, fail) {
   const s = n.said, day = v => Number.isInteger(v) && v >= 0 && v <= 1e7;
   if (s == null) return;
-  if (typeof s !== 'object' || Array.isArray(s) || !n.saveLocal || Object.keys(s).some(k => !SAID.includes(k)) || Object.values(s).some(x => !x || !day(x.first) || !day(x.last) || x.last < x.first || Object.keys(x).length !== 2)) fail('npc said');
+  if (typeof s !== 'object' || Array.isArray(s) || !n.saveLocal || Object.keys(s).some(k => !SAID.includes(k)) || Object.entries(s).some(([k,x]) =>
+    !x || !day(x.first) || !day(x.last) || x.last < x.first ||
+    Object.keys(x).some(key => !['first','last','days','paused'].includes(key)) ||
+    ('days' in x && (!Number.isInteger(x.days) || x.days < 1 || x.days > Math.min(999,x.last-x.first+1))) ||
+    ('paused' in x && (k !== 'refusal' || x.paused !== true)))) fail('npc said');
+}
+
+// Only a present, explicit invitation can lift a pause, and only after the
+// existing partner and response checks succeed. Affection alone never does.
+export function asksToResume(text) {
+  const line = fold(text).replace(/[“”«»"*¡!.]/gu, '').trim();
+  return /^(?:(?:ahora si|si|yes|now)[, ]+)?(?:quiero (?:retomar (?:la intimidad|lo de antes)|intimar contigo|seguir con nuestra intimidad)|retomemos la intimidad|ahora si quiero seguir|quiero volver a intimar contigo|i want to (?:resume (?:our )?intimacy|be intimate with you|continue our intimate moment)|i am ready to be intimate with you|let['’]?s resume (?:our )?intimacy)(?: ahora| now)?$/u.test(line);
 }
