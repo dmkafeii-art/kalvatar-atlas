@@ -17303,7 +17303,21 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/5/paragraphs/0"
+     "ref": "didi#/sections/9/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I signed for that ship’s papers with a wet hand and one shoe. The kid had run the same Mole I had, over the same soup, and asked me if I was all right.",
+      "es": "Firmé los papeles de ese barco con la mano mojada y un solo zapato. El crío había corrido el mismo malecón que yo, por encima de la misma sopa, y me preguntó si yo estaba bien."
+     },
+     "teller": {
+      "en": "a ship’s purser",
+      "es": "el contador de un barco"
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/9/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -17317,7 +17331,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/5/paragraphs/1"
+     "ref": "didi#/sections/9/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -17331,7 +17345,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/5/paragraphs/2"
+     "ref": "didi#/sections/9/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -17345,7 +17359,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/5/paragraphs/3"
+     "ref": "didi#/sections/9/paragraphs/4"
     },
     {
      "kind": "atlas",
@@ -17359,7 +17373,7 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/6/paragraphs/0"
+     "ref": "marit#/sections/10/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -17373,7 +17387,21 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/6/paragraphs/1"
+     "ref": "marit#/sections/10/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I turned the page over and went on. By the thirtieth day he owed her more than the house is worth, and the ships. I have kept the page. On bad mornings I look at it.",
+      "es": "Le di la vuelta a la hoja y seguí. Para el día treinta le debía más de lo que vale la casa, y los barcos. Guardé la hoja. Las mañanas malas la miro."
+     },
+     "teller": {
+      "en": "a gentleman’s housekeeper",
+      "es": "el ama de llaves de un caballero"
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/10/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -17387,7 +17415,7 @@
      },
      "entry": "marit",
      "category": "folk",
-     "ref": "marit#/sections/6/paragraphs/2"
+     "ref": "marit#/sections/10/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -20176,6 +20204,66 @@
      "entry": "house-aldermere",
      "category": "houses",
      "ref": "house-aldermere#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A customer paid for the way there and the way back, went in at a door, and has not come out. That was two days ago. Didi is still sitting across the street, because Didi has never left a customer halfway.",
+      "es": "Un cliente pagó la ida y la vuelta, entró por una puerta y no ha vuelto a salir. De eso hace dos días. Didi sigue en la acera de enfrente, porque nunca ha dejado a un cliente a medio camino."
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/8/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody is selling a map of Didi’s shortcuts, and it is a good one. This week there is a man with a cudgel at the end of every line on it.",
+      "es": "Alguien vende un mapa de los atajos de Didi, y es un buen mapa. Esta semana, al final de cada línea hay un hombre con un garrote."
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/8/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The captain is back in port, four months later, asking on the Long Mole for the guide in the cap. The hammock is still empty. She says that she is not the only one who has been asking.",
+      "es": "La capitana volvió al puerto, cuatro meses después, y pregunta en el Malecón Largo por el guía de la gorra. La hamaca sigue vacía. Dice que no es la única que anda preguntando."
+     },
+     "entry": "didi",
+     "category": "folk",
+     "ref": "didi#/sections/8/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The counting-room still owes Marit for the ninth day. It is 4 Bits. She has gone back to ask for it, and the partners have offered her ten Anchors to forget it. She would like somebody to stand next to her while she asks again.",
+      "es": "La oficina de cuentas todavía le debe a Marit el noveno día. Son 4 Olas. Volvió a pedirlas, y los socios le ofrecieron diez Anclas por olvidarlas. Le gustaría que alguien se parara a su lado cuando vuelva a pedirlas."
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/9/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The skiff with her name on the bow has been found adrift, with nobody in it. The harbor office is looking for “the Marit”, and so are two men who do not work for the harbor office.",
+      "es": "El bote con su nombre en la proa apareció a la deriva y sin nadie a bordo. La oficina del puerto anda buscando a «la Marit», y también dos hombres que no trabajan para la oficina del puerto."
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/9/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody has rented the room over the sail-loft, paid a year in advance, and left the key with the fishwives, for her. There was no note. She has not touched it.",
+      "es": "Alguien alquiló el cuarto de encima del taller de velas, pagó un año por adelantado y dejó la llave con las pescaderas, para ella. No había ninguna nota. Ella no la ha tocado."
+     },
+     "entry": "marit",
+     "category": "folk",
+     "ref": "marit#/sections/9/list/2"
     },
     {
      "kind": "atlas",
@@ -28411,8 +28499,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 390,
-   "hooks": 154,
+   "rumors": 392,
+   "hooks": 160,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

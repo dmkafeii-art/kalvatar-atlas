@@ -2790,7 +2790,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 6
+   "linkedFrom": 7
   },
   {
    "id": "the-canals",
@@ -2834,7 +2834,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 4
+   "linkedFrom": 5
   },
   {
    "id": "rose-district",
