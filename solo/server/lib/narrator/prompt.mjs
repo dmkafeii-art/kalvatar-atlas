@@ -157,7 +157,7 @@ function fitLore(items, budget) {
 
 // Reserve space for public lore, but do not drop every NPC memory on a crowded turn.
 // Focus first, then companions and other met NPCs. Trim optional stranger descriptions before memories.
-function packScene(ctx,budget) {
+function packScene(ctx,budget,kind) {
   const focus=ctx.conversation?.directedSpeaker?.id||ctx.conversation?.focus?.id;
   const ordered=[...ctx.npcs].sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||Number(!!b.companion)-Number(!!a.companion)).slice(0,8);
   const people=ordered.map(n=>({id:n.id,name:n.name,role:n.role,companion:n.companion,...(n.reaction&&(n.id===focus||n.reaction.firstSight)?{reaction:n.reaction}:{}),...(n.service?{service:n.service}:{}),identity:n.identity?.playerNotes&&n.id!==focus?{...n.identity,playerNotes:n.identity.playerNotes.slice(0,320)}:n.identity,relationship:n.relationship,...(n.bond?{bond:n.bond}:{}),...(n.has?.length?{has:n.has}:{}),memory:[]}));
@@ -195,11 +195,11 @@ function packScene(ctx,budget) {
   if(ctx.social){
     const ids=new Set(people.map(n=>n.id));
     const bonds=(ctx.social.bonds||[]).filter(b=>ids.has(b.id)).slice(0,2);
-    const ties=(ctx.social.ties||[]).filter(t=>ids.has(t.a)&&ids.has(t.b)).slice(0,2);
+    const ties=(ctx.social.ties||[]).filter(t=>ids.has(t.a)&&ids.has(t.b)&&(!t.privateSubtext||kind==='narrate')).slice(0,2);
     if(bonds.length||ties.length){
       payload.social={bonds,ties};
       let trial=json();
-      while(trial.length>hard&&payload.social.ties.length){payload.social.ties.pop();trial=json();}
+      while(trial.length>hard&&payload.social.ties.length&&!payload.social.ties.at(-1).privateSubtext){payload.social.ties.pop();trial=json();}
       while(trial.length>hard&&payload.social.bonds.length){payload.social.bonds.pop();trial=json();}
       if(trial.length<=hard&&(payload.social.bonds.length||payload.social.ties.length))head=trial;
       else delete payload.social;
@@ -252,7 +252,7 @@ export function buildPrompt(kind, ctx) {
   // cannot crowd out the actual public prices. No additional call or token allowance.
   const appraisal=ctx.krystaAppraisal?JSON.stringify({...ctx.krystaAppraisal,note:'Use these Atlas comparables. Match explicit examination requests to offered appraise: or review-appraisal: actions. If customInventory has examination.appraisal, its valueBits is the recorded provisional quote per piece (100 Bits = Anchor; 1000 Bits = Orsal). Respect it, never repeat the examination or invent a new price. If absent, offer the available appraisal action instead of endless discussion. Use attested visible properties but do not invent measurements, certify papers, equate flawless purity with masterpiece craft, or claim a sale. If data lack an exact formula, say the quote is an estimate, not a fixed canon price. Apply Goldwind market context and mention Registry tenth separately for legal sales only. Do not send a present expert on another referral. Two closed fists of clear unimbued Krysta have an owner-calibrated Goldwind estimate of 600–1,000 Anchors; use the saved engine value, not the full raw range or a quote of your own. If the item is listed but no action is available, identify whether the expert is actually in the scene; in Goldwind the banking-quarter Inventory appraisal can find or rejoin the expert. Do not suggest repeatedly asking the same question.'}):'';
   const appraisalField=appraisal?',"krystaAppraisal":'+appraisal:'';
-  const sceneHead = packScene(ctx,b.scene-appraisalField.length);
+  const sceneHead = packScene(ctx,b.scene-appraisalField.length,kind);
   // Give concrete quest continuity priority over optional general Atlas passages, not extra tokens.
   const questDetails=(ctx.quests||[]).reduce((n,q)=>n+JSON.stringify({giver:q.giver,brief:q.brief,next:q.next,rewarded:q.rewarded}).length-2,0);
   const continuity=Math.min(1400,questDetails+JSON.stringify(ctx.conversation?.previousWithFocus||{}).length-2+JSON.stringify(ctx.conversation?.visit||{}).length-2);
