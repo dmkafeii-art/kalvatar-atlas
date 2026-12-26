@@ -272,6 +272,12 @@ try{
  await ev("document.querySelector('#notebookText').value='Return the borrowed copper kettle.';true");
  await click('#notebookSave');await until(()=>ev("document.querySelector('#journal').textContent.includes('Return the borrowed copper kettle.') && !document.querySelector('#notebookSave').disabled"),'notebook entry saved');
  await click('#journal .note-tools button:first-child');await until(()=>ev("!!document.querySelector('#journal .note-done') && !document.querySelector('#notebookSave').disabled"),'notebook entry completed');
+ await ev("document.querySelector('#noteSearch').value='CÓPPER KETTLE';document.querySelector('#noteSearch').dispatchEvent(new Event('input'));true");
+ check(await ev("document.querySelectorAll('#journal .journal-entry').length===1 && !!document.querySelector('#journal .note-done')"),'note search ignores case and accents');
+ await ev("document.querySelector('#noteState').value='open';document.querySelector('#noteState').dispatchEvent(new Event('change'));true");
+ check(await ev("!document.querySelector('#journal .journal-entry')"),'open filter excludes a completed match');
+ await click('#noteClear');
+ check(await ev("!!document.querySelector('#journal .note-done') && !document.querySelector('#noteSearch').value"),'clearing filters restores notes');
  await click('#journal .note-tools button:first-child');await until(()=>ev("!document.querySelector('#journal .note-done') && !document.querySelector('#notebookSave').disabled"),'notebook entry reopened');
  await click('#journal .note-tools button:last-child');await until(()=>ev("!document.querySelector('#journal').textContent.includes('Return the borrowed copper kettle.') && !document.querySelector('#notebookSave').disabled"),'notebook entry removed');
  await click('#journalChronicle');await ev("document.querySelector('#journalText').value='';document.querySelector('#journalNpc').value='local:oswin';true");
