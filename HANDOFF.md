@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, notebook filters (`nova/solo-notebook-filters`)
+
+- Client v95. Search note text with accent folding, combine type and completion filters, clear on save switch or successful addition. Filters live in the UI only. No engine or storage changes.
+- Node syntax and isolated rendering checks passed. Browser regression added to ui-browser-check, pending Chromium CI.
+
 ## 26 Dec — Flare: what stays after a private moment (`flare/solo-morning-after`)
 
 - **Gap.** When the player faded to black, the GM wrote what the two said afterwards (a confidence, a plan), the player read it, and it was never sent back to the GM. Private scenes also stay out of recall and of the memory archive, on purpose.
