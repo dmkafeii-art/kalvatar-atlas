@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 25 Dec — Flare: eating what is on the table, and ordering more (`flare/solo-stall-order`)
+
+- Owner screenshot: at a fair stall, "bebemos como salvajes, comemos hasta arrepentirnos… yo le pido dos bundles para llevar al que atiende" was answered "Lo buscas entre tus cosas y no está". The line began with a drinking verb, so the whole of it was read as taking something from the pack.
+- `atTheTable` in `receipts.mjs`: eating in general, a longer line, or food the last replies or a recent purchase name goes to the DM. Only one plain thing nobody served ("me como una manzana") is still looked for in the pack.
+- In a line with several acts, eating what was served no longer has to be settled as a step ("Te detienes antes de empezar").
+- "Deme dos más", "para llevar", "otra ronda", "bring us two more" now let the DM price it as a bill. Nothing is charged without the player's yes.
+- "Raciones de viaje" matches the rations carried. No migration, prompt or client change. `server-stall-order-check.mjs`. Not tried with the live DM.
+
 ## 25 Dec — Flare: going to somebody's house (`flare/solo-visit-home`)
 
 - Owner screenshot: "Lilibeth's house isn't currently available as a travel destination, so the journey hasn't begun." The DM itself says "Lilibeth's", but the readers only knew "Lilibeth's house" with a few verbs. Of 160 tries in ten situations, 110 stayed put.

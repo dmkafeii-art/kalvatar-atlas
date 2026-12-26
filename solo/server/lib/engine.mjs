@@ -19,7 +19,7 @@ import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalle
 import { headedTo, agreesToGo, proposedPlace, turnedVoice, openingVoice, sameVoice, saidBy, statesAct, PLACE_WORD } from './bound.mjs';
 import { spokenExit, goesUp, speaksOfRoom, speaksOfLeaving, headsOut, mendPlaces, byMyself } from './exits.mjs';
 import { readClockCorrection, rewindClock } from './clock-correction.mjs';
-import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, billRule, keepGoods } from './receipts.mjs';
+import { BILL, readBill, answersBill, paysNow, priceIsClear, mayBill, everyday, oneOff, atTheTable, billRule, keepGoods } from './receipts.mjs';
 import { rollReason, rollTable, rollNote } from './table-rolls.mjs';
 import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
 import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
@@ -2705,7 +2705,7 @@ export function createEngine({ world, scenarios = [] }) {
     const aliases=it=>{
       const n=it.name.en,base=[normTarget(it.name.en),normTarget(it.name.es)];
       if(/^(?:a loaf of bread)/i.test(n))base.push('bread','pan','hogaza de pan');
-      if(/^(?:travel rations|ship's rations)/i.test(n))base.push('travel ration','ship ration','ration','rations','raciones','racion','raciones de viaje');
+      if(/^(?:travel rations|ship's rations)/i.test(n))base.push('travel ration','ship ration','ration','rations','raciones','racion','racion de viaje','raciones de viaje');
       if(/^a common-table meal/i.test(n))base.push('meal','comida','common-table meal','common table meal','comida de mesa comun','plate','plato');
       if(/^cup of southhaven coffee/i.test(n))base.push('coffee','cafe');
       if(/^mug of small ale/i.test(n))base.push('ale','small ale','cerveza','cerveza floja');
@@ -2801,8 +2801,12 @@ export function createEngine({ world, scenarios = [] }) {
     if(step?.npc&&offered.some(a=>a.available&&a.npc===step.npc&&/^beat:/.test(a.id)))return null;
     return step&&step.available!==false&&!step.check&&['move','talk','wait','look','lodging'].includes(step.kind)?step:null;
   }
+  // What the last replies and small purchases have put in front of the player.
+  const servedLately=state=>[...lately(state),...(state.history.replies||[]).slice(-4),...state.inventory.filter(i=>i.localId&&/^Bought for /u.test(i.details?.acquisition||'')).map(i=>textOf(i.name,state.language))];
   function routinePlan(state,text,turn,scenario,checkoutClauses=null){
-    const clauses=checkoutClauses||routineClauses(text),told=clauses.filter(c=>!routineFlavor(c)&&!resolveRejoined(c,npcsHere(state)));
+    const clauses=checkoutClauses||routineClauses(text),buys=clauses.some(c=>routineFamily(c)==='buy'),told=clauses.filter(c=>!routineFlavor(c)&&!resolveRejoined(c,npcsHere(state))
+      // Eating what the scene has served is telling, not a step to settle, unless it is bought in this same line.
+      &&!(!buys&&!checkoutClauses&&routineFamily(c)==='consume'&&!consumeRequest(state,affordances(state),c)&&atTheTable(c,servedLately(state))));
     // A goodbye to somebody who travels with the player, in the middle of other acts, is manners: it does not
     // end their work. (Said on its own, or on the way out, it keeps its usual meaning.)
     const leaving=told.some(c=>['move','leave'].includes(routineFamily(c)));
@@ -3512,7 +3516,7 @@ export function createEngine({ world, scenarios = [] }) {
         const sequence=!ctx.input.outOfCharacter.length?routinePlan(state,ctx.input.inCharacter,turn,scenario):null;
         const consumptionText=ctx.input.inCharacter.replace(/^[*]+|[*.!]+$/gu,'').trim();
         const consumptionIntent=!ctx.input.outOfCharacter.length&&!/["“”«»?¿]/u.test(consumptionText)&&routineFamily(consumptionText)==='consume'&&!unsafeRoutine(consumptionText)&&!/\b(?:sorb(?:o|os|ito)|trag(?:o|os|uito)|bocad(?:o|os|ito)|mordis(?:co|cos)|sips?|gulps?|swigs?|bites?|nibbles?|mouthfuls?)\b/u.test(folded(consumptionText));
-        const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'You look for it among your things and it is not there. Name something you carry, or order it where food is served.',es:'Lo buscas entre tus cosas y no está. Nombra algo que lleves encima o pídelo donde sirvan comida.'},effects:[]}}):null;
+        const consume=consumptionIntent?(consumeRequest(state,offered,consumptionText)||(atTheTable(consumptionText,servedLately(state))?null:{id:'look:consume',kind:'look',minutes:2,label:{en:'Clarify what to consume',es:'Aclara qué consumir'},marketResult:'unresolved',outcome:{text:{en:'You look for it among your things and it is not there. Name something you carry, or order it where food is served.',es:'Lo buscas entre tus cosas y no está. Nombra algo que lleves encima o pídelo donde sirvan comida.'},effects:[]}})):null;
         const claimedDoor=claimed?offered.find(a=>a.available&&a.personalPlaceId===claimed.id&&a.personalPlaceVerb==='enter'&&a.npc)||offered.find(a=>a.available&&a.personalPlaceId===claimed.id&&a.personalPlaceVerb==='enter'):null;
         const homeAction=claimedDoor||(!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null);
         const shiftWait=!homeAction&&!ctx.input.outOfCharacter.length?directRoutineWait(ctx.input.inCharacter,state,offered):null;
