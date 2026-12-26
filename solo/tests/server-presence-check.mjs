@@ -129,7 +129,7 @@ for(const lang of ['es','en']){
     const r=await run(before,action),after=validateState(JSON.parse(JSON.stringify(r.state)),E.world);
     ok(after.history.publicInn===host.id&&!after.history.storyPlace&&after.history.focus===host.id,lang+' actual transition to correct counter');
     ok(after.lodging.innId===host.id&&after.lodging.expiresAt===s.lodging.expiresAt&&after.purse.bits===s.purse.bits&&after.npcs[NELL].offDuty?.stays,lang+' room, money and parting preserved');
-    ok(r.response.narration.includes(host.name.en)&&!r.response.narration.includes(other.name.en)&&r.response.speaker===host.id,lang+' known keeper answers');
+    ok(r.response.narration.includes(host.name.en)&&!r.response.narration.includes(other.name.en)&&r.response.speaker?.id===host.id,lang+' known keeper answers');
   }
   const group=structuredClone(s);
   delete group.npcs[NELL].offDuty;
