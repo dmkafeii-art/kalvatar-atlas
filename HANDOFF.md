@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, continue a named search (`nova/solo-find-person`)
+
+- For known improvised people who faded from the active cast, allow an explicit local search at their saved site via returnToScene. Do not bring a remote, dismissed or scheduled NPC into the scene. Show a known district even for an away NPC.
+- Read the last same-site player line for a follow-up on existing saves. Prefer the relevant action before unrelated reunions. No migrations or production save changes. Synthetic tests in server-presence-check.
+
 ## 26 Dec — Nova, farewell and next conversation (`nova/solo-goodbye-focus`)
 
 - A direct group farewell followed by looking for a known person is resolved together, including “when they leave” in Spanish and English. The group steps away temporarily. Only a physically present target can take focus. A remote contact gets a location hint if available. No fabricated speech.
