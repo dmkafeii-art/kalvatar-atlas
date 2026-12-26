@@ -1028,7 +1028,7 @@ $('placeForm').onsubmit=async e=>{
 };
 function resetJournal(){
  journalMode='transcript';journalQuery=null;journalRows=[];journalNext=null;journalBusy=false;
- $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('notebookText').value='';set('notebookStatus','');
+ $('journalText').value='';$('journalNpc').value='';$('journalPlace').value='';$('journalMarked').checked=false;$('notebookText').value='';set('notebookStatus','');resetNoteFilters();
 }
 const journalModes={transcript:'journalTranscript',chronicle:'journalChronicle',notes:'journalNotes',quests:'journalQuests',characters:'journalCharacters'};
 function journalInput(r){return r.journal?.input||r.playtest?.input||null}
@@ -1099,7 +1099,7 @@ function renderJournal(){
  if(!view||!save)return;
  for(const [mode,id] of Object.entries(journalModes)){$(id).setAttribute('aria-pressed',String(mode===journalMode));$(id).disabled=journalBusy}
  const reading=journalMode==='transcript'||journalMode==='chronicle';
- $('journalFilters').hidden=!reading;$('notebookForm').hidden=journalMode!=='notes';
+ $('journalFilters').hidden=!reading;$('noteFilters').hidden=$('notebookForm').hidden=journalMode!=='notes';
  $('older').hidden=!reading||(journalQuery?journalNext:nextPage)===null;$('older').disabled=busy||journalBusy;
  if(!reading){
   if(journalMode==='notes')renderNotebook();else if(journalMode==='quests'){
@@ -1135,8 +1135,28 @@ function renderJournal(){
 }
 // What the GM keeps in mind for many turns. The player may add, correct or cross out.
 const noteKinds={promise:['Promesa','Promise'],plan:['Plan','Plan'],clue:['Pista','Clue'],person:['Persona','Person'],place:['Lugar','Place'],fact:['Dato','Fact']};
+function resetNoteFilters(){
+ for(const id of ['noteSearch','noteKind','noteState'])$(id).value='';
+}
+function noteOptions(id,labels){
+ const select=$(id),selected=select.value;
+ select.replaceChildren(...Object.entries(labels).map(([value,label])=>new Option(loc(label),value)));
+ select.value=selected;
+}
+$('noteSearch').oninput=renderNotebook;
+$('noteKind').onchange=$('noteState').onchange=renderNotebook;
+$('noteClear').onclick=()=>{resetNoteFilters();renderNotebook();$('noteSearch').focus()};
 function renderNotebook(){
- const locked=busy||journalBusy||!!pending||!!view.pendingCheck||view.status!=='active',list=(view.history?.notebook||[]).slice().reverse();
+ set('noteSearchLabel',tr('Buscar en notas','Search notes'));
+ set('noteKindLabel',tr('Tipo','Type'));set('noteStateLabel',tr('Estado','Status'));
+ noteOptions('noteKind',{'':['Todos','All'],...noteKinds});
+ noteOptions('noteState',{'':['Todas','All'],open:['Pendientes','Open'],done:['Cumplidas','Done']});
+ const query=textFold($('noteSearch').value),kind=$('noteKind').value,state=$('noteState').value;
+ set('noteClear',tr('Quitar filtros','Clear filters'));
+ $('noteClear').disabled=!(query||kind||state);
+ const locked=busy||journalBusy||!!pending||!!view.pendingCheck||view.status!=='active',notes=view.history?.notebook||[];
+ const list=notes.filter(n=>(!kind||n.kind===kind)&&(!state||!!n.done===(state==='done'))&&(!query||textFold(n.text).includes(query))).reverse();
+ set('noteCount',list.length+tr(' de ',' of ')+notes.length+tr(' notas',' notes'));
  set('journalHint',tr('Lo que la DM tiene presente aunque pasen muchos turnos. Ella anota sola; tú puedes añadir algo o borrar lo que esté mal. También vale escribirle en el juego «(recuerda que…)».','What the GM keeps in mind however many turns go by. She takes notes herself; you can add something or delete what is wrong. Writing “(remember that…)” in the game works too.'));
  set('notebookLabel',tr('Pídele que recuerde algo','Ask her to remember something'));set('notebookSave',tr('Añadir','Add'));$('notebookSave').disabled=locked;$('notebookText').disabled=locked;
  textList('journal',[...list.filter(n=>!n.done),...list.filter(n=>n.done)].map(n=>{
@@ -1145,12 +1165,12 @@ function renderNotebook(){
   const tools=el('div',null,'note-tools');
   tools.append(btn(n.done?tr('Sigue pendiente','Still open'):tr('Ya se cumplió','Mark as done'),()=>changeNote({op:n.done?'open':'done',id:n.id}),locked),btn(tr('Borrar','Delete'),()=>changeNote({op:'remove',id:n.id}),locked));
   card.append(tools);return card;
- }),tr('Aún no hay notas. Irán apareciendo mientras juegas; lo anterior sigue en la transcripción y la DM también lo consulta.','No notes yet. They will appear as you play; earlier events are still in the journal, and the GM looks there too.'));
+ }),notes.length?tr('Ninguna nota coincide con los filtros.','No notes match these filters.'):tr('Aún no hay notas. Irán apareciendo mientras juegas; lo anterior sigue en la transcripción y la DM también lo consulta.','No notes yet. They will appear as you play; earlier events are still in the journal, and the GM looks there too.'));
 }
 async function changeNote(change){
  if(busy||journalBusy||pending||!save||view?.pendingCheck)return false;
  busy=true;clearError();renderGame();let ok=false;
- try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
+ try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;if(change.op==='add')resetNoteFilters();set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
  catch(e){if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 40 notas tuyas. Borra alguna para añadir otra.','You already have 40 notes. Delete one to add another.'));else error(e)}
  finally{busy=false;renderGame()}
  return ok;
