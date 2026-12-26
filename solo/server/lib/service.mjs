@@ -1,3 +1,4 @@
+import { archiveMemory, archivedOutcome, recallArchived } from './living-memory.mjs';
 import { publicDiscoveries, reviewDiscoveries, captureDiscoveries, changeDiscovery } from './discoveries.mjs';
 import { saveReport, listReports, resolveReport, dropReports, REPORT_LIMITS } from './reports.mjs';
 import { normalizeCorrection } from './inventory-corrections.mjs';
@@ -419,7 +420,11 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const location=state=>{
       const loc=state.location,home=activePersonalPlace(state);
       const town=engine.world.entry(loc.placeId),site=loc.siteId?engine.world.siteOf(loc.placeId,loc.siteId):null;
-      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:home?{en:home.name,es:home.name}:site?.name||site?.label||null};
+      const here=n=>n&&n.placeId===loc.placeId&&(n.siteId??null)===(loc.siteId??null);
+      const keeper=[state.history.clothingShop,state.history.publicInn,state.history.armory].map(id=>state.npcs[id]).find(n=>here(n)&&n.status==='present');
+      const story=state.history.storyPlace;
+      const interior=home?{en:home.name,es:home.name}:state.lodging?.inside?{en:'Private rented room',es:'Habitación privada alquilada'}:keeper?(keeper.venueName||keeper.name):here(story)?story.name:null;
+      return {placeId:loc.placeId,siteId:loc.siteId??null,place:town?.title||loc.placeId,site:site?.name||site?.label||null,interior};
     };
     const start=location(before),end=location(after);
     const participants=[...new Set([q.speaker?.id,...(q.speech||[]).map(x=>x.id)].filter(Boolean))];
@@ -428,8 +433,10 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const summary=after.history.held?.turn===q.turn?'':after.history.recent.at(-1)?.summary||'';
     const names=[q.speaker?.name,...(q.speech||[]).map(x=>x.name)].flatMap(n=>[shown(n,'en'),shown(n,'es')]);
     // Fold both languages for accent-insensitive search. No hidden audit data is indexed.
-    const search=foldJournal([input.text,input.label,q.narration,summary,...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es')].filter(Boolean).join(' '));
-    return {input,start,end,participants,summary,era:after.history.restores||0,hasOoc:parsed.outOfCharacter.length>0,search};
+    const hasOoc=parsed.outOfCharacter.length>0;
+    const memories=archiveMemory(before,after,q,hasOoc),confirmed=archivedOutcome(after,q,start,end);
+    const search=foldJournal([input.text,input.label,q.narration,summary,confirmed?.search,...memories.flatMap(m=>[m.text,shown(m.name,'en'),shown(m.name,'es')]),...names,shown(start.place,'en'),shown(start.place,'es'),shown(start.site,'en'),shown(start.site,'es'),shown(end.place,'en'),shown(end.place,'es'),shown(end.site,'en'),shown(end.site,'es'),shown(start.interior,'en'),shown(start.interior,'es'),shown(end.interior,'en'),shown(end.interior,'es')].filter(Boolean).join(' '));
+    return {input,start,end,participants,summary,era:after.history.restores||0,hasOoc,search,...(memories.length?{memories}:{}),...(confirmed?{confirmed}:{})};
   }
 
   const journalSearchSql = `COALESCE(json_extract(response,'$.journal.search'),lower(
@@ -453,7 +460,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     if(raw.length>120||npc.length>96||place.length>96)return error(400,'invalid_journal_filter');
     const where=['save_id = ?','base_version < ?',liveTurnSql],args=[id,before];
     if(raw){where.push(`(instr(${journalSearchSql},?)>0 OR instr(${journalSearchSql},?)>0)`);args.push(foldJournal(raw),raw.toLowerCase())}
-    if(npc){where.push(participantSql);args.push(npc,npc)}
+    if(npc){where.push(`(${participantSql} OR EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=?))`);args.push(npc,npc,npc)}
     if(place){where.push(`(json_extract(response,'$.journal.start.placeId')=? OR json_extract(response,'$.journal.end.placeId')=? OR json_extract(response,'$.turn.delta.location.placeId')=?)`);args.push(place,place,place)}
     if(url.searchParams.get('marked')==='1'){where.push(`json_extract(response,'$.turn.turn') IN (SELECT value FROM json_each(?))`);args.push(JSON.stringify(JSON.parse(own.state).history.bookmarks||[]))}
     // Stable cursor is the database version, not the story turn; profile edits and rolls can leave gaps.
@@ -508,7 +515,21 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0
       AND json_extract(response,'$.turn.interlude') IS NULL) WHERE hits>0 ORDER BY hits DESC, base_version DESC LIMIT 24`,
       ...terms,id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-6),state.history.restores||0).all()).results||[];
-    const found=rows.map(r=>JSON.parse(r.response)).filter(r=>{
+    const candidates=rows.map(r=>JSON.parse(r.response));
+    const owner=npc&&state.npcs[npc]?.met&&ctx.npcs.some(n=>n.id===npc)?npc:null;
+    const options={npc:owner,terms,lang:state.language,knownMemory:ctx.npcs.find(n=>n.id===owner)?.memory||[],knownTurns:(ctx.confirmedOutcomes||[]).map(f=>f.turn)};
+    const recovered=recallArchived(candidates,options);
+    if(owner&&!recovered.memories.length){
+      const match=terms.map(()=>"instr(json_extract(mem.value,'$.search'),?)>0").join(' OR ');
+      const stored=(await stmt(`SELECT response FROM solo_turns WHERE save_id=? AND base_version>=? AND ${liveTurnSql}
+        AND json_extract(response,'$.turn.turn') BETWEEN ? AND ? AND COALESCE(json_extract(response,'$.journal.era'),0)=?
+        AND COALESCE(json_extract(response,'$.turn.action.kind'),'') NOT IN ('ooc','direction','held')
+        AND COALESCE(json_extract(response,'$.journal.hasOoc'),0)=0 AND json_extract(response,'$.turn.interlude') IS NULL
+        AND EXISTS (SELECT 1 FROM json_each(response,'$.journal.memories') AS mem WHERE json_extract(mem.value,'$.npc')=? AND (${match}))
+        ORDER BY base_version DESC LIMIT 12`,id,Math.max(1,state.history.turns-2500),Math.max(1,state.history.turns-2500),Math.max(0,state.history.turns-6),state.history.restores||0,owner,...terms).all()).results||[];
+      recovered.memories=recallArchived(stored.map(r=>JSON.parse(r.response)),options).memories;
+    }
+    const found=candidates.filter(r=>{
       const input=actualInput(r);
       return input&&(input.type==='choice'||input.type==='free'&&!splitPlayerInput(input.text).outOfCharacter.length);
     }).map(r=>{
@@ -517,10 +538,15 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     });
     // A word that is in every moment found weighs less than the one that names this one.
     const weight=Object.fromEntries(terms.map(t=>[t,1/(1+found.filter(x=>x.has.includes(t)).length)]));
-    return found.map(x=>{
+    const dialogue=found.map(x=>{
       const people=[x.q.speaker,...(x.q.speech||[])].filter(p=>p?.id),here=npc&&people.some(p=>p.id===npc);
       return {turn:x.turn,day:x.q.clock?.dayOfStory,npc:here?npc:x.q.speaker?.id||null,with:[...new Set(people.map(p=>shown(p.name,state.language)).filter(Boolean))].slice(0,4),player:safeExcerpt(x.player,140),reply:around(x.q.narration,x.has,300),score:x.has.reduce((n,t)=>n+weight[t],0)*(here?1.5:1)};
-    }).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,3).map(({score,...x})=>x);
+    }).sort((a,b)=>b.score-a.score||b.turn-a.turn).slice(0,3).map(({score,...x})=>({...x,kind:'gm-dialogue'}));
+    const memories=recovered.memories;
+    // A scoped memory is useful even in the one-slot interpreter. In narration, reserve
+    // one of the three slots for the best global dialogue whenever both types exist.
+    const recall=memories.length?[memories[0],...dialogue.slice(0,1),...memories.slice(1),...dialogue.slice(1)].slice(0,3):dialogue;
+    return [...recovered.facts.map(f=>({...f,kind:'confirmed-outcome'})),...recall];
   }
   // The part of an old reply that has the words asked about, not just its beginning.
   function around(text,terms,max){
@@ -564,11 +590,13 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       const lines=[s.state.character.name+' — Kalvatar: Tales of the Isles',es?'Diario privado de campaña':'Private campaign journal',''];
       for(const r of entries){
         const q=r.turn,input=actualInput(r),j=r.journal,clock=q.clock;
-        lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language)].filter(Boolean).join(' / '):'')); 
+        lines.push((marks.has(q.turn)?'★ ':'')+(es?'Turno ':'Turn ')+q.turn+(clock?.dayOfStory?' · '+(es?'Día ':'Day ')+clock.dayOfStory:'')+(j?.start?' · '+[shown(j.start.place,q.language),shown(j.start.site,q.language),shown(j.start.interior,q.language)].filter(Boolean).join(' / '):'')); 
         if(q.action?.kind==='continuity')lines.push(es?'Corrección de continuidad (sin coste)':'Continuity correction (no cost)');
         if(q.restored)lines.push((es?'Checkpoint restaurado: turno ':'Checkpoint restored: turn ')+q.restored.turn);
         lines.push((input?.type==='direction'?(es?'Sugerencia privada al DM: ':'Private GM suggestion: '):(es?'Tú: ':'You: '))+(['free','direction'].includes(input?.type)?input.text:input?.label||shown(q.action?.label,q.language)||(es?'Texto original no registrado.':'Original input not recorded.')));
         lines.push('DM: '+q.narration);
+        if(j?.confirmed?.text)lines.push((es?'Hechos confirmados: ':'Confirmed outcomes: ')+shown(j.confirmed.text,q.language));
+        if(j?.end&&JSON.stringify(j.start)!==JSON.stringify(j.end))lines.push((es?'Destino: ':'Destination: ')+[shown(j.end.place,q.language),shown(j.end.site,q.language),shown(j.end.interior,q.language)].filter(Boolean).join(' / '));
         if(q.check)lines.push(q.check.skill+' · '+q.check.total+' / DC '+q.check.dc+' · '+(q.check.success?(es?'Éxito':'Success'):(es?'Fallo':'Failure')));
         if(q.delta?.bank&&!q.restored)lines.push((es?'Saldo de ahorro en los Tesoreros: ':'Reckoners savings balance: ')+q.delta.bank.balanceBits+' Bits');
         if(q.delta?.bits&&!q.restored)lines.push((es?'Bolsa: ':'Purse: ')+(q.delta.bits>0?'+':'')+q.delta.bits+' Bits');

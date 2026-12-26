@@ -3439,7 +3439,13 @@ export function createEngine({ world, scenarios = [] }) {
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
-      try{ctx.journalRecall=(await recallJournal(ctx)).map(r=>({...r,player:suggestive(r.player,lang)||r.player}))}catch{ctx.journalRecall=[]}
+      try{
+        const recalled=await recallJournal(ctx);
+        const facts=recalled.filter(r=>r.kind==='confirmed-outcome').map(({kind,...r})=>r);
+        ctx.archivedOutcomes=facts;
+        ctx.confirmedOutcomes=[...(ctx.confirmedOutcomes||[]).slice(0,1),...facts,...(ctx.confirmedOutcomes||[]).slice(1)].slice(0,4);
+        ctx.journalRecall=recalled.filter(r=>r.kind!=='confirmed-outcome').map(r=>r.player?{...r,player:suggestive(r.player,lang)||r.player}:r);
+      }catch{ctx.journalRecall=[]}
     }
 
     if(resume) {
@@ -4099,8 +4105,12 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation.lastExchange=null;
       delete narrateCtx.conversation.previousWithFocus;
     }
-    if(!restoring&&!oocOnly&&ctx.journalRecall?.length){
-      narrateCtx.journalRecall=ctx.journalRecall;
+    if(!restoring&&!oocOnly){
+      if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);
+      if(ctx.journalRecall?.length){
+        // GM dialogue may concern anybody. Only private NPC recollections are filtered by owner and actual presence.
+        narrateCtx.journalRecall=ctx.journalRecall.filter(r=>r.kind!=='npc-memory'||narrateCtx.npcs.some(n=>n.id===r.npc)&&(!narrateCtx.conversation.focus||narrateCtx.conversation.focus.id===r.npc));
+      }
     }
     const appraisalSpeaker=selected?.npc&&narrateCtx.npcs.some(n=>n.id===selected.npc)?selected.npc:null;
     const mealMessage=oocOnly&&mealRequest?textOf(mealRequest.message,lang):(selected?.mealFor||selected?.id==='look:meal-order')?textOf(branch.text,lang):null;

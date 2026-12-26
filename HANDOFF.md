@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova + Flare: Living Memory integration (#262)
+
+- Merge #261 (9651c47) into `nova/solo-living-memory` as a real two-parent merge; retain `BUDGET.*.past`, `packPast`, 40 active NPC memories, notebook.mjs, POST /notebook, notebook controls and cross-speaker GM dialogue recall with `with`. #262 adds immutable per-turn NPC archives and confirmed outcomes (legacy deltas only for old journals), actual interior/destination, and the archive recipient filter.
+- Use `recallWords` and #261's ranked global search for GM dialogue. Only archive memories carry a private NPC owner; in narration verify that owner is still in the actual cast and, when focused, the same NPC. The three past slots share memory and dialogue; when both exist, one of each is packed before notebook filling. GM-only dialogue must not be treated as an NPC's own knowledge. No increase to #261's prompt budgets or model calls. Extra archive lookup is bounded, optional and same save/timeline only.
+- Client v94, CSS v46. Retain the Spanish and English GM notebook tab, separate confirmed facts from recap and show archived memories in the person-filtered journal. New combined service tests exercise >40 memories, global recall with a different speaker, same-owner recall, legacy outcomes, Retcon and checkpoint branches; new Chromium assertions exercise both journal modes.
+- Run every server check and Chromium CI on the merged branch before publishing; verify the deployment. No migrations, production save rewrites, canon edits or budget changes. Old memories that were never saved cannot be invented.
+
 ## 26 Dec — Flare: the GM's memory and the Journal (`flare/solo-dm-memory`)
 
 - **Cause.** The save kept the story, but once the scene took over 60% of the turn budget the prompt dropped the recap and all but the last turn summary. Measured after 30 turns: one line of the past reached the GM.
