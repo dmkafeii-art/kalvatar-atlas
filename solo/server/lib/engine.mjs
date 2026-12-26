@@ -1325,6 +1325,7 @@ export function createEngine({ world, scenarios = [] }) {
     return dealRequest(state,raw,{ai:{days:1,meals:{add:[],drop:[]},us:!alone&&together.length>0,lodging:true,asks:false}});
   }
   function isLocalDeal(state,action,catalog=[]){
+    if(groupWait(state,action))return true;
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
     if(action.type!=='free')return false;
@@ -3242,6 +3243,26 @@ export function createEngine({ world, scenarios = [] }) {
   const resting = state => Object.values(state.npcs).filter(n=>n.offDuty&&n.status==='companion'&&n.offDuty.placeId===state.location.placeId);
   // Whoever the story placed in a house or behind a door ("the landlord", "Didi's mother") is met there, not in the street.
   const storyFolk = state => Object.values(state.npcs).filter(n=>n.status==='present'&&!n.shopKind&&isImprovised(state,n)&&n.memory?.some(m=>/^(?:Who they are in the story: |Lives with )/u.test(m.text))).map(n=>n.id);
+  // Skip the small talk only for an explicit wait for one local, separated
+  // party. A private pacing note is never spoken by a character.
+  function groupWait(state,action){
+    if(action.type!=='free'||state.status!=='active'||state.pendingCheck||privateScene(state)||inFight(state)||lawStop(state)||state.table||state.history.intimate)return null;
+    const input=splitPlayerInput(action.text);
+    if(input.oocOnly||input.outOfCharacter.length>1)return null;
+    const clean=s=>folded(s).replace(/[*"“”«».,!]/gu,' ').replace(/\s+/gu,' ').trim();
+    const line=clean(input.inCharacter),note=clean(input.outOfCharacter[0]);
+    if(note&&!/^(?:(?:me rio|sonrio|i laugh|i smile) )?(?:bueno |well )?(?:toca esperar|a esperar|espero|we wait|i wait|time to wait)$/u.test(line))return null;
+    const m=(note||line).match(/^(?:(?:no (?:me )?hagas (?:mas )?rol|salta|avanza|espero|esperamos|esperar) hasta que (?:lleguen|vuelvan|regresen) (las chicas|los chicos|mis companeros|ellas|ellos|las dos|las tres|los dos|los tres)|(?:(?:i |we )?wait|skip(?: ahead)?|no (?:more )?roleplay) until (the girls|the guys|my companions|they|both of them|all three) (?:arrive|return|come back))$/u);
+    if(!m)return null;
+    const group=resting(state),who=m[1]||m[2];
+    if(group.length<2||!group.some(n=>n.offDuty.stays)||group.some(n=>!n.met||n.offDuty.until!==group[0].offDuty.until||n.offDuty.spot!==group[0].offDuty.spot))return null;
+    if((/dos|both/u.test(who)&&group.length!==2)||(/tres|three/u.test(who)&&group.length!==3))return null;
+    const list=(key,and)=>group.slice(0,-1).map(n=>n.name[key]).join(', ')+and+group.at(-1).name[key];
+    return {id:'go:story:join',kind:'look',minutes:group.every(n=>sameSpot(state,n))?NEAR_MINUTES:20,along:group.map(n=>n.id),groupWait:true,
+      label:{es:'Esperar al grupo',en:'Wait for the group'},outcome:{effects:[],text:{
+        es:'Al cabo de un rato, '+list('es',' y ')+' vuelven a reunirse contigo.',
+        en:'After a while, '+list('en',' and ')+' return to join you.'}}};
+  }
   // Already outside, and she was the one they were waiting for.
   function storyJoin(state,text){
     const back=privateScene(state)?null:waitsFor(text,resting(state))[0];
@@ -3631,8 +3652,8 @@ export function createEngine({ world, scenarios = [] }) {
     let unlisted=null;
     const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
-    const storyGo=!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
-      ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null;
+    const storyGo=(!resume&&!claimed&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&groupWait(state,action))||(!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
+      ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null);
     const agreement=spokenAct&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
@@ -4183,7 +4204,7 @@ export function createEngine({ world, scenarios = [] }) {
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
     else if(ctx.conversation.addressed && !oocOnly && JSON.stringify(state.location)===JSON.stringify(next.location) && npcsHere(next).some(n=>n.id===ctx.conversation.addressed.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.addressed.id;
-    let transition=null;
+    let transition=selected?.groupWait?textOf(selected.outcome.text,lang):null;
     if(signal==='out'||handoff){next.history.focus=null;next.history.lastExchange=null;}
     if(handoff){
       const target=next.npcs[handoff.target.id],name=textOf(target.name,lang);

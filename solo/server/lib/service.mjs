@@ -846,6 +846,9 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       if(narrator.live&&!usages.length&&e?.code?.startsWith?.('narrator_'))usages.push({purpose:'refused',provider:'provider',model:narrator.model,costMicro:0});
       await finish(e.code || 'error');
       await noteProvider(e);
+      // Validation failed before the save write. Keep the original 502 and
+      // allow the same draft recovery as for a rejected provider request.
+      if(e instanceof TurnError&&e.code==='narrator_invalid')return error(e.status,e.code,{notCommitted:true,quotas:await budget.status(user.userId)});
       if (e instanceof TurnError) return error(e.status, e.code);
       if (e?.code?.startsWith?.('narrator_')) {
         // The lease has been released and usage settled; this request did not

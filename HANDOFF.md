@@ -11,6 +11,11 @@
 - The third scene button opens a local search over actual actions. It starts with the draft or a recent free action and shows available reasons and checks. No action, diagnostics or report is sent on opening. Choosing follows the ordinary confirmation flow. Short payment retries now count in the existing scene detector.
 - A separate one-turn direction requests a concrete hint about the last turn. It uses the previous same-site attempt as context only. Never treat it as the exit signal. See server-told-check and ui-browser-check.
 
+## 26 Dec — Nova, wait for the group and recover invalid turns (`nova/solo-wait-recovery`)
+
+- A free wait until the group arrives, including a private pacing note after a brief wait line, uses the existing local join transition for companions temporarily apart in the same town. No new people or generated reply. See server-presence-check.
+- Both narrator validation errors already released the lease before writing. Return notCommitted so the client keeps the draft and offers editing or the same retry. Provider usage can still apply. No save migration.
+
 ## 26 Dec 2026: Flare, the game's Atlas brought up to date (`flare/solo-atlas-sync`)
 
 - `main` merged into `nova/solo-rpg`. The game had 696 of the Atlas's 710 entries; it now has all of them, and every later edit. Each solo change to `entries*.json` was already on `main`, so `main`'s files were taken whole. No reference held by an old save disappears.

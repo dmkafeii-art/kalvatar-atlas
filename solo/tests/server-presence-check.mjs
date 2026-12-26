@@ -75,6 +75,18 @@ for(const lang of ['es','en']){
     ok(after.history.focus===target.id&&result.response.narration.includes('Ruvan'),lang+' resolved the intended conversation '+retry);
     ok(after.party.companions.length===3&&after.party.companions.every(id=>after.npcs[id].offDuty?.stays),lang+' temporary parting only');
     ok(!after.history.sceneApart?.includes(bystander.id)&&after.location.siteId===before.location.siteId,lang+' bystander and location unchanged');
+    if(!retry){
+      const text=t(lang,'*I laugh* "Well, time to wait" (skip ahead until the girls arrive)','*me rio* "bueno.. toca esperar" (no me hagas rol hasta que lleguen las chicas)');
+      const action={type:'free',text};
+      ok(E.isLocalDeal(after,action),lang+' wait without reserving AI');
+      const noCall=async()=>{throw Error('unexpected narrator call on party wait')};
+      const joined=await E.playTurn({state:structuredClone(after),action,narrator:{id:'local',live:false,interpret:noCall,narrate:noCall},dice:diceRoller([10])});
+      const back=validateState(JSON.parse(JSON.stringify(joined.state)),E.world);
+      ok(back.party.companions.length===3&&back.party.companions.every(id=>!back.npcs[id].offDuty&&joined.response.narration.includes(back.npcs[id].name[lang])),lang+' all parted companions return in one turn');
+      ok(back.purse.bits===after.purse.bits&&back.location.siteId===after.location.siteId&&back.time.elapsedMinutes>after.time.elapsedMinutes,lang+' time passes here without a charge');
+      ok(!E.isLocalDeal(back,action),lang+' no duplicate return');
+      ok(!E.isLocalDeal(after,{type:'free',text:t(lang,'I do not wait until the girls arrive','No espero hasta que lleguen las chicas')}),lang+' negation is not a reunion');
+    }
     await run(after,t(lang,'How are you?','¿Cómo estás?'));
     ok(seen.conversation.focus?.id===target.id&&!here(),lang+' next reply belongs to the new person');
   }
