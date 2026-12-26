@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Flare: what stays after a private moment (`flare/solo-morning-after`)
+
+- **Gap.** When the player faded to black, the GM wrote what the two said afterwards (a confidence, a plan), the player read it, and it was never sent back to the GM. Private scenes also stay out of recall and of the memory archive, on purpose.
+- **Now** (`night.mjs`): `npc.night = { day, text?, met? }` keeps only that `aftermath`, up to 420 characters in whole sentences, without any that names the act or the body. One per person, the latest. Leaving without fading keeps the day and no invented words. A no leaves nothing.
+- **Used** in `romanceRule`: the same night; at the first meeting of the next three days, once, with a gesture by nature (`MORNING`, eight of them); and later only when the player speaks of it. With others present, nothing is said aloud. Never after a no, on the way out, in business or a fight, near a young person, with romance off or an ended bond.
+- The fade also asks for a notebook `note` when a plan is made there.
+- `rewindClock` now moves the dates of `bond`, `night` and `said` back with the clock.
+- Recall, archive, budgets, models and client unchanged. No migration. `server-night-check.mjs`. Not tried with the live GM.
+
 ## 26 Dec — Nova, personal initiative (`nova/solo-emotional-initiative`)
 
 - Replace an existing ownMove slot only for an established adult couple alone in a private interior, private romance enabled. The last confidence, apology or declaration can shape one optional follow-up within the next three story days. No assumed loose end, escalation or action. Direct questions, requests, pauses, ties in dates and newer refusals suppress it.

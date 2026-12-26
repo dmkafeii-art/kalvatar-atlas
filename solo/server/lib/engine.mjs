@@ -45,6 +45,7 @@ import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
+import { rememberNight, nightRule, metAfter } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
@@ -4064,7 +4065,7 @@ export function createEngine({ world, scenarios = [] }) {
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
     let initiativeOwner=null,opportunity=null;
-    let resumeFor=null,sceneOver=false,tie=null,dialogueRelationship=null,dialogueLeaving=false;
+    let metNight=null,resumeFor=null,sceneOver=false,tie=null,dialogueRelationship=null,dialogueLeaving=false;
     // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
     narrateCtx.absent=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.status!=='gone'&&!leavingNow.has(n.id)&&!narrateCtx.npcs.some(x=>x.id===n.id)&&(n.offDuty||(next.history.sceneApart||[]).includes(n.id)||!isImprovised(next,n))).map(n=>({id:n.id,names:[...new Set([textOf(n.name,lang),n.name.en,n.name.es])]}));
@@ -4108,6 +4109,11 @@ export function createEngine({ world, scenarios = [] }) {
       const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
+      // What was said once the scene had closed, and the first time they meet after it.
+      if(loved&&!step&&!unwilling&&!nearYoung&&!refused&&!over&&!special&&!going&&!busy&&!signal&&romancePossible(next,loved)&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended'&&next.preferences.romance==='private'){
+        const night=nightRule(next,loved,{day,hour:clockOf(next).time.hour,text:said,alone:here.length===1});
+        if(night){narrateCtx.romanceRule=[narrateCtx.romanceRule,night.line].filter(Boolean).join(' ');if(night.morning)metNight=loved.id;}
+      }
       // Only the recipient remembers what the player said.
       const activePartner=was&&state.history.intimate?.npc===loved?.id;
       if(loved&&(near?.id===loved.id||activePartner)&&!nearYoung&&!signal&&romancePossible(next,loved)){
@@ -4124,7 +4130,8 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
-      const own=talker&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      // One initiative a reply: the first meeting after a night is already theirs.
+      const own=talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
       if(own)initiativeOwner=talker.id;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
@@ -4507,6 +4514,9 @@ export function createEngine({ world, scenarios = [] }) {
       delete nv.value.aftermath;
     }
     if(tie&&!misvoiced)settleTie(next,tie,{day:clockOf(next).dayOfStory,turn,narration:nv.value.narration});
+    if(metNight&&!misvoiced&&next.npcs[metNight])metAfter(next.npcs[metNight]);
+    // Left without fading: there is still a day after.
+    if(sceneOver&&state.history.intimate&&!restoring&&next.npcs[state.history.intimate.npc]&&!next.npcs[state.history.intimate.npc].said?.refusal?.paused)rememberNight(next.npcs[state.history.intimate.npc],clockOf(next).dayOfStory,'');
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){
@@ -4525,6 +4535,7 @@ export function createEngine({ world, scenarios = [] }) {
         delete nv.value.interlude;delete nv.value.aftermath;
       }else if(partner){
         delete next.history.intimate;
+        rememberNight(partner,clockOf(next).dayOfStory,nv.value.aftermath);
         nv.value.aftermath=modest(nv.value.aftermath)||(lang==='es'?'Más tarde, el silencio entre los dos es cómodo, y nadie tiene prisa por romperlo.':'Later, the silence between you is easy, and nobody is in a hurry to break it.');
         recordPrivate(next,partner,clockOf(next).dayOfStory);
         for(let i=soft.length-1;i>=0;i--)if(soft[i].type==='time')soft.splice(i,1);

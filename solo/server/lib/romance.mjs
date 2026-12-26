@@ -232,7 +232,7 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
   if (wedding) return 'The wedding of the player and this person, now, in this place. Whoever is here attends, each in their own way. ' + (wedding === 'heartland' ? 'In the Heartland harbors a merrin, the red kerchief, binds the couple’s hands. ' : 'Use only customs given in lore. ') + 'Give this person their vow, short and made of what the two have lived. Never write the player’s: leave them room to say it. No sermon, no invented canon guests.';
-  if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act.';
+  if (fading) return 'The player has chosen to fade to black. Close on one small image, then "interlude":"privacy" and aftermath: 2–4 sentences of later closeness made of their own details (a joke, a confidence, a plan), never the act. It will be remembered: a plan made there is also worth a "note".';
   const at = numberOf(focus.id) + state.history.turns, kept = b && b.stage !== 'ended' ? focus.keepsakes || [] : [];
   const theirs = kept.length ? [kept[at % kept.length], kept.length > 1 ? kept[(at + 1) % kept.length] : null].filter(Boolean).map(k => '“' + k.text + '”').join(' ') : '';
   const said = b && b.stage !== 'ended' ? saidContext(focus, day) : '';
