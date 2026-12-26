@@ -296,6 +296,9 @@ try{
  await click('#gameStoryNav');
  check(await ev("(()=>{const r=document.querySelector('#dmResponse').getBoundingClientRect(),s=document.querySelector('#dmResponse .npc-dialogue').getBoundingClientRect();return s.left>=r.left&&s.right<=r.right&&s.width>0})()"),'nested dialogue fits mobile response card');
  check(await ev("!document.querySelector('#directorPanel').hidden && !document.querySelector('#directorPanel').open && document.querySelector('#directorPanel summary').textContent==='Suggest to the GM'"),'private GM panel is optional and collapsed');
+ await click('#signalStuck');
+ check(await ev("!document.querySelector('#stuckPanel').hidden && document.querySelector('#signalStuck').textContent.includes('frustrated') && document.querySelector('#stuckHint').textContent.includes('1 turn')"),'private stuck help in English');
+ await click('#signalStuck');
  await click('#directorPanel summary');await click('#directorComplicate');
  check(await ev("document.querySelector('#directorText').value.includes('natural complication') && document.querySelector('#freeText').value===''"),'director preset fills separate composer without player dialogue');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'director fits mobile viewport');
@@ -371,6 +374,11 @@ try{
  check(await ev("document.querySelector('#packSlots').textContent.includes('Calzado') && document.documentElement.scrollWidth<=innerWidth+1"),'pack in Spanish fits mobile');await shot('movil','#inventoryPanel');
  await click('#gameStoryNav');const before=await ev("document.querySelector('#story').textContent");
  check(await ev("[...document.querySelectorAll('#signalRow button')].every(b=>!b.disabled&&b.offsetHeight>=44) && document.querySelector('#signalOut').textContent.includes('Sácame') && document.documentElement.scrollWidth<=innerWidth+1"),'signals to the DM in reach and in Spanish');
+ await ev("document.querySelector('#freeText').value='posada';true");await click('#signalStuck');
+ check(await ev("document.querySelector('#stuckGoal').value==='posada' && !document.querySelector('#stuckPanel').hidden && document.querySelector('#signalStuck').textContent==='Estoy frustrado' && document.documentElement.scrollWidth<=innerWidth+1"),'mobile help uses the draft and fits');
+ await click('#signalStuck');
+ check(await ev("document.querySelector('#freeText').value==='posada' && document.querySelector('#stuckPanel').hidden && document.querySelector('#story').textContent==="+JSON.stringify(before)),'closing help preserves the draft and story');
+ await ev("document.querySelector('#freeText').value='';true");
  await shot('signal','#freeForm');await click('#signalRepeat');await waitIdle();check(await ev("document.querySelector('#error')?.hidden!==false || !document.querySelector('#error').textContent"),'a signal is one tap and no error');
  // A week at an inn, asked and paid for in the player's own words.
  const say=async text=>{await click('#gameStoryNav');await ev(`(()=>{const f=document.querySelector('#freeText');f.value=${JSON.stringify(text)};f.dispatchEvent(new Event('input'));return true})()`);await click('#perform');await waitIdle();return ev("document.querySelector('#story').textContent")};
