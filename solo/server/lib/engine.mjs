@@ -4075,7 +4075,7 @@ export function createEngine({ world, scenarios = [] }) {
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
       const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=signal==='out'&&(was||Boolean(today))||Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,special=selected?.id==='romance:fade'||selected?.wed;
       // Nobody in particular was spoken to: whoever shares the player's life may speak first.
-      const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>isCouple(bondOf(next,n))))||null;
+      const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>n.id===state.history.intimate?.npc&&was)||here.find(n=>isCouple(bondOf(next,n))))||null;
       sceneOver=over;
       const nearYoungNow=youngHere(next,here);
       const busy=Boolean(over||special||check||inFight(next)||fightEnd||unwilling||selected?.price!=null||selected?.dealStage||['buy','sell','work','quest','service','pay'].includes(selected?.kind)||lawStop(next));
@@ -4101,10 +4101,13 @@ export function createEngine({ world, scenarios = [] }) {
       const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id,fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : rule;
-      // Kept as a fact with its day, only between two who already have a bond and only for what the player said.
-      if(loved&&near?.id===loved.id&&!nearYoung&&!signal&&(refused||!ctx.input.outOfCharacter.length)&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended'){
-        if(refused)rememberSaid(next.npcs[loved.id],['refusal'],day);
-        else if(holds.length&&!unwilling)rememberSaid(next.npcs[loved.id],holds,day);
+      // Only the recipient remembers what the player said.
+      const activePartner=was&&state.history.intimate?.npc===loved?.id;
+      if(loved&&(near?.id===loved.id||activePartner)&&!nearYoung&&!signal&&romancePossible(next,loved)){
+        const bond=bondOf(next,loved);
+        // Even a first private moment can end before a formal bond exists.
+        if(refused&&(activePartner||bond&&bond.stage!=='ended'))rememberSaid(next.npcs[loved.id],['refusal'],day);
+        else if(holds.length&&!unwilling&&!ctx.input.outOfCharacter.length&&bond&&bond.stage!=='ended')rememberSaid(next.npcs[loved.id],holds,day);
       }
       // The current reply has precedence over optional romantic beats. This is a
       // tone hint only; it cannot open romance, assume consent or add an effect.
@@ -4143,7 +4146,7 @@ export function createEngine({ world, scenarios = [] }) {
         const person=state.npcs[direct.npc],kinds=lineHolds(ctx.input.inCharacter);
         if(person&&!dialogueLeaving&&!ctx.input.outOfCharacter.length){
           const social=state.socialContinuity?.bonds?.[person.id];
-          const prior=relationship&&isCouple(bondOf(state,person))?person.said:null;
+          const prior=state.preferences.romance==='private'&&!youngHere(next,npcsHere(next))&&isCouple(bondOf(state,person))?person.said:null;
           narrateCtx.resolution.dialogue_director.motive=personalDirection({nature:natureOf(state,person),mood:bondMood(person),journeys:social?.journeys,said:prior,kinds,day:clockOf(state).dayOfStory});
           if(kinds.length)delete narrateCtx.resolution.unasked;
         }

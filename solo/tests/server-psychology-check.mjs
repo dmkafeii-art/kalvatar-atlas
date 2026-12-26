@@ -56,6 +56,9 @@ for(const lang of ['en','es']){
  reply={speaker:NELL,narration:t(lang,'"I hear you," Nell says.','«Te escucho», dice Nell.'),speech:[{index:0,npc:NELL}],interlude:'privacy'};
  let start=(await play(base,t(lang,'*I kiss her*','*la beso*'))).state;
  ok(start.history.intimate,lang+' setup');
+ const unbonded=structuredClone(start);delete unbonded.npcs[NELL].bond;
+ const declined=(await play(unbonded,'No.')).state;
+ ok(!declined.history.intimate&&declined.npcs[NELL].said?.refusal?.paused&&!declined.npcs[NELL].bond,lang+' a first private scene can also be stopped');
  let stop=(await play(start,'No.')).state;
  ok(!stop.history.intimate&&stop.npcs[NELL].said?.refusal?.paused,lang+' bare no closes');
  delete stop.history.desire;stop.time.elapsedMinutes+=1440*3;

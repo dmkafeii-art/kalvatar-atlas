@@ -115,5 +115,5 @@ export function validateSaid(n, fail) {
 // existing partner and response checks succeed. Affection alone never does.
 export function asksToResume(text) {
   const line = fold(text).replace(/[“”«»"*¡!.]/gu, '').trim();
-  return /^(?:(?:ahora si|si|yes|now)[, ]+)?(?:quiero (?:retomar (?:la intimidad|lo de antes)|intimar contigo|seguir con nuestra intimidad)|retomemos la intimidad|ahora si quiero seguir|quiero volver a intimar contigo|i want to (?:resume (?:our )?intimacy|be intimate with you|continue our intimate moment)|i am ready to be intimate with you|let['’]?s resume (?:our )?intimacy)(?: ahora| now)?$/u.test(line);
+  return /^(?:(?:ahora si|si|yes|now|ahora|esta vez|esta noche|tonight)[, ]+)?(?:(?:ya )?quiero (?:retomar (?:la intimidad|lo de antes|nuestro momento)|(?:volver a )?intimar contigo|seguir con nuestra intimidad|estar a solas contigo y retomar la intimidad)|retomemos la intimidad|(?:i want|i[’']d like) to (?:resume (?:our )?intimacy|be intimate with you|continue our intimate moment)|i(?: am|[’']m) ready to be intimate with you|let['’]?s resume (?:our )?intimacy)(?: ahora| now)?$/u.test(line);
 }
