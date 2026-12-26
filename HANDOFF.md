@@ -9,6 +9,10 @@
 - Bank panel: the investment account now says that it is registered in person at the banking quarter, and that it moves no money until Kafeii approves the Atlas terms. There are no such terms in the Atlas yet.
 - `server-wages-check.mjs`. Not tried with the live GM.
 
+## 26 Dec — Nova, paying a separate lunch at the inn (`nova/inn-meal-payment`)
+
+- At the counter, a simple payment after a single meal total takes the existing bill path before the old lodging receipt. After the old nights refusal, retry with an explicit matching amount and meal. Added the missing spoken teens in both languages. See server-deals-check.
+
 ## 26 Dec — Nova, continue a named search (`nova/solo-find-person`)
 
 - For known improvised people who faded from the active cast, allow an explicit local search at their saved site via returnToScene. Do not bring a remote, dismissed or scheduled NPC into the scene. Show a known district even for an away NPC.
