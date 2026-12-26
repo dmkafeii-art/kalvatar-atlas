@@ -49,6 +49,7 @@ import { lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs'
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { dialogueDirection } from './narrative-director.mjs';
+import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection } from './scene-flow.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -1923,8 +1924,8 @@ export function createEngine({ world, scenarios = [] }) {
 
   // The way out a roleplay line takes, from the shop, the inn or a rented room.
   function exitOffer(state,offered,text){
-    const inRoom=Boolean(activeRoom(state)?.inside),last=state.history.lastExchange;
-    const where=spokenExit(text)||headsOut(text,{inRoom})||(inRoom&&goesOnward(text)&&last&&speaksOfLeaving(text+' '+(last.player||'')+' '+(last.reply||''))?'room':null);if(!where)return null;
+    const inRoom=Boolean(activeRoom(state)?.inside),last=(!state.history.sceneFlow||sceneFlowFor(state,sceneKey(state)))?state.history.lastExchange:null;
+    const where=spokenExit(text)||headsOut(text,{inRoom})||(inRoom&&goesOnward(text)&&unqualifiedForward(text)&&last&&speaksOfLeaving(text+' '+(last.player||'')+' '+(last.reply||''))?'room':null);if(!where)return null;
     const get=id=>offered.find(a=>a.available&&a.id===id);
     if(where==='street'){
       const door=get('shop:leave');if(door)return door;
@@ -2426,9 +2427,11 @@ export function createEngine({ world, scenarios = [] }) {
     const focus = known.find(n => n.id === (addressed?.id || visit?.id || (other||absent?roleTarget:state.history.focus)));
     const apart=(state.history.sceneApart||[]).map(id=>state.npcs[id]).filter(Boolean).map(n=>({id:n.id,name:textOf(n.name,lang)}));
     const prioritized=prioritizeActions(offered,{text:input.inCharacter,lang,target:addressed?.id||visit?.id||roleTarget,visit,questSteps:quests.map(q=>q.next?.id).filter(Boolean),choiceId:action.choiceId});
-    const last = state.history.lastExchange;
-    const lastExchange = !other&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
-    const recentScene=state.history.recent.filter(t=>t.action!=='ooc').slice(-3);
+    const last = state.history.lastExchange, scope=sceneKey(state,focus?.id||null), flow=sceneFlowFor(state,scope);
+    const sameScene=!state.history.sceneFlow||Boolean(flow);
+    const lastExchange = !other&&sameScene&&last?.placeId === loc.placeId && (last.siteId ?? null) === (loc.siteId ?? null) ? { player: last.player, reply: last.reply } : null;
+    const scopedReplies=sceneReplies(state,scope);
+    const echo=scopedReplies.length>1&&circlesBack(scopedReplies.at(-1),scopedReplies.slice(0,-1));
     const investigation=investigationTrail(state,input.inCharacter);
     const goalLead=objectiveLead(world,state,offered);
     const engaged=action.type!=='direction'&&!input.oocOnly&&objectiveEngaged(state,input.inCharacter,action.choiceId,goalLead);
@@ -2436,10 +2439,13 @@ export function createEngine({ world, scenarios = [] }) {
     const activeLead=(legacyKrysta||activeObjective(state)?.kind!=='krysta'&&krystaInquiry(state.history,input.inCharacter))?krystaLead(world,state):null;
     const lead=(activeLead&&offered.some(a=>a.available&&a.id===activeLead.route)?activeLead.route:null)||(engaged?goalLead:null);
     const objective=objectiveContext(state,engaged,lead);
-    const repeated=repeatedRequest(state,input,action);
-    const pacing=repeated?.count>=2||objective?.stalled||investigation?.revisited?'possible_stall':recentScene.length===3&&recentScene.every(t=>t.action==='free'||/^(talk|social|meet):/.test(t.action))&&lastExchange&&!state.history.outcomes?.some(o=>o.turn>=recentScene[0].turn)?'possible_stall':null;
+    const repeated=repeatedRequest(state,input,action,{scope});
+    // Conversation length is not a stall. Only an actual repeated request/reply
+    // or a stalled engine objective provides evidence of a problem.
+    const pacing=repeated?.count>=2||objective?.stalled||investigation?.revisited||echo?'possible_stall':null;
     return {
       input,
+      sceneScope:scope,sceneEcho:echo,
       social: socialContext(state,known.map(n=>n.id),focus?.id),
       ...(correctionRequest(input)?{inventoryCorrectionRequest:draftInstructions}:{}),
       customInventory:customInventoryContext(state,input.inCharacter||action.text||'',action.choiceId||'',focus?.id||''),
@@ -3499,7 +3505,7 @@ export function createEngine({ world, scenarios = [] }) {
         const inviteId=namedGuest.length===1?'lodging:invite:'+namedGuest[0].id:null;
         const together=/^(?:let'?s go to my room|we go to my room|vamos a mi cuarto|vamos a mi habitacion)$/u.test(roomText);
         const togetherId=together&&activeRoom(state)?.invitedId?'lodging:return:'+activeRoom(state).invitedId:together&&ctx.conversation.focus?'lodging:invite:'+ctx.conversation.focus.id:null;
-        const goingUp=activeRoom(state)&&!activeRoom(state).inside&&(goesUp(ctx.input.inCharacter)||goesOnward(ctx.input.inCharacter)&&speaksOfRoom((state.history.lastExchange?.player||'')+' '+(state.history.lastExchange?.reply||'').split(/[.!\n]/u).filter(x=>/\?/u.test(x)).join(' ')));
+        const goingUp=activeRoom(state)&&!activeRoom(state).inside&&(goesUp(ctx.input.inCharacter)||goesOnward(ctx.input.inCharacter)&&unqualifiedForward(ctx.input.inCharacter)&&ctx.conversation.lastExchange&&speaksOfRoom((ctx.conversation.lastExchange.player||'')+' '+(ctx.conversation.lastExchange.reply||'').split(/[.!\n]/u).filter(x=>/\?/u.test(x)).join(' ')));
         const directRoom=roomRent?'lodging:rent':roomReturn||goingUp?'lodging:return':roomLeave?'lodging:leave':inviteId||togetherId;
         const mentionOnly=activeRoom(state)&&/^(?:(?:i (?:already )?(?:have|rented|have rented|booked)|i've rented)|(?:ya )?(?:tengo|alquile|he alquilado|reserve)) (?:a |my |un |una |mi )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText.replace(/^["“«]+|["”»]+$/gu,''));
         // "Merit, come with us to the evening walk": for somebody of the house, where to is only talk. A room is never that.
@@ -4060,9 +4066,11 @@ export function createEngine({ world, scenarios = [] }) {
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
     narrateCtx.absent=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.status!=='gone'&&!leavingNow.has(n.id)&&!narrateCtx.npcs.some(x=>x.id===n.id)&&(n.offDuty||(next.history.sceneApart||[]).includes(n.id)||!isImprovised(next,n))).map(n=>({id:n.id,names:[...new Set([textOf(n.name,lang),n.name.en,n.name.es])]}));
     narrateCtx.cast=castOf(next,npcsHere(next).filter(n=>n.met||n.status==='companion'),{text:ctx.input.inCharacter||'',name:n=>textOf(n.name,lang),where:n=>textOf(world.entry(n.placeId)?.title,lang)||''});
-    if(!restoring&&!oocOnly&&(!direction||signal)&&state.history.replies?.length)narrateCtx.replies=state.history.replies;
-    if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,state.history.replies);narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
-    if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&goesOnward(ctx.input.inCharacter))narrateCtx.resolution.onward='The player has agreed or is moving on. What was proposed happens now: show it under way or done, and do not ask again.';
+    if(!restoring&&!oocOnly&&(!direction||signal)&&ctx.sceneScope===narrateBase.sceneScope){
+      const replies=sceneReplies(state,narrateBase.sceneScope);if(replies.length)narrateCtx.replies=replies;
+    }
+    if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,sceneReplies(state,ctx.sceneScope));narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
+    if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&ctx.sceneScope===narrateBase.sceneScope&&goesOnward(ctx.input.inCharacter)&&unqualifiedForward(ctx.input.inCharacter))narrateCtx.resolution.onward=ONWARD_DIRECTION;
     if(!restoring&&!oocOnly&&(!direction||signal)){
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
       const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=signal==='out'&&(was||Boolean(today))||Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,special=selected?.id==='romance:fade'||selected?.wed;
@@ -4129,6 +4137,10 @@ export function createEngine({ world, scenarios = [] }) {
         // Existing optional energy and pacing guidance must not displace a direct answer.
         if(relationship&&narrateCtx.romanceRule)narrateCtx.romanceRule='Answer the actual player message first, as the named person (see dialogue_director). Optional beats and initiative only support that response; never replace it. '+narrateCtx.romanceRule;
       }
+    }
+    if(!restoring&&!oocOnly&&!direction&&!signal&&ctx.sceneScope===narrateBase.sceneScope){
+      const progression=sceneProgressDirection(narrateCtx,{echo:ctx.sceneEcho&&Boolean(narrateCtx.replies)});
+      if(progression)narrateCtx.resolution.scene_director=progression;
     }
     if(!restoring&&!oocOnly){
       if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);
@@ -4546,7 +4558,10 @@ export function createEngine({ world, scenarios = [] }) {
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
-    if(restoring)delete next.history.replies;else if(!oocOnly&&(!direction||signal)&&!selected?.dealStage)keepReply(next,nv.value.narration);
+    const finalSceneScope=sceneKey(next,next.history.focus??null);
+    const replyStored=!restoring&&!oocOnly&&(!direction||signal)&&!selected?.dealStage&&String(nv.value.narration||'').replace(/\s+/gu,' ').trim().length>=40;
+    if(restoring){delete next.history.replies;delete next.history.sceneFlow;delete next.history.requestStall;}
+    else if(!oocOnly&&(!direction||signal)&&!selected?.dealStage)keepReply(next,nv.value.narration);
     if(restoring)next.history.lastExchange=null;
     else if(direction){
       if(directedReply){
@@ -4584,7 +4599,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(outcome&&tableChange?.event==='served')for(const l of ['en','es'])outcome.text[l]=(tableText(tableChange,l)+' '+outcome.text[l]).slice(0,LIMITS.outcomeText);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
       const d=summarizeDelta(state,next);
-      updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress:d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[])});
+      const progress=d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[]);
+      updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress,scope:ctx.sceneScope,nextScope:finalSceneScope});
+      if(!restoring&&(!direction||signal))recordSceneFlow(state,next,{turn,key:finalSceneScope,progress:Boolean(outcome||progress||goalCommand),replyStored});
     }
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price','look:rent'].includes(selected?.id) ? selected.id : selected?.rentAsk ? 'look:rent' : 'free', summary: summaryLine });
     if (next.history.recent.length > LIMITS.recentTurns) {
@@ -4737,7 +4754,7 @@ export function createEngine({ world, scenarios = [] }) {
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
       preferences: normalizeNarrative(state.preferences),
-      circling:Boolean(state.history.replies?.length>1&&circlesBack(state.history.replies.at(-1),state.history.replies.slice(0,-1))),
+      circling:((replies)=>replies.length>1&&circlesBack(replies.at(-1),replies.slice(0,-1)))(sceneReplies(state,sceneKey(state))),
       pack:packView(state,offered),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),

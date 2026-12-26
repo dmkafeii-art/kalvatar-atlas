@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova: Narrative Director phase 2 (scene progression)
+
+- Branch `nova/solo-scene-progression`, based on merged #263 (`d43ed43`), then merged #264 (`b69f53e`) from `nova/solo-rpg`. New `scene-flow.mjs` scopes anti-loop signals by timeline, real location/interior and present interlocutor. Even two different venues in the same district or changing interlocutor start a new scope. Only committed turns update optional bounded `history.sceneFlow` and scoped request counters; older saves start safely without migration. Checkpoint restoration clears transient progression signals.
+- Keep the existing short global reply history for household, rent, past facts and transaction readers; count only the current scene's appended replies for echo detection and narrator anti-loop guidance. No duplicated transcript. Removed the old inference that three free turns alone mean a stall. Repeated requests or replies get a small turn-only `resolution.scene_director`: resolve where authorized, give a real available step or precise blocker, answer the present subject, never invent a mechanical outcome or force a scene ending. Guard inferred onward acceptance against hesitation, refusal, questions and conditions.
+- Added bilingual Lab fixture `scene-progress` and 68 synthetic regression assertions. Household, trips, transitions, loop and new scene-flow checks passed after preserving the existing global reply history. Full repository/server and Chromium CI required; partial scratch checkout lacks build artifacts and world-data helpers. No live provider calls, prices, budgets, client assets, canon or production save rewrites. `romance.mjs`, `heart.mjs` and prompt text untouched by Nova; #264 merged intact, with its 103 intimate-voice assertions passing alongside all 68 scene-flow checks. Flare retains parser ownership.
+- Next: coordinate personal NPC motives and bounded emotional/relationship context, extending Flare’s existing `npc.said` instead of duplicating it, followed by prose profiles and measured bilingual DM Lab comparison. Do not equate synthetic compliance with live quality.
+
 ## 26 Dec — Flare: what is said between two adults keeps its meaning (`flare/solo-intimate-voice`)
 
 - **Audit of `suggestive()` (asked for in #263).** It reworded any clause with a blunt word as desire. "No quiero tener sexo esta noche, solo abrázame" reached the GM as "no quiero que quede ni un dedo de aire entre tú y yo". Questions, memories, plans and whatever followed an "y / and" were lost too.

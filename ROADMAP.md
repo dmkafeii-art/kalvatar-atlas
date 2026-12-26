@@ -1,10 +1,12 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **Implemented — Nova (owner approval, 26 Dec; CI pending):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
-- **Planned — Nova + Flare (owner approval, 26 Dec):** Narrative Director progression/scene goals; persistent personal motives and relationship context; stylistic profiles; a measured, synthetic bilingual DM Lab comparison before changing models. Flare owns parser quality and safe, non-graphic relationship continuity; coordinate shared engine files.
+- **Implemented — Nova (owner approval, 26 Dec; full CI pending):** Phase 2, scene progression and scoped anti-loop signals; keep narrative suggestions separate from engine outcomes, silence false repetition on venue or interlocutor changes, protect leisure and player agency. Branch `nova/solo-scene-progression`. No edits to `romance.mjs` or `heart.mjs`.
 
-- **In review — Flare (26 Dec):** intimate talk keeps its meaning, answers first, emotional memory. Branch `flare/solo-intimate-voice`.
-- **In review — #262 — Nova + Flare (26 Dec):** merge Living Memory and the DM notebook, with scoped NPC archives, confirmed journal and global GM recall. Client v94 / CSS v46. Publish after full server and Chromium checks.
+- **Merged — #263 — Nova (26 Dec):** Narrative Director phase 1: direct, character-specific responses to the current player message, prioritizing consensual adult romance and non-graphic relationship dialogue. Separate branch `nova/solo-narrative-director`; leave `romance.mjs` and `heart.mjs` to Flare.
+- **Planned — Nova + Flare (owner approval, 26 Dec):** Narrative Director phase 3: persistent personal motives and relationship context; stylistic profiles; a measured, synthetic bilingual DM Lab comparison before changing models. Flare owns parser quality and safe, non-graphic relationship continuity; coordinate shared engine files.
+
+- **Merged — #264 — Flare (26 Dec):** intimate talk keeps its meaning, answers first, emotional memory (npc.said). Branch `flare/solo-intimate-voice`.
+- **Merged — #262 — Nova + Flare (26 Dec):** merge Living Memory and the DM notebook, with scoped NPC archives, confirmed journal and global GM recall. Client v94 / CSS v46.
 
 - **Merged — #261 — Flare (26 Dec):** the GM's memory and notebook in the Journal. Branch `flare/solo-dm-memory`.
 - **Merged — #260 — Flare (25 Dec):** eating what is served and ordering more at a stall. Branch `flare/solo-stall-order`.
