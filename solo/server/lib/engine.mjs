@@ -1214,7 +1214,11 @@ export function createEngine({ world, scenarios = [] }) {
     // Deal refusals replace lastExchange but are not appended to replies.
     const quote=retry?h.replies?.at(-1):h.lastExchange.reply;
     const clarify=()=>({id:'look:told-price',kind:'look',minutes:0,dealStage:'clarify',label:{en:'Check the meal bill',es:'Revisa la cuenta de la comida'},outcome:{text:{en:'Ask the keeper for the meal total again. Nothing was charged.',es:'Pide de nuevo el total de la comida al posadero. No se cobró nada.'},effects:[]}});
-    if(explicit&&h.recent.at(-1)?.action==='bill:pay')return clarify();
+    if(explicit&&h.recent.at(-1)?.action==='bill:pay'){
+      const receipt=clarify();
+      receipt.outcome.text={en:'The last bill was settled. Nothing more was charged.',es:'La última cuenta ya está saldada. No se cobró nada más.'};
+      return receipt;
+    }
     if(!quote||ROOM.test(folded(quote))||/\b(?:no cobro|gratis|incluid[oa]s?|included|free|no charge|pagad[oa]s?|paid|cada|each|por persona|per person)\b/u.test(folded(quote)))return explicit?clarify():null;
     const food=toldPrice([quote],FOOD),p=toldPayment(raw,{replies:[quote],judge:notAnAct});
     if(!food||food.each||food.bits<1||food.bits>BILL.service||p?.kind!=='meal'||explicit&&p.bits!==food.bits||coinAmounts(quote).length!==1)return explicit?clarify():null;
