@@ -111,8 +111,9 @@ export function validateSaid(n, fail) {
   if (s == null) return;
   if (typeof s !== 'object' || Array.isArray(s) || !n.saveLocal || Object.keys(s).some(k => !SAID.includes(k)) || Object.entries(s).some(([k,x]) =>
     !x || !day(x.first) || !day(x.last) || x.last < x.first ||
-    Object.keys(x).some(key => !['first','last','days','paused','asked'].includes(key)) ||
+    Object.keys(x).some(key => !['first','last','days','paused','asked','offered'].includes(key)) ||
     ('days' in x && (!Number.isInteger(x.days) || x.days < 1 || x.days > Math.min(999,x.last-x.first+1))) ||
+    ('offered' in x && (k === 'refusal' || x.offered !== true)) ||
     ('asked' in x && (k !== 'refusal' || x.paused !== true || !day(x.asked))) ||
     ('paused' in x && (k !== 'refusal' || x.paused !== true)))) fail('npc said');
 }

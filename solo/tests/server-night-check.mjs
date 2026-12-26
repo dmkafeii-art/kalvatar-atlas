@@ -29,8 +29,9 @@ for (const lang of ['es', 'en']) {
   const line = t(lang, '"What a quiet hour."', '"Qué hora tan tranquila."');
   await play(faded, line); ok(/lighthouse|faro/.test(rule()) && !/first time they face/.test(rule()), lang + ' the same night, the GM knows what was said');
   // The day after, once.
-  const dawn = structuredClone(faded); dawn.time.elapsedMinutes += 1440; delete dawn.history.desire;
+  const dawn = structuredClone(faded); dawn.time.elapsedMinutes += 1440; dawn.history.desire = { npc: NELL, turn: dawn.history.turns };
   let s = await play(dawn, t(lang, '"Good morning."', '"Buenos días."')); ok(/first time they face each other/.test(rule()) && /lighthouse|faro/.test(rule()), lang + ' the first meeting the day after');
+  ok(!seen.resolution.unasked, lang + ' one initiative in that reply, not two');
   ok(s.npcs[NELL].night.met && s.npcs[NELL].night.text, lang + ' noted');
   s = await play(s, t(lang, '"What news is there from the harbor?"', '"¿Qué noticias hay del puerto?"')); ok(!/first time they face|lighthouse|faro/.test(rule()), lang + ' and then life goes on');
   s.time.elapsedMinutes += 9 * 1440; await play(s, t(lang, '"Do you remember what you told me that night, about the lighthouse?"', '"¿Te acuerdas de lo que me dijiste esa noche, del faro?"')); ok(/lighthouse|faro/.test(rule()) && /speaking of it/.test(rule()), lang + ' days later, when it is spoken of');

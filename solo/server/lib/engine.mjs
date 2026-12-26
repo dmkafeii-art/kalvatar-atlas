@@ -50,6 +50,7 @@ import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesC
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
+import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
 import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection } from './scene-flow.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
@@ -4063,6 +4064,7 @@ export function createEngine({ world, scenarios = [] }) {
       const who={id:partner,name:textOf(next.npcs[partner].name,lang)};
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
+    let initiativeOwner=null,opportunity=null;
     let metNight=null,resumeFor=null,sceneOver=false,tie=null,dialogueRelationship=null,dialogueLeaving=false;
     // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
@@ -4108,7 +4110,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
       // What was said once the scene had closed, and the first time they meet after it.
-      if(loved&&!unwilling&&!nearYoung&&!refused&&!over&&!special&&!going&&!busy&&!signal&&romancePossible(next,loved)&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended'&&next.preferences.romance==='private'){
+      if(loved&&!step&&!unwilling&&!nearYoung&&!refused&&!over&&!special&&!going&&!busy&&!signal&&romancePossible(next,loved)&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended'&&next.preferences.romance==='private'){
         const night=nightRule(next,loved,{day,hour:clockOf(next).time.hour,text:said,alone:here.length===1});
         if(night){narrateCtx.romanceRule=[narrateCtx.romanceRule,night.line].filter(Boolean).join(' ');if(night.morning)metNight=loved.id;}
       }
@@ -4128,7 +4130,9 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
-      const own=talker&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      // One initiative a reply: the first meeting after a night is already theirs.
+      const own=talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      if(own)initiativeOwner=talker.id;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
       if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
@@ -4170,6 +4174,20 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!signal&&ctx.sceneScope===narrateBase.sceneScope){
       const progression=sceneProgressDirection(narrateCtx,{echo:ctx.sceneEcho&&Boolean(narrateCtx.replies)});
       if(progression)narrateCtx.resolution.scene_director=progression;
+    }
+    if(initiativeOwner&&next.npcs[initiativeOwner]?.said&&isCouple(bondOf(next,next.npcs[initiativeOwner]))){
+      const r=narrateCtx.resolution, person=next.npcs[initiativeOwner], here=npcsHere(next);
+      const line=ctx.input.inCharacter;
+      if(r.dialogue_director?.npc!==initiativeOwner||r.scene_director||ctx.input.outOfCharacter.length||
+         person?.said?.refusal?.paused||dialogueLeaving||resumeFor||speaksOfCloseness(line)||speaksOfMarriage(line)||
+         lineHolds(line,{going:true}).length||/[?¿]/u.test(line))delete r.unasked;
+      else if(person&&r.unasked){
+        opportunity=personalInitiative(narrateCtx,person,{
+          day:clockOf(next).dayOfStory, alone:privateScene(next)&&here.length===1&&here[0].id===person.id,
+          partner:!youngHere(next,here), quiet:quietNow(state), mood:bondMood(person)
+        });
+        if(opportunity)r.unasked=opportunity.rule;
+      }
     }
     if(!restoring&&!oocOnly){
       if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);
@@ -4487,6 +4505,13 @@ export function createEngine({ world, scenarios = [] }) {
       const heard=new Set([nv.value.speaker,...(nv.value.speech||[]).map(x=>x.npc),ctx.conversation.addressed?.id].filter(Boolean));
       for(const n of npcsHere(next))if(heard.has(n.id)||n.voiceTurn==null)n.voiceTurn=turn;
       if(!sceneChanged)sendAway(next,partsInProse(nv.value.narration,npcsHere(next).filter(n=>n.met&&!n.shopKind)),spotOf(next));
+    }
+    if(opportunity){
+      if(!misvoiced&&(nv.value.speaker===opportunity.id||nv.value.speech?.some(q=>q.npc===opportunity.id)))
+        noteOpportunity(next.npcs[opportunity.id],opportunity);
+      // A personal callback on an ordinary turn cannot open intimacy.
+      delete nv.value.interlude;
+      delete nv.value.aftermath;
     }
     if(tie&&!misvoiced)settleTie(next,tie,{day:clockOf(next).dayOfStory,turn,narration:nv.value.narration});
     if(metNight&&!misvoiced&&next.npcs[metNight])metAfter(next.npcs[metNight]);
