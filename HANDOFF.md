@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, NPC psychology and continuity
+
+- Branch `nova/solo-npc-psychology` from #265. Per-person reply priorities use the existing eight natures, trust and journeys. Only the present addressed partner's prior emotional facts influence private relationship direction. The current message comes first. No extra model call or system prompt change.
+- Extend #264's `npc.said` with optional bounded distinct day counts. Old entries retain first/last and count only known days. Never duplicate player text. A new refusal can carry `paused:true`. Quiet time expiry, ordinary affection and a narrator interlude alone cannot lift it. A clear new invitation from the player plus a valid partner response is required. Examples include “Quiero retomar la intimidad” and “I want to be intimate with you”. The bilingual invitation matcher is conservative and may miss paraphrases. Old saves with dated refusals alone do not establish whether the pair later resumed.
+- Flare retains `heart.mjs` and `romance.mjs`. Changes in engine, intimate-voice, narrative-director and Lab. Synthetic EN/ES regression in server-psychology-check and new relationship-trust Lab scenario. No paid tests or production data edits. Follow up with prose profiles and measured live comparison.
+
 ## 26 Dec — Nova: Narrative Director phase 2 (scene progression)
 
 - Branch `nova/solo-scene-progression`, based on merged #263 (`d43ed43`), then merged #264 (`b69f53e`) from `nova/solo-rpg`. New `scene-flow.mjs` scopes anti-loop signals by timeline, real location/interior and present interlocutor. Even two different venues in the same district or changing interlocutor start a new scope. Only committed turns update optional bounded `history.sceneFlow` and scoped request counters; older saves start safely without migration. Checkpoint restoration clears transient progression signals.
