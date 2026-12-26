@@ -40,6 +40,23 @@ for (const lang of ['es', 'en']) {
   ok(r.response.speaker?.id === base.history.publicInn && /“/.test(r.response.narration) && r.response.delta.bits === -70, 'the keeper answers and the receipt matches' + tag);
   ok(s.history.outcomes.at(-1).text[lang].includes('-70'), 'the payment is on the record' + tag);
   ok(!s.history.deal && s.history.settled.total === 70, 'the deal is closed' + tag);
+  {
+    const es = lang === 'es', meal = reload(s), h = meal.history;
+    const quote = es ? '«¡Ah, las seis porciones del almuerzo! Dieciocho Olas, claro.» El posadero extiende la mano.' : '“The six servings of lunch! Eighteen Bits, of course.” The keeper holds out a hand.';
+    const again = es ? 'Le pago 18 olas por las seis porciones del almuerzo.' : 'I pay 18 Bits for the six servings of lunch.';
+    h.focus = h.publicInn;
+    h.lastExchange = { ...meal.location, player: es ? 'El almuerzo' : 'Lunch', reply: quote };
+    h.replies = [quote];
+    const paid = await play(meal, es ? 'le pago.' : 'I pay him.');
+    ok(paid.response.delta.bits === -18 && paid.state.history.recent.at(-1).action === 'bill:pay', 'meal quote takes priority over old receipt' + tag);
+    ok(JSON.stringify(paid.state.lodging) === JSON.stringify(meal.lodging), 'no change to room or board' + tag);
+    const retry = structuredClone(meal);
+    retry.history.lastExchange.reply = es ? '«Ya me pagaste, 7 noches. Guarda eso.»' : '“You’ve paid already, 7 nights. Put that away.”';
+    const recovered = await play(retry, again);
+    ok(recovered.response.delta.bits === -18, 'explicit retry after rejected payment' + tag);
+    ok((await play(recovered.state, again)).state.purse.bits === recovered.state.purse.bits, 'meal retry only once' + tag);
+    ok((await play(retry, again.replace('18', '19'))).state.purse.bits === meal.purse.bits, 'mismatched amount does not buy board' + tag);
+  }
   // Loops: the same words again, or a coin offered again, never charge again.
   for (const line of [say.seven, say.again]) { const x = await play(s, line); ok(x.state.purse.bits === s.purse.bits && x.state.lodging.nights === 7, 'already paid, not charged twice: ' + line); s = x.state; }
   // 2. A jornada, like a Cycle, is ten days, never seven.
