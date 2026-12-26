@@ -26,6 +26,7 @@ import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
 import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
+import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
@@ -731,6 +732,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(other)return other;
       if(takeOnly&&!validQuote)return null;
       const goods=near(),list=l=>goods.map(a=>textOf(a.label,l).replace(/^[^:]+:\s*/u,'')).join(l==='es'?'; ':'; ');
+      // The price of a bed is no mystery, and it is not on the market stalls.
+      const bed=/(?<!\p{L})(?:rooms?|cuartos?|habitacion(?:es)?)(?!\p{L})/u.test(t)&&world.privateRoomAt(state.location.placeId);
+      if(bed&&!goods.length)return fail('A private room at the inn here costs '+checkoutMoney(bed.price,'en')+' for 24 hours.'+(activeRoom(state)?' Yours is already paid.':' You rent it at the inn. You have spent nothing.'),'Un cuarto privado en la posada de aquí cuesta '+checkoutMoney(bed.price,'es')+' por 24 horas.'+(activeRoom(state)?' El tuyo ya está pagado.':' Se alquila en la posada. No has gastado nada.'));
       return goods.length?fail('You do not find exactly that here. The closest on sale: '+list('en')+'. You have spent nothing.','No encuentras exactamente eso por aquí. Lo más parecido a la venta: '+list('es')+'. No has gastado nada.')
         :{...fail('Nobody here sells that. You have spent nothing.','Aquí nadie vende eso. No has gastado nada.'),nobodySells:true};
     };
@@ -1425,12 +1429,20 @@ export function createEngine({ world, scenarios = [] }) {
   const roommate=state=>npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.service&&!n.shopKind&&!isOff(n)&&!isYoung(state,n))
     .sort((a,b)=>Number(isCouple(bondOf(state,b)))-Number(isCouple(bondOf(state,a)))||Number(b.id===state.history.focus)-Number(a.id===state.history.focus))[0]||null;
   // Exact paid-room sleep commands. OOC and quoted dialogue remain informational.
-  function roomRestIntent(text){
+  function roomRestIntent(text,state=null){
+    const exact=exactRest(text),kind=exact?null:bedtime(text);
+    if(!kind)return exact;
+    if(kind==='nap')return null;
+    // At nightfall a night lasts until the first bell; at other hours it is eight hours of sleep.
+    const c=state&&clockOf(state).time,minutes=c?sleepMinutes(kind,c.hour*60+c.minute):480;
+    return kind==='dawn'||minutes!==480?'lodging:morning':'lodging:rest';
+  }
+  function exactRest(text){
     // "We sleep in each other's arms until morning" is still going to sleep.
     const t=folded(text).replace(/^\*+|[.!*]+$/gu,'').trim().replace(/^(?:me|nos) (?:duermo|dormimos|quedo dormid[oa]|quedamos dormid[oa]s)\b/u,m=>/^me/u.test(m)?'duermo':'dormimos').replace(/^(dormimos|duermo|descansamos|we sleep|sleep|we rest) (?:abrazad[oa]s?|juntos|juntas|bien|profundamente|together|soundly|in each other's arms|side by side)(?= |$)/u,'$1');
     if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar) (?:until (?:the )?(?:morning|tomorrow(?: morning)?|dawn|first bell)|through the night|hasta (?:la manana|manana(?: por la manana)?|el amanecer|la primera campana))$/u.test(t)||
       /^(?:quiero que (?:ya )?sea manana|que (?:ya )?sea manana|(?:skip|advance|fast.forward) to (?:the )?(?:morning|tomorrow(?: morning)?|dawn)|(?:quiero )?(?:avanzar|saltar|pasar) (?:a |hasta )?(?:manana|el amanecer|la manana siguiente))$/u.test(t))return 'lodging:morning';
-    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar)(?: (?:for the night|overnight|for 8 hours|8 hours|8 horas|por la noche|en mi cuarto|in my room))?$/u.test(t))return 'lodging:rest';
+    if(/^(?:(?:i want to|i would like to|i|we|let's|quiero|quisiera|yo|vamos a|nos) )?(?:sleep|rest|duermo|dormimos|dormir|descanso|descansamos|descansar)(?: (?:for the night|overnight|for 8 hours|for eight hours|8 hours|eight hours|8 horas|ocho horas|por la noche|en mi cuarto|in my room))?$/u.test(t))return 'lodging:rest';
     return null;
   }
 
@@ -3500,7 +3512,7 @@ export function createEngine({ world, scenarios = [] }) {
         const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(!ctx.conversation.addressed&&candidates.length===1?candidates[0]:null);
         const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter));
         const roomText=plain.replace(/^\*+|[.!*]+$/gu,'').trim();
-        const roomRent=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:rent|book|alquilo|alquilar|reservo|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?$/u.test(roomText);
+        const roomRent=/^(?:(?:i (?:want to|would like to)|i|we|quiero|queremos|quisiera|voy a|vamos a)\s+)?(?:rent|book|alquilo|alquilamos|alquilar|reservo|reservamos|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?(?: (?:for (?:two|us|the two of us|both of us)|para (?:dos|nosotros|los dos|las dos|ambos)))?$/u.test(roomText);
         const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|go up to|head up to|subo a|subir a|me voy a|regreso a|regresar a|vuelvo a|volver a|voy a|subimos a|subamos a|vamos a|regresamos a|volvemos a|nos vamos a|we (?:go(?: back| up)? to|return to|head (?:back|up) to))\s*(?:l )?\s*(?:my room|our room|the room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion|nuestr[oa] (?:cuarto|habitacion)|la habitacion|el cuarto|cuarto)(?: (?:juntos|juntas|together|de la mano|hand in hand))?$/u.test(roomText);
         const roomLeave=/^(?:i leave (?:my|the) room|leave (?:my|the) room|salgo de (?:mi|el) cuarto|salgo de (?:mi|la) habitacion)$/u.test(roomText);
         const inviteMatch=roomText.match(/^(?:(?:i|quiero) )?(?:invite|ask|invito a|invitar a|le pido a) (.+?) (?:to(?: talk in| come to| go to)?|a(?: conversar en| hablar en| ir a| venir a)?) (?:my room|my rented room|mi cuarto|mi habitacion)$/u);
@@ -3540,8 +3552,8 @@ export function createEngine({ world, scenarios = [] }) {
         const homeAction=claimedDoor||(!ctx.input.outOfCharacter.length?directPersonalPlace(ctx.input.inCharacter,state,offered):null);
         const shiftWait=!homeAction&&!ctx.input.outOfCharacter.length?directRoutineWait(ctx.input.inCharacter,state,offered):null;
         // Asleep on their feet in the common room: with a room paid upstairs, they go up first.
-        const upstairs=!ctx.input.outOfCharacter.length&&activeRoom(state)&&!activeRoom(state).inside&&sameSpot(state,activeRoom(state))&&roomRestIntent(ctx.input.inCharacter)?offered.find(a=>a.available&&npcsHere(state).some(n=>n.status==='companion'&&a.id==='lodging:return:'+n.id))||offered.find(a=>a.available&&a.id==='lodging:return')||null:null;
-        const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter):null;
+        const upstairs=!ctx.input.outOfCharacter.length&&activeRoom(state)&&!activeRoom(state).inside&&sameSpot(state,activeRoom(state))&&roomRestIntent(ctx.input.inCharacter,state)?offered.find(a=>a.available&&npcsHere(state).some(n=>n.status==='companion'&&a.id==='lodging:return:'+n.id))||offered.find(a=>a.available&&a.id==='lodging:return')||null:null;
+        const requestedRest=!ctx.input.outOfCharacter.length&&activeRoom(state)?.inside?roomRestIntent(ctx.input.inCharacter,state):null;
         const appraiserRequest=!ctx.input.outOfCharacter.length&&krystaInquiry(state.history,ctx.input.inCharacter)&&ctx.inquiryLead==='look:krysta-appraiser'?offered.find(a=>a.available&&a.id===ctx.inquiryLead):null;
         if(appraiserRequest){selected=appraiserRequest;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-inquiry'};}
         else if(agreement&&['hire','close'].includes(agreement.form)){
@@ -3798,7 +3810,12 @@ export function createEngine({ world, scenarios = [] }) {
     // A line of talk takes as long as the "talk" action. Two minutes a sentence, and whatever the DM added, still ate the day.
     const chatting=action.type==='free'&&!selected&&!narratorCheck&&!direction&&Boolean(ctx.conversation.focus)&&!takesTime(ctx.input.inCharacter);
     // "We dance for an hour" takes an hour.
-    const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
+    // Asleep under any other roof, or none: the night goes by, without the rest of a paid bed. At an inn or a shop
+    // counter nobody lies down without a room, and the narrator is told so instead of telling a morning.
+    const bed=action.type==='free'&&!selected&&!ctx.input.outOfCharacter.length?bedtime(ctx.input.inCharacter):null;
+    const noBed=Boolean(bed&&bed!=='nap'&&!activeRoom(state)?.inside&&(publicKeeper(state)||activeRoom(state)));
+    const asleep=bed&&!noBed&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)?sleepMinutes(bed,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
+    const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute)??asleep:asleep;
     const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
@@ -4074,6 +4091,9 @@ export function createEngine({ world, scenarios = [] }) {
       const replies=sceneReplies(state,narrateBase.sceneScope);if(replies.length)narrateCtx.replies=replies;
     }
     if(signal&&!restoring){narrateCtx.resolution.signal=signalRule(signal,sceneReplies(state,ctx.sceneScope));narrateCtx.conversation={...narrateCtx.conversation,lastExchange:null};delete next.history.requestStall;}
+    // Another night is paid downstairs; upstairs the narrator must not take it as paid.
+    if(action.type==='free'&&!selected&&!restoring&&!oocOnly&&activeRoom(state)?.inside&&/(?<!\p{L})(?:(?:otra|una) noche(?: mas)?|another night|one more night|an extra night)(?!\p{L})/u.test(folded(ctx.input.inCharacter))&&/(?<!\p{L})(?:pag\p{L}*|alquil\p{L}*|reserv\p{L}*|pay\p{L}*|rent|book|extend|extiend\p{L}*)(?!\p{L})/u.test(folded(ctx.input.inCharacter)))narrateCtx.resolution.room_counter='Another night is paid to the innkeeper at the counter downstairs. Nothing has been charged or added yet: say so in passing.';
+    if(noBed&&!restoring&&!oocOnly&&!direction)narrateCtx.resolution.no_bed=activeRoom(state)?'The player wants to sleep, but the room they have paid for is somewhere else: nobody has slept and it is still the same hour. Point them there, kindly.':'The player wants to sleep, but no room is paid for here: nobody has slept and it is still the same hour. Show it kindly, and the room that can be rented at the counter.';
     if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&ctx.sceneScope===narrateBase.sceneScope&&goesOnward(ctx.input.inCharacter)&&unqualifiedForward(ctx.input.inCharacter))narrateCtx.resolution.onward=ONWARD_DIRECTION;
     if(!restoring&&!oocOnly&&(!direction||signal)){
       const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;

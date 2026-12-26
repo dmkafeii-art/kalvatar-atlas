@@ -48,7 +48,7 @@ export function mendPlaces(text) {
 
 // Indoors, going down or going out needs no destination: "*bajamos*", "salgamos", "la llevo abajo". A thing after the
 // verb is something else ("bajo la voz", "le bajo la cremallera", "salgo de la cama").
-const AFTER = "(?= *$| (?:juntos|juntas|ya|rapido|corriendo|de la mano|del brazo|con|a|al|por|hacia|y|sin|para|abajo|together|with|now|and|to|hand)(?![\\p{L}]))";
+const AFTER = "(?= *$| (?:juntos|juntas|ya|rapido|corriendo|desayunar|cenar|de la mano|del brazo|con|a|al|por|hacia|y|sin|para|abajo|together|with|now|and|to|hand)(?![\\p{L}]))";
 const DOWN = new RegExp("(?:^|[^\\p{L}])(?<!(?:le|la|lo|se|te|les|los|las|que) )(?:(?:bajo|bajamos|bajemos|salgo|salimos|salgamos)(?! (?:a|al) (?:su|sus) )" + AFTER + "|(?:voy|vamos|vayamos|vamonos|corremos|corro|(?:la|lo|las|los|te|me|nos) llev(?:o|amos)|guio|guiamos)(?: [\\p{L}']+){0,5}? (?:para |hacia )?abajo(?![\\p{L}])|(?:i|we|let'?s)(?:'ll| will|'re| are)? (?:\\p{L}+ )?(?:go(?:ing)?|head(?:ing)?|walk|run)(?: back)? (?:down|downstairs|out)" + AFTER + "|(?:take|lead) (?:her|him|them|you) downstairs|(?:leave|exit)(?: together)?$)", 'u');
 const AWAY = /(?<!\p{L})(?:voy|vamos|vayamos|vamonos|nos vamos|me voy|(?:la|lo|las|los|te|me|nos) llev(?:o|amos)|let'?s go|we go|we leave|i go)(?: (?!no )[\p{L}']+){0,3}? (?:afuera|a la calle|de aqui|de este lugar|outside|out of here|out to the street)(?!\p{L})|(?<!\p{L})(?:camin(?:o|amos)|voy|vamos|nos vamos|partimos|parto|(?:i|we) (?:walk|head|go))(?: (?:juntos|juntas|together))? (?:hacia (?:el|la|los|las)|al|a la|a los|to the|toward the|towards the) (?:puerto|muelles?|mercado|plaza|playa|faro|barco|harbor|harbour|docks?|market|square|beach|lighthouse|ship)(?!\p{L})/u;
 const SAID = /(?<!\p{L})(?:vamos|vayamos|vamonos|nos vamos|bajemos|bajamos|salgamos|salimos|let'?s|we)(?!\p{L})/u;
@@ -56,7 +56,7 @@ export function headsOut(text, { inRoom = false } = {}) {
   const src = String(text || ''), aloud = [...src.matchAll(/"[^"]*"|“[^”]*”|«[^»]*»/gu)].map(m => m[0]);
   const read = (raw, spoken) => fold(raw).replace(/[^.!?;:\n*]*\?/gu, ' ').replace(/[¿¡"“”«»]/gu, ' ').split(/[.!;,:*()\n]+|\s(?:pero|but)\s/u).map(c => c.replace(/\s+/gu, ' ').trim()).flatMap(c => {
     if (!c || PLANNED.test(c) || DENIED.test(c) || LATER.test(c)) return [];
-    return c.split(/\s(?:y|e|and|then)\s/u).map(p => spoken && !SAID.test(p) ? null : AWAY.test(p) ? 'street' : inRoom && DOWN.test(p) ? 'room' : null).filter(Boolean);
+    return c.split(/\s(?:y|e|and|then)\s/u).map((p, i) => i && /^(?:go|head|walk|run|leave|exit)\b/u.test(p) ? 'i ' + p : p).map(p => spoken && !SAID.test(p) ? null : AWAY.test(p) ? 'street' : inRoom && DOWN.test(p) ? 'room' : null).filter(Boolean);
   });
   const hits = [...read(src.replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . '), false), ...aloud.flatMap(q => read(q, true))];
   return hits.includes('street') ? 'street' : hits[0] || null;
