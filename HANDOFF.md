@@ -1072,6 +1072,14 @@ Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/
 - Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
 
 
+## 2026-12-26, Flare: Didi and Marit, second draft
+
+- Kafeii asked for better entries. Both had habits but few scenes. `didi` gains The purser's lunch, The chain of the Crooked Bridge, If you hire Didi and Adventure hooks; its family section no longer retells Marit's story. `marit` gains Thirty-one Bits, Eel and leeks (the two of them at night), The room over the sail-loft and Adventure hooks. New lines behind both walls. What was there before stays, apart from small edits.
+- Written by Flare, awaiting Kafeii's yes or no: all of the new scenes, the captain and her offer, the silk, the room, the hooks and Didi's fee (5 Bits the day and lunch, inside the guide's wage in `jobs-and-wages`).
+- Fixed: Marit's counting-room closed "at four"; it now shuts its ledgers at the sixth bell.
+- Read Didi's wall before writing about Didi. Public text gives nothing of it away, in either language.
+- Versions: `entries.json` v186, `pack2` 190 / v198, `app.js` v330, expedition data v45 / js v47, economy v14, places v4.
+
 ## 2026-12-25, Flare: houses and rents
 
 - New tool **Houses and rents / Casas y alquileres** at `#adventurers/homes`, in Crafting & downtime, at Kafeii's request: rent, house or bare lot, by town (and district in Goldwind), kind, condition and extras. Module `adventurers-homes.js` (`window.KalvatarHomes`), styles at the end of `adventurers.css`, check `tests/homes-check.mjs`.
