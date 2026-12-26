@@ -1600,6 +1600,26 @@ export function createEngine({ world, scenarios = [] }) {
       n.placeId===state.location.placeId&&isImprovised(state,n)&&!hasLocalRoutine(state,n)&&
       !inFight(state)&&!lawStop(state)&&!privateScene(state)&&!publicKeeper(state)&&!state.history.intimate;
   }
+  // Resolve a known keeper at their actual counter, even when a courtyard is
+  // a separate scene inside the same district. Reuse the normal entry action.
+  function keeperVisit(state,offered,target){
+    if(!target?.met||target.shopKind!=='inn'||target.status==='gone'||target.offDuty||!sameSpot(state,target)||
+       privateScene(state)||publicKeeper(state)||state.history.intimate||inFight(state)||lawStop(state))return null;
+    const enter=offered.find(a=>a.available&&a.id==='shop:inn');
+    if(!enter)return null;
+    const label={en:'Go to the counter to see '+target.name.en,es:'Ve al mostrador a hablar con '+target.name.es};
+    return {...enter,keeperId:target.id,label};
+  }
+  function counterRequest(state,offered,text){
+    const line=folded(text).replace(/^[*\s]+|[*.!\s]+$/gu,'');
+    const named=searchPerson(state,line);
+    if(named&&Object.values(named.name).some(v=>[folded(v),folded(v).split(' ')[0]].some(name=>line.endsWith(' '+name))))return keeperVisit(state,offered,named);
+    if(!/^(?:(?:voy|vuelvo|regreso|me acerco) al mostrador(?: de la (?:posada|taberna)| del salon principal)?|(?:i )?(?:go|return|walk|head) (?:back )?to the (?:inn |tavern )?counter)$/u.test(line))return null;
+    const room=activeRoom(state);
+    const keepers=Object.values(state.npcs).filter(n=>n.met&&n.shopKind==='inn'&&n.status!=='gone'&&sameSpot(state,n));
+    const target=room?.innId&&sameSpot(state,room)?state.npcs[room.innId]:keepers.length===1?keepers[0]:null;
+    return keeperVisit(state,offered,target);
+  }
   // Existing saves can already have the unsuccessful farewell in lastExchange.
   // Recompute the next step from the player's own words and available actions.
   function searchFollowup(state,list){
@@ -1614,6 +1634,11 @@ export function createEngine({ world, scenarios = [] }) {
     if(target.placeId!==state.location.placeId||target.offDuty)return;
     const route=target.siteId&&target.siteId!==state.location.siteId?ready('move:'+target.siteId):null;
     if(route){route.searchLead=true;return}
+    if(target.shopKind==='inn'){
+      const visit=keeperVisit(state,list,target);
+      if(visit)Object.assign(ready(visit.id),visit,{searchLead:true});
+      return;
+    }
     if(target.shopKind){
       const shop=list.find(a=>a.available&&a.shopVerb==='enter'&&a.venueKind===target.shopKind&&venueKeeperAt(state,a.venueKind)?.id===target.id&&!a.discoveryVenue);
       if(shop)shop.searchLead=true;
@@ -3559,7 +3584,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const spokenDeal=payThere||rentPay||wagePay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
+    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -3608,7 +3633,7 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
-    } else if (handoff&&!direction) {
+    } else if (handoff&&!direction&&!directNavigation?.keeperId) {
       // A local transition cannot accidentally become a dismissal or a trip.
       selected={id:'look:farewell',kind:'look',minutes:TALK_MINUTES,label:{en:'Say goodbye and look for someone',es:'Despedirse y buscar a alguien'},outcome:{text:null,effects:[]}};
     } else if (oocOnly || direction) {
@@ -4047,7 +4072,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(selected?.shopVerb==='enter'&&!oocOnly&&!restoring){
       const kind=Object.hasOwn(VENUE_KEY,selected.venueKind)?selected.venueKind:'clothing';
       const named=selected.discoveryVenue;
-      let vendor=named?Object.values(next.npcs).find(n=>n.shopKind===kind&&n.placeId===named.placeId&&(n.siteId??null)===(named.siteId??null)&&folded(n.name.en)===folded(named.keeper.en)):venueKeeperAt(next,kind);
+      let vendor=selected.keeperId?next.npcs[selected.keeperId]:named?Object.values(next.npcs).find(n=>n.shopKind===kind&&n.placeId===named.placeId&&(n.siteId??null)===(named.siteId??null)&&folded(n.name.en)===folded(named.keeper.en)):venueKeeperAt(next,kind);
       if(!vendor){
         vendor=registerPerson(next,{name:named?.keeper.en||npcNameCandidates(world,next,LIMITS.npcs,publicNames)[0]?.name||null,role:kind==='inn'?{en:'Innkeeper',es:'Posadero'}:kind==='arms'?{en:'Armorer',es:'Encargado de la armería'}:{en:'Clothing shopkeeper',es:'Encargado de la tienda de ropa'},placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});
         if(vendor)vendor.shopKind=kind;
@@ -4152,7 +4177,7 @@ export function createEngine({ world, scenarios = [] }) {
       const names=leftBehind.map(n=>textOf(n.name,lang));
       const list=names.length>1?names.slice(0,-1).join(', ')+(lang==='es'?' y ':' and ')+names.at(-1):names[0];
       const farewell=!list?'':lang==='es'?'Te despides de '+list+'. ':'You say goodbye to '+list+'. ';
-      transition=farewell+(lang==='es'
+      transition=selected?.keeperId&&found?farewell+(lang==='es'?'Entras en el salón principal. '+name+' te atiende en el mostrador.':'You enter the common room. '+name+' turns to you at the counter.'):farewell+(lang==='es'
         ? found?'Encuentras a '+name+'. Tienes su atención.':'Buscas a '+name+', pero no está aquí.'+(where?' Su última ubicación conocida es '+where+'.':'')
         : found?'You find '+name+'. You have their attention.':'You look for '+name+', but they are not here.'+(where?' Last known location: '+where+'.':''));
     }
@@ -4405,7 +4430,7 @@ export function createEngine({ world, scenarios = [] }) {
       }else if(innArrival){
         const guide=selected.guide&&next.npcs[selected.guide];
         const lead=guide?(lang==='es'?guide.name.es+' va delante y abre la puerta de la posada. ':guide.name.en+' leads you to the inn. '):'';
-        shopDialogue=lead+(lang==='es'?'Entras en el salón común. '+name+' saluda desde el mostrador. “Bienvenidos. ¿Buscan una mesa, algo de beber o una habitación?”':'You enter the common room. '+name+' greets you from the counter. “Welcome. Are you looking for a table, a drink, or a room?”');
+        shopDialogue=selected.keeperId?(lang==='es'?'Entras en el salón principal. '+name+' levanta la vista del mostrador. “Te escucho.”':'You enter the common room. '+name+' looks up from the counter. “I’m listening.”'):lead+(lang==='es'?'Entras en el salón común. '+name+' saluda desde el mostrador. “Bienvenidos. ¿Buscan una mesa, algo de beber o una habitación?”':'You enter the common room. '+name+' greets you from the counter. “Welcome. Are you looking for a table, a drink, or a room?”');
         if(selected.discoveryVenue)shopDialogue=(lang==='es'?'Llegas a ':'You arrive at ')+textOf(selected.discoveryVenue.name,lang)+'. '+shopDialogue;
       }else if(selected.shopVerb==='enter'){
         const feet=action.type==='free'&&/\b(?:zapat\w*|botas?|calzado|boots?|shoes?|cobbler|shoemaker|bootmaker)\b/u.test(folded(action.text));
