@@ -5,7 +5,8 @@ import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
 import { validateState } from '../server/lib/state.mjs';
-import { leavesBehind, callsBack, partsInProse, absentVoice, withoutAbsent } from '../server/lib/presence.mjs';
+import { registerPerson } from '../server/lib/continuity.mjs';
+import { farewellSearch, leavesBehind, callsBack, partsInProse, absentVoice, withoutAbsent } from '../server/lib/presence.mjs';
 
 const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', t = (l, en, es) => l === 'es' ? es : en;
 let seen = null, line = 'x', label = null;
@@ -53,4 +54,35 @@ for (const x of ['Nell se va a casa contigo.', 'Nell se despide del tabernero y 
   for (const x of ['Recuerdas cómo Nell sonríe cuando gana.', 'La nota de Nell dice que te espera.', 'Didi pregunta por Nell.', '«Nell es lista», dice Didi.']) ok(!absentVoice(x, ctx), 'allowed: ' + x);
   for (const x of ['Nell sonríe desde la puerta.', '«Hola», murmura Nell.', 'Nell: «Hola».']) ok(absentVoice(x, ctx), 'caught: ' + x);
   ok(withoutAbsent('Didi cuenta las monedas dos veces y frunce el ceño. Nell se ríe. «Falta una», dice Didi.', ctx) === 'Didi cuenta las monedas dos veces y frunce el ceño. «Falta una», dice Didi.', 'only her sentence goes'); }
+// A goodbye to the group, then a separate conversation. No invented journey or permanent dismissal.
+for(const lang of ['es','en']){
+  const state=base(lang);
+  const add=name=>registerPerson(state,{name,...state.location,turn:0,limit:120});
+  const second=add('Tavia'),third=add('Sorrel'),target=add('Ruvan'),bystander=add('Aster');
+  for(const n of [second,third]){n.status='companion';state.party.companions.push(n.id)}
+  state.history.focus=third.id;
+  const ask=t(lang,'I say goodbye to them and when they leave I look for ruvan','me despido de ellas y cuando se van busco a ruvan');
+  const out={type:'direction',text:t(lang,'Get me out of here','Sácame de aquí')};
+  for(const retry of [false,true]){
+    const before=structuredClone(state);
+    if(retry){
+      before.history.turns=1;
+      before.history.recent=[{turn:1,action:'free',summary:'Waiting.'}];
+      before.history.lastExchange={...before.location,player:ask,reply:'They are still here.'};
+    }
+    const result=await run(before,retry?out:ask);
+    const after=validateState(JSON.parse(JSON.stringify(result.state)),E.world);
+    ok(after.history.focus===target.id&&result.response.narration.includes('Ruvan'),lang+' resolved the intended conversation '+retry);
+    ok(after.party.companions.length===3&&after.party.companions.every(id=>after.npcs[id].offDuty?.stays),lang+' temporary parting only');
+    ok(!after.history.sceneApart?.includes(bystander.id)&&after.location.siteId===before.location.siteId,lang+' bystander and location unchanged');
+    await run(after,t(lang,'How are you?','¿Cómo estás?'));
+    ok(seen.conversation.focus?.id===target.id&&!here(),lang+' next reply belongs to the new person');
+  }
+  target.siteId='sovereign-harbor';
+  const far=await run(state,ask);
+  ok(!far.state.history.focus&&far.state.npcs[target.id].siteId===target.siteId&&!far.response.speaker,lang+' no remote speaker or teleport');
+  const normal=await run(state,out);
+  ok(!normal.state.history.focus&&normal.state.party.companions.every(id=>!normal.state.npcs[id].offDuty),lang+' generic scene break releases focus without sending friends away');
+}
+for(const hypothetical of ['¿Me despido de ellas y busco a Ruvan?', 'Si me despido de ellas y busco a Ruvan', 'No me despido de ellas y busco a Ruvan', 'I say goodbye to them and if they leave I look for Ruvan','«Me despido de ellas y busco a Ruvan»'])ok(!farewellSearch(hypothetical),'no forced parting: '+hypothetical);
 console.log(counter.count + ' presence assertions passed');
