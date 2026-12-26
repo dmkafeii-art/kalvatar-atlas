@@ -4168,7 +4168,7 @@ export function createEngine({ world, scenarios = [] }) {
       const progression=sceneProgressDirection(narrateCtx,{echo:ctx.sceneEcho&&Boolean(narrateCtx.replies)});
       if(progression)narrateCtx.resolution.scene_director=progression;
     }
-    if(initiativeOwner){
+    if(initiativeOwner&&next.npcs[initiativeOwner]?.said&&isCouple(bondOf(next,next.npcs[initiativeOwner]))){
       const r=narrateCtx.resolution, person=next.npcs[initiativeOwner], here=npcsHere(next);
       const line=ctx.input.inCharacter;
       if(r.dialogue_director?.npc!==initiativeOwner||r.scene_director||ctx.input.outOfCharacter.length||
@@ -4177,7 +4177,7 @@ export function createEngine({ world, scenarios = [] }) {
       else if(person&&r.unasked){
         opportunity=personalInitiative(narrateCtx,person,{
           day:clockOf(next).dayOfStory, alone:privateScene(next)&&here.length===1&&here[0].id===person.id,
-          partner:!youngHere(next,here)&&isCouple(bondOf(next,person)), quiet:quietNow(state), mood:bondMood(person)
+          partner:!youngHere(next,here), quiet:quietNow(state), mood:bondMood(person)
         });
         if(opportunity)r.unasked=opportunity.rule;
       }
