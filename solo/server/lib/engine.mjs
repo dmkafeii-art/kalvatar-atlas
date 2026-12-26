@@ -355,13 +355,22 @@ export function createEngine({ world, scenarios = [] }) {
   const itemName = (state, id) => scenarioOf(state)?.items?.[id]?.name || world.item(id)?.item || world.good(id)?.name || null;
   // The Atlas about the people of this save. Nell of the docks is Nell Brackwater; asked about herself, she answers with
   // her own published facts. And where somebody the player knows shares a name with an entry, what was lived here wins.
-  const PUBLISHED_SELF=[['local:nell','nell-brackwater']],ABOUT_SELF=/\b(?:birthday|born|family|mother|mom|father|brothers?|sisters?|siblings?|surname|last name|dreams?|cumpleanos|naciste|nacio|nacida|familia|madre|mama|padre|papa|herman[oa]s?|apellido|suenos?|suenas?)\b/u;
+  // Somebody known by the short name of a published person also learns their full one: Merit is Merita Threadgold.
+  const PUBLISHED_SELF={'local:nell':'nell-brackwater'},ABOUT_SELF=/\b(?:birthday|born|family|mother|mom|father|brothers?|sisters?|siblings?|surname|(?:last|full|real|whole|your|her|his) name|dreams?|cumpleanos|naciste|nacio|nacida|familia|madre|mama|padre|papa|herman[oa]s?|apellidos?|nombre|te llamas|se llama|suenos?|suenas?)\b/u;
+  const namesOf=n=>(typeof n?.name==='string'?[n.name]:[n?.name?.en,n?.name?.es]).filter(Boolean).map(foldNpcName);
+  const folkByName=new Map();
+  for(const e of world.entries.values())if(e.category==='folk')for(const x of [...(e.aliases?.en||[]),...(e.aliases?.es||[]),e.title.en,e.title.es])folkByName.set(foldNpcName(x),e);
+  const publishedAs=n=>n?world.entry(PUBLISHED_SELF[n.id]||n.entry||n.atlasId)||namesOf(n).map(x=>folkByName.get(x)).find(Boolean)||null:null;
   async function loreFor(state,q){
-    const said=folded(q.text||''),self=PUBLISHED_SELF.filter(([id,entry])=>state.npcs[id]&&world.entry(entry)&&ABOUT_SELF.test(said)&&(namesIn(said,state.npcs[id])||state.history.focus===id)).map(x=>x[1]);
+    const said=folded(q.text||''),lang=q.language==='es'?'es':'en',people=[...Object.values(state.npcs),...(state.personalContacts||[])].filter(n=>n.saveLocal!==false);
+    const self=ABOUT_SELF.test(said)?[...new Set(people.filter(n=>state.history.focus===n.id||namesIn(said,typeof n.name==='string'?{...n,name:{en:n.name,es:n.name}}:n)).map(n=>publishedAs(n)?.id).filter(Boolean))].slice(0,2):[];
     const lore=await world.retrieve({...q,priorityIds:[...self,...(q.priorityIds||[])]});
-    const known=new Set([...Object.values(state.npcs),...(state.personalContacts||[])].filter(n=>n.saveLocal!==false).flatMap(n=>typeof n.name==='string'?[n.name]:[n.name?.en,n.name?.es]).filter(Boolean).map(foldNpcName));
-    const theirs=e=>e?.category==='folk'&&(known.has(foldNpcName(e.title.en))||known.has(foldNpcName(e.title.es)));
-    return lore.map(l=>theirs(world.entry(l.entry))||self.includes(l.entry)?{...l,text:(q.language==='es'?'[Atlas publicado; si algo choca, vale lo vivido en esta partida] ':'[Published Atlas; if anything clashes, what happened in this save stands] ')+l.text}:l);
+    const known=new Map();for(const n of people){const e=publishedAs(n);if(e?.category==='folk')known.set(e.id,n);}
+    return lore.map(l=>{
+      const n=known.get(l.entry);if(!n)return l;
+      const e=world.entry(l.entry),called=textOf(typeof n.name==='string'?{en:n.name,es:n.name}:n.name,lang),full=e.title[lang],also=foldNpcName(called)!==foldNpcName(full)&&!foldNpcName(e.title.en).includes(' and ');
+      return {...l,text:(lang==='es'?'[Atlas publicado; si algo choca, vale lo vivido en esta partida'+(also?'. '+called+' es como le dicen; su nombre completo es '+full:'')+'] ':'[Published Atlas; if anything clashes, what happened in this save stands'+(also?'. '+called+' is what they are called; the full name is '+full:'')+'] ')+l.text};
+    });
   }
   const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
   const here = state => state.location;

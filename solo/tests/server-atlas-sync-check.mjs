@@ -36,8 +36,12 @@ for (const lang of ['en', 'es']) {
   const own = seen.lore.find(l => l.entry === 'nell-brackwater'); ok(own && /Ezra/.test(own.text) && /in this save|esta partida/.test(own.text), lang + ' Nell knows her birthday: ' + own?.text.slice(0, 140));
   await say(s, t('"Nell, how much is that crate?"', '"Nell, ¿cuánto pesa esa caja?"')); ok(!seen.lore.some(l => l.entry === 'nell-brackwater'), lang + ' and it stays out of the way otherwise');
   // Somebody of this save who shares a name with an entry.
-  s.npcs['local:scene:1'] = { ...structuredClone(nell), id: 'local:scene:1', name: { en: 'Marit', es: 'Marit' }, role: { en: 'Sailor', es: 'Marinera' }, memory: [] }; validateState(s, W);
-  await say(s, t('"Marit, how was the crossing?"', '"Marit, ¿cómo estuvo la travesía?"')); const m = seen.lore.filter(l => l.entry === 'marit'); ok(m.every(l => /^\[/.test(l.text)), lang + ' what was lived stands: ' + m.length);
+  s.npcs['local:scene:1'] = { ...structuredClone(nell), id: 'local:scene:1', name: { en: 'Merit', es: 'Merit' }, role: { en: 'Sweeper', es: 'Barrendera' }, memory: [] }; validateState(s, W);
+  const FULL = t('Merita Threadgold', 'Merita Hilodoro'); s.history.focus = 'local:scene:1';
+  for (const ask of [t('"Merit, how was the morning?"', '"Merit, ¿cómo estuvo la mañana?"'), t('"What is your full name?"', '"¿Cuál es tu nombre completo?"'), t('"What is your surname?"', '"¿Cuál es tu apellido?"')]) {
+    await say(s, ask); const m = seen.lore.filter(l => l.entry === 'marit'); ok(m.length && m.every(l => /^\[/.test(l.text) && l.text.includes(FULL)), lang + ' Merit is ' + FULL + ', and what was lived stands: ' + ask + ' ' + m[0]?.text.slice(0, 160)); }
+  await say(s, t('*I look at the water*', '*miro el agua*')); ok(!seen.lore.some(l => l.entry === 'marit'), lang + ' not on every turn');
+  s.history.focus = nell.id;
   await say(s, t('"What is the Rose District?"', '"¿Qué es el Distrito Rosa?"')); ok(seen.lore.some(l => l.entry === 'rose-district' && !/^\[/.test(l.text)), lang + ' the new places are known');
 }
 console.log(counter.count + ' Atlas sync assertions passed');
