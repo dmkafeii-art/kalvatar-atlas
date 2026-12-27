@@ -1331,7 +1331,7 @@ export function createEngine({ world, scenarios = [] }) {
   }
   function isLocalDeal(state,action,catalog=[]){
     if(shoppingInvitation(state,action))return false;
-    if(groupWait(state,action))return true;
+    if(groupWait(state,action)||shoppingDeparture(state,action))return true;
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
     if(action.type!=='free')return false;
@@ -3272,7 +3272,7 @@ export function createEngine({ world, scenarios = [] }) {
   // Skip the small talk only for an explicit wait for one local, separated
   // party. A private pacing note is never spoken by a character.
   function groupWait(state,action){
-    if(action.type!=='free'||state.status!=='active'||state.pendingCheck||privateScene(state)||inFight(state)||lawStop(state)||state.table||state.history.intimate)return null;
+    if(action.type!=='free'||state.status!=='active'||state.pendingCheck||privateScene(state)||inFight(state)||lawStop(state)||state.table?.items?.length||state.history.intimate)return null;
     const input=splitPlayerInput(action.text);
     if(input.oocOnly||input.outOfCharacter.length>1)return null;
     const clean=s=>folded(s).replace(/[*"“”«».,!]/gu,' ').replace(/\s+/gu,' ').trim();
@@ -3440,6 +3440,52 @@ export function createEngine({ world, scenarios = [] }) {
   const asAct=action=>action.type==='direction'&&!requestedNpcSpeaker(action.text)&&!signalOf(action.text)&&statesAct(action.text)?{type:'free',text:action.text.replace(/[()]/gu,' ').trim()}:null;
   // Asking another person to take someone shopping is dialogue. Resolve
   // the last address before the request, not the names of the passengers.
+  // An invitation stays in dialogue. Only a completed departure can
+  // carry a gift. Resolve the whole list before changing the purse.
+  function shoppingDeparture(state,action){
+    if(action.type!=='free'||state.status!=='active'||state.pendingCheck||privateScene(state)||inFight(state)||lawStop(state)||state.history.intimate||!activeInn(state)||state.table?.items?.length)return null;
+    const input=splitPlayerInput(action.text||'');
+    if(input.outOfCharacter.length||/[?¿"“”«»]/u.test(input.inCharacter))return null;
+    const line=folded(input.inCharacter).replace(/\*/gu,' ').replace(/\s+/gu,' ').trim();
+    const trip=line.match(/^(?:(?:le doy a|le entrego a|i give|i hand) ([\p{L}’'-]+) (.{1,65}?) (?:para (?:la ropa|las compras|ropa)|for (?:clothes|shopping))(?:[.,] | y | and ))?([^.!?]{1,100}?) (?:se van de compras|salen de compras|go shopping|leave to go shopping)(?:[.,] (?:me quedo aqui|las espero aqui|los espero aqui|i stay here|i wait here))?[.!]?$/u);
+    if(!trip)return null;
+    const [,recipient,amount,who]=trip;
+    const party=state.party.companions.map(id=>state.npcs[id]);
+    const resolve=name=>{
+      const matches=party.filter(n=>Object.values(n.name).some(v=>[folded(v),folded(v).split(' ')[0]].includes(name)));
+      return matches.length===1?matches[0]:null;
+    };
+    const count=/^(?:las tres|los tres|all three of them)$/u.test(who)?3:/^(?:las dos|los dos|both of them)$/u.test(who)?2:0;
+    const group=count?party:who.split(/, (?:and )?| y | and /u).map(resolve);
+    if(!count&&group.length<2)return null;
+    const lead=recipient&&resolve(recipient),bits=recipient?exactCoins(amount):0;
+    const here=npcsHere(state);
+    if((count&&party.length!==count)||group.some(n=>!n?.met||!here.includes(n)||n.offDuty)||new Set(group).size!==group.length||
+       (recipient&&(!group.includes(lead)||!bits))||resting(state).length)
+      return {error:{es:'No pude confirmar el grupo o la entrega. La bolsa no cambió.',en:'I could not confirm the group or handover. Your purse is unchanged.'}};
+    if(bits>state.purse.bits)return {error:{es:'No tienes suficiente para la entrega. El grupo sigue aquí.',en:'You do not have enough for the handover. The group is still here.'}};
+    return {group,lead,bits};
+  }
+  function settleShoppingDeparture(state,{group,lead,bits,error}){
+    const next=structuredClone(state),es=state.language==='es';
+    let fact=error;
+    if(!error){
+      if(bits){
+        next.purse.bits-=bits;
+        settlePurseCoins(state,next);
+      }
+      sendAway(next,group,spotOf(state));
+      // A hired guide comes back with the others, not on a separate shift.
+      for(const n of group)next.npcs[n.id].offDuty.stays=true;
+      const list=(lang,and)=>group.slice(0,-1).map(n=>n.name[lang]).join(', ')+and+group.at(-1).name[lang];
+      fact={
+        es:(bits?'Le entregas '+dealMoney(bits,'es')+' a '+lead.name.es+' para las compras. ':'')+list('es',' y ')+' salen de compras. Te quedas en la posada.',
+        en:(bits?'You give '+lead.name.en+' '+dealMoney(bits,'en')+' for shopping. ':'')+list('en',' and ')+' go shopping. You stay at the inn.'
+      };
+    }
+    next.history.turns++;
+    return localReceipt(state,next,'shopping:depart',{fact,label:es?'Salida de compras':'Shopping trip'},'look','local-shopping');
+  }
   function shoppingInvitation(state,action){
     if(action.type!=='free'||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state))return null;
     const line=folded(splitPlayerInput(action.text||'').inCharacter);
@@ -3579,6 +3625,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
+    const departure=!resume&&shoppingDeparture(state,action);
+    if(departure)return settleShoppingDeparture(state,departure);
     // A pending plan is owned by the service, never provided by the player.
     if(resume) {action=resume.action;delete state.pendingCheck;}
     // Explicit private casting notes use the existing director turn, not an

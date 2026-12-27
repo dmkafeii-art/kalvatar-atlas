@@ -34,6 +34,7 @@ for (const lang of ['en', 'es']) {
     for(const id of [MERIT,KID]){group.npcs[id].status='companion';group.party.companions.push(id);}
     const inn=(await play(group,{type:'choice',choiceId:'shop:inn'})).state;
     inn.history.focus=inn.history.publicInn;
+    inn.purse.bits=1000;
     const request=t('"I am sure we can agree on a figure." *I look at Nell and Didi* "My love... would you take Merit shopping for clothes for the meetings? Take Didi too and the three of you can buy dresses and shoes."',
       '"estoy seguro que podemos encontrar una cifra que funcione." *miro a Nell y a Didi* "mi amor... llevarías a Merit a comprar ropa para las reuniones? llevate a Didi tambien y las tres pueden comprarse algunos vestidos y zapatos."');
     reply={speaker:NELL,narration:t('Nell turns to Merit. “Would you like to go with me?”','Nell se vuelve hacia Merit. “¿Te gustaría venir conmigo?”')};
@@ -43,6 +44,23 @@ for (const lang of ['en', 'es']) {
       ok(seen?.resolution.shoppingInvitation&&!seen.clothingMarket&&!seen.billRule&&buildPrompt('narrate',seen).turn.includes('shoppingInvitation'),lang+' invitation reaches narrator without catalog');
       ok(result.response.speaker?.id===NELL&&!/vendedores de ropa|clothing sellers/iu.test(result.response.narration),lang+' in-character answer');
       ok(!result.response.delta.bits&&!result.state.history.purchaseOffer&&result.state.history.publicInn===inn.history.publicInn&&JSON.stringify(inn.party)===JSON.stringify(result.state.party)&&JSON.stringify(inn.inventory)===JSON.stringify(result.state.inventory),lang+' nobody moved or bought anything');
+      if(line===request){
+        const leave=t('*I give Nell 3 anchors for clothes. Nell, Merit and Didi go shopping. I stay here.*','*Le doy a Nell 3 anclas para ropa. Nell, Merit y Didi se van de compras. Me quedo aquí.*');
+        const away=await play(result.state,leave);
+        const ids=[NELL,MERIT,KID];
+        ok(away.response.delta.bits===-300&&away.state.purse.bits===700&&ids.every(id=>away.state.npcs[id].offDuty?.stays),lang+' one handover for the group');
+        ok(!seen&&!away.state.history.focus&&away.state.history.publicInn===inn.history.publicInn&&JSON.stringify(away.state.inventory)===JSON.stringify(inn.inventory),lang+' stay at the inn without purchasing');
+        const again=await play(away.state,leave);
+        ok(!again.response.delta.bits&&again.state.purse.bits===700,lang+' no second gift to absent companions');
+        const back=await play(again.state,t('I wait until the girls return','Espero hasta que regresen las chicas'));
+        ok(ids.every(id=>!back.state.npcs[id].offDuty&&back.state.party.companions.includes(id))&&back.state.purse.bits===700&&back.state.history.publicInn===inn.history.publicInn,lang+' companions return without another charge');
+        for(const bad of [leave.replace('3 ','30 '),leave.replace('Nell','Robin')]){
+          const blocked=await play(result.state,bad);
+          ok(!blocked.response.delta.bits&&ids.every(id=>!blocked.state.npcs[id].offDuty),lang+' failed handover leaves everyone here');
+        }
+        const free=await play(result.state,t('All three of them go shopping. I wait here.','Las tres se van de compras. Las espero aquí.'));
+        ok(!free.response.delta.bits&&ids.every(id=>free.state.npcs[id].offDuty),lang+' leaving implies no gift');
+      }
     }
     reply={};
     const browse=await play(inn,t('How much are fine clothes?','¿Cuánto cuesta la ropa de gala?'));

@@ -4,7 +4,11 @@
 
 - `main` merged in: 713 entries. The GM now knows Captain Farlight, Sebran Wellgrace, the room over the sail-loft and Didi's fee, with their walls as private lore. What was lived in a save still wins.
 
-||||||| dd554b1
+## 27 Dec — Nova, shopping without the player (`nova/solo-shopping-party`)
+
+- After the invitation, an explicit party departure at the inn uses offDuty and the existing group wait. An optional named handover is a single gift, never a purchase. No inferred spending or inventory change. A served table with nothing pending permits the wait.
+- EN/ES coverage in server-ties-check includes insufficient funds, unknown recipient, repeat while away and reunion.
+
 ## 26 Dec — Nova, asking someone else to take friends shopping (`nova/solo-shopping-request`)
 
 - A social request to take others shopping keeps the group here. Resolve the addressee using the request clause, a directed glance and an established partner where unambiguous. Let them answer before any separation or purchase.
