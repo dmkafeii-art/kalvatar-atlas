@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-27 | `assets/folk/{didi-merit-nell-tavern-approved-v2,didi-merit-nell-approved-v3,idem-welcome-approved-v1,idem-training-approved-v1,idem-portrait-approved-v1,idem-quay-approved-v1}-{480,960,1536}.webp` | Didi, Merit and Nell | Three approved group scenes and three Idem portraits in Didi’s gallery. Portraits capped at native width. |
 | 2026-12-27 | `assets/folk/{didi-portrait,merit-threadgold-portrait,nell-brackwater-portrait,didi-tavern-portrait,merit-threadgold-tavern-portrait,nell-brackwater-tavern-portrait,didi-merit-nell,nell-brackwater-apple,nell-brackwater-mooring,nell-brackwater-hazel-gaze}-approved-v2-{480,960,1536}.webp` | Didi, Merit and Nell | Approved realistic portraits and dock scenes. Full size capped at original width. Earlier versions retained. |
 | 2026-12-27 | `assets/folk/{didi,merit-threadgold,nell-brackwater}-tavern-portrait-approved-v1-{480,960,1536}.webp` | Individual galleries | Approved photorealistic portraits in new clothes. Full size 1024 × 1536. |
 | 2026-12-27 | `assets/folk/didi-merit-nell-tavern-approved-v1-{480,960,1536}.webp` | Didi, Merit and Nell Brackwater | Approved tavern scene in new clothes. |
