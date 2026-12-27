@@ -1328,6 +1328,7 @@ export function createEngine({ world, scenarios = [] }) {
     return dealRequest(state,raw,{ai:{days:1,meals:{add:[],drop:[]},us:!alone&&together.length>0,lodging:true,asks:false}});
   }
   function isLocalDeal(state,action,catalog=[]){
+    if(shoppingInvitation(state,action))return false;
     if(groupWait(state,action))return true;
     if(state.status!=='active'||state.pendingCheck)return false;
     if(action.type==='choice')return action.choiceId==='deal:confirm'||isPackChoice(action.choiceId)||/^(?:change|consume|healer|lodging:meal):/u.test(action.choiceId||'');
@@ -2578,7 +2579,8 @@ export function createEngine({ world, scenarios = [] }) {
     const c = state.character;
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.type==='direction'?'':action.text || '');
-    const addressed = action.type==='free'&&!input.oocOnly?(resolveRejoined(input.inCharacter,physicallyHere(state),lang)||resolveNamedAddress(input.inCharacter,physicallyHere(state),lang)):null;
+    const invitation=shoppingInvitation(state,action);
+    const addressed = invitation?invitation.to:action.type==='free'&&!input.oocOnly?(resolveRejoined(input.inCharacter,physicallyHere(state),lang)||resolveNamedAddress(input.inCharacter,physicallyHere(state),lang)):null;
     // A person called by name who is not in this scene. Whoever is in focus never answers in their place.
     const call = action.type==='free'&&!input.oocOnly&&!addressed?calledName(input.inCharacter):null;
     const callHits = call?knownAs(state,call.name).filter(n=>n.met||n.status==='companion'):[];
@@ -2588,10 +2590,10 @@ export function createEngine({ world, scenarios = [] }) {
     const roleHits=other?npcsHere(state).filter(n=>{const role=folded(textOf(n.role,lang));return role===other||role.split(/\s+/u).includes(other);}):[];
     const roleTarget=roleHits.length===1?roleHits[0].id:null;
     const quests=questContinuity(state);
-    const namedVisit = action.type==='free'&&!input.outOfCharacter.length?resolveNamedVisit(input.inCharacter,Object.values(state.npcs),lang,quests):null;
+    const namedVisit = !invitation&&action.type==='free'&&!input.outOfCharacter.length?resolveNamedVisit(input.inCharacter,Object.values(state.npcs),lang,quests):null;
     const visitNpc=namedVisit?state.npcs[namedVisit.id]:null;
     const visit=visitNpc?{...namedVisit,...knownLocation(state,visitNpc),present:known.some(n=>n.id===visitNpc.id),lastKnown:visitNpc.status!=='present'&&visitNpc.status!=='companion'}:null;
-    const focus = known.find(n => n.id === (addressed?.id || visit?.id || (other||absent?roleTarget:state.history.focus)));
+    const focus = invitation&&!addressed?null:known.find(n => n.id === (addressed?.id || visit?.id || (other||absent?roleTarget:state.history.focus)));
     const apart=(state.history.sceneApart||[]).map(id=>state.npcs[id]).filter(Boolean).map(n=>({id:n.id,name:textOf(n.name,lang)}));
     const prioritized=prioritizeActions(offered,{text:input.inCharacter,lang,target:addressed?.id||visit?.id||roleTarget,visit,questSteps:quests.map(q=>q.next?.id).filter(Boolean),choiceId:action.choiceId});
     const last = state.history.lastExchange, scope=sceneKey(state,focus?.id||null), flow=sceneFlowFor(state,scope);
@@ -2655,7 +2657,7 @@ export function createEngine({ world, scenarios = [] }) {
       purse: state.purse.bits,
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
       ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:investmentContext(state,lang,state.location.siteId==='banking-quarter')}:{}),
-      ...(activeShop(state)||clothingTopic(input.inCharacter||input.outOfCharacter.join(' '))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
+      ...(!invitation&&(activeShop(state)||clothingTopic(input.inCharacter||input.outOfCharacter.join(' ')))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
       inventory: state.inventory.slice(0, 12).map(i => ({ name: textOf(i.name, lang), qty: i.qty })),
       affordances: (lead?[...prioritized.filter(a=>a.id===lead),...prioritized.filter(a=>a.id!==lead)]:prioritized).slice(0, 48).map(a => ({ id: a.id, kind: a.kind, label: textOf(a.label, lang), ...(a.npc?{npc:a.npc}:{}), ...(a.check ? { check: { skill: a.check.skill, dc: a.check.dc } } : {}), ...(a.price != null ? { price: a.price } : {}), ...(a.wage != null ? { wage: a.wage, maxWage: a.maxWage ?? a.wage, minutes: a.minutes } : {}), ...(a.days ? { days: a.days } : {}) })),
       unavailable: offered.filter(a => !a.available).slice(0, 12).map(a => ({ id: a.id, label: textOf(a.label, lang), reason: a.reason })),
@@ -3434,7 +3436,32 @@ export function createEngine({ world, scenarios = [] }) {
     return go('compro '+(qty>1?qty+' ':'')+wish.name+(coins?' por '+coins+' olas':''));
   }
   const asAct=action=>action.type==='direction'&&!requestedNpcSpeaker(action.text)&&!signalOf(action.text)&&statesAct(action.text)?{type:'free',text:action.text.replace(/[()]/gu,' ').trim()}:null;
+  // Asking another person to take someone shopping is dialogue. Resolve
+  // the last address before the request, not the names of the passengers.
+  function shoppingInvitation(state,action){
+    if(action.type!=='free'||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state))return null;
+    const line=folded(splitPlayerInput(action.text||'').inCharacter);
+    const ask=/\b(?:llevarias|llevarian|llevate|llevense|lleva|llevale|llevala[s]?|llevalo[s]?|(?:puedes|podrias|pueden|podrian) llevar(?:te|se|la[s]?|lo[s]?)?|acompanarias|acompana|(?:would|could|will|can) you (?:please )?(?:take|bring|go with|accompany)|take|bring)\b[^.!?;*]{0,80}?\b(?:de compras|a (?:comprar|buscar|elegir|la tienda de)|shopping|to (?:buy|shop for|pick out|the tailor))\b/u.exec(line);
+    if(!ask||!clothingWords.test(line)&&!/\b(?:shopping|de compras|zapatos?|shoes?)\b/u.test(line))return null;
+    const before=line.slice(0,ask.index);
+    if(/\b(?:i(?:'ll| will)?|we(?:'ll| will)?|let me|no|don't|do not|not|never|nunca|ni|me|nos)\s*$/u.test(before)||
+       /\b(?:take|bring) (?:me|us)\b|\blleva(?:te)? a (?:mi|nosotros)\b/u.test(ask[0]))return null;
+    const cast=npcsHere(state).filter(n=>n.met||n.status==='companion');
+    const last=before.split(/[*"“”«».!?;\n]/u).map(x=>x.trim()).filter(Boolean).at(-1)||'';
+    const address=resolveNamedAddress(last,cast,state.language);
+    const looked=[...before.matchAll(/\b(?:miro a|me vuelvo hacia|me dirijo a|le digo a|le pido a|i look at|i turn to|i ask|i tell) ([^*"“”«».!?;\n]{1,85})/gu)].at(-1)?.[1];
+    const targets=looked?cast.filter(n=>namesIn(looked,n)):cast;
+    const love=/\b(?:mi amor|carino|amor mio|my love|darling|sweetheart)\b/u.test(last);
+    const partners=love?targets.filter(n=>isCouple(bondOf(state,n))):[];
+    const named=targets.filter(n=>!namesIn(line.slice(ask.index),n));
+    const person=address?cast.find(n=>n.id===address.id):
+      partners.length===1?partners[0]:
+      looked&&named.length===1?named[0]:
+      !looked&&!love?cast.find(n=>n.id===state.history.focus&&!n.shopKind):null;
+    return {to:person?{id:person.id,name:textOf(person.name,state.language),greeting:false}:null};
+  }
   function isLocalMarket(state,action,catalog=[]){
+    if(shoppingInvitation(state,action))return false;
     if(['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck){
       state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
       const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;}else action=asAct(action)||action;
@@ -3573,8 +3600,9 @@ export function createEngine({ world, scenarios = [] }) {
       else if(soft){if(boldNow(action.text)&&!refusesCloseness(soft))bold=who.id;action={...action,text:soft};state.history.focus=who.id;}
     }
     // "You are repeating yourself", "get me out of here": a tap or a private note. Out of a room means out of the room.
+    const shoppingAsk=!resume&&shoppingInvitation(state,action);
     let signal=null,handoff=null;
-    if(!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
+    if(!shoppingAsk&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),said=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       signal=signalOf(said);
       if(signal==='out'&&(inFight(state)||lawStop(state)))signal='repeat';
@@ -3598,35 +3626,35 @@ export function createEngine({ world, scenarios = [] }) {
       if(signal){const door=signal==='out'&&!handoff?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
     }
     let boundId=null;
-    if(!signal&&!resume){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
+    if(!shoppingAsk&&!signal&&!resume){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
     // "(llévame ya con el arrendador)": written to the DM, it is still going.
-    if(!signal&&!resume&&!boundId&&['free','direction'].includes(action.type)){
+    if(!shoppingAsk&&!signal&&!resume&&!boundId&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       const trip=note&&!requestedNpcSpeaker(note)?storyTrip(note,{note:true,replies:lately(state)}):null;
       if(storyAct(state,trip)&&!exitOffer(state,affordances(state,catalog),note))action={type:'free',text:'*'+(state.language==='es'?'vamos donde ':"let's go to ")+trip.label+'*'};
     }
-    if(!signal&&!resume&&!boundId&&storyHere(state)&&['free','direction'].includes(action.type)){
+    if(!shoppingAsk&&!signal&&!resume&&!boundId&&storyHere(state)&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       if(note&&note.length<=480&&!requestedNpcSpeaker(note)&&leavesTrip(note))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
     // "(we leave the inn for a walk)": a private note that plainly leaves is the act itself. Telling the player to
     // look for a button left them locked in.
-    if(!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
+    if(!shoppingAsk&&!signal&&!resume&&state.status==='active'&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       // "(I pay the extra night and the bath)" pays: the note says it is done, and the keeper is here to take it.
       const bill=note&&note.length<=480&&!/[?¿]/u.test(note)?billRequest(state,note)||dealRequest(state,note)||toldRequest(state,affordances(state,catalog),note):null;
       if(note&&note.length<=480&&(bill?.dealStage==='paid'||bill?.billPaid||bill?.id==='lodging:rent'||bill?.id==='look:told-price'||exitOffer(state,affordances(state,catalog),note)))action={type:'free',text:'*'+note.replace(/[*()]/gu,' ').trim()+'*'};
     }
     // "Sugerir al DM: compramos unas botas": what the player says they do is done, whichever box it was written in.
-    if(!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
+    if(!shoppingAsk&&!signal&&!resume&&state.status==='active'&&asAct(action))action=asAct(action);
     // Who things are for is read from the player's own words, before the counter puts them in its own.
     const spoken=['free','direction'].includes(action.type)?action.text:'';let gift=null;
-    if(!signal&&!resume&&spoken){
+    if(!shoppingAsk&&!signal&&!resume&&spoken){
       const parts=splitPlayerInput(spoken),note=action.type==='direction'?spoken:parts.oocOnly?parts.outOfCharacter.join('. '):'';
       gift=requestedNpcSpeaker(note)?null:giftRequest(state,affordances(state,catalog),note||parts.inCharacter,Boolean(note));
       if(gift&&note)action={type:'free',text:note.replace(/[()]/gu,' ').trim()};
     }
-    if(!signal&&!resume&&!gift)action=tillRequest(state,affordances(state,catalog),action)||armsRequest(state,affordances(state,catalog),action)||action;
+    if(!shoppingAsk&&!signal&&!resume&&!gift)action=tillRequest(state,affordances(state,catalog),action)||armsRequest(state,affordances(state,catalog),action)||action;
     const privateInput=action.type==='free'?splitPlayerInput(action.text):null;
     const directorNote=action.type==='direction'?action.text:privateInput?.oocOnly?privateInput.outOfCharacter.join(' '):null;
     const requestedSpeaker=!resume&&state.status==='active'&&directorNote?requestedNpcSpeaker(directorNote):null;
@@ -3671,8 +3699,8 @@ export function createEngine({ world, scenarios = [] }) {
         mate.status='companion';state.party.companions.push(mate.id);
       }
     }
-    const rentPay=!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
-    const wagePay=!rentPay&&!signal&&!resume&&!gift?await wageRequest(state,action,recallPerson):null;
+    const rentPay=!shoppingAsk&&!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
+    const wagePay=!shoppingAsk&&!rentPay&&!signal&&!resume&&!gift?await wageRequest(state,action,recallPerson):null;
     if(rentPay||wagePay){
       const parts=splitPlayerInput(action.text||'');
       if(action.type==='direction'||parts.oocOnly)action={type:'free',text:'*'+(action.type==='direction'?action.text:parts.outOfCharacter.join('. ')).replace(/[*()]/gu,' ').trim()+'*'};
@@ -3684,7 +3712,7 @@ export function createEngine({ world, scenarios = [] }) {
     const directDirector=action.type==='free'&&!inputParts.outOfCharacter.length?matchDirectorAction(allOffered,inputParts.inCharacter):null;
     const offered=action.type==='free'?allOffered.filter(a=>!isBrokerChoice(a.id)&&!a.id.startsWith('cast:confirm:')&&(!a.directorId||a===directDirector)):allOffered;
     const directAppraisal=!resume?localAppraisalAction(state,action,offered):null;
-    const directShopPayment=!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
+    const directShopPayment=!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length?(shopCheckoutSequence(state,offered,inputParts.inCharacter)||shopPaymentRequest(state,offered,inputParts.inCharacter)):null;
     // "Regresamos con el arrendador y le pago la deuda": there first, and then the coins.
     let payThere=null;
     if(rentPay&&!rentPay.dealStage&&action.type==='free'){
@@ -3692,9 +3720,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(trip){const join=l=>trip.outcome.text[l]+' '+rentPay.outcome.text[l],paid=rentPay.rentPaid&&rentPay.available;
         payThere={...trip,...(paid?{price:rentPay.price,billPaid:rentPay.billPaid,available:true,label:{en:rentPay.label.en+' · '+trip.label.en,es:rentPay.label.es+' · '+trip.label.es}}:{rentAsk:rentPay.id==='look:rent'}),outcome:{text:{en:join('en'),es:join('es')},effects:paid?rentPay.outcome.effects:[]}};}
     }
-    const spokenDeal=payThere||rentPay||wagePay||(!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
+    const spokenDeal=payThere||rentPay||wagePay||(!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
+    const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -3719,7 +3747,7 @@ export function createEngine({ world, scenarios = [] }) {
     const oocOnly = action.type === 'free' && ctx.input.oocOnly && !directAppraisal;
     // Work, company and coins offered to a person are settled by the engine, never by prose alone.
     let unlisted=null;
-    const spokenAct=!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
+    const spokenAct=!shoppingAsk&&!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
     const storyGo=(!resume&&!claimed&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&groupWait(state,action))||(!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
       ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null);
@@ -3743,6 +3771,8 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
+    } else if(shoppingAsk){
+      record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'shopping-invitation'};
     } else if (handoff&&!direction&&!directNavigation?.keeperId) {
       // A local transition cannot accidentally become a dismissal or a trip.
       selected={id:'look:farewell',kind:'look',minutes:TALK_MINUTES,label:{en:'Say goodbye and look for someone',es:'Despedirse y buscar a alguien'},outcome:{text:null,effects:[]}};
@@ -4037,7 +4067,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // Walking out in the middle of a scene ("*I take her hand and we leave the inn* lead the way") really leaves.
     if(!resume&&action.type==='free'&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&!narratorCheck&&(!agreement||agreement.level==='request'&&!agreement.bits)&&!payment&&(!selected||['talk','look'].includes(selected.kind)&&!selected.dealStage&&!selected.shopVerb&&!selected.price)){
-      const door=exitOffer(state,offered,ctx.input.inCharacter);
+      const door=!shoppingAsk&&exitOffer(state,offered,ctx.input.inCharacter);
       if(door){selected=door;record.interpretation={affordance:door.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-exit'};}
     }
     // What is far below this character's strength, hands or wits simply works.
@@ -4259,11 +4289,11 @@ export function createEngine({ world, scenarios = [] }) {
     syncLiving(world,next,clockOf(next));
     const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
     // Hired people sent home leave now and keep the job; whoever is due comes back.
-    const wentHome=!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss'].includes(selected?.kind)?sentHome(ctx.input.inCharacter,physicallyHere(state),state.history.focus):[];
+    const wentHome=!shoppingAsk&&!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss'].includes(selected?.kind)?sentHome(ctx.input.inCharacter,physicallyHere(state),state.history.focus):[];
     if(selected?.kind==='approach'&&next.npcs[selected.npc]?.offDuty)delete next.npcs[selected.npc].offDuty;
     if(!restoring&&!oocOnly)for(const n of backOnDuty(next)){placeNpc(next,n.id,next.location.placeId,next.location.siteId);if(!privateScene(next))routineNotes.push(lang==='es'?textOf(n.name,lang)+' vuelve a acompañarte.':textOf(n.name,lang)+' joins you again.');}
     // Friends and partners too: left behind in the player's own words, or found again where they stayed.
-    const leftBehind=handoff?handoff.group:!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
+    const leftBehind=handoff?handoff.group:!shoppingAsk&&!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
     const stayedAt=spotOf(state);
     if(leftBehind.length)sendAway(next,leftBehind,stayedAt);
     else if(!restoring&&!oocOnly&&spotOf(next)&&spotOf(next)!==stayedAt){const there=Object.values(next.npcs).filter(n=>n.offDuty?.stays&&n.offDuty.spot===spotOf(next));bringBack(next,there);for(const n of there)placeNpc(next,n.id,next.location.placeId,next.location.siteId);}
@@ -4331,7 +4361,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
     const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
-    const billTurn=!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
+    const billTurn=!shoppingAsk&&!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
     if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
     // Work that was agreed in the story can be paid by whoever agreed to it.
     const heardLately=[...(state.history.replies||[]).slice(-6),state.history.lastExchange?.reply||''].filter(Boolean);
@@ -4357,13 +4387,15 @@ export function createEngine({ world, scenarios = [] }) {
     // The market list stays in the interface; the narrator sees it in full only when the turn is about
     // buying, otherwise the four most relevant goods (ranked by the player's words) are enough for choices.
     const marketTurn=clothingTopic(ctx.input.inCharacter||ctx.input.outOfCharacter.join(' '))||['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
+    if(shoppingAsk)narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'&&!a.id.startsWith('shop:'));
     if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
     if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
     const shopTalk=!restoring&&!oocOnly&&!direction&&!marketTurn&&action.type==='free'&&SHOPPING.test(folded(ctx.input.inCharacter))?shopNote(next,ctx.input.inCharacter,after,lang):null;
     const narrateCtx = {
       ...narrateBase,
       resolution: {
-        information: action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
+        ...(shoppingAsk?{shoppingInvitation:'Stay here. This is a request for someone else to take others shopping. Respect the change of addressee. Let '+(shoppingAsk.to?.name||'the intended person if clearly present')+' answer the request in character, including who else was invited. Others present may react. Leave any earlier negotiation open. No catalogue, prices, agreement on anyone’s behalf, departure, purchases or payment.'}:{}),
+        information: !shoppingAsk&&action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(selected?.initiative?{personalInitiative:selected.initiative}:{}), ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
@@ -4464,7 +4496,7 @@ export function createEngine({ world, scenarios = [] }) {
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
       // One initiative a reply: the first meeting after a night is already theirs.
-      const own=talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      const own=!shoppingAsk&&talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
       if(own)initiativeOwner=talker.id;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
