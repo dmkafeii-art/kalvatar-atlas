@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, duplicate meal charge (`nova/solo-prepaid-table`)
+
+- A private or spoken correction about a paid meal drops pending generic meal lines, leaving other courses alone. No free delivery. A request to bring the paid meal should not queue another.
+- Legacy review via "(Corrige el cobro duplicado de la comida)" or "(Reverse the duplicate meal charge)" checks a separate bill and a subsequent single generic delivery right after an OOC turn at this inn. Only confirmed outcomes authorize a credit. No narrator-supplied amounts. Tests in server-deals-check and server-table-orders-check.
+
 ## 26 Dec 2026: Flare, walking to people the story has placed (`flare/solo-walk-to-them`)
 
 - Verified live on the test save: a job accepted and done now pays the player (+5 Bits) and the employer stays an employer.
