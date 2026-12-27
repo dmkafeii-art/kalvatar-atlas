@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (26 Dec):** whoever takes a job is paid for it, not charged. Branch `flare/solo-deal-direction`.
 - **Merged — #290 — Flare (26 Dec):** what the first test with the real GM showed: compound messages, people who never arrived, leads. Branch `flare/solo-real-dm`.
 - **Nova, 26 Dec** Personal callbacks and initiatives between familiar NPCs. `nova/solo-social-recall`.
 - **Nova, 26 Dec** Recover invalid narrator turns and wait for a temporarily parted group. `nova/solo-wait-recovery`.

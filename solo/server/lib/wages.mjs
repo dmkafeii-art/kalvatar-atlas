@@ -6,8 +6,8 @@ export const WAGE = Object.freeze({ most: 500, day: 500, small: 10, aside: 100, 
 const w = s => new RegExp('(?<!\\p{L})(?:' + s + ')(?!\\p{L})', 'u');
 const PAYWORD = w("pay(?:s|ment|ments|ing)?|paid|wages?|earnings?|salary|owes?|owed|pag(?:o|a|as|ue|uen|ues|ar|ame|uenme|ueme|aste|aron|ado|ada)|cobr(?:o|ar|e|amos)|jornal|sueldo|salario|debes?|deben");
 const COLLECT = w([
-  "(?:i|we) (?:\\p{L}+ )?(?:collect|take|get|receive|want|ask (?:\\p{L}+ )?for|hold out (?:my|a) hand for|am waiting for|accept|pocket) (?:my|our|the|what)(?: \\p{L}+){0,3}", "(?:\\p{L}+ )?(?:pays?|gives?|hands?|give) (?:me|us)", "pay (?:me|us|up)", "where(?:'s| is| are) (?:my|our) (?:\\p{L}+ )?(?:pay|payment|money|wages?|coins|bits)", "(?:have|has|had)n'?t (?:been )?(?:paid|given)(?: me)?", "(?:did not|didn'?t|never|not) (?:\\p{L}+ )?(?:pay|paid|get paid|give me|receive|credit\\p{L}*)", "(?:i was|i am|i'm) (?:never|not) paid", "you(?:'re| are)? (?:still )?owe me", "owes me", "my (?:\\p{L}+ )?(?:pay|payment|wages?|bits|coins|earnings)",
-  "cobro|cobramos|(?:quiero|vengo a|voy a) cobrar", "(?:me|nos) (?:paga|pagas|pague|pagues|pagan|da|das|den|de|entrega|entregas|debe|debes|deben)", "pagame|paganos|paguenme|pagueme|dame|deme", "(?:recibo|tomo|acepto|pido|reclamo|espero) (?:mi|el|la|los|las|mis)(?: \\p{L}+){0,2}", "(?:mi|mis) (?:paga|pago|jornal|sueldo|salario|dinero|olas|monedas)", "no (?:me|nos) (?:ha|han|has|pagaron|pago|pagaste|dio|dieron|pagan|paga|estan pagando|llego|acreditaron)(?: \\p{L}+)?",
+  "(?:i|we) (?:\\p{L}+ )?(?:collect|take|get|receive|want|ask (?:\\p{L}+ )?for|hold out (?:my|a) hand for|am waiting for|accept|pocket) (?:my|our|the|what)(?: \\p{L}+){0,3}", "(?:\\p{L}+ )?(?:pays?|gives?|hands?|give) (?:me|us)", "pay (?:me|us|up)", "where(?:'s| is| are) (?:my|our) (?:\\p{L}+ )?(?:pay|payment|money|wages?|coins|bits)", "(?:have|has|had)n'?t (?:been )?(?:paid|given)(?: me)?", "(?:did not|didn'?t|never|not) (?:\\p{L}+ )?(?:pay|paid|get paid|give me|receive|credit\\p{L}*)", "(?:i was|i am|i'm) (?:never|not) paid", "you(?:'re| are)? (?:still )?owe me", "owes me", "my (?:[\\p{L}\\d]+ )?(?:pay|payment|wages?|bits|coins|earnings)",
+  "cobro|cobramos|(?:quiero|vengo a|voy a) cobrar", "(?:me|nos) (?:paga|pagas|pague|pagues|pagan|da|das|den|de|entrega|entregas|debe|debes|deben)", "pagame|paganos|paguenme|pagueme|dame|deme", "(?:recibo|tomo|acepto|pido|reclamo|espero) (?:mi|el|la|los|las|mis)(?: \\p{L}+){0,2}", "(?:mi|mis) (?:\\d+ )?(?:paga|pago|jornal|sueldo|salario|dinero|olas|monedas)", "no (?:me|nos) (?:ha|han|has|pagaron|pago|pagaste|dio|dieron|pagan|paga|estan pagando|llego|acreditaron)(?: \\p{L}+)?",
 ].join('|'));
 const DONE = w("(?:i|we)(?:'ve| have)? (?:just )?(?:finish|finished|complete|completed|did|done)|(?:the )?(?:work|job|task|delivery|errand) is (?:done|finished|complete)|done|terminad[oa]|termin(?:e|o|amos)|acab(?:e|o|amos)|cumpl(?:i|imos)|complet(?:e|amos)|hice (?:el|lo|mi)|list[oa]|ya esta (?:hecho|terminado)");
 const NOT_THIS = w("(?:i|we) (?:pay|give|owe)|le (?:pago|doy|debo)|te (?:pago|doy|debo)|if|si (?:me|nos) pag\\p{L}+|cuando me pag\\p{L}+|tomorrow|manana|refund|reembolso|rent|renta|debt|deuda|loan|prestamo|bank|banco|savings|ahorros|kiss|beso");
@@ -16,9 +16,26 @@ export function wageIntent(text, { note = false } = {}) {
   const t = fold(text).replace(/’/gu, "'").replace(/[*“”«»"()¡!]/gu, ' ').replace(/\s+/gu, ' ').trim();
   if (!t || t.length > 400 || NOT_THIS.test(t)) return null;
   const amounts = coinAmounts(numerals(t));
+  // The work itself is in this message, with its hours: whoever tells the scene tells the work and pays for it.
+  if (!note && LASTS.test(t)) return null;
   if (!COLLECT.test(t) || !(PAYWORD.test(t) || amounts.length || /(?<!\p{L})(?:money|dinero|bits|olas|coins|monedas)(?!\p{L})/u.test(t))) return null;
   if (/(?:how much|cuanto|cuanta)/u.test(t)) return null;
   return { amounts, done: note || DONE.test(t) };
+}
+const LASTS = w("(?:hasta|until|till) (?:el|la|que|the|noon|midday|dusk|sundown|dark|nightfall|\\p{L}+ (?:bell|campana))|(?:durante|for|por) (?:\\p{L}+ ){0,2}(?:horas?|hours?|manana|morning|tarde|afternoon|dia|day)|tod[oa] (?:el|la) (?:dia|manana|tarde|noche)|all (?:day|morning|afternoon|night)");
+// Who works for whom. "De acuerdo", said to somebody who has just offered five Olas for a job, is the player taking the
+// job: they are the one who gets paid. Read the other way round it hired the employer and charged the worker.
+const MINE = w("(?:mi|mis|my|our|nuestr[oa]s?) (?:[\\p{L}\\d]+ ){0,2}?(?:olas?|bits?|mareas?|tides?|anclas?|anchors?|paga|jornal|sueldo|salario|pay|wages?|payment|coins?|monedas)|pagame|pagueme|paguenme|me (?:pagas?|pagan|pague)|pay me|cobro|cobrar");
+const FOR_YOU = w("(?:son|seran|es|sera) tuy[oa]s?|(?:te|le) (?:pago|pagare|pagaremos|pagamos|doy|dare|daremos|daria|ofrezco|ofrecemos)|(?:is|are|will be) yours|(?:i|we|he|she|they)(?:'ll| will| would| can)? (?:pay|give|offer) you|you(?:'ll| will)? (?:get|earn|have)|ganas|ganaras|cobras|cobraras");
+const SEEKS = w("(?:busco|necesito|quiero|quisiera|me hace falta|me interesa) (?:un |el |este |ese )?(?:trabajo|empleo|encargo|jornal)|(?:trabajo|trabajar|trabajare) para (?:ti|usted|ustedes)|(?:me|nos) pagas?|(?:looking for|need|want|take) (?:the |a |some )?(?:work|job)|work for you|(?:would|will|can) you pay me");
+// "Mis 5 Olas, por favor": their own coins, asked for.
+export const claimsPay = text => MINE.test(numerals(fold(text).replace(/’/gu, "'")).replace(/[*“”«»"()¡!]/gu, ' '));
+export function worksForThem(text, before) {
+  const t = numerals(fold(text).replace(/’/gu, "'")).replace(/[*“”«»"()¡!]/gu, ' ').replace(/\s+/gu, ' ');
+  if (/(?<!\p{L})(?:te|lo|la|le|los|las) contrat|(?<!\p{L})(?:contrato|hire|te pago|le pago|i(?:'ll| will)? pay you)(?!\p{L})/u.test(t)) return false;
+  if (MINE.test(t)) return true;
+  const said = numerals(fold(before?.reply || '').replace(/’/gu, "'")), asked = fold(before?.player || '');
+  return parts(said).some(p => FOR_YOU.test(p) && coinSpans(p).length > 0) || SEEKS.test(asked) && coinSpans(said).length > 0;
 }
 const COUNT = { un: 1, una: 1, one: 1, a: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, seven: 7, ocho: 8, eight: 8, nueve: 9, nine: 9, diez: 10, ten: 10, doce: 12, twelve: 12, quince: 15, fifteen: 15, veinte: 20, twenty: 20, treinta: 30, thirty: 30, cincuenta: 50, fifty: 50 };
 const COIN = '(?:olas?|bits?|mareas?|tides?|anclas?|anchors?|orsal(?:es|s)?)';
