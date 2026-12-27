@@ -11,6 +11,7 @@ import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateHoldings } from './holdings.mjs';
+import { practiceBonus, validatePractice } from './practice.mjs';
 import { validateEquipment } from './pack.mjs';
 import { validateCustomInventory } from './inventory-corrections.mjs';
 // Versioned save state for Kalvatar: Tales of the Isles.
@@ -128,7 +129,8 @@ export function validateState(state, world) {
   if(state.character.advanced&&h.max!==characterMaxHealth(state.character))fail('advanced health maximum');
   if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
   validateBanking(state,LIMITS);
-  validateHoldings(state,world,LIMITS,fail);
+  validateHoldings(state,world,LIMITS,fail);validatePractice(state,fail);
+  if(state.daysTold!=null&&(!Array.isArray(state.daysTold)||state.daysTold.length>8||!state.daysTold.every(x=>typeof x==='string'&&/^[a-z]{2,12}$/.test(x))))fail('days told');
   if (state.workDay != null) {
     const w=state.workDay;
     if (!isInt(w.day,1,1+Math.ceil(LIMITS.elapsedMinutes/1440)) || !isInt(w.minutes,0,480) || !isInt(w.base,0,5) || !isInt(w.bonus,0,2)) fail('work day ledger');
@@ -178,6 +180,7 @@ export function validateState(state, world) {
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
     if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)||n.offDuty.stays!=null&&n.offDuty.stays!==true||n.offDuty.spot!=null&&!isText(n.offDuty.spot,240)))fail('npc off duty');
+    if(n.softCount!=null&&!isInt(n.softCount,1,3)||n.softTurn!=null&&!isInt(n.softTurn,0,1e7))fail('npc nudges');
     if(n.voiceTurn!=null&&!isInt(n.voiceTurn,0,1e9))fail('npc voice');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
     validateBond(n,fail);validateKeepsakes(n,fail);validateSaid(n,fail);validateNight(n,fail);
@@ -258,7 +261,7 @@ export function validateState(state, world) {
     if(state.status!=='active'||!isInt(p.baseVersion,1,1e9)||!isText(p.requestId,64)||!isText(p.requestHash,64)||!(/^[a-f0-9]{64}$/).test(p.requestHash)||
       typeof p.diagnostics!=='boolean'||!(a&&(a.type==='free'&&isText(a.text,500)&&a.text.trim()||a.type==='choice'&&isText(a.choiceId,120)))||
       !(p.selected===null||isText(p.selected,120))||!c||!Object.hasOwn(CHECKS,c.skill)||!DIFFICULTIES.includes(c.dc)||!['normal','advantage','disadvantage'].includes(c.mode)||
-      !['harm','time','trust','opportunity','none'].includes(c.stakes)||!isText(c.reason,160)||!isInt(p.modifier,state.character.advanced?-5:-1,state.character.advanced?16:5)||p.modifier!==skillBonus(state.character,c.skill).modifier)fail('pending check');
+      !['harm','time','trust','opportunity','none'].includes(c.stakes)||!isText(c.reason,160)||!isInt(p.modifier,state.character.advanced?-5:-1,state.character.advanced?18:7)||p.modifier!==skillBonus(state.character,c.skill,practiceBonus(state,c.skill)).modifier)fail('pending check');
   }
   const cp = state.checkpoint;
   if (cp != null && (!isInt(cp.turn, 0, hist.turns) || !CHECKPOINT_REASONS.includes(cp.reason) || !world.isPlace(cp.placeId))) fail('checkpoint');

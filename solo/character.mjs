@@ -1,4 +1,4 @@
-import { ATTRIBUTES, validateAttributes, resolveCheck, secureD20 } from './rules.mjs?v=2';
+import { ATTRIBUTES, validateAttributes, resolveCheck, secureD20 } from './rules.mjs?v=3';
 
 export const DEFAULT_ATTRIBUTES = Object.freeze({might:1,finesse:1,endurance:0,intellect:2,insight:3,presence:-1});
 export const PROFESSIONS = Object.freeze({
@@ -89,12 +89,12 @@ export function electiveTraining(profession,input=[]){
      new Set(input).size!==input.length)throw new TypeError('Invalid skill training');
   return Object.keys(SKILLS).filter(s=>input.includes(s));
 }
-export function skillBonus(character,skill){
+export function skillBonus(character,skill,practice=0){
   if(!Object.hasOwn(CHECKS,skill))throw new TypeError('Unknown skill');
   const attribute=character.advanced&&skill==='medicine'?'insight':CHECKS[skill].attribute,attributeModifier=effectiveAttributes(character)[attribute];
   const known=effectiveTraining(character)||[],trained=Object.hasOwn(ARMS,skill)?Boolean(character.adventure)||['athletics','stealth','survival'].some(k=>known.includes(k)):known.includes(skill);
   const proficiency=trained?proficiencyBonus(character):0;
-  return {attribute,attributeModifier,proficiency,modifier:attributeModifier+proficiency};
+  return {attribute,attributeModifier,proficiency,...(practice?{practice}:{}),modifier:attributeModifier+proficiency+practice};
 }
 // The quiz records only validated choices, not arbitrary lore, rewards, or NPC identities.
 export const LIFE_PATH_CHOICES=Object.freeze({
@@ -138,11 +138,11 @@ export function sheetRecall(reference,query='',max=650){
  for(const row of ranked){const room=max-length-(selected.length?1:0);if(room<40)break;const part=row.text.slice(0,room);selected.push({...row,text:part});length+=part.length+(selected.length>1?1:0)}
  return selected.map(x=>x.text).join('\n').slice(0,max);
 }
-export function skillCheck(character,skill,{dc=13,mode='normal',rollD20=secureD20}={}){
+export function skillCheck(character,skill,{dc=13,mode='normal',practice=0,rollD20=secureD20}={}){
   if(!Object.hasOwn(CHECKS,skill))throw new TypeError('Unknown skill');
   const c=createCharacter(character);
-  const bonus=skillBonus(c,skill);
-  return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,...(c.advanced?{proficiency:bonus.proficiency}:{}),dc,mode,rollD20}),...bonus,skill};
+  const bonus=skillBonus(c,skill,practice);
+  return {...resolveCheck({attribute:bonus.attributeModifier,trained:bonus.proficiency>0,...(c.advanced?{proficiency:bonus.proficiency}:{}),practice,dc,mode,rollD20}),...bonus,skill};
 }
 
 

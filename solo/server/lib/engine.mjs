@@ -2,13 +2,14 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } f
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
-import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView } from './downtime.mjs';
+import { practiceBonus } from './practice.mjs';
+import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView, drawDays } from './downtime.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
 import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
 import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
-import { personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
+import { nextGrowth, shareDays, personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
@@ -2122,7 +2123,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   // Every action the engine will accept this turn, with its mechanics already decided.
   function previewCheck(state,c) {
-    const bonus=skillBonus(state.character,c.skill);
+    const bonus=skillBonus(state.character,c.skill,practiceBonus(state,c.skill));
     const probability=checkProbability(bonus.modifier,c.dc,c.mode||'normal',Boolean(state.character.advanced));
     return {...c,...bonus,probability};
   }
@@ -2439,7 +2440,7 @@ export function createEngine({ world, scenarios = [] }) {
     for (const e of effects) {
       switch (e.type) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
-        case 'downtime': applyDowntime(s,e.plan,LIMITS); break;
+        case 'downtime': applyDowntime(s,e.plan,LIMITS,{turn,day:clockOf(s).dayOfStory,closeness:closenessOf(s)}); break;
         case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
         case 'winnings': s.purse.bits += e.bits; break;
         case 'earned': s.purse.bits += e.bits; break;
@@ -2489,7 +2490,7 @@ export function createEngine({ world, scenarios = [] }) {
         case 'relationship': {
           const r = s.npcs[e.npc].relationship;
           for (const k of ['trust', 'respect', 'affection']) if (e[k]) r[k] = clamp(r[k] + e[k], -LIMITS.relationship, LIMITS.relationship);
-          if (e.soft) s.npcs[e.npc].softDay = clockOf(s).dayOfStory;
+          if (e.soft) { const n = s.npcs[e.npc], day = clockOf(s).dayOfStory; n.softCount = n.softDay === day ? Math.min(3, (n.softCount || 1) + 1) : 1; n.softDay = day; n.softTurn = turn; }
           break;
         }
         case 'npc_item': {
@@ -2566,8 +2567,8 @@ export function createEngine({ world, scenarios = [] }) {
           if (!present.has(p.npc) || deltas.length === 0 || deltas.some(k => ![-1, 0, 1].includes(p[k]))) { reject('relationship out of bounds'); continue; }
           // Canon NPC relationships are professional/social; do not convert canon to romance.
           if(!state.npcs[p.npc].saveLocal&&npcIdentity(state.npcs[p.npc])&&p.affection!=null){reject('canon affection locked');continue;}
-          // One narrated nudge per person per day of the story, so talk alone cannot farm trust.
-          if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
+          // Up to three narrated nudges per person and day of the story, some turns apart: a day can hold a whole evening of play.
+          if (state.npcs[p.npc].softDay === clockOf(state).dayOfStory && ((state.npcs[p.npc].softCount || 1) >= 3 || state.history.turns + 1 - (state.npcs[p.npc].softTurn ?? state.history.turns) < 4) || out.some(e => e.type === 'relationship' && e.npc === p.npc)) { reject('already nudged today'); continue; }
           out.push({ type: 'relationship', npc: p.npc, soft: true, ...Object.fromEntries(deltas.map(k => [k, p[k]])) }); break;
         }
         case 'discover':
@@ -3599,19 +3600,23 @@ export function createEngine({ world, scenarios = [] }) {
     if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
     return localReceipt(state,next,action.choiceId,result,'banking','local-reckoners');
   }
+  // How near somebody is, for what shared life earns. Atlas people keep their own hearts: no affection from time alone.
+  const closenessOf=s=>n=>({companion:n.status==='companion',partner:['together','engaged','married'].includes(bondOf(s,n)?.stage),affection:Boolean(n.saveLocal||!npcIdentity(n))});
   // Days let go by. From the panel, or as a private note, the engine tells them at no cost. Written in the story, the GM does.
   function downtimeAsk(state,action){
     if(state.status!=='active')return null;
-    if(action.type==='choice'){const ask=downtimeChoice(action.choiceId);return ask&&{...ask,local:true};}
+    if(action.type==='choice'){const ask=downtimeChoice(action.choiceId);return ask&&{...ask,people:daysPeople(state),local:true};}
     if(!['free','direction'].includes(action.type)||state.pendingCheck||inFight(state)||lawStop(state))return null;
     const input=splitPlayerInput(action.text||''),note=action.type==='direction'||input.oocOnly;
-    const ask=readDowntime(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter);
-    if(!ask)return null;
+    const ask=readDowntime(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter,daysPeople(state));
+    if(!ask)return null;ask.people=daysPeople(state);
     // Written in the story but impossible here: the engine says why, for free.
     return {...ask,local:note||Boolean(planDowntime(world,state,ask).reason)};
   }
+  // Company for those days: whoever travels with the player, and anybody met who is here now.
+  const daysPeople=s=>Object.values(s.npcs).filter(n=>n.met&&n.status==='companion'&&!n.companionSeparated).concat(npcsHere(s).filter(n=>n.met&&n.status!=='companion')).slice(0,20);
   const isLocalDowntime=(state,action)=>Boolean(downtimeAsk(state,action)?.local);
-  const downtimeStep=(state,ask)=>{const plan=planDowntime(world,state,ask);return {id:'downtime:'+(ask.until||ask.days)+':'+ask.what,kind:'downtime',plan,minutes:plan.minutes,label:{en:ask.what==='work'?'Work and let the days go by':'Let the days go by',es:ask.what==='work'?'Trabaja y deja pasar los días':'Deja pasar los días'},outcome:{text:null,effects:plan.reason?[]:[{type:'downtime',plan}]}};};
+  const downtimeStep=(state,ask,chance=[])=>{const plan=drawDays(world,state,planDowntime(world,state,ask),{companions:daysPeople(state).filter(n=>n.status==='companion'),chance});return {id:'downtime:'+(ask.until||ask.days)+':'+ask.what,kind:'downtime',plan,minutes:plan.minutes,label:{en:'Let the days go by',es:'Deja pasar los días'},outcome:{text:null,effects:plan.reason?[]:[{type:'downtime',plan}]}};};
   // The scene of days ago is over: nobody is still waiting for an answer, and no meal, price or shop counter is left open.
   function closeDays(next){
     if(next.history.storyPlace&&!privateScene(next))delete next.history.storyPlace;
@@ -3620,10 +3625,10 @@ export function createEngine({ world, scenarios = [] }) {
     delete next.history.deal;delete next.history.purchaseOffer;delete next.history.sellOffer;delete next.table;
     expireRoom(next);
   }
-  const DOWNTIME_NO={busy:{en:'Finish what is going on first. The clock stays as it was.',es:'Primero termina lo que está pasando. El reloj se queda como estaba.'},law:{en:'The law is waiting for your answer. The clock stays as it was.',es:'La ley espera tu respuesta. El reloj se queda como estaba.'},no_bed:{en:'There is nowhere here to stay for days. Go to a town first. The clock stays as it was.',es:'Aquí no hay dónde quedarse varios días. Ve antes a una población. El reloj se queda como estaba.'},purse:{en:'Your purse does not cover a bed for the night. You can let the days go by working: bed and board are included.',es:'Tu bolsa no alcanza para una cama. Puedes dejar pasar los días trabajando: incluye cama y comida.'},debt:{en:'What you owe is due within the hour. The clock stays as it was.',es:'Lo que debes vence en menos de una hora. El reloj se queda como estaba.'},no_feast:{en:'No feast is near.',es:'No hay ninguna fiesta cerca.'}};
-  function settleDowntime(state,ask,{fate=[],luck=[]}={}){
+  const DOWNTIME_NO={busy:{en:'Finish what is going on first. The clock stays as it was.',es:'Primero termina lo que está pasando. El reloj se queda como estaba.'},law:{en:'The law is waiting for your answer. The clock stays as it was.',es:'La ley espera tu respuesta. El reloj se queda como estaba.'},no_bed:{en:'There is nowhere here to stay for days. Go to a town first. The clock stays as it was.',es:'Aquí no hay dónde quedarse varios días. Ve antes a una población. El reloj se queda como estaba.'},purse:{en:'Your purse does not cover a bed for the night. You can let the days go by working: bed and board are included.',es:'Tu bolsa no alcanza para una cama. Puedes dejar pasar los días trabajando: incluye cama y comida.'},debt:{en:'What you owe is due within the hour. The clock stays as it was.',es:'Lo que debes vence en menos de una hora. El reloj se queda como estaba.'},mastered:{en:'Practice has given all it can in that skill.',es:'En esa habilidad, la práctica ya dio todo lo que puede dar.'},nobody:{en:'That person is not here to share those days.',es:'Esa persona no está aquí para pasar esos días contigo.'},no_feast:{en:'No feast is near.',es:'No hay ninguna fiesta cerca.'}};
+  function settleDowntime(state,ask,{fate=[],luck=[],chance=[]}={}){
     state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
-    const next=structuredClone(state),turn=state.history.turns+1,lang=state.language,step=downtimeStep(state,ask),plan=step.plan;
+    const next=structuredClone(state),turn=state.history.turns+1,lang=state.language,step=downtimeStep(state,ask,chance),plan=step.plan;
     next.history.turns=turn;
     if(plan.reason){if(ask.choice)throw new TurnError('downtime_unavailable',plan.reason,422);return localReceipt(state,next,'downtime:none',{fact:DOWNTIME_NO[plan.reason]||DOWNTIME_NO.busy,label:textOf(step.label,lang)},'downtime','local-downtime');}
     applyResolvedStep(state,next,step,step.outcome.effects,plan.minutes,turn,scenarioOf(state),[],{});
@@ -3675,12 +3680,12 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [], luck = [] }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [], luck = [], chance = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     const daysAsk=resume?null:downtimeAsk(state,action);
-    if(daysAsk?.local)return settleDowntime(state,{...daysAsk,choice:action.type==='choice'},{fate,luck});
+    if(daysAsk?.local)return settleDowntime(state,{...daysAsk,choice:action.type==='choice'},{fate,luck,chance});
     if(!resume&&state.status==='active'&&!state.pendingCheck&&['free','direction'].includes(action.type)){
       const input=splitPlayerInput(action.text||'');
       const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
@@ -3898,7 +3903,7 @@ export function createEngine({ world, scenarios = [] }) {
       // A listing can mention sailing and a travel limit without booking passage.
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'job-terms'};
     } else if(daysAsk&&!oocOnly&&!direction&&action.type==='free'){
-      selected=downtimeStep(state,daysAsk);record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-downtime'};
+      selected=downtimeStep(state,daysAsk,chance);record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-downtime'};
     } else if(shoppingAsk){
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'shopping-invitation'};
     } else if (handoff&&!direction&&!directNavigation?.keeperId) {
@@ -4217,14 +4222,14 @@ export function createEngine({ world, scenarios = [] }) {
       const c=selected?.check||narratorCheck, skill=c.skill;
       return {pending:{action,selected:selected?.id||null,interpretation:record.interpretation,
         check:{skill,dc:c.dc,mode:c.mode||'normal',stakes:c.stakes||'none',reason:c.reason||''},
-        modifier:skillBonus(state.character,skill).modifier},record};
+        modifier:skillBonus(state.character,skill,practiceBonus(state,skill)).modifier},record};
     }
 
     // Resolve with server dice.
     let check = null, branch;
     const rollDie = dice.roll;
     if (selected?.check) {
-      const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', rollD20: rollDie });
+      const r = skillCheck(state.character, selected.check.skill, { dc: selected.check.dc, mode: selected.check.mode || 'normal', practice: practiceBonus(state, selected.check.skill), rollD20: rollDie });
       check = { ...r, source: 'engine', stakes: null };
       branch = r.success ? (selected.critical&&(r.natural==='twenty'||r.total>=r.dc+(selected.margin||5))?selected.critical:selected.success) : selected.failure;
       if(branch.from)selected={...selected,...(branch.from.checkoutSteps?{checkoutSteps:branch.from.checkoutSteps}:{}),dealStage:branch.from.dealStage,...(branch.from.price!=null?{price:branch.from.price}:{}),outcome:branch};
@@ -4232,7 +4237,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(!oocOnly&&!direction)selected=forOthers(state,selected,resume?'':spoken,offered);
       branch = selected.outcome;
     } else if (narratorCheck) {
-      const r = skillCheck(state.character, narratorCheck.skill, { dc: narratorCheck.dc, mode: narratorCheck.mode, rollD20: rollDie });
+      const r = skillCheck(state.character, narratorCheck.skill, { dc: narratorCheck.dc, mode: narratorCheck.mode, practice: practiceBonus(state, narratorCheck.skill), rollD20: rollDie });
       check = { ...r, source: 'narrator', stakes: narratorCheck.stakes, reason: narratorCheck.reason };
       branch = inFight(state)&&improvised(fightHere(state),r.success) || { text: null, effects: [] };
     } else {
@@ -4538,7 +4543,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(ease?{ease:'No roll: with their '+ease+' this is easy. It works; show how little it costs them.'}:{}),
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
-        ...(selected?.kind==='downtime'?{downtime:{facts:textOf(downtimeText(selected.plan,coinMoney),lang),days:selected.plan.days,rule:'The player let these days go by. Tell them as a short montage: two or three concrete moments, built on what the player said they would do and with whom, then arrive at the present moment, here, now, with something ordinary to answer or do. The server prints the facts under your text: do not repeat the figures. Nobody waited on the spot all this time. Decide nothing important for the player: no promises, purchases, romance steps, injuries, deaths, new debts or quests solved off screen.'}}:{}),
+        ...(selected?.kind==='downtime'?{downtime:{facts:textOf(downtimeText(selected.plan,coinMoney),lang),days:selected.plan.days,rule:'The player let these days go by. Tell them as a short montage: two or three concrete moments, built on what the player said they would do and with whom, then arrive at the present moment, here, now, with something ordinary to answer or do. The facts are what happened: work the happenings and any rumor into the montage in your own words. The server prints them under your text: do not repeat the figures. Nobody waited on the spot all this time. Decide nothing important for the player: no promises, purchases, romance steps, injuries, deaths, new debts or quests solved off screen.'}}:{}),
         ...(waited?{timePassed:waited+' minutes have gone by first, as the player said; clock is the time now. Show them pass in a sentence, then answer what was said.'}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
         ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
@@ -5207,7 +5212,7 @@ export function createEngine({ world, scenarios = [] }) {
           applyEffects(next,[{type:'npc_memory',npc:listener,text:detail.text}],turn,scenario,notes);
         }
       }
-      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected});
+      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected,closeness:closenessOf(next)});
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
       let outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
@@ -5369,16 +5374,16 @@ export function createEngine({ world, scenarios = [] }) {
       ...publicState,
       banking:bankView(world,state),
       properties:holdingsView(world,state),
-      downtime:downtimeView(world,state),
+      downtime:downtimeView(world,state,daysPeople(state)),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
-      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
+      pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill,practiceBonus(state,pendingCheck.check.skill)),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
       preferences: normalizeNarrative(state.preferences),
       circling:((replies)=>replies.length>1&&circlesBack(replies.at(-1),replies.slice(0,-1)))(sceneReplies(state,sceneKey(state))),
       pack:packView(state,offered),
       inventoryEditable:state.inventory.filter(i=>editableItem(i,scenarioOf(state))).map(i=>i.id),
       worldOpportunities: directorView(state,offered),
-      socialRelationships:{bonds:Object.fromEntries(Object.values(state.npcs).filter(n=>n.met).map(n=>[n.id,{mood:bondMood(n),...(state.socialContinuity?.bonds?.[n.id]||{})}])),ties:(state.socialContinuity?.ties||[]).filter(t=>state.npcs[t.a]?.met&&state.npcs[t.b]?.met).map(t=>({...t,mood:tieMood(t)}))},
+      socialRelationships:{bonds:Object.fromEntries(Object.values(state.npcs).filter(n=>n.met).map(n=>[n.id,{mood:bondMood(n),...(state.socialContinuity?.bonds?.[n.id]||{}),next:(n.relationship?.trust||0)<0?null:nextGrowth(n,state.socialContinuity?.bonds?.[n.id]||{},closenessOf(state)(n))}])),ties:(state.socialContinuity?.ties||[]).filter(t=>state.npcs[t.a]?.met&&state.npcs[t.b]?.met).map(t=>({...t,mood:tieMood(t)}))},
       localScene: roomScene(state),
       lodging: roomView(state),
       services: activeServices(state).map(s=>({...s,label:HIRE_NAMES[s.kind],person:s.npc?state.npcs[s.npc]?.name:null,until:clockAt(state.time.epoch,s.expiresAt),daysLeft:Math.ceil((s.expiresAt-state.time.elapsedMinutes)/DAY)})),

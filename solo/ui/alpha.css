@@ -460,3 +460,4 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 .holding{border-top:1px solid var(--line);padding:10px 0}.holding p{margin:4px 0}.holding-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.holding-actions>*{flex:1 1 9rem;min-width:0}
 
 .days-panel fieldset{border:0;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}.days-panel legend{padding:0;margin-bottom:6px;color:var(--muted)}.days-panel fieldset button{flex:0 1 auto;min-height:44px}.days-panel fieldset button[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}.days-panel input{width:100%;box-sizing:border-box}
+.days-panel select{width:100%;min-height:44px;margin-bottom:8px}

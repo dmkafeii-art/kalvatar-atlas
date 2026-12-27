@@ -1,7 +1,7 @@
 import {syncSoundtrack} from '/ui/soundtrack.mjs?v=1';
 import {loadPortrait,storePortrait,preparePortrait,portraitPrompt} from '/ui/portrait.mjs?v=1';
-import {ATTRIBUTES,MODIFIERS,validateAttributes} from '/rules.mjs?v=2';
-import {DEFAULT_ATTRIBUTES,PROFESSIONS,BACKGROUNDS,DEATH_MODES,SEXES,ORIENTATIONS,SKILLS,CHECKS,MAX_TRAINED_SKILLS,TRAINING_BONUS,skillBonus,effectiveAttributes,effectiveTraining,proficiencyBonus,normalizeAdvanced,ADVENTURE_CLASSES,normalizeAdventure,createCharacter,NARRATIVE_OPTIONS,NARRATIVE_TOPICS,narrativePreset,normalizeNarrative} from '/character.mjs?v=8';
+import {ATTRIBUTES,MODIFIERS,validateAttributes} from '/rules.mjs?v=3';
+import {DEFAULT_ATTRIBUTES,PROFESSIONS,BACKGROUNDS,DEATH_MODES,SEXES,ORIENTATIONS,SKILLS,CHECKS,MAX_TRAINED_SKILLS,TRAINING_BONUS,skillBonus,effectiveAttributes,effectiveTraining,proficiencyBonus,normalizeAdvanced,ADVENTURE_CLASSES,normalizeAdventure,createCharacter,NARRATIVE_OPTIONS,NARRATIVE_TOPICS,narrativePreset,normalizeNarrative} from '/character.mjs?v=9';
 import {readCharacterPdf,adaptPdf} from '/ui/sheet-import.mjs?v=2';
 
 const $=id=>document.getElementById(id);
@@ -205,28 +205,49 @@ function renderHoldings(locked){
  $('holdingsBody').replaceChildren(...out);
 }
 // Days let go by. The server works out every plan; this only shows it.
-let daysPick={what:'rest',key:5};
-const daysReasons={busy:['Primero termina lo que está pasando.','Finish what is going on first.'],state:['No puedes hacerlo ahora.','You cannot do that now.'],law:['La ley espera tu respuesta.','The law is waiting for your answer.'],no_bed:['Aquí no hay dónde quedarse varios días. Ve a una población.','There is nowhere to stay for days here. Go to a town.'],purse:['Tu bolsa no alcanza para una cama. Trabajando, la cama va incluida.','Your purse does not cover a bed. With work, the bed is included.'],debt:['Una deuda vence en menos de una hora.','A debt is due within the hour.'],no_feast:['No hay ninguna fiesta cerca.','No feast is near.']};
+let daysPick={what:'rest',key:5,skill:null,who:null};
+const daysReasons={busy:['Primero termina lo que está pasando.','Finish what is going on first.'],state:['No puedes hacerlo ahora.','You cannot do that now.'],law:['La ley espera tu respuesta.','The law is waiting for your answer.'],no_bed:['Aquí no hay dónde quedarse varios días. Ve a una población.','There is nowhere to stay for days here. Go to a town.'],purse:['Tu bolsa no alcanza para una cama. Trabajando, la cama va incluida.','Your purse does not cover a bed. With work, the bed is included.'],debt:['Una deuda vence en menos de una hora.','A debt is due within the hour.'],mastered:['En esa habilidad, la práctica ya dio todo lo que puede dar.','Practice has given all it can in that skill.'],nobody:['No tienes a nadie contigo.','Nobody is with you.'],no_feast:['No hay ninguna fiesta cerca.','No feast is near.']};
 function renderDays(locked){
  const v=view?.downtime;$('daysPanel').hidden=!v;$('daysShortcut').hidden=!v;if(!v)return;
  set('daysTitle',tr('Dejar pasar los días','Let the days go by'));set('daysShortcut',tr('Dejar pasar los días','Let the days go by'));$('daysShortcut').disabled=busy||!!pending;
- set('daysInfo',tr('Descansa o trabaja varios días de una vez. El tiempo se detiene antes si vence una deuda o se acaba el dinero para la cama.','Rest or work for several days at once. Time stops early if a debt falls due or the money for a bed runs out.'));
+ set('daysInfo',tr('Elige en qué se te van los días. Desde el tercero puede pasar algo, bueno o malo. El tiempo se detiene antes si vence una deuda o se acaba el dinero para la cama.','Choose where the days go. From the third on something may happen, good or bad. Time stops early if a debt falls due or the money for a bed runs out.'));
  $('daysBlocked').hidden=!v.blocked;$('daysForm').hidden=!!v.blocked;if(v.blocked){set('daysBlocked',loc(daysReasons[v.blocked]||daysReasons.state));return}
  set('daysWhatLabel',tr('¿En qué los ocupas?','How do you spend them?'));set('daysUntilLabel',tr('¿Cuánto tiempo?','How long?'));
  const chip=(text,on,go)=>{const b=el('button',text);b.type='button';b.disabled=locked;b.setAttribute('aria-pressed',String(on));b.onclick=()=>{go();renderDays(locked)};return b},fill=(id,out)=>$(id).replaceChildren($(id).querySelector('legend'),...out);
- fill('daysWhat',[chip(tr('Descansar','Rest'),daysPick.what==='rest',()=>daysPick.what='rest'),chip(tr('Trabajar como ','Work as ')+loc(v.wage.name),daysPick.what==='work',()=>daysPick.what='work')]);
+ const kinds=[['rest',tr('Descansar','Rest')],['work',tr('Trabajar como ','Work as ')+loc(v.wage.name)],['train',tr('Entrenar una habilidad','Practise a skill')],['with',tr('Pasar tiempo con alguien','Spend time with someone')],['rumors',tr('Buscar rumores','Gather rumors')],['revel',tr('Irme de parranda','Go carousing')]].filter(([k])=>k!=='with'||v.people.length);
+ if(!kinds.some(([k])=>k===daysPick.what))daysPick.what='rest';
+ fill('daysWhat',kinds.map(([k,text])=>chip(text,daysPick.what===k,()=>daysPick.what=k)));
+ const training=daysPick.what==='train',company=daysPick.what==='with',options=training?v.skills.filter(x=>x.next):company?v.people:[];
+ $('daysTarget').hidden=!options.length;
+ if(options.length){
+  const key=training?'skill':'who';if(!options.some(x=>x.id===daysPick[key]))daysPick[key]=options[0].id;
+  set('daysTargetLabel',training?tr('¿Cuál?','Which one?'):tr('¿Con quién?','With whom?'));
+  $('daysPick').replaceChildren(...options.map(x=>{const o=el('option',training?loc(CHECKS[x.id].label)+' · '+x.days+'/'+x.next+tr(' días para +1',' days to +1'):loc(x.name));o.value=x.id;return o}));
+  $('daysPick').value=daysPick[key];$('daysPick').disabled=locked;$('daysPick').onchange=()=>{daysPick[key]=$('daysPick').value;renderDays(locked)};
+ }
  const name=k=>k==='coinsday'?tr('Hasta el Monedía','Until Coinsday'):k==='feast'?tr('Hasta la próxima fiesta','Until the next feast'):k+' '+(k===1?tr('día','day'):tr('días','days'))+(k===10?tr(' (una jornada)',' (a Cycle)'):k===36?tr(' (un mes)',' (a month)'):'');
- fill('daysUntil',v.plans.filter(x=>x.what===daysPick.what).map(x=>chip(name(x.key),x.key===daysPick.key,()=>daysPick.key=x.key)));
- const x=v.plans.find(x=>x.what===daysPick.what&&x.key===daysPick.key),stop=x.stop?.kind==='debt'?tr('Paras ese día: vence lo que le debes a ','You stop that day: it is due to ')+loc(x.stop.name)+' ('+formatCoins(x.stop.bits)+').':x.stop?tr('Hasta ahí te alcanza el dinero para la cama.','That is as far as your money for a bed goes.'):'';
- set('daysPreview',x.reason?loc(daysReasons[x.reason]||daysReasons.state):[tr('Llegas al ','You reach ')+clockText(x.end)+'.',daysPick.key==='feast'&&v.feast?loc(v.feast.name)+'.':'',x.earn?tr('Ganas ','You earn ')+formatCoins(x.earn)+tr(', con cama y comida.',', bed and board included.'):x.cost?tr('Cama: ','Beds: ')+formatCoins(x.cost)+'.':x.home?tr('Duermes en casa, gratis.','You sleep at home, free.'):'',stop].filter(Boolean).join(' '));
+ fill('daysUntil',v.plans.filter(x=>x.what===daysPlanKind()).map(x=>chip(name(x.key),x.key===daysPick.key,()=>daysPick.key=x.key)));
+ const x=v.plans.find(x=>x.what===daysPlanKind()&&x.key===daysPick.key),stop=x.stop?.kind==='debt'?tr('Paras ese día: vence lo que le debes a ','You stop that day: it is due to ')+loc(x.stop.name)+' ('+formatCoins(x.stop.bits)+').':x.stop?tr('Hasta ahí te alcanza el dinero para la cama.','That is as far as your money for a bed goes.'):'';
+ set('daysPreview',x.reason?loc(daysReasons[x.reason]||daysReasons.state):[tr('Llegas al ','You reach ')+clockText(x.end)+'.',daysPick.key==='feast'&&v.feast?loc(v.feast.name)+'.':'',x.earn?tr('Ganas ','You earn ')+formatCoins(x.earn)+tr(', con cama y comida.',', bed and board included.'):x.cost?(daysPlanKind()==='revel'||daysPlanKind()==='rumors'?tr('Cama y bebidas: ','Beds and drinks: '):tr('Cama: ','Beds: '))+formatCoins(x.cost)+'.':x.home?tr('Duermes en casa, gratis.','You sleep at home, free.'):'',daysGain(x),stop].filter(Boolean).join(' '));
  set('daysNoteLabel',tr('Qué haces esos días (opcional, para el DM)','What you do those days (optional, for the GM)'));$('daysNote').placeholder=tr('Ej.: entreno con Nell y busco rumores','E.g. I train with Nell and look for rumors');
  set('daysGo',tr('Pasar los días','Let them go by'));set('daysTell',tr('Que lo cuente el DM','Have the GM tell it'));for(const id of ['daysGo','daysTell','daysNote'])$(id).disabled=locked||id!=='daysNote'&&!!x.reason;
  set('daysCost',tr('«Pasar los días» es gratis: solo te da las cuentas. «Que lo cuente el DM» usa un turno normal.','“Let them go by” is free and only gives you the accounts. “Have the GM tell it” uses an ordinary turn.'));
 }
+const daysPlanKind=()=>daysPick.what==='train'||daysPick.what==='with'?'rest':daysPick.what;
+const daysChoice=()=>'downtime:'+daysPick.key+':'+(daysPick.what==='train'?'train:'+daysPick.skill:daysPick.what==='with'?'with:'+daysPick.who:daysPick.what);
+function daysGain(x){
+ const d=x.worked||0,v=view.downtime;
+ if(daysPick.what==='train'){const k=v.skills.find(s=>s.id===daysPick.skill);return k?loc(CHECKS[k.id].label)+': '+(k.days+d>=k.next?tr('subes a +','you reach +')+(k.next===10&&k.days+d>=30?2:k.next===10?1:2)+tr(' por la práctica.',' from practice.'):Math.min(k.next,k.days+d)+'/'+k.next+tr(' días para el siguiente +1.',' days towards the next +1.')):''}
+ if(daysPick.what==='with')return d>=3?tr('Se acercan: hasta +','You grow closer: up to +')+Math.min(2,Math.floor(d/3))+tr(' de afecto',' affection')+(d>=5?tr(' y +',' and +')+Math.min(2,Math.floor(d/5))+tr(' de confianza',' trust'):'')+'.':tr('Con tres días o más, se nota.','From three days on, it shows.');
+ if(daysPick.what==='rumors')return d>=2?tr('Oyes hasta ','You hear up to ')+Math.min(4,Math.floor(d/2))+tr(d<4?' rumor nuevo del Atlas.':' rumores nuevos del Atlas.',d<4?' new rumor from the Atlas.':' new rumors from the Atlas.'):tr('En un día no se oye nada nuevo.','One day is too short to hear anything new.');
+ if(daysPick.what==='revel')return tr('Tu nombre puede sonar mejor, o puedes despertar con un moretón.','Your name may gain by it, or you may wake up with a bruise.');
+ return '';
+}
 function daysWords(){
- const {what,key}=daysPick,es=lang==='es',work=what==='work',note=$('daysNote').value.trim().replace(/[*"“”«»¿?]/gu,'');
+ const {what,key}=daysPick,es=lang==='es',work=what==='work',person=what==='with'?view.downtime.people.find(n=>n.id===daysPick.who):null,skill=what==='train'?loc(CHECKS[daysPick.skill].label):'',note=$('daysNote').value.trim().replace(/[*"“”«»¿?]/gu,'');
  const span=key==='coinsday'?es?'hasta el Monedía':'until Coinsday':key==='feast'?es?'hasta la próxima fiesta':'until the next feast':(es?'':'for ')+key+' '+(key===1?es?'día':'day':es?'días':'days');
- return '*'+(es?(work?'Trabajo ':'Descanso ')+span:(work?'I work ':'I rest ')+span)+(note?'. '+note:'')+'*';
+ const verb=es?{work:'Trabajo',rest:'Descanso',with:'Descanso',train:'Entreno '+skill,rumors:'Busco rumores',revel:'Me voy de parranda'}[what]:{work:'I work',rest:'I rest',with:'I rest',train:'I practice '+skill,rumors:'I gather rumors',revel:'I party'}[what];
+ return '*'+verb+' '+(es&&typeof key==='number'&&!['work','rest','with'].includes(what)?'durante ':'')+span+(person?(es?' con ':' with ')+loc(person.name):'')+(note?'. '+note:'')+'*';
 }
 function renderBank(locked){
  renderDays(locked);
@@ -1027,6 +1048,7 @@ function relationshipCard(n,locked,compact=false){
   card.append(el('p',count,'relationship-meta'));
   if(b.lastDay)card.append(el('p',days===0?tr('Último contacto: hoy','Last contact: today'):tr('Último contacto: hace ','Last contact: ')+days+tr(' días',' days ago'),'muted relationship-meta'));
  }
+ if(b.next){const by={interactions:[tr(' encuentro',' interaction'),tr(' encuentros',' interactions')],journeys:[tr(' viaje juntos',' shared trip'),tr(' viajes juntos',' shared trips')]};card.append(el('p',tr('Próximo punto por lo vivido: ','Next point from shared life: ')+Object.entries(b.next).map(([k,x])=>loc(dimensionLabels[k])+tr(' en ',' in ')+x.left+by[x.by][x.left===1?0:1]).join(' · '),'muted relationship-meta'))}
  if(!compact&&n.bond&&n.keepsakes?.length){const own=el('div',null,'relationship-keepsakes');own.append(el('strong',tr('Solo de ustedes','Only yours')));for(const k of n.keepsakes.slice().reverse()){const row=el('p',k.text);row.append(el('small',tr('Día ','Day ')+k.day,'muted'));own.append(row)}card.append(own)}
  if(n.belongings?.length)card.append(el('p',tr('Tiene: ','Has: ')+n.belongings.map(b=>(b.qty>1?b.qty+' × ':'')+loc(b.name)).join(', '),'relationship-meta'));
  const history=el('details',null,'relationship-history');history.append(el('summary',tr('Recuerdos e historia','Memories & history')));
@@ -1144,7 +1166,7 @@ function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const 
  const advanced=c.advanced,activeAttributes=effectiveAttributes(c);$('advancedSummary').hidden=!advanced;
  if(advanced)set('advancedSummary',[loc(ADVENTURE_CLASSES[c.adventure.class]),tr('Nivel ','Level ')+c.adventure.level,advanced.subclass,tr('Competencia ','Proficiency ')+signed(proficiencyBonus(c)),tr('Iniciativa ','Initiative ')+signed(activeAttributes.finesse)].filter(Boolean).join(' · '));
  const stats=$('heroStats');stats.replaceChildren();for(const key of ATTRIBUTES){const item=el('div',null,'stat');item.append(el('span',loc(labels[key])+(advanced?' · '+advanced.scores[key]:'')),el('strong',signed(activeAttributes[key])));stats.append(item)}
- const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')),el('strong',signed(b.modifier)));hs.append(row)}
+ const hs=$('heroSkills');hs.replaceChildren();for(const [key,skill] of Object.entries(SKILLS)){const b=skillBonus(c,key,v.downtime?.skills?.find(x=>x.id===key)?.bonus||0),row=el('div',null,'stat');row.append(el('span',loc(skill.label)+(b.proficiency?' ★':'')+(b.practice?tr(' · práctica +',' · practice +')+b.practice:'')),el('strong',signed(b.modifier)));hs.append(row)}
  renderRelationships(locked||defeated||ended);set('preferencesShortcut',tr('Session Zero','Session Zero'));$('preferencesShortcut').disabled=busy||!!pending||!!waitingRoll;$('savePreferences').disabled=busy||!!pending||!!waitingRoll;set('inventoryShortcut',tr('Inventario','Inventory')+' · '+(v.inventory||[]).reduce((n,i)=>n+i.qty,0));renderInventory(v,locked,defeated);renderInventoryEditor(locked||defeated||ended);{const f=v.fight,bar=$('fightBar');bar.hidden=!f;if(f)bar.textContent='⚔ '+loc(f.name).replace(/^./u,x=>x.toUpperCase())+' · '+(f.left?'●'.repeat(f.left)+'○'.repeat(f.max-f.left):tr('a tu merced','at your mercy'))+' · '+(f.lethal?tr('a muerte','to the death'):tr('sin armas mortales','no deadly weapons'))}renderLaw(locked||defeated||ended);textList('quests',Object.values(v.quests||{}).map(q=>line(loc(q.title),loc(statusLabels[q.status]||q.status))));textList('factions',Object.entries(v.factions||{}).map(([id,f])=>line(loc(catalog.factions.find(x=>x.id===id)?.name||id),signed(f.standing))));
  renderWorldOpportunities(locked||defeated||ended);renderObjectives(locked||defeated||ended);renderLivingOrigins(locked||defeated||ended);renderRequestStall(locked||defeated||ended);renderConnections(locked||defeated);renderPlaces(locked||defeated);renderJournal();renderWorkspaceHud(v,c,focus);$('export').href='/api/solo/saves/'+save.id+'/export';$('journalExport').href=$('export').href;$('exportText').href=$('export').href+'?format=text';if(v.status==='ended')set('notice',tr('Esta historia ha terminado.','This story has ended.'));
 }
@@ -1538,7 +1560,7 @@ $('coinExchangeForm').onsubmit=e=>{
 };
 for(const id of ['bankOperation','bankAmount','bankUnit',...bankCoinFields.map(([,id])=>id)])$(id).oninput=()=>{resetBankReview();if(view?.banking?.available)updateCoinValue()};
 $('daysShortcut').onclick=()=>openGameSection('actions','daysPanel');
-$('daysGo').onclick=()=>{if(!busy&&!pending)act({type:'choice',choiceId:'downtime:'+daysPick.key+':'+daysPick.what})};
+$('daysGo').onclick=()=>{if(!busy&&!pending)act({type:'choice',choiceId:daysChoice()})};
 $('daysTell').onclick=()=>{if(!busy&&!pending){act({type:'free',text:daysWords()});$('daysNote').value=''}};
 $('holdingsConfirm').onclick=()=>{if(!holdingChoiceId||busy||pending)return;const id=holdingChoiceId;resetHolding();act({type:'choice',choiceId:id})};$('holdingsCancel').onclick=resetHolding;
 $('bankConfirm').onclick=()=>{if(!bankConfirmation||busy||pending)return;const id=bankConfirmation;resetBankReview();act({type:'choice',choiceId:id})};$('bankCancel').onclick=resetBankReview;
