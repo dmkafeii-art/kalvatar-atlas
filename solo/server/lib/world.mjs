@@ -204,7 +204,9 @@ export function createWorld(lore, { passages = null } = {}) {
       };
       // A birthday asked for goes first: the summary is cut from the end.
       const asksBirth = /\b(?:birthday|born|cumpleanos|naciste|nacio|birth sign|signo)\b/u.test(fold(text)), birthday = e => asksBirth && e.facts.find(f => /birthday/i.test(f.label.en));
-      const summaryOf = (e, kind = 'atlas') => ({ ref: `${e.id}#/summary`, entry: e.id, kind, title: e.title[lang], text: [...(birthday(e) ? [`${birthday(e).label[lang]}: ${birthday(e).value[lang]}`] : []), e.summary[lang], ...e.facts.filter((f, i) => i < 6 && !(asksBirth && /^birthday/i.test(f.label.en))).map(f => `${f.label[lang]}: ${f.value[lang]}`)].join(' · ') });
+      // "Ezra · Albatross · 11th" was read aloud as "the 11th of Albatross": the day and the month together, the sign apart.
+      const told = f => { if (!/birthday/i.test(f.label.en)) return f.value[lang]; const m = /^([\p{L}]+) · ([\p{L} ]+?) · (\d+)(\w*)(.*)$/u.exec(f.value[lang]); return !m ? f.value[lang] : lang === 'es' ? `${m[3]} de ${m[1]} (signo: ${m[2]})${m[5]}` : `${m[1]} ${m[3]}${m[4]} (birth sign: ${m[2]})${m[5]}`; };
+      const summaryOf = (e, kind = 'atlas') => ({ ref: `${e.id}#/summary`, entry: e.id, kind, title: e.title[lang], text: [...(birthday(e) ? [`${birthday(e).label[lang]}: ${told(birthday(e))}`] : []), e.summary[lang], ...e.facts.filter((f, i) => i < 6 && !(asksBirth && /^birthday/i.test(f.label.en))).map(f => `${f.label[lang]}: ${told(f)}`)].join(' · ') });
       const sectionOf = (e, s) => ({ ref: s.ref, entry: e.id, kind: 'atlas', title: `${e.title[lang]}: ${s.title[lang]}`, text: s.text[lang] });
 
       const place = entries.get(placeId);

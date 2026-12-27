@@ -1,0 +1,50 @@
+// What fourteen turns with the real GM showed (26 December): a message that does several things, somebody everybody
+// mentions and nobody meets, a lead on the wrong side of town, a birthday and an hour told wrong. Invented saves.
+import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { diceRoller } from '../server/lib/rng.mjs';
+import { epochAt } from '../server/lib/calendar.mjs';
+import { editContact, contactsHere } from '../server/lib/contacts.mjs';
+import { validateState } from '../server/lib/state.mjs';
+import { walkOf, looksFor, spokenAfter, awaitedRole, dropWrongHour, FOUND } from '../server/lib/compound.mjs';
+
+const E = engine(), counter = makeCounter(), ok = counter.assert, W = E.world;
+// Reading, on its own.
+const MOVES = [{ id: 'move:a', names: ['The Sentinel Docks', 'Los Muelles del Centinela'] }, { id: 'move:b', names: ['The Commons · Lower Harbor', 'El Común · Puerto Bajo'] }];
+for (const [t, id] of [['"Nos vemos, Ada." *vuelvo a los Muelles del Centinela con Nell* "Nell, ¿qué tal?"', 'move:a'], ['voy al Puerto Bajo y busco a Ada', 'move:b'], ['"See you, Ada." *I head back to the Sentinel Docks* "Nell, hello."', 'move:a'], ['*we walk to the Lower Harbor*', 'move:b'],
+  ['"Vuelvo a los Muelles del Centinela mañana."', null], ['*mañana voy a los Muelles del Centinela*', null], ['*no voy a los Muelles del Centinela*', null], ['¿Voy a los Muelles del Centinela?', null], ['*quiero ir algún día a los Muelles del Centinela*', null], ['*ataco al guardia y corro a los Muelles del Centinela*', null], ['*pienso en los Muelles del Centinela*', null], ["*I don't go to the Sentinel Docks*", null]]) ok(walkOf(t, MOVES) === id, 'walk: ' + t + ' → ' + walkOf(t, MOVES));
+ok(looksFor('*voy al puerto y busco a Ada*', 'Ada') && looksFor('*I go there and look for Ada*', 'Ada Lark') && !looksFor('*voy al puerto*', 'Ada') && !looksFor('"Busco a Ada."', 'Ada'), 'who is looked for');
+ok(spokenAfter('"Adiós, Ada." *camino* "Nell, oye."', [{ id: 'n', name: 'Nell Brackwater' }]) === 'n' && spokenAfter('"Adiós, Ada."', [{ id: 'n', name: 'Nell' }]) === null, 'who is spoken to on arrival');
+for (const [t, w] of [['*voy con Nell a hablar con quien paga las cuadrillas*', 'quien paga las cuadrillas'], ['*ayudo hasta que llegue quien paga las cuadrillas, y me presento*', 'quien paga las cuadrillas'], ['*espero al capataz*', 'el capataz'], ['*busco a la encargada del almacén y le hablo*', 'la encargada del almacen'], ['*I wait for the paymaster*', 'the paymaster'], ['*I help until the foreman arrives*', 'the foreman'], ['*I go to talk to whoever pays the crews*', 'whoever pays the crews'],
+  ['*busco a quien me robó la bolsa*', null], ['*I look for whoever killed him*', null], ['*busco a Ada*', null], ['"¿Quién paga las cuadrillas?"', null], ['*no espero al capataz*', null], ['*miro el mar*', null]]) ok(awaitedRole(t) === w, 'awaited: ' + t + ' → ' + awaitedRole(t));
+ok(dropWrongHour('Trabajas una hora. Son las diez y treinta y ocho. Nadie llega.\n\n«Son las diez», dice Ada.', 9) === 'Trabajas una hora. Nadie llega.\n\n«Son las diez», dice Ada.', 'a wrong hour goes, and what somebody says stays');
+ok(dropWrongHour('Son las nueve y media. Sopla el viento.', 21) === 'Son las nueve y media. Sopla el viento.' && dropWrongHour("It's ten in the morning. Gulls.", 9) === 'Gulls.' && dropWrongHour('Son las velas del puerto.', 3) === 'Son las velas del puerto.', 'a right one stays');
+// In the game.
+let seen = null, reply = {}; const dm = { id: 's', live: false, pick: null, async interpret() { return { proposal: { affordance: dm.pick, intent: 'x', check: null }, usage: {} }; }, async narrate(c) { seen = c; return { proposal: { narration: 'Gulls.', speaker: null, choices: [], proposals: [], summary: 'x', ...(typeof reply === 'function' ? reply(c) : reply) }, usage: {} }; } };
+const play = async (s, text) => { const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text }, narrator: dm, dice: diceRoller([10, 10]) }); validateState(JSON.parse(JSON.stringify(r.state)), W); return r; };
+for (const lang of ['en', 'es']) {
+  const t = (a, b) => lang === 'es' ? b : a, s = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-26T14:00:00Z')) }), nell = s.npcs['local:nell'];
+  s.location.siteId = 'sentinel-docks'; nell.met = true; s.history.focus = nell.id;
+  // Whoever pays the crews turns up, by a name of this save, once.
+  reply = c => ({ narration: t('"Five, then," says ', '«Cinco, entonces», dice ') + c.nameCandidates[0].name + '.', speaker: c.nameCandidates[0].id, speech: [{ index: 0, npc: c.nameCandidates[0].id }], newNpc: { id: c.nameCandidates[0].id, role: 'worker' } });
+  const said = t('*I go with Nell to talk to whoever pays the crews* "I will check your manifest for 5 Bits."', '*voy con Nell a hablar con quien paga las cuadrillas* "Cotejo su manifiesto por 5 Olas."');
+  let r = await play(s, said); ok(/now they meet/.test(seen.resolution.awaited?.rule) && !seen.resolution.unasked, lang + ' they are to be met now');
+  const boss = Object.values(r.state.npcs).find(n => n.memory.some(m => m.text.startsWith(FOUND))); ok(boss && r.response.speaker, lang + ' and are: ' + boss?.name.en);
+  reply = {}; await play(r.state, said); ok(!seen.resolution.awaited, lang + ' not a second one');
+  // A contact the Atlas ties to the Lower Harbor is looked for there; one with a district in its notes, there.
+  const c = structuredClone(s); editContact(c, W, { name: 'Merit', kind: 'friend', role: '', notes: t('She once corrected a sum.', 'Una vez corrigió una suma.'), lead: '' }); editContact(c, W, { name: 'Ada', kind: 'friend', role: '', notes: 'x', lead: t('Last seen at the Sovereign Harbor.', 'La vi en el Puerto Soberano.') });
+  ok(contactsHere(c, W).map(a => a.contactSite).join() === 'commons-harbor,sovereign-harbor', lang + ' the right side of town: ' + contactsHere(c, W).map(a => a.contactSite));
+  dm.pick = 'search:local:contact:2'; r = await play(c, t('*I ask around for Ada*', '*pregunto por Ada*')); dm.pick = null;
+  // "I go there and look for her": one message, one meeting.
+  r = await play(r.state, t('*I go to the Sovereign Harbor and look for Ada*', '*voy al Puerto Soberano y busco a Ada*'));
+  ok(r.state.location.siteId === 'sovereign-harbor' && r.state.npcs['local:contact:2']?.met && r.state.history.focus === 'local:contact:2', lang + ' found on arrival');
+  // Goodbye, the walk, and hello, in one breath.
+  r = await play(r.state, t('"See you soon, Ada." *I head back to the Sentinel Docks* "Nell, do you remember my grandfather?"', '"Nos vemos pronto, Ada." *vuelvo a los Muelles del Centinela con Nell* "Nell, ¿te acuerdas de mi abuelo?"'));
+  ok(r.state.location.siteId === 'sentinel-docks' && r.state.history.focus === 'local:nell' && /Nell/.test(seen.resolution.sequence), lang + ' and Nell is the one who answers: ' + r.state.location.siteId + ' ' + r.state.history.focus);
+  ok(/never add them again/.test(seen.resolution.clockRule), lang + ' the walk is already on the clock');
+  // The day and the month together.
+  await play(s, t('"Nell, when is your birthday?"', '"Nell, ¿cuándo es tu cumpleaños?"'));
+  const own = seen.lore.find(l => l.entry === 'nell-brackwater')?.text || ''; ok(own.includes(t('Ezra 11th (birth sign: Albatross)', '11 de Ezra (signo: Albatros)')), lang + ' birthday: ' + own.slice(0, 160));
+  // Didi, by name.
+  await play(s, t('"Do you know Didi?"', '"¿Conoces a Didi?"')); ok(seen.lore.filter(l => l.entry === 'didi').every(l => /by name only|solo por su nombre/.test(l.text)) && seen.lore.some(l => l.entry === 'didi'), lang + ' Didi by name');
+}
+console.log(counter.count + ' real GM assertions passed');

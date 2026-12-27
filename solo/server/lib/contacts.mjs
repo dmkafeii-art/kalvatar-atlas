@@ -49,13 +49,24 @@ export function editContact(state,world,input){
  list.push({id,name,role,notes,lead,kind,atlasId:matches[0]?.id||null,placeId:state.location.placeId,siteId:null,stage:'unsearched'});
  validateContacts(state,world);
 }
+// Where to look for them first: the district their own notes name, then the one the Atlas ties them to. A contact of the
+// Lower Harbor is not found on the far side of town.
+// The Commons' own harbor is on the chart as a venue, and open to everybody.
+const districts=(world,placeId)=>(world.place(placeId)?.sites||[]).filter(s=>s.kind!=='venue'||s.id==='commons-harbor');
+export function likelyDistrict(world,c){
+ const flat=v=>' '+fold(v).replace(/[^\p{L}\p{N}]+/gu,' ')+' ',names=s=>[s.name?.en||s.label?.en,s.name?.es||s.label?.es].filter(Boolean).flatMap(n=>n.split('·')).map(n=>flat(n).trim().replace(/^(?:the|el|la|los|las) /u,'')).filter(n=>n.length>=5);
+ const e=c.atlasId?world.entry(c.atlasId):null,related=(e?.related||[]).map(id=>world.entry(id)?.title).filter(Boolean).flatMap(t=>[t.en,t.es]);
+ const texts=[flat([c.lead,c.notes].join(' . ')),e?flat([...related,...(e.facts||[]).flatMap(f=>[f.value?.en,f.value?.es]),e.summary?.en,e.summary?.es].join(' . ')):''];
+ for(const text of texts){const hit=districts(world,c.placeId).filter(s=>names(s).some(n=>text.includes(' '+n+' ')));if(hit.length===1)return hit[0].id;if(hit.length)return hit.map(s=>({id:s.id,at:Math.min(...names(s).map(n=>text.indexOf(' '+n+' ')).filter(i=>i>=0))})).sort((a,b)=>a.at-b.at)[0].id;}
+ return null;
+}
 export function contactsHere(state,world,maxNpcs=200){
  if(state.status!=='active')return [];
  const loc=state.location;
  return (state.personalContacts||[]).filter(c=>c.placeId===loc.placeId&&c.stage!=='met'&&(c.stage==='unsearched'||c.siteId===loc.siteId)&&Object.keys(state.npcs).length<maxNpcs).map(c=>{
   const first=c.stage==='unsearched';
   // Use a real district (not a restricted venue); no teleportation, forced payment or invented geography.
-  const siteId=first?(world.place(c.placeId)?.sites||[]).find(s=>s.kind!=='venue'&&s.id!==loc.siteId)?.id??loc.siteId:c.siteId;
+  const siteId=first?likelyDistrict(world,c)??(world.place(c.placeId)?.sites||[]).find(s=>s.kind!=='venue'&&s.id!==loc.siteId)?.id??loc.siteId:c.siteId;
   const area=siteId?world.siteOf(c.placeId,siteId):world.entry(c.placeId);
   const areaName=siteId?(area?.name||area?.label):area?.title;
   const en=first?'Ask around for '+c.name:'Follow the lead for '+c.name,es=first?'Pregunta por '+c.name:'Sigue la pista de '+c.name;

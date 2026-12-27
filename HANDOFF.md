@@ -1,5 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, first test with the real GM (`flare/solo-real-dm`)
+
+- Kafeii authorized up to 5 USD. Fourteen turns in a new save of his ("Prueba Flare"), 0.79 USD, 5.6 cents a turn. No other save was opened.
+- **Good:** the voice, wages by the Atlas, the full name of Merit, the fishwives as a lead, and Nell quoting a grandfather mentioned eleven turns before.
+- **Fixed** (`compound.mjs`, check `server-real-dm-check.mjs`):
+  - "Goodbye, A." *I walk back to the docks* "B, tell me...": only the goodbye happened. A walk to a district inside a longer message is now taken, and whoever is spoken to on arrival answers. "I go there and look for A" meets A in the same turn when the lead was there.
+  - "Whoever pays the crews" was mentioned four times and never came. Gone to, looked for or waited for, an ordinary person known by their role is now met in that reply (`resolution.awaited`). Culprits and mysteries are left alone.
+  - A contact's lead pointed at the first district of the list. It now follows the contact's own notes, then the Atlas.
+  - The GM added a walk's hour twice ("Son las diez" at 9:38). `resolution.clockRule`, and a wrong hour told as narration is dropped.
+  - "11 de Albatros, en Ezra": birthdays reach the GM as "11 de Ezra (signo: Albatros)".
+  - The Threadgolds speak of Didi by name only, unless the save already knows more.
+- **Cost:** the rules are already read from the cache. What costs is the part that changes every turn, so there is no easy saving left there.
+
 ## 26 Dec 2026: Flare, Merit's full name in the game (`flare/solo-merita`)
 
 - `main` merged again: Didi and Merit's newest entries and the family name. From Kafeii: in the game too, her real name is Merita Threadgold (Hilodoro) and Merit is what people call her.
