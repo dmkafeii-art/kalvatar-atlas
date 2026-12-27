@@ -2,7 +2,7 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories, re
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
-import { exchangeAsked, exchangePurse, exchangeText } from './coin-change.mjs';
+import { exchangeAsked, exchangeRepair, exchangePurse, exchangeText, readExchange } from './coin-change.mjs';
 import { practiceBonus } from './practice.mjs';
 import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView, drawDays } from './downtime.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
@@ -3619,6 +3619,11 @@ export function createEngine({ world, scenarios = [] }) {
   }
   function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
   const lang0=s=>s.language;
+  const COIN_NO={already:{en:'That exchange is already in your purse.',es:'Ese cambio ya está en tu bolsa.'},missing:{en:'I need both sides of the exchange. Write, for example: (change 2 Orsals for 10 Anchors, 50 Tides and 500 Bits). Your purse is as it was.',es:'Me faltan los dos lados del cambio. Escribe, por ejemplo: (cambia 2 Orsales por 10 Anclas, 50 Mareas y 500 Olas). Tu bolsa quedó como estaba.'},uneven:{en:'The two sides are not worth the same. Your purse is as it was.',es:'Los dos lados no valen lo mismo. Tu bolsa quedó como estaba.'},absent:{en:'You do not carry those exact coins. Your purse is as it was.',es:'No llevas esas monedas exactas. Tu bolsa quedó como estaba.'}};
+  function settleCoins(state,x,coins,no=null){
+    const next=structuredClone(state),turn=state.history.turns+1;next.history.turns=turn;if(coins)next.purse.coins=coins;
+    return localReceipt(state,next,'coins:repair',{label:textOf({en:'Put the coins right',es:'Corrige las monedas'},state.language),fact:no||exchangeText(x)},'banking','local-coins');
+  }
   function settleBanking(state,action){
     const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
     next.history.turns=turn;
@@ -3716,11 +3721,19 @@ export function createEngine({ world, scenarios = [] }) {
     // else, or when it does not add up, the GM is told that nothing changed.
     let coinSwap=null;
     if(!resume&&!daysAsk&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)){
-      const input=splitPlayerInput(action.text||''),note=action.type==='direction'||input.oocOnly,x=exchangeAsked(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter,state.history.lastExchange,state.purse.coins||coinsForBits(state.purse.bits));
+      const input=splitPlayerInput(action.text||''),note=action.type==='direction'||input.oocOnly;
+      // A private note is bookkeeping: an exchange the story told and the purse never saw is put right anywhere, for free.
+      if(note){
+        const said=action.type==='direction'?action.text:input.outOfCharacter.join('. '),last=state.history.lastExchange,told=[...(state.history.outcomes||[]).filter(o=>state.history.turns-o.turn<8&&/^(?:Coins exchanged|Cambio hecho):/u.test(textOf(o.text,state.language))).slice(-1).map(o=>textOf(o.text,state.language)),last?.reply,last?.player,...[...(state.history.replies||[])].reverse(),...[...(state.history.recent||[])].reverse().map(r=>r.summary)];
+        const plain=readExchange(said),x=plain?.get?plain:exchangeRepair(said,told,state.purse),coins=x?.get&&exchangePurse(state.purse,x);
+        if(coins)return settleCoins(state,x,coins);
+        if(x&&!x.get)return settleCoins(state,null,null,x.already?COIN_NO.already:x.missing?COIN_NO.missing:COIN_NO.uneven);
+        if(x)return settleCoins(state,null,null,COIN_NO.absent);
+      }
+      const x=exchangeAsked(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter,state.history.lastExchange,state.purse.coins||coinsForBits(state.purse.bits));
       const coins=x?.get&&exchangePurse(state.purse,x);
       if(x)coinSwap=x.mismatch?{why:'The two sides are not worth the same: '+coinMoney(x.mismatch[0],lang0(state))+' against '+coinMoney(x.mismatch[1],lang0(state))+'.'}:!coins?{why:'Those exact coins are not in the purse.'}:!bankAccess(world,state)?{why:'Coins are exchanged at the Reckoners’ Hall in Goldwind’s Banking Quarter, and the player is not there.'}:{done:x};
       if(coinSwap?.done){
-        if(note)return settleBanking(state,{type:'choice',choiceId:'bank:change:'+['orsals','anchors','tides','bits'].map(k=>coins[k]).join(':')});
         state={...state,purse:{...state.purse,coins}};
       }
     }

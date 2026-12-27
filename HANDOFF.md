@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, an exchange told but never made (`flare/solo-coin-fix`)
+
+- Kafeii's exchange was told by the GM just before coin changes in words went live. The note asking to put it right got "I cannot edit the coins".
+- A private note now does it, free and anywhere: "(no se actualizaron las monedas en mi inventario)" finds the exchange in the last replies; "(-2 Orsales, +10 Anclas, +50 Mareas, +500 Olas)" or "(quita 2 Orsales y pon ...)" says it outright. Both sides must be worth the same, so no coin is ever created, and one already made is not repeated.
+- Tests: `server-coin-change-check.mjs`. Server only.
+
 ## 27 Dec — Nova, arrive and let the world breathe (`nova/solo-living-scene-v2`)
 
 - A resolved arrival is derived from the actual new district/venue/story place, never model prose. It reaches the narrator as a resolved fact and the client as a bilingual arrival label (v107). No changes to fares, travel times, private scenes or saves in production.
