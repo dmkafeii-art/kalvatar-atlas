@@ -7,6 +7,7 @@
 - **Fixed** (`compound.mjs`, check `server-real-dm-check.mjs`):
   - "Goodbye, A." *I walk back to the docks* "B, tell me...": only the goodbye happened. A walk to a district inside a longer message is now taken, and whoever is spoken to on arrival answers. "I go there and look for A" meets A in the same turn when the lead was there.
   - "Whoever pays the crews" was mentioned four times and never came. Gone to, looked for or waited for, an ordinary person known by their role is now met in that reply (`resolution.awaited`). Culprits and mysteries are left alone.
+  - Checked again with the real GM: a question said aloud ("Deal?") had switched the rule above off. Only what the player does is read for it now.
   - A contact's lead pointed at the first district of the list. It now follows the contact's own notes, then the Atlas.
   - The GM added a walk's hour twice ("Son las diez" at 9:38). `resolution.clockRule`, and a wrong hour told as narration is dropped.
   - "11 de Albatros, en Ezra": birthdays reach the GM as "11 de Ezra (signo: Albatros)".
