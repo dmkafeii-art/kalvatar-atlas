@@ -179,13 +179,14 @@ for (const lang of ['es', 'en']) {
     'Anótame para combate, duelos y navegación. Máximo 15 días de viaje, incluido el regreso.',
     'Apúntame para misiones de quince días.',
     'Te dejo la lista. Tengo quince días disponibles.',
+    'Put me down for sailing. At most 15 days of travel including the return.',
     'Put me down for navigation and combat. I have 15 days.',
     'I stay for 15 days.',
     'Didi, eres mi guía. Anótame para quince días.',
     'Te pago la cena. Didi es mi guía durante 15 días.'
   ]) {
     const x = await play(reload(street), line, { narrator: mock });
-    ok(x.state.purse.bits === street.purse.bits && !x.state.services?.length && !x.state.history.deal && !x.state.lodging, 'no inferred wages: ' + line);
+    ok(x.state.purse.bits === street.purse.bits && !x.state.services?.length && !x.state.history.deal && !x.state.lodging, 'no inferred wages: ' + line + ' ' + x.response.action.id + ' ' + x.response.delta.bits);
   }
   const explicit = await play(reload(street), 'I hire you for 15 days.', { narrator: mock });
   ok(explicit.response.delta.bits === -75 && explicit.state.services?.[0]?.days === 15, 'actual fifteen-day hire');
