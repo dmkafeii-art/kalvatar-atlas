@@ -48,3 +48,27 @@ export function sceneProgressDirection(ctx,{echo=false}={}){
   if(echo)return {mode:'repeated-reply',rule:'Do not reuse the previous question, promise or description. Answer the new message with a distinct, relevant response, or give one actual available next step if requested. Quiet conversation is allowed; never force movement, elapsed time, agreement or a scene ending.'};
   return null;
 }
+
+// A continuation is a player-authorized walk, not a guess from an isolated "yes".
+// Only recover a target from the immediately preceding, actually ongoing walk.
+const plain=text=>String(text||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+export function walkingContinuation(text){
+  const s=plain(text).replace(/^[\s*(!¡]+|[\s*).!]+$/gu,'').replace(/\s+/gu,' ');
+  return /^(?:(?:sigo|seguimos|sigamos|continuo|continuamos|continuemos) (?:caminando|andando|el camino|el trayecto|la marcha)|(?:avanza|avancemos|continua|sigue) hasta que (?:llegue|lleguemos|lleguemos al destino)|(?:salta|saltemos) al destino|(?:i|we) (?:keep|continue) (?:walking|going|on our way)|(?:keep|continue) (?:walking|going)|(?:advance|skip|continue) (?:until (?:we|i) arrive|to (?:the|our) destination))$/u.test(s);
+}
+export function inTransit(reply,target){
+  // Dialogue, questions, and hypothetical/past journeys never establish transit.
+  const prose=plain(reply).replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu,' ');
+  if(/\b(?:llegas|llegan|llegais|llegaste|llegaron|han llegado|ya estan|ya estas|arrive|arrived|reach|reached|at your destination)\b/u.test(prose))return false;
+  return (prose.match(/[^.!?;\n]+[.!?;]?/gu)||[]).some(line=>
+    !/[?¿]/u.test(line)&&
+    !/\b(?:no|nunca|si|cuando|podrian|podrias|manana|despues|if|when|would|could|not|never|tomorrow|later)\b/u.test(line)&&
+    /\b(?:(?:sigues|siguen|seguis|continuas|continuan|continuais) (?:caminando|andando|avanzando|el camino|el trayecto|la marcha)|(?:caminas|caminan|caminais|avanzas|avanzan|avanzais) (?:hacia|rumbo a|por)|you (?:keep walking|continue walking|are walking|walk toward|walk towards|head toward|head towards)|(?:the group|you all) (?:keep walking|continue walking|walk toward|walk towards))\b/u.test(line)&&
+    (!target||line.includes(plain(target).trim())));
+}
+// Ambient rhythm, not an automatic time skip or progress award. One opportunity
+// every five beats in the same scene, unless a meaningful result just happened.
+export function scenePulseDue(flow){
+  return Boolean(flow&&flow.beats>=4&&(flow.beats+1)%5===0&&(flow.progress==null||flow.turn-flow.progress>=2));
+}
+export const SCENE_PULSE='Answer the current player message first. Then let one concrete, observable thing happen around them now: a passing event from the Atlas roll if it fits, or a small independent action or exchange between present people. If an initiative is already provided, use it as that one beat. Do not only ask another question or describe waiting. Leave the player free to engage or ignore it. No invented money, purchases, harm, quest progress, new commitments, movement, or time skips.';
