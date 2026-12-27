@@ -18,6 +18,23 @@ for (const lang of ['en', 'es']) {
   const inn = (await play(base, { type: 'choice', choiceId: 'shop:inn' })).state; inn.history.focus = NELL;
   const steps = async (state, lines) => { let r; for (const x of lines) { r = await play(state, x); state = r.state; validateState(state, E.world); } return r; };
 
+  const ask=t(lang,'Bring me a meal.','Tráeme una comida.');
+  const corrected=t(lang,'(I already paid for the six portions.)','(Ya pagué las seis porciones.)');
+  const past=t(lang,'"I had many jobs. I worked as a mercenary from a young age."','"pues... he tenido muchos trabajos. hice muchas como mercenario. desde muy temprana edad"');
+  const pending=(await play(inn,ask)).state;
+  ok(pending.table?.items[0]?.kind==='meal',lang+' generic order queued');
+  const cleared=await steps(pending,[corrected,past,'"Hm."']);
+  ok(cleared.state.purse.bits===500&&!cleared.state.table?.items.length,lang+' private correction survives unrelated chat');
+  const spoken=await steps(pending,[t(lang,'I already paid for the food.','Ya está pagada la comida.'),past]);
+  ok(spoken.state.purse.bits===500&&!spoken.state.table?.items.length,lang+' spoken correction');
+  const mixed=await steps(inn,[t(lang,'Bring me a meal and a beer.','Tráeme una comida y una cerveza.'),corrected]);
+  ok(mixed.state.table?.items.length===1&&mixed.state.table.items[0].kind==='ale',lang+' separate drink stays on order');
+  const check=t(lang,'(Reverse the duplicate meal charge)','(Corrige el cobro duplicado de la comida)');
+  const legacy=await steps(pending,[t(lang,'(Stay here.)','(Seguimos aquí.)'),past]);
+  ok(legacy.response.delta.bits===-3,lang+' delivery after unrelated note reproduces the old debit');
+  ok((await play(legacy.state,check)).response.delta.bits===0,lang+' no earlier payment, no credit');
+  ok(!readTable(t(lang,'Bring the food I already paid for.','Tráeme la comida que ya pagué.')),lang+' past payment is not a fresh order');
+
   // Ask, order "two" of what was asked, chat, and the food comes by itself; the pudding last.
   let r = await steps(inn, [t(lang, '*to the waitress* "Do you have roast? And potatoes?"', '*a la moza* "¿tienes asado? ¿y papas?"')]);
   ok(r.state.purse.bits === 500 && !r.state.table.items.length, lang + ' asking what there is orders nothing');
