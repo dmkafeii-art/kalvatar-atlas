@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 27 Dec** Keep the player at the inn when others head to the shop. `nova/solo-inn-whereabouts`.
 - **Merged — Flare (26 Dec):** the Atlas with the captain, the gentleman and the room. Branch `flare/solo-atlas-captain`.
 - **Nova, 27 Dec** Keep shopping trips by companions separate from player purchases. `nova/solo-shopping-party`.
 - **Nova, 26 Dec** Keep requests to take others shopping in dialogue. `nova/solo-shopping-request`.

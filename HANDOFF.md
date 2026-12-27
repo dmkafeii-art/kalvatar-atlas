@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, inn and companion errands (`nova/solo-inn-whereabouts`)
+
+- Protect the player’s venue from clothing errands addressed to companions, including short assent to the reply. Test the actual tavern exit, return to the counter, and explicit player travel in both languages.
+
 ## 26 Dec 2026: Flare, the captain, the gentleman and the room in the game (`flare/solo-atlas-captain`)
 
 - `main` merged in: 713 entries. The GM now knows Captain Farlight, Sebran Wellgrace, the room over the sail-loft and Didi's fee, with their walls as private lore. What was lived in a save still wins.
