@@ -17303,7 +17303,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/9/paragraphs/0"
+     "ref": "didi#/sections/10/paragraphs/0"
     },
     {
      "kind": "atlas",
@@ -17317,7 +17317,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/9/paragraphs/1"
+     "ref": "didi#/sections/10/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -17331,7 +17331,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/9/paragraphs/2"
+     "ref": "didi#/sections/10/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -17345,7 +17345,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/9/paragraphs/3"
+     "ref": "didi#/sections/10/paragraphs/3"
     },
     {
      "kind": "atlas",
@@ -17359,7 +17359,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/9/paragraphs/4"
+     "ref": "didi#/sections/10/paragraphs/4"
     },
     {
      "kind": "atlas",
@@ -17598,6 +17598,132 @@
      "entry": "working-account",
      "category": "trade",
      "ref": "working-account#/sections/9/paragraphs/4"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I asked her what it paid. She told me. I asked her what was wrong with her face, and she said ‘nothing, you’re hired’.",
+      "es": "Le pregunté cuánto pagaba. Me lo dijo. Le pregunté qué le pasaba en la cara y me dijo “nada, está contratado”."
+     },
+     "teller": {
+      "en": "a deckhand of the Late Supper",
+      "es": "un marinero de La Cena Tardía"
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/7/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Five times I have carried that lunch forward. I am a serious man. I trained in Greyhaven.",
+      "es": "Semana tras semana paso ese almuerzo a la hoja siguiente. Soy un hombre serio. Estudié en Puerto Gris."
+     },
+     "teller": {
+      "en": "her purser",
+      "es": "su contador"
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/7/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She walked down our street once and stood across from number six for an hour. I went out and asked if she was lost. She said no. She said it was a nice colour, the door.",
+      "es": "Una vez bajó por nuestra calle y se quedó una hora parada enfrente del número seis. Salí a preguntarle si estaba perdida. Me dijo que no. Me dijo que era bonito el color de la puerta."
+     },
+     "teller": {
+      "en": "a washerwoman of the Commons",
+      "es": "una lavandera del Común"
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/7/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "He paid for my mother’s funeral. Beautiful flowers. I still don’t know how he knew what she liked.",
+      "es": "Pagó el funeral de mi madre. Unas flores preciosas. Todavía no sé cómo supo cuáles le gustaban."
+     },
+     "teller": {
+      "en": "a porter of the Lower Harbor",
+      "es": "un cargador del Puerto Bajo"
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "You can’t say anything against him. I’ve tried. You open your mouth and all that comes out is what he’s done for you.",
+      "es": "No se puede decir nada malo de él. Yo lo he intentado. Uno abre la boca y lo único que sale es lo que ha hecho por uno."
+     },
+     "teller": {
+      "en": "a chandler",
+      "es": "un cerero"
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/6/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "I have kept two sets of books for that house for twelve years. One is money.",
+      "es": "Hace doce años que llevo dos libros en esa casa. Uno es de dinero."
+     },
+     "teller": {
+      "en": "his housekeeper, who had had a glass of wine and did not say it again",
+      "es": "su ama de llaves, que se había tomado una copa de vino y no lo volvió a decir"
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "She wrote to my wife for me for nine years. When I finally came home my wife said I talked different.",
+      "es": "Nueve años le escribió a mi esposa por mí. Cuando por fin volví a casa, mi esposa me dijo que yo hablaba distinto."
+     },
+     "teller": {
+      "en": "an old caulker",
+      "es": "un viejo calafate"
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Damp? I’ve slept on that landing. It’s like the inside of a loaf.",
+      "es": "¿Húmedo? Yo he dormido en ese descanso. Es como el interior de un pan."
+     },
+     "teller": {
+      "en": "a deckhand",
+      "es": "un marinero"
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/6/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a light up there some evenings, with nobody renting. I told Marthe. She said it was the moon. It was raining.",
+      "es": "Algunas noches hay luz allá arriba, y nadie lo alquila. Se lo dije a Marthe. Me dijo que era la luna. Estaba lloviendo."
+     },
+     "teller": {
+      "en": "a night watchman",
+      "es": "un sereno"
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/6/paragraphs/2"
     },
     {
      "kind": "atlas",
@@ -20213,7 +20339,7 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/8/list/0"
+     "ref": "didi#/sections/9/list/0"
     },
     {
      "kind": "atlas",
@@ -20223,17 +20349,17 @@
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/8/list/1"
+     "ref": "didi#/sections/9/list/1"
     },
     {
      "kind": "atlas",
      "text": {
-      "en": "The captain is back in port, four months later, asking on the Long Mole for the guide in the cap. The hammock is still empty. She says that she is not the only one who has been asking.",
-      "es": "La capitana volvió al puerto, cuatro meses después, y pregunta en el Malecón Largo por el guía de la gorra. La hamaca sigue vacía. Dice que no es la única que anda preguntando."
+      "en": "Captain Farlight of the Late Supper is back in port, four months later, asking on the Long Mole for the guide in the cap. The hammock is still empty. She says that she is not the only one who has been asking.",
+      "es": "La capitana Luzlejana, de La Cena Tardía, volvió al puerto cuatro meses después, y pregunta en el Malecón Largo por el guía de la gorra. La hamaca sigue vacía. Dice que no es la única que anda preguntando."
      },
      "entry": "didi",
      "category": "folk",
-     "ref": "didi#/sections/8/list/2"
+     "ref": "didi#/sections/9/list/2"
     },
     {
      "kind": "atlas",
@@ -20364,6 +20490,96 @@
      "entry": "working-account",
      "category": "trade",
      "ref": "working-account#/sections/8/list/5"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The captain wants a lunch delivered. It is four months late, it has become rather large, and she is embarrassed about it. She would like somebody else to find the guide in the cap and explain.",
+      "es": "La capitana quiere que alguien entregue un almuerzo. Lleva cuatro meses de retraso, se ha vuelto bastante grande, y le da vergüenza. Preferiría que fuera otro quien encontrara al guía de la gorra y se lo explicara."
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/6/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The Late Supper needs a lookout by the next ebb, and everybody who applies has been paid by the same person to say yes.",
+      "es": "La Cena Tardía necesita vigía antes de la próxima bajamar, y a todos los que se presentan les ha pagado la misma persona para que digan que sí."
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/6/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A page is missing from the purser’s book: the one that says who hired whom at Goldwind, and for how much. Nothing else was touched.",
+      "es": "Al libro del contador le falta una hoja: la que dice quién contrató a quién en Ventoro, y por cuánto. No tocaron nada más."
+     },
+     "entry": "ingrith-farlight",
+     "category": "folk",
+     "ref": "ingrith-farlight#/sections/6/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A net-mender wants to give Wellgrace his money back, in public, in front of witnesses, and to be handed a receipt. She will pay the party half as much again to see that it happens.",
+      "es": "Una remendadora de redes quiere devolverle su dinero a Buenagracia, en público, delante de testigos, y que le entregue un recibo. Al grupo le paga la mitad de esa suma, aparte, por asegurarse de que ocurra."
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/5/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The mate of a Wellgrace ship has jumped off it in Southhaven and is working his way north. He has been promoted three times in two years, and each time a little farther from home. He has only just understood it.",
+      "es": "El oficial de un barco de Buenagracia se escapó en Puerto Sur y viene abriéndose paso hacia el norte. Lo han ascendido tres veces en dos años, y cada vez un poco más lejos de su casa. Acaba de darse cuenta."
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/5/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "The party’s passage, its rooms and its healer have all been paid for by a well-wisher. There is no note. There is no hurry.",
+      "es": "El pasaje del grupo, sus cuartos y su sanador los ha pagado alguien que les desea lo mejor. No hay ninguna nota. No hay ninguna prisa."
+     },
+     "entry": "sebran-wellgrace",
+     "category": "folk",
+     "ref": "sebran-wellgrace#/sections/5/list/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A letter has come for a sailor who was hanged under another name eleven years ago. It has money in it, and it says that she is still waiting.",
+      "es": "Llegó una carta para un marinero al que ahorcaron con otro nombre hace once años. Trae dinero, y dice que ella lo sigue esperando."
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/5/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A gentleman’s agent has paid Marthe a year in advance for the room, in gold, and she had said yes before she thought to ask for whom. She would like the money given back. The agent says that there is no hurry.",
+      "es": "El agente de un caballero le pagó a Marthe un año por adelantado por el cuarto, en oro, y ella había dicho que sí antes de que se le ocurriera preguntar para quién era. Quisiera devolver el dinero. El agente dice que no hay ninguna prisa."
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/5/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Somebody has come asking for his page of the ledgers six years late, and offers far too much for it. Marthe gave that page to a man who said he was his brother.",
+      "es": "Alguien vino a buscar su hoja de los libros con seis años de retraso, y ofrece demasiado por ella. Esa hoja Marthe se la dio a un hombre que dijo que era su hermano."
+     },
+     "entry": "room-over-the-sail-loft",
+     "category": "place",
+     "ref": "room-over-the-sail-loft#/sections/5/list/2"
     }
    ],
    "sea": [
@@ -28499,8 +28715,8 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 392,
-   "hooks": 160,
+   "rumors": 401,
+   "hooks": 169,
    "sea": 1,
    "contracts": 5,
    "notices": 4,

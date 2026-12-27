@@ -371,7 +371,7 @@
    "worldMap": {
     "region": "heartland"
    },
-   "linkedFrom": 107
+   "linkedFrom": 109
   },
   {
    "id": "hunters-citadel",
@@ -1355,7 +1355,7 @@
    },
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 16
+   "linkedFrom": 17
   },
   {
    "id": "golgarma",
@@ -2746,7 +2746,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 19
+   "linkedFrom": 20
   },
   {
    "id": "lower-harbor",
@@ -2790,7 +2790,7 @@
     }
    ],
    "worldMap": null,
-   "linkedFrom": 7
+   "linkedFrom": 10
   },
   {
    "id": "the-canals",
@@ -3856,6 +3856,36 @@
    "chart": [],
    "worldMap": null,
    "linkedFrom": 2
+  },
+  {
+   "id": "room-over-the-sail-loft",
+   "name": {
+    "en": "The Room over the Sail-Loft",
+    "es": "El cuarto encima del taller de velas"
+   },
+   "category": "place",
+   "region": {
+    "en": "Central Heartland",
+    "es": "Corazón Central",
+    "id": "heartland"
+   },
+   "facts": {
+    "Where": {
+     "label": {
+      "en": "Where",
+      "es": "Dónde"
+     },
+     "value": {
+      "en": "The waterfront row, the Lower Harbor, Goldwind",
+      "es": "La fila de la orilla, el Puerto Bajo, Ventoro"
+     },
+     "ref": "room-over-the-sail-loft#/facts/0"
+    }
+   },
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 3
   }
  ],
  "network": {
@@ -5143,7 +5173,7 @@
      "en": "Central Heartland",
      "es": "Corazón Central"
     },
-    "places": 36,
+    "places": 37,
     "withCoordinates": 0,
     "ports": 10,
     "portsWithCoordinates": 0,
@@ -5332,6 +5362,18 @@
     "legs": 2
    },
    {
+    "id": "frosthold",
+    "name": {
+     "en": "Frosthold",
+     "es": "Bastión de Escarcha"
+    },
+    "region": "icy-expanse",
+    "port": "legal",
+    "cityChart": false,
+    "linkedFrom": 17,
+    "legs": 3
+   },
+   {
     "id": "greyhaven",
     "name": {
      "en": "Greyhaven",
@@ -5342,18 +5384,6 @@
     "cityChart": false,
     "linkedFrom": 14,
     "legs": 4
-   },
-   {
-    "id": "frosthold",
-    "name": {
-     "en": "Frosthold",
-     "es": "Bastión de Escarcha"
-    },
-    "region": "icy-expanse",
-    "port": "legal",
-    "cityChart": false,
-    "linkedFrom": 16,
-    "legs": 3
    },
    {
     "id": "stormreach",
@@ -5532,7 +5562,7 @@
     "region": "heartland",
     "port": "great",
     "cityChart": true,
-    "linkedFrom": 107,
+    "linkedFrom": 109,
     "legs": 8
    }
   ]

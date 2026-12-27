@@ -22464,6 +22464,51 @@
    "entry": "didi",
    "kind": "documented",
    "text": {
+    "en": "“Five Bits.”",
+    "es": "«Cinco Olas.»"
+   },
+   "bits": [
+    [
+     5,
+     5
+    ]
+   ],
+   "ref": "didi#/sections/2/paragraphs/2"
+  },
+  {
+   "entry": "didi",
+   "kind": "documented",
+   "text": {
+    "en": "“The five Bits are for knowing.”",
+    "es": "«Las cinco Olas son por saber.»"
+   },
+   "bits": [
+    [
+     5,
+     5
+    ]
+   ],
+   "ref": "didi#/sections/2/paragraphs/4"
+  },
+  {
+   "entry": "didi",
+   "kind": "documented",
+   "text": {
+    "en": "A short errand costs a Bit, or an apple if it is a good apple.",
+    "es": "Un recado corto cuesta una Ola, o una manzana, si es una buena manzana."
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "didi#/sections/2/list/0"
+  },
+  {
+   "entry": "didi",
+   "kind": "documented",
+   "text": {
     "en": "The fee: 5 Bits the day, and lunch.",
     "es": "La tarifa: 5 Olas el día, y el almuerzo. Hay quien ha regateado las Olas. El almuerzo no lo ha regateado nadie."
    },
@@ -22474,7 +22519,7 @@
      5
     ]
    ],
-   "ref": "didi#/sections/7/list/0"
+   "ref": "didi#/sections/8/list/0"
   },
   {
    "entry": "marit",
@@ -22999,6 +23044,112 @@
     ]
    ],
    "ref": "working-account#/sections/9/paragraphs/3"
+  },
+  {
+   "entry": "ingrith-farlight",
+   "kind": "documented",
+   "text": {
+    "en": "He wrote that a guide had been engaged at Goldwind at the fee of five Bits, paid, and lunch.",
+    "es": "El contador subió a bordo mojado hasta las rodillas y, como era contador, lo anotó todo. Anotó la hora y cómo estaba la marea. Anotó que en Ventoro se había contratado un guía por una tarifa de cinco Olas, pagadas, y el almuerzo."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     5,
+     5
+    ]
+   ],
+   "ref": "ingrith-farlight#/sections/2/paragraphs/0"
+  },
+  {
+   "entry": "ingrith-farlight",
+   "kind": "documented",
+   "text": {
+    "en": "The pay: an Able seaman’s, an Anchor and a half a month, found.",
+    "es": "La paga: la de un marinero de primera, un Ancla y media al mes, con cama y comida."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "ingrith-farlight#/sections/3/list/1"
+  },
+  {
+   "entry": "sebran-wellgrace",
+   "kind": "documented",
+   "text": {
+    "en": "That same week the sailor was offered a mate’s berth on a Wellgrace ship, six Anchors a month, at twenty-three years old.",
+    "es": "Esa misma semana al marinero le ofrecieron un puesto de oficial en un barco de Buenagracia, seis Anclas al mes, con veintitrés años."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "sebran-wellgrace#/sections/1/paragraphs/3"
+  },
+  {
+   "entry": "sebran-wellgrace",
+   "kind": "documented",
+   "text": {
+    "en": "One Bit!",
+    "es": "¡Una Ola!"
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "sebran-wellgrace#/sections/2/paragraphs/1"
+  },
+  {
+   "entry": "sebran-wellgrace",
+   "kind": "documented",
+   "text": {
+    "en": "Thirty-one Bits.",
+    "es": "Treinta y una Olas."
+   },
+   "bits": [
+    [
+     30,
+     1
+    ]
+   ],
+   "ref": "sebran-wellgrace#/sections/2/paragraphs/2"
+  },
+  {
+   "entry": "room-over-the-sail-loft",
+   "kind": "documented",
+   "text": {
+    "en": "Rent: 4 Tides a month: three for the room and one for the window",
+    "es": "Alquiler: 4 Mareas al mes: tres por el cuarto y una por la ventana"
+   },
+   "bits": [
+    [
+     40,
+     40
+    ]
+   ],
+   "ref": "room-over-the-sail-loft#/facts/3"
+  },
+  {
+   "entry": "room-over-the-sail-loft",
+   "kind": "documented",
+   "text": {
+    "en": "She charged a Bit a page and did not charge for the crying.",
+    "es": "Cobraba una Ola por hoja, y el llanto no lo cobraba."
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "room-over-the-sail-loft#/sections/1/paragraphs/1"
   }
  ],
  "pay": [
@@ -26764,6 +26915,71 @@
    ],
    "ref": "working-account#/sections/6/list/3",
    "period": null
+  },
+  {
+   "entry": "ingrith-farlight",
+   "kind": "documented",
+   "text": {
+    "en": "He wrote that a guide had been engaged at Goldwind at the fee of five Bits, paid, and lunch.",
+    "es": "El contador subió a bordo mojado hasta las rodillas y, como era contador, lo anotó todo. Anotó la hora y cómo estaba la marea. Anotó que en Ventoro se había contratado un guía por una tarifa de cinco Olas, pagadas, y el almuerzo."
+   },
+   "esScope": "passage",
+   "bits": [
+    [
+     5,
+     5
+    ]
+   ],
+   "ref": "ingrith-farlight#/sections/2/paragraphs/0",
+   "period": null
+  },
+  {
+   "entry": "ingrith-farlight",
+   "kind": "documented",
+   "text": {
+    "en": "The pay: an Able seaman’s, an Anchor and a half a month, found.",
+    "es": "La paga: la de un marinero de primera, un Ancla y media al mes, con cama y comida."
+   },
+   "bits": [
+    [
+     100,
+     100
+    ]
+   ],
+   "ref": "ingrith-farlight#/sections/3/list/1",
+   "period": "month"
+  },
+  {
+   "entry": "sebran-wellgrace",
+   "kind": "documented",
+   "text": {
+    "en": "That same week the sailor was offered a mate’s berth on a Wellgrace ship, six Anchors a month, at twenty-three years old.",
+    "es": "Esa misma semana al marinero le ofrecieron un puesto de oficial en un barco de Buenagracia, seis Anclas al mes, con veintitrés años."
+   },
+   "bits": [
+    [
+     600,
+     600
+    ]
+   ],
+   "ref": "sebran-wellgrace#/sections/1/paragraphs/3",
+   "period": "month"
+  },
+  {
+   "entry": "room-over-the-sail-loft",
+   "kind": "documented",
+   "text": {
+    "en": "Rent: 4 Tides a month: three for the room and one for the window",
+    "es": "Alquiler: 4 Mareas al mes: tres por el cuarto y una por la ventana"
+   },
+   "bits": [
+    [
+     40,
+     40
+    ]
+   ],
+   "ref": "room-over-the-sail-loft#/facts/3",
+   "period": "month"
   }
  ],
  "fees": [

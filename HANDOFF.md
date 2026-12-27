@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-26, Flare: the captain, the gentleman and the room
+
+- Kafeii approved as canon the captain's offer, the gentleman of the silk, the room over the sail-loft and Didi's fee, and asked for more of all four.
+- New entries: `ingrith-farlight` (Captain of the Late Supper), `sebran-wellgrace` (the silk) and `room-over-the-sail-loft` (Old Tansy Plume's letters, Marthe Boltrope's loft). `didi` gains Five Bits, and lunch. `marit` gains a paragraph in the room and in the silk. New lines behind all five walls.
+- What Kafeii has not read yet: the names and the new scenes, all by Flare.
+- Before writing about Didi or the captain, read their walls. Public text gives nothing away, in either language.
+- No portraits yet for the captain, Wellgrace or the room (Nova leads art).
+- Versions: `entries.json` v188, `pack2` 192 / v200, `app.js` v332, expedition data v47 / js v49, economy v16, places v5.
+
 ## 2026-12-26, Flare: Merita Threadgold
 
 - From Kafeii: Didi's sister is Merita, called Merit by everybody (she was published as Marit), and the family name is Threadgold, Hilodoro in Spanish. Changed in every entry, rumor and wall. The entry id stays `marit`, so old links keep working.
