@@ -142,6 +142,20 @@ export function readDeal(raw, { judge = () => null } = {}) {
   return said ? out : null;
 }
 
+// PAY also recognizes lodging phrases such as "put me down" and "me
+// quedo". Those cannot authorize wages. Bind the role, amount of time
+// and payment to the same actionable clause, not a different sentence.
+export function authorizesWages(raw, kind, days, judge) {
+  if (!PEOPLE.has(kind)) return false;
+  return clausesOf(raw).some(c => {
+    const part = readDeal(c, { judge });
+    if (part?.act !== 'pay' || part.days !== days || part.asks || (part.hire && part.hire !== kind)) return false;
+    const hire = /\b(?:te contrato|contratamos|contrato (?:a|al|un|una)|contratarte|contratar (?:a|al|un|una)|(?:i|we)(?:'ll| will| want to| would like to)? hire)\b/u;
+    const wage = /\b(?:pago|pagamos|pagare|pagar(?:te|le)?|cobrame|cobrate|cobranos|pay|charge (?:me|us))\b/u;
+    return (hire.test(part.text) && (part.hire === kind || /\b(?:te contrato|contratarte|hire you)\b/u.test(part.text))) || (part.hire === kind && wage.test(part.text) && !/\b(?:me pagan|me pagaran|el pago|mi pago|pago por adelantado para mi|pay me|my pay)\b/u.test(part.text));
+  });
+}
+
 // Is the whole line business (gestures and courtesies aside)? Then the engine can answer it alone. If the
 // player also asks or tells something else, the narrator gives the reply around the committed facts.
 const BUSINESS = [PAY, ACCEPT, LESS, OFFER, HANDS, KEEP, REST, LODGING, ASKING, FULL_BOARD, CANCEL];
