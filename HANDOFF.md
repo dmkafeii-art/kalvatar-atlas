@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, signing the deed where the story agrees (`flare/solo-live-check`)
+
+- Real GM test with property: the seller agreed and no coin was lost, but the player had to guess that the purchase lived in the Properties panel.
+- `storySale` in `holdings.mjs` reads the last exchange. When it is a sale of something sold right there and affordable, `view.properties.sale` puts one button first in the story: "Compra: Un balandro de pesca · 4 Orsales". Only that button moves coins, after its confirmation.
+- The GM gets prices in words ("15 Orsales", not 15000 Bits) and where hulls are sold, also while the player is still elsewhere in Goldwind.
+- Text after a speech card no longer starts with a space (`tidyBeats`).
+- Tests: `server-holdings-check.mjs`. Client `alpha.mjs` v102.
+
 ## 27 Dec — Nova, authorizing wages (`nova/solo-guide-pay`)
 
 - A companion’s occupation and a duration do not authorize wages. Require an explicit hire or service payment in the same clause as the duration. Keep a quoted hire with its worker. EN/ES regression in server-deals-check.

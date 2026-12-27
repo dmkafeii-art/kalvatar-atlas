@@ -86,7 +86,7 @@ function installPlayNavigation(){
  $('hudWallet').onclick=()=>openGameSection('character','bits');
  $('hudParty').onclick=()=>openGameSection('character','partyPanel');
  for(const prefix of ['story','actions']){
-  $(prefix+'Confirm').onclick=()=>{if(!busy&&!pending&&selectedChoice&&view?.actions?.some(a=>a.id===selectedChoice&&a.available)&&!view.pendingCheck)act({type:'choice',choiceId:selectedChoice})};
+  $(prefix+'Confirm').onclick=()=>{if(!busy&&!pending&&selectedChoice&&(view?.properties?.sale?.id===selectedChoice||view?.actions?.some(a=>a.id===selectedChoice&&a.available))&&!view.pendingCheck)act({type:'choice',choiceId:selectedChoice})};
   $(prefix+'Cancel').onclick=clearChoice;
  }
  $('actionSearch').addEventListener('input',()=>renderActionGroups());
@@ -650,7 +650,7 @@ function renderActionGroups(){
  if(!search)actionGroupsInitialized=true;
 }
 function renderChoiceSelection(){
- const a=view?.actions?.find(x=>x.id===selectedChoice&&x.available);
+ const sale=view?.properties?.sale,a=view?.actions?.find(x=>x.id===selectedChoice&&x.available)||(sale?.id===selectedChoice?{label:{es:'Compra: '+sale.name.es,en:'Buy: '+sale.name.en}}:null);
  const locked=busy||!!pending||!!view?.pendingCheck||view?.status==='ended';
  for(const prefix of ['story','actions']){
   $(prefix+'Selection').hidden=!a;
@@ -738,7 +738,7 @@ function dialogueName(speaker){const name=speaker?.name;return typeof name==='st
 function tidyBeats(parts){
  return parts.map((p,at)=>{
   if(p.kind!=='narration'||parts[at-1]?.kind!=='dialogue')return {...p,at};
-  const text=p.text.replace(/^\s*[,;:.](?![.\d])\s*/u,m=>/\n/.test(m)?'\n\n':' ');
+  const text=p.text.replace(/^\s*[,;:.](?![.\d])\s*/u,m=>/\n/.test(m)?'\n\n':'');
   return {...p,at,text:text===p.text?p.text:text.replace(/^(\s*[—–-]?\s*)(\p{Ll})/u,(m,a,b)=>a+b.toLocaleUpperCase(lang==='es'?'es':'en'))};
  });
 }
@@ -1085,7 +1085,8 @@ function renderGame(){$('updateNow').disabled=busy;if(!view||!save)return;const 
  const social=(v.choices||[]).filter(a=>available(a)&&isSocial(a));
  const ordinary=[...(lastTurn?.choices||[]),...(v.choices||[])].filter(a=>available(a)&&!isSocial(a));
  const displayed=[...new Map(ordinary.map(a=>[a.id,a])).values()].slice(0,5-social.length).concat(social);
- $('choices').replaceChildren();for(const a of displayed){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'||a.id.startsWith('cast:confirm:')?'primary':'');if(canonical.check)b.append(el('small',checkCaption(canonical.check),'choice-check'));$('choices').append(b)}
+ $('choices').replaceChildren();if(v.properties?.sale){const q=v.properties.sale;$('choices').append(choiceButton(tr('Compra: ','Buy: ')+loc(q.name)+' · '+formatCoins(q.price),q.id,locked,'primary'))}
+ for(const a of displayed){const canonical=v.actions.find(x=>x.id===a.id);const b=choiceButton(loc(canonical.label),a.id,locked,a.id==='restore'||a.id.startsWith('cast:confirm:')?'primary':'');if(canonical.check)b.append(el('small',checkCaption(canonical.check),'choice-check'));$('choices').append(b)}
  set('playtestTitle',tr('Ayudar a mejorar el DM','Help improve the GM'));set('playtestConsentLabel',tr('Guardar diagnóstico de mis próximos turnos','Record diagnostics for my next turns'));set('playtestHint',tr('El diario privado guarda tus acciones y las respuestas del DM. Si activas esta opción, también se guardan la interpretación y el consumo de IA. Este navegador recordará tu elección para esta partida hasta que la cambies.','Your private journal saves your actions and the GM’s replies. Turn this on to also record model interpretation and usage. This browser remembers your choice for this save until you change it.'));$('playtestConsent').disabled=busy||!!pending;
  $('freeForm').hidden=defeated||ended||!!waitingRoll;$('directorPanel').hidden=defeated||ended||!!waitingRoll;for(const control of $('directorForm').querySelectorAll('button,textarea'))control.disabled=locked||defeated;$('freeText').disabled=locked||defeated;$('perform').disabled=locked||defeated;renderRecovery();$('home').disabled=busy||!!pending;$('lang').disabled=busy||!!pending||!!waitingRoll;
  renderActionGroups();

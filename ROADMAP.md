@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (27 Dec):** the deed is signed where the story agrees. Branch `flare/solo-live-check`.
 - **Nova, 27 Dec** Require clear authorization before buying days of guide service. `nova/solo-guide-pay`.
 - **Merged — Flare (27 Dec):** houses, workshops and ships that pay. Branch `flare/solo-holdings`.
 - **Nova, 27 Dec** Keep the player at the inn when others head to the shop. `nova/solo-inn-whereabouts`.
