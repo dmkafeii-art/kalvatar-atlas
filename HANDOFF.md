@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, bonds that grow and more to do with free days (`flare/solo-bonds`)
+
+- **Why the numbers barely moved:** the only source was a GM proposal, one point per person and story day. A save with hundreds of turns in a few story days stayed near zero.
+- **Shared life now counts by itself** (`growBond` in `social-continuity.mjs`): encounters raise trust and affection, journeys raise respect, by steps, once each (`bonds[id].grown`). Old saves catch up on the next contact. No growth while trust is negative; Atlas people gain no affection from time alone; neighbors stop early. GM nudges: up to three a day per person, four turns apart.
+- The card shows what is missing for the next point. Nova's labels and date editor (#310) are untouched.
+- **Free days**: practise a skill, spend time with someone, gather rumors, go carousing, besides resting and working. Happenings from the third day on (`downtime-events.mjs`): coins, name, a bruise, a moment with a companion; none repeats within the last eight.
+- **Practice** (`practice.mjs`, `state.practice`): ten days +1, thirty +2, added to every roll of that skill. Bounds in `rules.mjs` widened by two.
+- Rumors are the Atlas's own, near ones first, never one already discovered.
+- **Flare's inventions, for Kafeii to judge:** the 21 happenings (no names, no canon), the steps, and drinks at 1 Bit a night for rumors and 4 for carousing.
+- Tests: `server-bonds-growth-check.mjs`, `server-downtime-check.mjs`. Not yet played with the live GM.
+
 ## 27 Dec 2026: Flare, days let go by (`flare/solo-downtime`)
 
 - Kafeii does not want to play every day one by one. New `solo/server/lib/downtime.mjs`: rest or work for 1 to 36 days, until Coinsday, or until the next fixed feast.

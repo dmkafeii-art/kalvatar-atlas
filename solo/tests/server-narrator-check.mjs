@@ -96,14 +96,16 @@ const risky = { ...hostile, async interpret() { return { proposal: { affordance:
 const hr = await E.playTurn({ state: baseState(), action: { type: 'free', text: 'climb the mast' }, narrator: risky, dice: diceRoller([1, 1]) });
 ok(hr.state.health.current === hr.state.health.max - 2 && !hr.state.health.conditions.includes('wounded'), 'one harm of at most 2, no serious condition');
 
-// Talk cannot farm trust: one narrated nudge per person per day of the story.
+// Talk cannot farm trust: at most three narrated nudges per person and day of the story, four turns apart.
 const flatterer = { id: 'flatterer', live: false, async interpret() { return { proposal: { affordance: null }, usage: {} }; },
   async narrate() { return { proposal: { narration: 'Nell warms to you.', proposals: [{ type: 'relationship', npc: 'local:nell', trust: 1 }, { type: 'relationship', npc: 'local:nell', trust: 1 }] }, usage: {} }; } };
 let fs = baseState();
 Object.assign(fs.npcs['local:nell'], { met: true });
 fs.location.siteId = 'sentinel-docks';
 for (let i = 0; i < 5; i++) fs = (await E.playTurn({ state: fs, action: { type: 'choice', choiceId: 'talk:local:nell' }, narrator: flatterer, dice: diceRoller([10]) })).state;
-ok(fs.npcs['local:nell'].relationship.trust === 1, 'five chats in one day add one trust at most');
+ok(fs.npcs['local:nell'].relationship.trust === 2, 'five chats in one day add two trust at most: ' + fs.npcs['local:nell'].relationship.trust);
+for (let i = 0; i < 13; i++) fs = (await E.playTurn({ state: fs, action: { type: 'choice', choiceId: 'talk:local:nell' }, narrator: flatterer, dice: diceRoller([10]) })).state;
+ok(fs.npcs['local:nell'].relationship.trust === 3, 'and three in a whole day: ' + fs.npcs['local:nell'].relationship.trust);
 const namedSpeaker={...flatterer,async narrate(){return {proposal:{narration:'Nell nods. “Of course.”',speaker:'local:nell',speech:[{index:0,npc:'local:nell'},{index:1,npc:'absent'}],proposals:[]},usage:{}}}};
 const speechTurn=await E.playTurn({state:fs,action:{type:'choice',choiceId:'talk:local:nell'},narrator:namedSpeaker,dice:diceRoller([10])});
 ok(speechTurn.response.speech.length===1&&speechTurn.response.speech[0].id==='local:nell'&&speechTurn.response.speech[0].name.en===fs.npcs['local:nell'].name.en,'validated speech carries known name into turn response without changing narration');

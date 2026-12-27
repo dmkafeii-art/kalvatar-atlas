@@ -9,7 +9,7 @@ import { readDowntime, planDowntime, wageOf, nextFeast } from '../server/lib/dow
 const E = engine(), counter = makeCounter(), ok = counter.assert, W = E.world, D = 1440, same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const dm = { id: 's', live: false, async interpret() { throw new Error('no reading needed'); }, async narrate(c) { dm.seen = c; return { proposal: { narration: 'The gulls circle.', speaker: null, speech: [], choices: [], proposals: [{ type: 'time', minutes: 45 }], summary: 'x' }, usage: {} }; } };
 const make = (lang, bits = 100) => { const s = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-03-02T15:00:00Z')) }); s.purse.bits = bits; delete s.purse.coins; s.history.turns = 1; return validateState(s, W); };
-const turn = async (s, action) => { dm.seen = null; const r = await E.playTurn({ state: structuredClone(s), action, narrator: dm, dice: diceRoller([10, 10]), luck: [6, 6, 6, 6, 6, 6] }); validateState(JSON.parse(JSON.stringify(r.state)), W); return r; };
+const turn = async (s, action) => { dm.seen = null; const r = await E.playTurn({ state: structuredClone(s), action, narrator: dm, dice: diceRoller([10, 10]), luck: [6, 6, 6, 6, 6, 6], chance: turn.chance || [] }); validateState(JSON.parse(JSON.stringify(r.state)), W); return r; };
 const pick = (s, choiceId) => turn(s, { type: 'choice', choiceId }), say = (s, text) => turn(s, { type: 'free', text });
 
 for (const [text, want] of [['Dejo pasar 5 días', [5, 'rest']], ['*dejamos pasar una semana entrenando*', [7, 'rest']], ['Trabajo como escriba durante 5 días', [5, 'work']], ['Pasamos un mes trabajando', [36, 'work']], ['dejo pasar unos días', [3, 'rest']], ['(adelanta tres días)', [3, 'rest']], ['We let three days pass', [3, 'rest']], ['I work for ten days', [10, 'work']], ['We skip ahead a week', [7, 'rest']]]) { const r = readDowntime(text); ok(r?.days === want[0] && r.what === want[1], text + ' → ' + JSON.stringify(r)); }
@@ -46,9 +46,26 @@ for (const lang of ['en', 'es']) {
   // Nothing skips a fight or the law, nor an invented number.
   for (const id of ['downtime:0:rest', 'downtime:99:rest', 'downtime:5:steal']) { let c = null; try { await pick(s, id); } catch (e) { c = e.code; } ok(c === 'unknown_choice', id + ' ' + c); }
   ok(planDowntime(W, { ...s, combat: {} }, { days: 1, what: 'rest' }).reason === 'busy', lang + ' not in a fight');
-  const v = E.playerView(s).downtime; ok(v.plans.length === 18 && v.plans.find(x => x.id === 'downtime:5:rest').cost === 15 && v.feast.name[lang], lang + ' the panel shows the same figures');
+  const v = E.playerView(s).downtime; ok(v.plans.length === 36 && v.plans.find(x => x.id === 'downtime:5:rest').cost === 15 && v.feast.name[lang], lang + ' the panel shows the same figures');
 }
 { const { db, service } = makeService({ narrator: { ...dm, live: false } }), A = client(service, signIn(db, { email: 'days@example.test' }).cookie), made = await A.post('/api/solo/saves', { requestId: rid(), character: CHARACTER, startId: 'goldwind', language: 'es' }), save = made.body.save;
   const r = await A.post('/api/solo/saves/' + save.id + '/turns', { turnId: rid(), expectedVersion: save.version, action: { type: 'choice', choiceId: 'downtime:3:work' } }); ok(r.status === 200 && r.body.turn.delta.minutes === 3 * D, 'through the service: ' + r.status + JSON.stringify(r.body).slice(0, 200)); }
+// Activities: practice, company, rumours, carousing and what happens meanwhile.
+const FOLK = [{ id: 'local:nell', name: { en: 'Nell Brackwater', es: 'Nell Brackwater' } }];
+for (const [text, want] of [['Entreno Sigilo durante 10 días', 'train:stealth'], ['Entreno Combate con fuerza durante 5 días', 'train:melee'], ['I practice Stealth for 10 days', 'train:stealth'], ['Paso 5 días con Nell', 'with:local:nell'], ['I rest until Coinsday with Nell Brackwater', 'with:local:nell'], ['Busco rumores durante 4 días', 'rumors'], ['Me voy de parranda durante 3 días', 'revel'], ['Trabajo 5 días con Nell', 'work']]) ok(readDowntime(text, FOLK)?.what === want, text + ' → ' + readDowntime(text, FOLK)?.what);
+for (const text of ['Busco trabajo durante tres días', 'Paso comida para 3 días', 'Vuelvo con Nell en tres días', 'Practico con la espada una hora', 'I look at the menu for three days']) ok(readDowntime(text, FOLK) === null, 'not a skip: ' + text);
+for (const lang of ['en', 'es']) {
+  const s = make(lang, 1000); let r = await pick(s, 'downtime:10:train:stealth');
+  ok(r.state.practice.stealth === 10 && /\+1/.test(r.response.narration) && E.playerView(r.state).downtime.skills.find(x => x.id === 'stealth').bonus === 1, lang + ' ten days of practice: ' + r.response.narration);
+  r = await pick(r.state, 'downtime:20:train:stealth'); ok(r.state.practice.stealth === 30 && planDowntime(W, r.state, { days: 1, what: 'train:stealth' }).reason === 'mastered', lang + ' and no further than +2');
+  const nell = structuredClone(s), n = Object.values(nell.npcs).find(x => x.saveLocal); n.met = true; n.status = 'companion'; n.placeId = nell.location.placeId; n.siteId = nell.location.siteId ?? null; nell.party.companions = [n.id];
+  r = await pick(nell, 'downtime:10:with:' + n.id); const after = r.state.npcs[n.id].relationship; ok(after.affection >= n.relationship.affection + 2 && after.trust >= n.relationship.trust + 2 && r.response.narration.includes(n.name[lang]), lang + ' ten days with somebody: ' + JSON.stringify(after));
+  r = await pick(s, 'downtime:10:rumors'); ok(r.state.discovered.filter(d => d.kind === 'rumor').length - s.discovered.filter(d => d.kind === 'rumor').length === 4 && r.state.purse.bits === 1000 - 40, lang + ' four rumours, beds and drinks: ' + r.response.narration.slice(0, 200));
+  const again = await pick(r.state, 'downtime:10:rumors'); ok(!again.response.narration.split('•').slice(1).some(x => r.response.narration.includes(x.trim().slice(0, 60))), lang + ' never the same rumour twice');
+  let c = null; try { await pick(s, 'downtime:5:with:local:nobody'); } catch (e) { c = e.code; } ok(c === 'downtime_unavailable', lang + ' nobody to share them with');
+  const seen = new Set();
+  for (let i = 1; i <= 20; i++) { turn.chance = [i, 21 - i, i % 2 ? 15 : 3, i, i, 15, 7, i, 3]; for (const what of ['work', 'revel', 'train:lore', 'rest']) { const x = await pick(nell, 'downtime:36:' + what); ok(x.state.daysTold.length === 3 && new Set(x.state.daysTold).size === 3, 'three different things'); x.state.daysTold.forEach(id => seen.add(id)); ok(!/\{who\}|undefined/.test(x.response.narration), what); } }
+  ok(seen.size >= 15, lang + ' happenings seen: ' + seen.size); turn.chance = null;
+}
 { const { index } = buildRuntime(buildProjection().lore), light = { ...W, lore: index }, s = make('es'); ok(same(nextFeast(light, s), nextFeast(W, s)) && nextFeast(W, s), 'the live server knows the feasts too'); }
 console.log(counter.count + ' downtime assertions passed');

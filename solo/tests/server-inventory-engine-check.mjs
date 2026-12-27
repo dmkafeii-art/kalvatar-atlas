@@ -217,7 +217,7 @@ for(const language of ['en','es']){
  assert.equal(skillBonus(state.character,'athletics').modifier,7);assert.equal(skillBonus(state.character,'intimidation').modifier,6);
  assert.equal(skillBonus(state.character,'medicine').modifier,5);assert.equal(skillBonus(state.character,'medicine').attribute,'insight');
  const rolled=skillCheck(state.character,'athletics',{dc:16,rollD20:()=>9});assert.equal(rolled.modifier,7);assert.equal(rolled.total,16);assert.equal(rolled.success,true);assert.equal(checkProbability(7,16,'normal',true),.6);
- assert.throws(()=>checkProbability(7,16),/Invalid check/);
+ assert.throws(()=>checkProbability(8,16),/Invalid check/);
  state.health.current=25;state.character.advanced.maxHp=102;rebaseProfileHealth(state);assert.equal(state.health.current,50);assert.equal(state.health.max,102);
  validateState(state,W);
  const invalid=structuredClone(state);invalid.character.advanced.trained=['athletics','athletics'];assert.throws(()=>validateState(invalid,W),/advanced/);

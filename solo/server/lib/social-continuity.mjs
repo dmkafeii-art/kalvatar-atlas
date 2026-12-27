@@ -41,6 +41,50 @@ function addTie(s,a,b,turn){
  }
  tie.lastTurn=turn;return tie;
 }
+// What two people have lived through counts by itself, whether or not the GM remembers to say so. Trust and affection
+// come from time together, respect from roads walked side by side. Each step is granted once, so parting and joining
+// again pays nothing, and none is granted while trust is broken: time alone does not mend that.
+export const GROWTH={
+ companion:{trust:['interactions',[5,15,35,70,130,220]],respect:['journeys',[2,5,10,20,35]],affection:['interactions',[12,40,100,220]]},
+ other:{trust:['interactions',[20,60]],respect:['interactions',[40]],affection:['interactions',[60]]}
+};
+const PARTNER_AFFECTION=2,BOND_MAX=10;
+const growthTarget=(b,k,close,partner)=>{const [by,steps]=GROWTH[close?'companion':'other'][k];return steps.filter(n=>b[by]>=n).length+(k==='affection'&&partner?PARTNER_AFFECTION:0)};
+export function growBond(n,b,{companion=false,partner=false,affection=true}={}){
+ const r=n.relationship;if(!r||(r.trust||0)<0)return;
+ for(const k of dims){
+  if(k==='affection'&&!affection)continue;
+  const target=growthTarget(b,k,companion||partner,partner),had=b.grown?.[k]||0;
+  if(target<=had)continue;
+  b.grown={...b.grown,[k]:target};r[k]=Math.min(BOND_MAX,(r[k]||0)+target-had);
+ }
+}
+// The next step by shared life alone, for the card. Null when there is none left.
+export function nextGrowth(n,b,{companion=false,partner=false,affection=true}={}){
+ const out={};
+ for(const k of dims){
+  if(k==='affection'&&!affection||(n.relationship?.[k]||0)>=BOND_MAX)continue;
+  const [by,steps]=GROWTH[companion||partner?'companion':'other'][k],next=steps[Math.max(0,(b.grown?.[k]||0)-(k==='affection'&&partner?PARTNER_AFFECTION:0))];
+  if(next!=null)out[k]={by,left:Math.max(1,next-(b[by]||0))};
+ }
+ return Object.keys(out).length?out:null;
+}
+// Days lived together off the page: the person chosen shares most of them, the rest of the party some.
+export function shareDays(next,{turn,day,days,withId=null,companions=[],closeness}){
+ for(const id of new Set([...(withId?[withId]:[]),...companions])){
+  const n=next.npcs[id];if(!n?.met)continue;
+  const b=bond(next,id,turn,day),old={...n.relationship};
+  b.interactions=Math.min(MAX_COUNT,b.interactions+days*(id===withId?6:2));b.lastDay=day;b.lastTurn=turn;
+  if(id===withId&&(n.relationship.trust||0)>=0){
+   const c=closeness(n);
+   if(c.affection!==false)n.relationship.affection=Math.min(BOND_MAX,n.relationship.affection+Math.min(2,Math.floor(days/3)));
+   n.relationship.trust=Math.min(BOND_MAX,n.relationship.trust+Math.min(2,Math.floor(days/5)));
+  }
+  growBond(n,b,closeness(n));
+  const delta=Object.fromEntries(dims.map(k=>[k,n.relationship[k]-old[k]]).filter(([,v])=>v));
+  if(Object.keys(delta).length)event(b,turn,'standing',delta);
+ }
+}
 export function adjacentExchanges(s,speech,present){
  const visible=new Set(present),sorted=[...(speech||[])].filter(q=>known(s,q.npc)&&visible.has(q.npc)&&integer(q.index,0,100)).sort((a,b)=>a.index-b.index);
  const out=new Map();
@@ -50,7 +94,7 @@ export function adjacentExchanges(s,speech,present){
  }
  return out;
 }
-export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,rejected=[]}){
+export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,rejected=[],closeness=()=>({})}){
  const visible=new Set(present),arrived=new Set(afterPresent),departed=new Set(beforePresent);
  const interacted=new Set(spoken.filter(q=>visible.has(q.npc)).map(q=>q.npc));
  if(selected?.npc&&['talk','social','quest','approach','recruit','dismiss','part'].includes(selected.kind)&&(visible.has(selected.npc)||departed.has(selected.npc)||arrived.has(selected.npc)))interacted.add(selected.npc);
@@ -66,7 +110,7 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
   const parted=left||selected?.kind==='part'&&selected.npc===n.id;
   const reunited=selected?.kind==='approach'&&selected.npc===n.id;
   const travel=travelSet.has(n.id),quest=questDone&&(selected?.npc===n.id||currentParty.has(n.id)&&visible.has(n.id));
-  const delta=Object.fromEntries(dims.map(k=>[k,(n.relationship?.[k]||0)-(old?.relationship?.[k]||0)]).filter(([,v])=>v!==0));
+  let delta=Object.fromEntries(dims.map(k=>[k,(n.relationship?.[k]||0)-(old?.relationship?.[k]||0)]).filter(([,v])=>v!==0));
   const contact=met||interacted.has(n.id)||joined||parted||reunited;
   if(!contact&&!travel&&!quest&&!Object.keys(delta).length)continue;
   const b=bond(next,n.id,turn,day);b.lastTurn=turn;
@@ -77,6 +121,7 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
   if(parted)event(b,turn,'parted');
   if(travel){b.journeys=inc(b.journeys);event(b,turn,'journey');}
   if(quest)event(b,turn,'quest');
+  if(contact||travel){growBond(n,b,closeness(n));delta=Object.fromEntries(dims.map(k=>[k,(n.relationship?.[k]||0)-(old?.relationship?.[k]||0)]).filter(([,v])=>v!==0));}
   if(Object.keys(delta).length)event(b,turn,'standing',delta);
  }
  // Joint travel and alternating validated spoken lines are observed togetherness, not automatic friendship.
@@ -108,7 +153,7 @@ export function validateSocialContinuity(s){
  const v=s.socialContinuity,fail=()=>{throw new TypeError('Invalid social continuity');},turn=s.history?.turns;
  if(!keys(v,['bonds','ties'])||!keys(v.bonds,Object.keys(s.npcs||{}))||Object.keys(v.bonds).length>MAX_BONDS||!Array.isArray(v.ties)||v.ties.length>MAX_TIES)fail();
  for(const [id,b] of Object.entries(v.bonds)){
-  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events'])||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
+  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events','grown'])||b.grown!=null&&(!keys(b.grown,dims)||!Object.values(b.grown).every(n=>integer(n,1,10)))||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
   let last=b.firstTurn;
   for(const e of b.events){
    if(!keys(e,['turn','kind','delta'])||!integer(e.turn,last,b.lastTurn)||!kinds.includes(e.kind))fail();
