@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-27, Nova — Tavern portraits
+
+Added the three approved photorealistic portraits to the galleries of didi, marit and nell-brackwater. Covers unchanged. App v335.
+
 ## 2026-12-27, Nova — Back from the shops
 
 Owner-approved tavern scene in all three galleries. App v334. Primary portraits unchanged.
