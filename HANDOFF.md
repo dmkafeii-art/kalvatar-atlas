@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-27, Flare: ready prompts for every character (for Nova)
+
+- Kafeii wants to say only a name and get the picture. `ART-BRIEFS.md` has a prompt for each of the 61 characters and scenes without art, in Spanish, plus an index of the 139 with approved art and the file to use as reference.
+- Start there when he names somebody. The entry wins if it has changed since. One image each, his approval before publishing.
+- After approval: publish as `ASSETS.md` says, remove the prompt and add the row to the index.
+- Scenes, light and framing in the prompts are proposals by Flare. Nova may improve any of them.
+
 ## 2026-12-26, Flare: the captain, the gentleman and the room
 
 - Kafeii approved as canon the captain's offer, the gentleman of the silk, the room over the sail-loft and Didi's fee, and asked for more of all four.
