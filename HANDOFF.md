@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, authorizing wages (`nova/solo-guide-pay`)
+
+- A companion’s occupation and a duration do not authorize wages. Require an explicit hire or service payment in the same clause as the duration. Keep a quoted hire with its worker. EN/ES regression in server-deals-check.
+- No changes to historical saves. A one-turn Retcon restores both purse and prior service when available.
+
 ## 27 Dec — Nova, inn and companion errands (`nova/solo-inn-whereabouts`)
 
 - Protect the player’s venue from clothing errands addressed to companions, including short assent to the reply. Test the actual tavern exit, return to the counter, and explicit player travel in both languages.
