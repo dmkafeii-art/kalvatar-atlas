@@ -24,7 +24,7 @@ export async function warmUp(engine, { startId = 'goldwind', character = HERO } 
       for (const text of LINES[lang]) {
         try {
           const action = { type: 'free', text };
-          for (const local of ['isLocalAppraisal', 'isLocalClock', 'isLocalBroker', 'isLocalBanking', 'isLocalMarket', 'isLocalDeal']) engine[local](state, action, []);
+          for (const local of ['isLocalAppraisal', 'isLocalClock', 'isLocalBroker', 'isLocalBanking', 'isLocalDowntime', 'isLocalMarket', 'isLocalDeal']) engine[local](state, action, []);
           state = (await engine.playTurn({ state: structuredClone(state), action, narrator, dice: diceRoller([10]) })).state; engine.playerView(state, []); played++;
         } catch { /* the next line warms the rest */ }
       }

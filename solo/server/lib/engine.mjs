@@ -2,6 +2,7 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } f
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
+import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView } from './downtime.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
 import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
 import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
@@ -71,7 +72,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'wage', 'earned', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
+const TRUSTED_EFFECTS = new Set(['time', 'downtime', 'wage', 'earned', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -2402,6 +2403,7 @@ export function createEngine({ world, scenarios = [] }) {
   function checkEffect(state, e, scenario) {
     switch (e.type) {
       case 'time': return Number.isInteger(e.minutes) && e.minutes >= 0 && e.minutes <= 90 * MINUTES_PER_DAY;
+      case 'downtime': return Number.isSafeInteger(e.plan?.cost) && e.plan.cost >= 0 && Number.isSafeInteger(e.plan.earn) && e.plan.earn >= 0 && state.purse.bits >= e.plan.cost;
       case 'wage': {
         const day=clockOf(state).dayOfStory,w=workLedger(state,day);
         return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
@@ -2437,6 +2439,7 @@ export function createEngine({ world, scenarios = [] }) {
     for (const e of effects) {
       switch (e.type) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
+        case 'downtime': applyDowntime(s,e.plan,LIMITS); break;
         case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
         case 'winnings': s.purse.bits += e.bits; break;
         case 'earned': s.purse.bits += e.bits; break;
@@ -3596,6 +3599,39 @@ export function createEngine({ world, scenarios = [] }) {
     if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
     return localReceipt(state,next,action.choiceId,result,'banking','local-reckoners');
   }
+  // Days let go by. From the panel, or as a private note, the engine tells them at no cost. Written in the story, the GM does.
+  function downtimeAsk(state,action){
+    if(state.status!=='active')return null;
+    if(action.type==='choice'){const ask=downtimeChoice(action.choiceId);return ask&&{...ask,local:true};}
+    if(!['free','direction'].includes(action.type)||state.pendingCheck||inFight(state)||lawStop(state))return null;
+    const input=splitPlayerInput(action.text||''),note=action.type==='direction'||input.oocOnly;
+    const ask=readDowntime(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter);
+    if(!ask)return null;
+    // Written in the story but impossible here: the engine says why, for free.
+    return {...ask,local:note||Boolean(planDowntime(world,state,ask).reason)};
+  }
+  const isLocalDowntime=(state,action)=>Boolean(downtimeAsk(state,action)?.local);
+  const downtimeStep=(state,ask)=>{const plan=planDowntime(world,state,ask);return {id:'downtime:'+(ask.until||ask.days)+':'+ask.what,kind:'downtime',plan,minutes:plan.minutes,label:{en:ask.what==='work'?'Work and let the days go by':'Let the days go by',es:ask.what==='work'?'Trabaja y deja pasar los días':'Deja pasar los días'},outcome:{text:null,effects:plan.reason?[]:[{type:'downtime',plan}]}};};
+  // The scene of days ago is over: nobody is still waiting for an answer, and no meal, price or shop counter is left open.
+  function closeDays(next){
+    if(next.history.storyPlace&&!privateScene(next))delete next.history.storyPlace;
+    if(!privateInterior(next)||next.lodging?.inside)stepOut(next);
+    next.history.sceneApart=storyFolk(next);next.history.focus=null;next.history.lastExchange=null;
+    delete next.history.deal;delete next.history.purchaseOffer;delete next.history.sellOffer;delete next.table;
+    expireRoom(next);
+  }
+  const DOWNTIME_NO={busy:{en:'Finish what is going on first. The clock stays as it was.',es:'Primero termina lo que está pasando. El reloj se queda como estaba.'},law:{en:'The law is waiting for your answer. The clock stays as it was.',es:'La ley espera tu respuesta. El reloj se queda como estaba.'},no_bed:{en:'There is nowhere here to stay for days. Go to a town first. The clock stays as it was.',es:'Aquí no hay dónde quedarse varios días. Ve antes a una población. El reloj se queda como estaba.'},purse:{en:'Your purse does not cover a bed for the night. You can let the days go by working: bed and board are included.',es:'Tu bolsa no alcanza para una cama. Puedes dejar pasar los días trabajando: incluye cama y comida.'},debt:{en:'What you owe is due within the hour. The clock stays as it was.',es:'Lo que debes vence en menos de una hora. El reloj se queda como estaba.'},no_feast:{en:'No feast is near.',es:'No hay ninguna fiesta cerca.'}};
+  function settleDowntime(state,ask,{fate=[],luck=[]}={}){
+    state=syncLiving(world,structuredClone(state),clockOf(state));expireRoom(state);
+    const next=structuredClone(state),turn=state.history.turns+1,lang=state.language,step=downtimeStep(state,ask),plan=step.plan;
+    next.history.turns=turn;
+    if(plan.reason){if(ask.choice)throw new TurnError('downtime_unavailable',plan.reason,422);return localReceipt(state,next,'downtime:none',{fact:DOWNTIME_NO[plan.reason]||DOWNTIME_NO.busy,label:textOf(step.label,lang)},'downtime','local-downtime');}
+    applyResolvedStep(state,next,step,step.outcome.effects,plan.minutes,turn,scenarioOf(state),[],{});
+    closeDays(next);
+    const accounts=[runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney})].filter(Boolean),told=downtimeText(plan,coinMoney);
+    syncLiving(world,next,clockOf(next));
+    return localReceipt(state,next,step.id,{fact:{en:[told,...accounts].map(x=>x.en).join('\n\n'),es:[told,...accounts].map(x=>x.es).join('\n\n')},label:textOf(step.label,lang)},'downtime','local-downtime');
+  }
   function isMealReview(state,action){
     if(state.status!=='active'||state.pendingCheck||!['free','direction'].includes(action.type))return false;
     const input=splitPlayerInput(action.text||'');
@@ -3643,6 +3679,8 @@ export function createEngine({ world, scenarios = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
+    const daysAsk=resume?null:downtimeAsk(state,action);
+    if(daysAsk?.local)return settleDowntime(state,{...daysAsk,choice:action.type==='choice'},{fate,luck});
     if(!resume&&state.status==='active'&&!state.pendingCheck&&['free','direction'].includes(action.type)){
       const input=splitPlayerInput(action.text||'');
       const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
@@ -3708,7 +3746,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(signal){const door=signal==='out'&&!handoff?exitOffer(state,affordances(state,catalog),'salgo a la calle'):null;action=door?{type:'free',text:'*Salgo a la calle.*'}:{type:'direction',text:said};}
     }
     let boundId=null;
-    if(!shoppingAsk&&!signal&&!resume){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
+    if(!shoppingAsk&&!signal&&!resume&&!daysAsk){const off=setOff(state,affordances(state,catalog),action);if(off){if(off.leave)stepOut(state);action=off.action;boundId=off.offer;}}
     // "(llévame ya con el arrendador)": written to the DM, it is still going.
     if(!shoppingAsk&&!signal&&!resume&&!boundId&&['free','direction'].includes(action.type)){
       const parts=splitPlayerInput(action.text||''),note=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):'';
@@ -3859,6 +3897,8 @@ export function createEngine({ world, scenarios = [] }) {
         !/\b(?:pasaje|boleto|ticket|passage|camarote|cabin)\b/u.test(folded(ctx.input.inCharacter))){
       // A listing can mention sailing and a travel limit without booking passage.
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'job-terms'};
+    } else if(daysAsk&&!oocOnly&&!direction&&action.type==='free'){
+      selected=downtimeStep(state,daysAsk);record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-downtime'};
     } else if(shoppingAsk){
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'shopping-invitation'};
     } else if (handoff&&!direction&&!directNavigation?.keeperId) {
@@ -4315,6 +4355,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const sceneChanged=selected?.id==='go:story'||selected?.id==='go:story:leave'||JSON.stringify(state.location)!==JSON.stringify(next.location)||privateScene(state)!==privateScene(next)||publicKeeper(state)?.id!==publicKeeper(next)?.id;
     if(!selected?.routinePlan&&(restoring||sceneChanged)){next.history.sceneApart=storyFolk(next);next.history.focus=null;next.history.lastExchange=null;}
+    if(selected?.kind==='downtime')closeDays(next);
     if(selected?.id==='go:story:join')next.history.sceneApart=[...new Set([...(next.history.sceneApart||[]),...storyFolk(next)])];
     if(selected?.along?.length){
       next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>!selected.along.includes(id));
@@ -4497,6 +4538,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(ease?{ease:'No roll: with their '+ease+' this is easy. It works; show how little it costs them.'}:{}),
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
+        ...(selected?.kind==='downtime'?{downtime:{facts:textOf(downtimeText(selected.plan,coinMoney),lang),days:selected.plan.days,rule:'The player let these days go by. Tell them as a short montage: two or three concrete moments, built on what the player said they would do and with whom, then arrive at the present moment, here, now, with something ordinary to answer or do. The server prints the facts under your text: do not repeat the figures. Nobody waited on the spot all this time. Decide nothing important for the player: no promises, purchases, romance steps, injuries, deaths, new debts or quests solved off screen.'}}:{}),
         ...(waited?{timePassed:waited+' minutes have gone by first, as the player said; clock is the time now. Show them pass in a sentence, then answer what was said.'}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
         ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
@@ -4955,6 +4997,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     // Whatever fell due at the Reckoners' Hall while time went by.
+    if(selected?.kind==='downtime'){const x=downtimeText(selected.plan,coinMoney);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),rents=restoring?null:runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney});
     for(const due of [share,rents])if(due){
       billNotice=billNotice?{en:billNotice.en+' '+due.en,es:billNotice.es+' '+due.es}:due;
@@ -5326,6 +5369,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...publicState,
       banking:bankView(world,state),
       properties:holdingsView(world,state),
+      downtime:downtimeView(world,state),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,
@@ -5372,7 +5416,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isMealReview, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isMealReview, isLocalClock, isLocalBanking, isLocalDowntime, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 
