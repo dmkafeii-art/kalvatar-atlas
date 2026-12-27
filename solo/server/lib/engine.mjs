@@ -3332,6 +3332,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(shopRequest(state,offered,said)||namedDiscoveryRequest(state,offered,said))return null;
       target=headedTo(said);
       const yes=target?null:agreesToGo(said),last=state.history.lastExchange;
+      // A short assent to someone else's errand is not consent to travel.
+      if(yes&&last?.player&&sameSpot(state,last)&&shoppingInvitation(state,{type:'free',text:last.player}))return null;
       if(yes&&last?.reply&&last.placeId===state.location.placeId&&!state.history.purchaseOffer&&!openDeal(state)&&!openBill(state)){const p=proposedPlace(last.reply,siteNames(state));if(p&&(yes==='go'||p.asked)){target=p.name;agreed=true;}}
     }
     if(!target)return null;
@@ -3447,7 +3449,7 @@ export function createEngine({ world, scenarios = [] }) {
     const input=splitPlayerInput(action.text||'');
     if(input.outOfCharacter.length||/[?¿"“”«»]/u.test(input.inCharacter))return null;
     const line=folded(input.inCharacter).replace(/\*/gu,' ').replace(/\s+/gu,' ').trim();
-    const trip=line.match(/^(?:(?:le doy a|le entrego a|i give|i hand) ([\p{L}’'-]+) (.{1,65}?) (?:para (?:la ropa|las compras|ropa)|for (?:clothes|shopping))(?:[.,] | y | and ))?([^.!?]{1,100}?) (?:se van de compras|salen de compras|go shopping|leave to go shopping)(?:[.,] (?:me quedo aqui|las espero aqui|los espero aqui|i stay here|i wait here))?[.!]?$/u);
+    const trip=line.match(/^(?:(?:le doy a|le entrego a|i give|i hand) ([\p{L}’'-]+) (.{1,65}?) (?:para (?:la ropa|las compras|ropa)|for (?:clothes|shopping))(?:[.,] | y | and ))?([^.!?]{1,100}?) (?:(?:se van|salen) (?:de compras|a la tienda de ropa)|go (?:shopping|to the clothing shop)|leave to go shopping)(?:[.,] (?:me quedo aqui|las espero aqui|los espero aqui|i stay here|i wait here))?[.!]?$/u);
     if(!trip)return null;
     const [,recipient,amount,who]=trip;
     const party=state.party.companions.map(id=>state.npcs[id]);
@@ -3489,7 +3491,19 @@ export function createEngine({ world, scenarios = [] }) {
   function shoppingInvitation(state,action){
     if(action.type!=='free'||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state))return null;
     const line=folded(splitPlayerInput(action.text||'').inCharacter);
-    const ask=/\b(?:llevarias|llevarian|llevate|llevense|lleva|llevale|llevala[s]?|llevalo[s]?|(?:puedes|podrias|pueden|podrian) llevar(?:te|se|la[s]?|lo[s]?)?|acompanarias|acompana|(?:would|could|will|can) you (?:please )?(?:take|bring|go with|accompany)|take|bring)\b[^.!?;*]{0,80}?\b(?:de compras|a (?:comprar|buscar|elegir|la tienda de)|shopping|to (?:buy|shop for|pick out|the tailor))\b/u.exec(line);
+    // Orders directed at the group can contain the very same destination
+    // that would move the player. Keep "take us" and "let's go" as travel.
+    const others=/\b(?:vayan(?:se)?|vete|ve|pueden ir|puedes ir|podrian ir|podrias ir|go|head|you can go|could you go|can you go)\b[^.!?;*]{0,64}?\b(?:a la (?:tienda de ropa|sastreria|zapateria)|de compras|to the (?:clothing (?:shop|store)|tailor|shoe shop)|shopping)\b/u.exec(line);
+    if(others&&!/\b(?:conmigo|con nosotros|with me|with us|vamos a|voy a|let['’]s|we (?:go|head)|i (?:go|head)|we (?:can |should )?go|(?:can|could|shall) we|i want to|we want to)\b/u.test(line)){
+      const before=line.slice(0,others.index);
+      const named=npcsHere(state).filter(n=>n.status==='companion'&&namesIn(before,n));
+      if(named.length||/^(?:vayan|vayanse|vete|ve|pueden|puedes|podrian|podrias|you|can you|could you)\b/u.test(others[0])||
+         /\b(?:you (?:three|two)|the girls|they|i stay here|i wait here)\b/u.test(line)){
+        const n=named.length===1?named[0]:null;
+        return {to:n?{id:n.id,name:textOf(n.name,state.language),greeting:false}:null};
+      }
+    }
+    const ask=/\b(?:llevarias|llevarian|llevate|llevense|lleva|llevale|llevala[s]?|llevalo[s]?|(?:puedes|podrias|pueden|podrian) llevar(?:te|se|la[s]?|lo[s]?)?|acompanarias|acompana|(?:would|could|will|can) you (?:please )?(?:take|bring|go with|accompany)|take|bring)\b[^.!?;*]{0,80}?\b(?:de compras|a (?:comprar|buscar|elegir|la tienda de)|shopping|to (?:buy|shop for|pick out|the tailor|the clothing (?:shop|store)))\b/u.exec(line);
     if(!ask||!clothingWords.test(line)&&!/\b(?:shopping|de compras|zapatos?|shoes?)\b/u.test(line))return null;
     const before=line.slice(0,ask.index);
     if(/\b(?:i(?:'ll| will)?|we(?:'ll| will)?|let me|no|don't|do not|not|never|nunca|ni|me|nos)\s*$/u.test(before)||
@@ -5145,7 +5159,7 @@ export function createEngine({ world, scenarios = [] }) {
     const mealLead=(oocOnly||selected?.id==='look:meal-order')&&mealRequest?(mealRequest.offer?.id||mealRequest.fallback):null;
     const marketChoices=(selected?.shopVerb==='enter'&&activeArmory(next)?[...(selected.marketChoices||[]),'talk:'+activeArmory(next).id,'shop:leave']:selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
     // Somebody proposed a place in this reply: the way there is the first button.
-    const proposed=next.status==='active'&&!publicKeeper(next)?.shopKind?.startsWith('clothing')?proposedPlace(nv.value.narration,siteNames(next)):null;
+    const proposed=!shoppingAsk&&next.status==='active'&&!publicKeeper(next)?.shopKind?.startsWith('clothing')?proposedPlace(nv.value.narration,siteNames(next)):null;
     const placeLead=proposed?wayTo(next,open,proposed.name)?.offer?.id||null:null;
     const quoteLead=next.history.bill?.turn===turn?'bill:pay':next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
     const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||placeLead||open.find(a=>a.id==='go:story')?.id||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
