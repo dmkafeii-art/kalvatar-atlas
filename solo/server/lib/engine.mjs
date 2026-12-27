@@ -3,6 +3,7 @@ import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIden
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
+import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
 import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
@@ -2657,6 +2658,7 @@ export function createEngine({ world, scenarios = [] }) {
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
+      ...(h=>h?{holdings:h}:{})(holdingsContext(state,lang,[input.inCharacter,...input.outOfCharacter].join(' '))),
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
       ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:investmentContext(state,lang,state.location.siteId==='banking-quarter')}:{}),
       ...(!invitation&&(activeShop(state)||clothingTopic(input.inCharacter||input.outOfCharacter.join(' ')))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
@@ -3621,7 +3623,7 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [] }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [], luck = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
@@ -4923,9 +4925,9 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     // Whatever fell due at the Reckoners' Hall while time went by.
-    const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney});
-    if(share){
-      billNotice=billNotice?{en:billNotice.en+' '+share.en,es:billNotice.es+' '+share.es}:share;
+    const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),rents=restoring?null:runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney});
+    for(const due of [share,rents])if(due){
+      billNotice=billNotice?{en:billNotice.en+' '+due.en,es:billNotice.es+' '+due.es}:due;
     }
     if(billNotice){
       const notice=textOf(billNotice,lang);
@@ -5293,6 +5295,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {
       ...publicState,
       banking:bankView(world,state),
+      properties:holdingsView(world,state),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),
       pendingCheck:pendingCheck?{skill:pendingCheck.check.skill,dc:pendingCheck.check.dc,mode:pendingCheck.check.mode,...skillBonus(state.character,pendingCheck.check.skill),modifier:pendingCheck.modifier,probability:checkProbability(pendingCheck.modifier,pendingCheck.check.dc,pendingCheck.check.mode,Boolean(state.character.advanced))}:null,

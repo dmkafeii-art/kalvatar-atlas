@@ -4,6 +4,16 @@
 
 - Protect the player’s venue from clothing errands addressed to companions, including short assent to the reply. Test the actual tavern exit, return to the counter, and explicit player travel in both languages.
 
+## 27 Dec 2026: Flare, houses, workshops and ships that pay (`flare/solo-holdings`)
+
+- Kafeii asked for property that earns. `solo/server/lib/holdings.mjs` owns it: `holding:buy|sell|use` choices, settled locally without a model call, like the bank.
+- From the Atlas: every price, the rents (`houses-and-rents`, `price-list`), rent collected each Coinsday, repairs at a tenth of the hull, the journeyman's wage. **Game design by Flare, not canon:** a hull leaves a fortieth of its price in an ordinary month after wages, a workshop takes 5 Anchors a month (175 Bits in a town), the 2d6 bands, resale at nine tenths, the towns and ports with a market, the limit of 12.
+- Where: houses anywhere in Goldwind, a workshop in eleven towns, hulls at the Sentinel Docks and in seven ports, the Vanris storm-hull in Stormreach only.
+- `runHoldings` pays at the noon bell of each Coinsday into the Reckoners savings. Repairs come out of later earnings, never out of the purse.
+- "Live there" makes a personal place of kind `home`. The Commons now counts as a district for personal places.
+- The GM gets `properties` (what is owned, and real prices when the player talks of buying). It never moves coins. The old note that told the GM the investment books were not active is corrected.
+- Tests: `server-holdings-check.mjs`; the panel checked at 390 px. Client `alpha.mjs` v101, `alpha.css` v49.
+
 ## 26 Dec 2026: Flare, the captain, the gentleman and the room in the game (`flare/solo-atlas-captain`)
 
 - `main` merged in: 713 entries. The GM now knows Captain Farlight, Sebran Wellgrace, the room over the sail-loft and Didi's fee, with their walls as private lore. What was lived in a save still wins.

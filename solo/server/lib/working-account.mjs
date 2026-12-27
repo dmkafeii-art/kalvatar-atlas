@@ -47,6 +47,7 @@ const COINSDAY = 8, dayOf = (year, ordinal) => (year - ATLAS_YEAR) * DAYS_IN_YEA
 const lastCoinsday = (year, month) => { let d = dayOf(year, (month + 1) * MONTH_LENGTH); while (mod(d, CYCLE_LENGTH) !== COINSDAY) d--; return d; };
 export const today = s => dayOf(s.time.epoch.year, s.time.epoch.ordinal) + Math.floor((OPENING_MINUTE + s.time.elapsedMinutes) / MINUTES_PER_DAY);
 const minuteNow = s => (OPENING_MINUTE + s.time.elapsedMinutes) % MINUTES_PER_DAY;
+export const isNoonPast = s => minuteNow(s) >= 720;
 const yearOf = day => ATLAS_YEAR + Math.floor(day / DAYS_IN_YEAR);
 // The Share-outs whose noon bell has rung by now, after `since`; and the one to come.
 const rung = s => minuteNow(s) >= 720 ? today(s) : today(s) - 1;
