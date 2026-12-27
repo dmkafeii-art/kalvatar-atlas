@@ -3853,6 +3853,12 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
+    } else if(action.type==='free'&&!oocOnly&&!direction&&!inFight(state)&&!lawStop(state)&&!spokenDeal&&
+        /\b(?:anotame|apuntame|put me down|sign me up|misiones|encargos|assignments|jobs)\b/u.test(folded(ctx.input.inCharacter))&&
+        /\b(?:de viaje|de ida y vuelta|incluido el regreso|como maximo|maximo de|of travel|round trip|including the return|at most)\b/u.test(folded(ctx.input.inCharacter))&&
+        !/\b(?:pasaje|boleto|ticket|passage|camarote|cabin)\b/u.test(folded(ctx.input.inCharacter))){
+      // A listing can mention sailing and a travel limit without booking passage.
+      record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'job-terms'};
     } else if(shoppingAsk){
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'shopping-invitation'};
     } else if (handoff&&!direction&&!directNavigation?.keeperId) {
