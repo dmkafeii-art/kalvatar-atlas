@@ -24,6 +24,15 @@ export function editNote(state, input) {
   if (Object.keys(all).length) state.npcNotes = all; else delete state.npcNotes;
 }
 
+// Correct the date of an existing stage without advancing the relationship.
+export function editBondDate(state, input, today) {
+  const { id, stage, since } = input || {};
+  const n = typeof id === 'string' && Object.hasOwn(state.npcs, id) ? state.npcs[id] : null;
+  const bond = n && bondOf(state, n);
+  if (!isCouple(bond) || bond.stage !== stage || !int(since, 1, today)) throw new TypeError('Invalid relationship date');
+  n.bond = { ...bond, since };
+}
+
 // ---- Between two of them.
 // A person of this save, or a connection not found yet. Never someone young, published or related to the player.
 export function canTie(state, id) {
