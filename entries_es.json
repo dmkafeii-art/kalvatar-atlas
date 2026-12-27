@@ -64723,6 +64723,25 @@
     ]
    },
    {
+    "title": "Cinco Olas, y el almuerzo",
+    "paragraphs": [
+     "La tarifa no la calculó nadie. La gritó, de una acera a la otra, alguien a quien nunca le habían preguntado.",
+     "El primer cliente fue un hombre con dos baúles y cara de haberse rendido. Dijo que llevaba dando vueltas desde el desayuno. Didi, que estaba en lo alto de un muro, le dijo que el muro también, y lo llevó a donde iba. En la puerta, el hombre se metió la mano en el bolsillo y preguntó cuánto era.",
+     "Didi conocía un solo sueldo. Era lo que gana un cargador al día, porque Nell Brackwater lo dice en voz alta cada vez que le pagan. «Cinco Olas.»",
+     "El hombre dijo que no había sido un día. Habían sido diez minutos.",
+     "«Los diez minutos son gratis», dijo Didi. «Las cinco Olas son por saber.»",
+     "El hombre se rio. Las contó. Todavía se estaba riendo cuando sonó la campana del mediodía, y el estómago de Didi dijo algo, con toda claridad, delante de los dos.",
+     "«Y el almuerzo», dijo Didi."
+    ],
+    "list": [
+     "**El día** va de la primera esquina a la campana de la tarde. Un recado corto cuesta una Ola, o una manzana, si es una buena manzana.",
+     "**El almuerzo** es un almuerzo de verdad, caliente, con mesa, y el sitio lo escoge quien guía. A veces un cliente con prisa ofrece una sexta Ola a cambio. Didi no la ha aceptado nunca.",
+     "**A los abuelos** se les cobra por banco. Siempre hay un banco. No se le ha cobrado uno a nadie.",
+     "**Quien venga llorando** pasa primero y paga mañana. Es lo único que se fía, y Didi lo niega.",
+     "**Si llegas tarde** por culpa de quien te guía, te devuelve las cinco. Ha pasado una vez."
+    ]
+   },
+   {
     "title": "El almuerzo del contador de a bordo",
     "paragraphs": [
      "Un mediodía, el contador de un barco bajó por la escalera de los correos con los papeles de a bordo bajo el brazo y sin la menor idea de dónde estaba. Su barco zarpaba con la bajamar. Quería el muelle, quería la avenida, y quería que fuera más temprano.",
@@ -64779,7 +64798,7 @@
     "list": [
      "**Voz:** rápida y viva, un poco ronca a propósito.",
      "**En el camino:** «Cuidado con el escalón. Ese no, el otro».",
-     "**Nunca:** se quita la gorra, trabaja fiado ni deja a un cliente a medio camino.",
+     "**Nunca:** se quita la gorra, reconoce que fía ni deja a un cliente a medio camino.",
      "**Se gana su confianza:** quien paga lo acordado sin que se lo recuerden, y no pregunta por el pan.",
      "**La pierde:** la lástima, las manos que van hacia la gorra y cualquier chiste sobre Merit.",
      "**Cuando algo le duele:** el negocio va muy bien.",
@@ -64807,7 +64826,7 @@
     "list": [
      "Un cliente pagó la ida y la vuelta, entró por una puerta y no ha vuelto a salir. De eso hace dos días. Didi sigue en la acera de enfrente, porque nunca ha dejado a un cliente a medio camino.",
      "Alguien vende un mapa de los atajos de Didi, y es un buen mapa. Esta semana, al final de cada línea hay un hombre con un garrote.",
-     "La capitana volvió al puerto, cuatro meses después, y pregunta en el Malecón Largo por el guía de la gorra. La hamaca sigue vacía. Dice que no es la única que anda preguntando."
+     "La capitana Luzlejana, de La Cena Tardía, volvió al puerto cuatro meses después, y pregunta en el Malecón Largo por el guía de la gorra. La hamaca sigue vacía. Dice que no es la única que anda preguntando."
     ]
    },
    {
@@ -64823,7 +64842,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkRlYmFqbyBkZSBsYSBnb3JyYS4qKiBEaWRpIGVzIHVuYSBjaGljYS4gTGEgZ29ycmEgZXNjb25kZSB1biBjYWJlbGxvIGxhcmdvIHF1ZSBudW5jYSBoYSBxdWVyaWRvIGNvcnRhcnNlLCB5IGRvYmxhZGEgZW4gZWwgZm9ycm8gbGxldmEgdW5hIGNpbnRhIHF1ZSBlcmEgZGUgTWVyaXQuIFNlIHB1c28gbGEgZ29ycmEgbGEgc2VtYW5hIGVuIHF1ZSBNZXJpdCBwZXJkaVx1MDBmMyBlbCBzZWd1bmRvIHRyYWJham8uIEhhYlx1MDBlZGEgdmlzdG8gbG8gcXVlIGxhIGNhcmEgZGUgc3UgaGVybWFuYSBsZSBjb3N0YWJhIGEgbGEgZmFtaWxpYSwgeSBkZWNpZGlcdTAwZjMgcXVlIGVuIGVsIHB1ZXJ0byBuYWRpZSBpYmEgYSBtaXJhciBsYSBzdXlhLiIsICIqKkRpZWNpc2lldGUuKiogQ29uIHN1IGVzdGF0dXJhLCBsYSBjaXVkYWQgbGUgY2FsY3VsYSBjYXRvcmNlIHkgZWxsYSBkZWphIHF1ZSBzZSBlcXVpdm9xdWU6IGNvbiB1biBuaVx1MDBmMW8gbGEgZ2VudGUgcmVnYXRlYSBtZW5vcy4gQ3VtcGxlIGRpZWNpb2NobyBlbCBEXHUwMGVkYSBkZWwgRGVzZW1iYXJjbywgZWwgMSBkZSBFbywgbGEgbWFcdTAwZjFhbmEgZW4gcXVlIHRlcm1pbmFuIGxvcyBEXHUwMGVkYXMgUXVpZXRvcy4gTm8gbGUgaGEgZGljaG8gYSBuYWRpZSBxdWUgbGEgZmVjaGEgc2UgYWNlcmNhLiIsICIqKkxhIHF1ZSBzb3N0aWVuZSBsYSBjYXNhLioqIEEgbG9zIGRpZWNpc2lldGUsIERpZGkgZGEgZGUgY29tZXIgYSBjaW5jbyBwZXJzb25hcy4gRWwgYWxxdWlsZXIsIGVsIHBhbiB5IGxvcyByZW1lZGlvcyBkZSBzdSBtYWRyZSBzYWxlbiBkZSBsbyBxdWUgZWxsYSBjb2JyYSwgeSBNZXJpdCBwb25lIGxvIHF1ZSBwdWVkZSBjdWFuZG8gcHVlZGUuIERpZGkgc2FiZSwgbW9uZWRhIHBvciBtb25lZGEsIGN1XHUwMGUxbnRvcyBkXHUwMGVkYXMgcXVlZGFuIGVuIGVsIGZyYXNjby4gQSBsb3MgbmlcdTAwZjFvcyBsZXMgZGljZSBxdWUgc29icmEsIGEgc3UgbWFkcmUgbGUgZGljZSBxdWUgYWxjYW56YSwgeSBhIE1lcml0IGxlIGRpY2UgbGEgdmVyZGFkLiIsICIqKkRlIG5vY2hlLioqIEN1YW5kbyBsYSBjYXNhIGR1ZXJtZSwgYmFqYSBhbCBwYXRpbyB5IGxsb3JhIGNvbiBsYSBjYXJhIG1ldGlkYSBlbiBlbCBicmF6bywgcG9ycXVlIGVsIHBhdGlvIGhhY2UgZWNvLiBWYSBoYXN0YSBhbGxcdTAwZWQgcGFyYSBxdWUgTWVyaXQgbm8gbGEgdmVhLiBEZXNwdVx1MDBlOXMgc2UgbGF2YSBsYSBjYXJhIGVuIGVsIGJhcnJpbCBkZSBsYSBsbHV2aWEsIGN1ZW50YSBvdHJhIHZleiBlbCBmcmFzY28geSBzdWJlIHNpbiBwaXNhciBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hLiBDcmVlIHF1ZSBuYWRpZSBsbyBzYWJlLiBNZXJpdCBoYSBlc3RhZG8gZGVzcGllcnRhIHRvZGFzIGxhcyB2ZWNlcy4iLCAiKipNZXJpdC4qKiBTYWJlIHBvciBxdVx1MDBlOSBEaWRpIGxsZXZhIGxhIGdvcnJhLCB5IGxlIGRhIG1cdTAwZTFzIHZlcmdcdTAwZmNlbnphIHF1ZSBsb3MgdHJlcyBkZXNwaWRvcy4gUXVpZXJlIHNlciBlbGxhIHF1aWVuIGNhcmd1ZSBjb24gbGEgY2FzYS4gTG8gZGlzY3V0aWVyb24gdW5hIHNvbGEgdmV6LCBlbiBzdXN1cnJvcywgY29uIGxvcyBuaVx1MDBmMW9zIGRvcm1pZG9zLiBObyBnYW5cdTAwZjMgbmFkaWUuIEEgbGEgbWFcdTAwZjFhbmEgc2lndWllbnRlIGxhIGNpbnRhIGVzdGFiYSBlbiBlbCBmb3JybywgeSBNZXJpdCBsYSBoYWJcdTAwZWRhIGNvc2lkbyBwYXJhIHF1ZSBubyBzZSBub3RhcmEuIiwgIioqTGEgbWFkcmUuKiogQWRkYSBjcmVlIHF1ZSBEaWRpIGNvYnJhIG1cdTAwZTFzIGRlIGxvIHF1ZSBjb2JyYS4gQ3VlbnRhIGxhcyBjYW1pc2FzIHF1ZSBoYXkgcXVlIHp1cmNpciwgeSBoYSBlbXBlemFkbyBhIHNvc3BlY2hhci4gTGEgZW5mZXJtZWRhZCBsYSBkZWNpZGVzIHRcdTAwZmE6IGFsZ28gcXVlIHVuIGJ1ZW4gc2FuYWRvciBwb2RyXHUwMGVkYSB0cmF0YXIsIHNpIHVuIGJ1ZW4gc2FuYWRvciBmdWVyYSBhbGdvIHF1ZSBlc3RhIGZhbWlsaWEgcHVkaWVyYSBwYWdhci4iLCAiKipJZGVtLioqIFZlIGVuIGVsbGEgYSBsYSBoZXJtYW5hIG1lbm9yIHF1ZSBudW5jYSB0dXZvLiBFbnRlbmRpXHUwMGYzIGxvIGRlbCBtZWRpbyBhbG11ZXJ6byBhbnRlcyBxdWUgbG8gZGUgbGEgZ29ycmEsIHkgZGUgbmluZ3VuYSBkZSBsYXMgZG9zIGNvc2FzIGhhIGRpY2hvIG1cdTAwZTFzIGRlIGxvIG5lY2VzYXJpby4gUGFyYSBEaWRpIGVzIGxhIHBydWViYSBkZSBxdWUgYWxndWllbiBwdWVkZSBzZXIgZnVlcnRlIHkgdGFtYmlcdTAwZTluIGFtYWJsZSwgeSBjdWFuZG8gY3JlZSBxdWUgbmFkaWUgbGEgdmUgcHJhY3RpY2EgcGFyYXJzZSBjb21vIHNlIHBhcmEgXHUwMGU5bC4gTGxldmEgdGFudG8gdGllbXBvIHNvc3RlbmllbmRvIGEgdG9kb3MgcXVlIG5vIHNhYmUgcXVcdTAwZTkgaGFjZXIgY29uIGFsZ3VpZW4gcXVlIHNlIGZpamEgZW4gc2kgZWxsYSB5YSBjb21pXHUwMGYzLiBTb24gZmFtaWxpYSBlbCB1bm8gcGFyYSBlbCBvdHJvLCB5IG5hZGEgbVx1MDBlMXMgcXVlIGVzby4iLCAiKipFbCByZWNhZG8uKiogTG9zIGhvbWJyZXMgcXVlIG5vIGxvZ3JhbiBhY2VyY2Fyc2UgYSBNZXJpdCBhIHZlY2VzIGxlIGRhbiB1bmEgbW9uZWRhIGFsIGd1XHUwMGVkYSBkZSBsYSBnb3JyYSBwYXJhIHF1ZSBsZSBsbGV2ZSB1bmEgbm90YS4gRGlkaSB0b21hIGxhIG1vbmVkYSwgbGVlIGxhIG5vdGEgeSBzZSBsYSBlbnRyZWdhIGEgbGEgZXNwb3NhIGRlbCBxdWUgbGEgZXNjcmliaVx1MDBmMywgYSBzdSBtYWRyZSBvIGEgc3UgcGF0clx1MDBmM24uIEhhc3RhIGFob3JhIG5hZGllIGhhIGVudGVuZGlkbyBjXHUwMGYzbW8gcGFzYS4iLCAiKipMYSBoYW1hY2EuKiogU2FiZSBjXHUwMGYzbW8gc2UgbGxhbWEgZWwgYmFyY28gZGUgZXNhIGNhcGl0YW5hIHkgcXVcdTAwZTkgZFx1MDBlZGEgdnVlbHZlLCB5IG5vIHNlIGxvIGhhIGRpY2hvIGEgbmFkaWUsIG5pIGEgTWVyaXQuIEVzIGxvIFx1MDBmYW5pY28gcXVlIGhhIHF1ZXJpZG8gZW4gc3UgdmlkYSBxdWUgdGVuZHJcdTAwZWRhbiBxdWUgcGFnYXIgbG9zIGRlbVx1MDBlMXMuIiwgIioqTG9zIHBhc3RlbGVzLioqIEN1YW5kbyBNZXJpdCBsZSBwcmVndW50YSBzaSBjb21pXHUwMGYzLCBEaWRpIGxlIGRlc2NyaWJlIGxhIGNvbWlkYS4gU2UgbGUgZGEgYmllbi4gXHUwMGRhbHRpbWFtZW50ZSBoYSBlbXBlemFkbyBhIHJlcGV0aXIgbGEgY29ydGV6YS4iLCAiKipDXHUwMGYzbW8gZW50cmFyLioqIEFsZ3VpZW4gaGEgc2VndWlkbyBhIE1lcml0IGhhc3RhIHN1IGNhc2EgZG9zIHZlY2VzIGVzdGEgc2VtYW5hLCB5IERpZGkgbmVjZXNpdGEgZ2VudGUgbVx1MDBlMXMgZ3JhbmRlIHF1ZSBlbGxhLiBVbmEgb2ZpY2luYSBkZSBjdWVudGFzIGVzdFx1MDBlMSBwZXJkaWVuZG8gZGluZXJvLCB5IGxhIFx1MDBmYW5pY2EgcXVlIHB1ZWRlIGRlbW9zdHJhcmxvIGVzIGxhIHF1ZSBkZXNwaWRpZXJvbi4gTyBEaWRpIG5vIHNlIHByZXNlbnRhIGEgdW4gdHJhYmFqbyB5YSBwYWdhZG8sIGNvc2EgcXVlIG5vIGhhYlx1MDBlZGEgcGFzYWRvIG51bmNhLiIsICIqKlNpIGFsZ3VpZW4gbG8gZGVzY3VicmUuKiogTm8gbG8gdmEgYSBuZWdhci4gVmEgYSBwcmVndW50YXIgcXVpXHUwMGU5biBtXHUwMGUxcyBsbyBzYWJlLiBRdWllbiBzaWdhIGxsYW1cdTAwZTFuZG9sYSBEaWRpIHkgcGFnXHUwMGUxbmRvbGUgbGEgbWlzbWEgdGFyaWZhIHRpZW5lIHVuYSBhbWlnYSBwYXJhIHRvZGEgbGEgdmlkYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIFVuYSB0ZW1wb3JhZGEgZW4gbGEgcXVlIG5hZGllIGVuIGNhc2EgdGVuZ2EgcXVlIGZpbmdpciBxdWUgeWEgY29taVx1MDBmMywgeSB1biBzb2xvIHBhdHJcdTAwZjNuIGhvbnJhZG8gcGFyYSBNZXJpdC4gRGVzcHVcdTAwZTlzLCB1biBsZXRyZXJvIGNvbiBzdSBub21icmUgc29icmUgdW5hIHB1ZXJ0YSwgY29uIG90cm9zIGd1XHUwMGVkYXMgdHJhYmFqYW5kbyBwYXJhIGVsbGEgeSBzdSBoZXJtYW5hIGxsZXZhbmRvIGxhcyBjdWVudGFzLiIsICIqKkVuIGxhIG1lc2EuKiogRXMgdW5hIGNoaWNhIGxpc3RhIHF1ZSBoYWNlIHVuIHRyYWJham8gZGUgYWR1bHRvLCB5IHRvZG9zIGxvcyBxdWUgbGEgcm9kZWFuIHNvbiByZXNwb25zYWJsZXMgZGUgcXVlIGxsZWd1ZSBiaWVuIGEgY2FzYS4gSnVcdTAwZTlnYWxhIGNvbW8gYW1pZ2EsIGhlcm1hbmEgbWVub3IgbyBhcHJlbmRpeiwgbnVuY2EgY29tbyB1biByb21hbmNlLiJdfQ=="
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkRlYmFqbyBkZSBsYSBnb3JyYS4qKiBEaWRpIGVzIHVuYSBjaGljYS4gTGEgZ29ycmEgZXNjb25kZSB1biBjYWJlbGxvIGxhcmdvIHF1ZSBudW5jYSBoYSBxdWVyaWRvIGNvcnRhcnNlLCB5IGRvYmxhZGEgZW4gZWwgZm9ycm8gbGxldmEgdW5hIGNpbnRhIHF1ZSBlcmEgZGUgTWVyaXQuIFNlIHB1c28gbGEgZ29ycmEgbGEgc2VtYW5hIGVuIHF1ZSBNZXJpdCBwZXJkaVx1MDBmMyBlbCBzZWd1bmRvIHRyYWJham8uIEhhYlx1MDBlZGEgdmlzdG8gbG8gcXVlIGxhIGNhcmEgZGUgc3UgaGVybWFuYSBsZSBjb3N0YWJhIGEgbGEgZmFtaWxpYSwgeSBkZWNpZGlcdTAwZjMgcXVlIGVuIGVsIHB1ZXJ0byBuYWRpZSBpYmEgYSBtaXJhciBsYSBzdXlhLiIsICIqKkRpZWNpc2lldGUuKiogQ29uIHN1IGVzdGF0dXJhLCBsYSBjaXVkYWQgbGUgY2FsY3VsYSBjYXRvcmNlIHkgZWxsYSBkZWphIHF1ZSBzZSBlcXVpdm9xdWU6IGNvbiB1biBuaVx1MDBmMW8gbGEgZ2VudGUgcmVnYXRlYSBtZW5vcy4gQ3VtcGxlIGRpZWNpb2NobyBlbCBEXHUwMGVkYSBkZWwgRGVzZW1iYXJjbywgZWwgMSBkZSBFbywgbGEgbWFcdTAwZjFhbmEgZW4gcXVlIHRlcm1pbmFuIGxvcyBEXHUwMGVkYXMgUXVpZXRvcy4gTm8gbGUgaGEgZGljaG8gYSBuYWRpZSBxdWUgbGEgZmVjaGEgc2UgYWNlcmNhLiIsICIqKkxhIHF1ZSBzb3N0aWVuZSBsYSBjYXNhLioqIEEgbG9zIGRpZWNpc2lldGUsIERpZGkgZGEgZGUgY29tZXIgYSBjaW5jbyBwZXJzb25hcy4gRWwgYWxxdWlsZXIsIGVsIHBhbiB5IGxvcyByZW1lZGlvcyBkZSBzdSBtYWRyZSBzYWxlbiBkZSBsbyBxdWUgZWxsYSBjb2JyYSwgeSBNZXJpdCBwb25lIGxvIHF1ZSBwdWVkZSBjdWFuZG8gcHVlZGUuIERpZGkgc2FiZSwgbW9uZWRhIHBvciBtb25lZGEsIGN1XHUwMGUxbnRvcyBkXHUwMGVkYXMgcXVlZGFuIGVuIGVsIGZyYXNjby4gQSBsb3MgbmlcdTAwZjFvcyBsZXMgZGljZSBxdWUgc29icmEsIGEgc3UgbWFkcmUgbGUgZGljZSBxdWUgYWxjYW56YSwgeSBhIE1lcml0IGxlIGRpY2UgbGEgdmVyZGFkLiIsICIqKkRlIG5vY2hlLioqIEN1YW5kbyBsYSBjYXNhIGR1ZXJtZSwgYmFqYSBhbCBwYXRpbyB5IGxsb3JhIGNvbiBsYSBjYXJhIG1ldGlkYSBlbiBlbCBicmF6bywgcG9ycXVlIGVsIHBhdGlvIGhhY2UgZWNvLiBWYSBoYXN0YSBhbGxcdTAwZWQgcGFyYSBxdWUgTWVyaXQgbm8gbGEgdmVhLiBEZXNwdVx1MDBlOXMgc2UgbGF2YSBsYSBjYXJhIGVuIGVsIGJhcnJpbCBkZSBsYSBsbHV2aWEsIGN1ZW50YSBvdHJhIHZleiBlbCBmcmFzY28geSBzdWJlIHNpbiBwaXNhciBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hLiBDcmVlIHF1ZSBuYWRpZSBsbyBzYWJlLiBNZXJpdCBoYSBlc3RhZG8gZGVzcGllcnRhIHRvZGFzIGxhcyB2ZWNlcy4iLCAiKipNZXJpdC4qKiBTYWJlIHBvciBxdVx1MDBlOSBEaWRpIGxsZXZhIGxhIGdvcnJhLCB5IGxlIGRhIG1cdTAwZTFzIHZlcmdcdTAwZmNlbnphIHF1ZSBsb3MgdHJlcyBkZXNwaWRvcy4gUXVpZXJlIHNlciBlbGxhIHF1aWVuIGNhcmd1ZSBjb24gbGEgY2FzYS4gTG8gZGlzY3V0aWVyb24gdW5hIHNvbGEgdmV6LCBlbiBzdXN1cnJvcywgY29uIGxvcyBuaVx1MDBmMW9zIGRvcm1pZG9zLiBObyBnYW5cdTAwZjMgbmFkaWUuIEEgbGEgbWFcdTAwZjFhbmEgc2lndWllbnRlIGxhIGNpbnRhIGVzdGFiYSBlbiBlbCBmb3JybywgeSBNZXJpdCBsYSBoYWJcdTAwZWRhIGNvc2lkbyBwYXJhIHF1ZSBubyBzZSBub3RhcmEuIiwgIioqTGEgbWFkcmUuKiogQWRkYSBjcmVlIHF1ZSBEaWRpIGNvYnJhIG1cdTAwZTFzIGRlIGxvIHF1ZSBjb2JyYS4gQ3VlbnRhIGxhcyBjYW1pc2FzIHF1ZSBoYXkgcXVlIHp1cmNpciwgeSBoYSBlbXBlemFkbyBhIHNvc3BlY2hhci4gTGEgZW5mZXJtZWRhZCBsYSBkZWNpZGVzIHRcdTAwZmE6IGFsZ28gcXVlIHVuIGJ1ZW4gc2FuYWRvciBwb2RyXHUwMGVkYSB0cmF0YXIsIHNpIHVuIGJ1ZW4gc2FuYWRvciBmdWVyYSBhbGdvIHF1ZSBlc3RhIGZhbWlsaWEgcHVkaWVyYSBwYWdhci4iLCAiKipJZGVtLioqIFZlIGVuIGVsbGEgYSBsYSBoZXJtYW5hIG1lbm9yIHF1ZSBudW5jYSB0dXZvLiBFbnRlbmRpXHUwMGYzIGxvIGRlbCBtZWRpbyBhbG11ZXJ6byBhbnRlcyBxdWUgbG8gZGUgbGEgZ29ycmEsIHkgZGUgbmluZ3VuYSBkZSBsYXMgZG9zIGNvc2FzIGhhIGRpY2hvIG1cdTAwZTFzIGRlIGxvIG5lY2VzYXJpby4gUGFyYSBEaWRpIGVzIGxhIHBydWViYSBkZSBxdWUgYWxndWllbiBwdWVkZSBzZXIgZnVlcnRlIHkgdGFtYmlcdTAwZTluIGFtYWJsZSwgeSBjdWFuZG8gY3JlZSBxdWUgbmFkaWUgbGEgdmUgcHJhY3RpY2EgcGFyYXJzZSBjb21vIHNlIHBhcmEgXHUwMGU5bC4gTGxldmEgdGFudG8gdGllbXBvIHNvc3RlbmllbmRvIGEgdG9kb3MgcXVlIG5vIHNhYmUgcXVcdTAwZTkgaGFjZXIgY29uIGFsZ3VpZW4gcXVlIHNlIGZpamEgZW4gc2kgZWxsYSB5YSBjb21pXHUwMGYzLiBTb24gZmFtaWxpYSBlbCB1bm8gcGFyYSBlbCBvdHJvLCB5IG5hZGEgbVx1MDBlMXMgcXVlIGVzby4iLCAiKipFbCByZWNhZG8uKiogTG9zIGhvbWJyZXMgcXVlIG5vIGxvZ3JhbiBhY2VyY2Fyc2UgYSBNZXJpdCBhIHZlY2VzIGxlIGRhbiB1bmEgbW9uZWRhIGFsIGd1XHUwMGVkYSBkZSBsYSBnb3JyYSBwYXJhIHF1ZSBsZSBsbGV2ZSB1bmEgbm90YS4gRGlkaSB0b21hIGxhIG1vbmVkYSwgbGVlIGxhIG5vdGEgeSBzZSBsYSBlbnRyZWdhIGEgbGEgZXNwb3NhIGRlbCBxdWUgbGEgZXNjcmliaVx1MDBmMywgYSBzdSBtYWRyZSBvIGEgc3UgcGF0clx1MDBmM24uIEhhc3RhIGFob3JhIG5hZGllIGhhIGVudGVuZGlkbyBjXHUwMGYzbW8gcGFzYS4iLCAiKipMYSBoYW1hY2EuKiogU2FiZSBjXHUwMGYzbW8gc2UgbGxhbWEgZWwgYmFyY28gZGUgZXNhIGNhcGl0YW5hIHkgcXVcdTAwZTkgZFx1MDBlZGEgdnVlbHZlLCB5IG5vIHNlIGxvIGhhIGRpY2hvIGEgbmFkaWUsIG5pIGEgTWVyaXQuIEVzIGxvIFx1MDBmYW5pY28gcXVlIGhhIHF1ZXJpZG8gZW4gc3UgdmlkYSBxdWUgdGVuZHJcdTAwZWRhbiBxdWUgcGFnYXIgbG9zIGRlbVx1MDBlMXMuIiwgIioqTG9zIHBhc3RlbGVzLioqIEN1YW5kbyBNZXJpdCBsZSBwcmVndW50YSBzaSBjb21pXHUwMGYzLCBEaWRpIGxlIGRlc2NyaWJlIGxhIGNvbWlkYS4gU2UgbGUgZGEgYmllbi4gXHUwMGRhbHRpbWFtZW50ZSBoYSBlbXBlemFkbyBhIHJlcGV0aXIgbGEgY29ydGV6YS4iLCAiKipDXHUwMGYzbW8gZW50cmFyLioqIEFsZ3VpZW4gaGEgc2VndWlkbyBhIE1lcml0IGhhc3RhIHN1IGNhc2EgZG9zIHZlY2VzIGVzdGEgc2VtYW5hLCB5IERpZGkgbmVjZXNpdGEgZ2VudGUgbVx1MDBlMXMgZ3JhbmRlIHF1ZSBlbGxhLiBVbmEgb2ZpY2luYSBkZSBjdWVudGFzIGVzdFx1MDBlMSBwZXJkaWVuZG8gZGluZXJvLCB5IGxhIFx1MDBmYW5pY2EgcXVlIHB1ZWRlIGRlbW9zdHJhcmxvIGVzIGxhIHF1ZSBkZXNwaWRpZXJvbi4gTyBEaWRpIG5vIHNlIHByZXNlbnRhIGEgdW4gdHJhYmFqbyB5YSBwYWdhZG8sIGNvc2EgcXVlIG5vIGhhYlx1MDBlZGEgcGFzYWRvIG51bmNhLiIsICIqKlNpIGFsZ3VpZW4gbG8gZGVzY3VicmUuKiogTm8gbG8gdmEgYSBuZWdhci4gVmEgYSBwcmVndW50YXIgcXVpXHUwMGU5biBtXHUwMGUxcyBsbyBzYWJlLiBRdWllbiBzaWdhIGxsYW1cdTAwZTFuZG9sYSBEaWRpIHkgcGFnXHUwMGUxbmRvbGUgbGEgbWlzbWEgdGFyaWZhIHRpZW5lIHVuYSBhbWlnYSBwYXJhIHRvZGEgbGEgdmlkYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIFVuYSB0ZW1wb3JhZGEgZW4gbGEgcXVlIG5hZGllIGVuIGNhc2EgdGVuZ2EgcXVlIGZpbmdpciBxdWUgeWEgY29taVx1MDBmMywgeSB1biBzb2xvIHBhdHJcdTAwZjNuIGhvbnJhZG8gcGFyYSBNZXJpdC4gRGVzcHVcdTAwZTlzLCB1biBsZXRyZXJvIGNvbiBzdSBub21icmUgc29icmUgdW5hIHB1ZXJ0YSwgY29uIG90cm9zIGd1XHUwMGVkYXMgdHJhYmFqYW5kbyBwYXJhIGVsbGEgeSBzdSBoZXJtYW5hIGxsZXZhbmRvIGxhcyBjdWVudGFzLiIsICIqKkxhIGN1ZW50YS4qKiBVbiBtZXMgYnVlbm8gc29uIHZlaW50aXNcdTAwZTlpcyBkXHUwMGVkYXMgcGFnYWRvcyBkZSB0cmVpbnRhIHkgc2VpczogMTMwIE9sYXMuIE1lcml0IHRyYWUgdW5hcyA0MC4gTG9zIGRvcyBjdWFydG9zIGN1ZXN0YW4gNTA7IGVsIHBhbiBwYXJhIGNpbmNvLCA3MjsgbGEgb2xsYSB5IGxhIGxcdTAwZTFtcGFyYSwgMjA7IGxvcyByZW1lZGlvcywgMzUuIFNhbGVuIDE3NyB5IGVudHJhbiAxNzAuIEVsIG1lZGlvIGFsbXVlcnpvIHNvbiBsYXMgb3RyYXMgc2lldGUuIExvIGNhbGN1bFx1MDBmMyBlbGxhIHNvbGEsIHVuYSBub2NoZSwgZW4gbGEgZXNjYWxlcmEsIHkgbnVuY2EgbGUgaGEgZGljaG8gYSBuYWRpZSBxdWUgcG9yIGVzbyBlbCBhbG11ZXJ6byBubyBzZSByZWdhdGVhLiIsICIqKkxhIGNhcGl0YW5hKiogZXMgSW5ncml0aCBMdXpsZWphbmEsIHkgc2FiZSBsbyBkZSBsYSBnb3JyYS4gRGlkaSBubyBzYWJlIHF1ZSBsbyBzYWJlLiBNaXJhIGxvcyBzZWNyZXRvcyBkZSBlbGxhLiIsICIqKkVuIGxhIG1lc2EuKiogRXMgdW5hIGNoaWNhIGxpc3RhIHF1ZSBoYWNlIHVuIHRyYWJham8gZGUgYWR1bHRvLCB5IHRvZG9zIGxvcyBxdWUgbGEgcm9kZWFuIHNvbiByZXNwb25zYWJsZXMgZGUgcXVlIGxsZWd1ZSBiaWVuIGEgY2FzYS4gSnVcdTAwZTlnYWxhIGNvbW8gYW1pZ2EsIGhlcm1hbmEgbWVub3IgbyBhcHJlbmRpeiwgbnVuY2EgY29tbyB1biByb21hbmNlLiJdfQ=="
    }
   ]
  },
@@ -64919,7 +64938,7 @@
      "Ella lo llevó de vuelta a su puerta antes de una hora y le entregó una cuenta al ama de llaves. Un recado, una Ola.",
      "El caballero quedó encantado. La pagó, y por la mañana volvió a mandar la seda. Esa cuenta fue de dos. La del día siguiente, de cuatro. Él lo contaba en las cenas, y sus amigos iban a ver salir la seda de la casa. El cuarto día fueron ocho Olas y el quinto dieciséis, y esa noche el ama de llaves, que era quien llevaba las cuentas, le preguntó en voz baja si quería saber cuánto iba a costar el día treinta.",
      "El ama de llaves lo había calculado. Tuvo que darle la vuelta a la hoja.",
-     "La seda se quedó donde estaba. Treinta y una Olas fueron al frasco, que son seis días de la espalda de un cargador. Las pescaderas todavía lo cuentan, y en la versión de ellas Merit se ríe. Había caminado hasta la puerta de ese hombre cinco mañanas seguidas. Puede decirte cuántos pasos hay de ahí a la calle."
+     "La seda se quedó donde estaba. Treinta y una Olas fueron al frasco, que son seis días de la espalda de un cargador. Las pescaderas todavía lo cuentan, y en la versión de ellas Merit se ríe. Había caminado hasta la puerta de ese hombre cinco mañanas seguidas. Puede decirte cuántos pasos hay de ahí a la calle. Lo que le cobró fue el camino. Nadie le ha preguntado cuánto costó lo otro."
     ]
    },
    {
@@ -64952,7 +64971,8 @@
     "paragraphs": [
      "En la fila de la orilla, encima de un taller de velas, hay un cuarto con una puerta, una ventana y nadie adentro. Merit barre esa escalera cuando pasa por ahí. No es una de las suyas. Hacía falta, dice.",
      "Nunca ha preguntado cuánto cuesta el alquiler. Sabe cuánto cuesta el alquiler.",
-     "Si le preguntas por el cuarto, te dirá que es húmedo, que la ventana se traba y que en la pared larga cabrían cuarenta libros de cuentas, puestos de pie. Después se acordará de que nunca le ha contado a nadie que entró."
+     "Si le preguntas por el cuarto, te dirá que es húmedo, que la ventana se traba y que en la pared larga cabrían cuarenta libros de cuentas, puestos de pie. Después se acordará de que nunca le ha contado a nadie que entró.",
+     "Lo ha amueblado de camino a casa, en lo que tarda en pasar tres puertas. Una mesa allí. Dos sillas, porque un cliente tiene que poder sentarse. Una lámpara suya, que no le haga falta a nadie más. En la puerta, un letrero pequeño. Llega hasta la primera letra, y entonces ya es su calle, y guarda el cuarto hasta mañana."
     ]
    },
    {
@@ -64993,7 +65013,7 @@
    {
     "title": "Game Master’s secrets",
     "paragraphs": [],
-    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsbGEgbGEgb3llLioqIEFsZ3VuYXMgbm9jaGVzIERpZGkgYmFqYSBhbCBwYXRpbyBhIGxsb3JhciBkb25kZSBuYWRpZSBsYSB2ZWEuIE1lcml0IGhhIGVzdGFkbyBkZXNwaWVydGEgdG9kYXMgbGFzIHZlY2VzLiBVbmEgdmV6IGJhalx1MDBmMyBoYXN0YSBsYSB2dWVsdGEgZGUgbGEgZXNjYWxlcmEgeSB2aW8gbG8gclx1MDBlMXBpZG8gcXVlIGxhIG1hbmdhIHBhc1x1MDBmMyBwb3IgbGEgY2FyYSwgeSBkZXNkZSBlbnRvbmNlcyBzZSBxdWVkYSBkb25kZSBlc3RcdTAwZTEuIFBvciBsYSBtYVx1MDBmMWFuYSBwaXNhIGZ1ZXJ0ZSBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hIGFudGVzIGRlIGVudHJhciBlbiBsYSBjb2NpbmEsIHBhcmEgcXVlIGhheWEgdGllbXBvIGRlIHBvbmVyIGJ1ZW5hIGNhcmEuIiwgIioqTGEgZ29ycmEuKiogU2FiZSBwYXJhIHF1XHUwMGU5IGVzLiBFbGxhIG1pc21hIGNvc2lcdTAwZjMgc3UgY2ludGEgZW4gZWwgZm9ycm8uIE51bmNhIHNlIGhhIHBlcmRvbmFkbyBzZXIgbGEgcmF6XHUwMGYzbiwgYXVucXVlIGxhIHJhelx1MDBmM24gbm8gZnVlIGVsbGE6IGZ1ZXJvbiBsb3MgaG9tYnJlcy4iLCAiKipMYSBidWZhbmRhIHkgbGEgZ29ycmEuKiogQ2FkYSBtYVx1MDBmMWFuYSBzYWxlbiBkb3MgZGUgZXNhIGNhc2EgY29uIGFsZ28gZXNjb25kaWRvLiBNZXJpdCBzZSB0YXBhIGxhIGNhcmEgcGFyYSBwb2RlciB0cmFiYWphciwgRGlkaSB0YXBhIG1cdTAwZTFzIHF1ZSBlc28sIHkgbmluZ3VuYSBsZSBoYSBkaWNobyBhIGxhIG90cmEgcXVlIHR1dmllcm9uIGxhIG1pc21hIGlkZWEuIERlIG5vY2hlIGxhcyBkb3MgY29zYXMgY3VlbGdhbiBkZWwgbWlzbW8gY2xhdm8uIiwgIioqRWwgc29jaW8geSBsYXMgdmVsYXMuKiogTGFzIHZlbGFzIGRlIG1lZGlhbm9jaGUsIGxhIGNhcnJldGEgcXVlIG51bmNhIGV4aXN0aVx1MDBmMyB5IGVsIHNvY2lvIHF1ZSBubyBsYSBkZWphYmEgZW4gcGF6IHNvbiBjb3NhIGRlbCBtaXNtbyBob21icmUuIExsZXZhIHNlaXMgYVx1MDBmMW9zIHJvYlx1MDBlMW5kb2xlIGEgbGEgZmlybWEuIFF1ZXJcdTAwZWRhIGEgTWVyaXQgZnVlcmEgZGUgbGEgb2ZpY2luYSB0YW50byBjb21vIHF1ZXJcdTAwZWRhIGxvIGRlbVx1MDBlMXMsIHkgc2UgZGVzaGl6byBkZSBlbGxhIGRlIGxhIG1hbmVyYSBxdWUgbmFkaWUgaWJhIGEgY3Vlc3Rpb25hci4gTWVyaXQgbG8gZW50ZW5kaVx1MDBmMyBjYW1pbm8gYSBjYXNhLiBSZWN1ZXJkYSBjYWRhIGNpZnJhLiBOYWRpZSBzZSBsYSBoYSBwcmVndW50YWRvLiIsICIqKkxhIGNhcnRhIGVuIGxhIGxhdGEgZGUgaGFyaW5hLioqIFVuIG5hdmllcm8gaGEgb2ZyZWNpZG8gcGFnYXIgZWwgYWxxdWlsZXIgZGUgbGEgZmFtaWxpYSBkdXJhbnRlIHVuIGFcdTAwZjFvLiBObyBoYSBkaWNobyBhIGNhbWJpbyBkZSBxdVx1MDBlOSwgeSBlbGxhIGxvIGVudGVuZGlcdTAwZjMgcGVyZmVjdGFtZW50ZS4gTm8gaGEgY29udGVzdGFkby4gTGFzIG5vY2hlcyBlbiBxdWUgb3llIGxhIHB1ZXJ0YSBkZWwgcGF0aW8sIHNhY2EgbGEgY2FydGEgeSBsYSB2dWVsdmUgYSBsZWVyLiBTaSBEaWRpIGxhIGVuY29udHJhcmEsIGxhIHF1ZW1hclx1MDBlZGEgeSB0cmFiYWphclx1MDBlZGEgZWwgZG9ibGUsIHkgcG9yIGVzbyBNZXJpdCBsYSBlc2NvbmRlLiIsICIqKkxhIHNlZGEuKiogRWwgY2FiYWxsZXJvIGRlIGxhIHNlZGEgeSBlbCBuYXZpZXJvIGRlIGxhIGNhcnRhIHNvbiBlbCBtaXNtbyBob21icmUuIE5vIGNyZWUgcXVlIHBlcmRpXHUwMGYzLiBDcmVlIHF1ZSBsYXMgdHJlaW50YSB5IHVuYSBPbGFzIGZ1ZXJvbiB1bmEgY29udmVyc2FjaVx1MDBmM24sIHkgcXVlIGxhIGNhcnRhIGVzIGxvIHF1ZSBsZSB0b2NhIGRlY2lyIGEgXHUwMGU5bC4gU2kgYXBhcmVjZSBsYSBsbGF2ZSBkZWwgY3VhcnRvLCB0YW1iaVx1MDBlOW4gZXMgc3V5YTogZXMgbGEgcHJpbWVyYSB2ZXogcXVlIGxlIG9mcmVjZSBhbGdvIHF1ZSBlbGxhIHF1aWVyZS4iLCAiKipMbyBxdWUgZWxsYSBsbGFtYSBidWVub3MgbW9kYWxlcy4qKiBQcmVmaWVyZSBwYXNhciBuZWNlc2lkYWQgYW50ZXMgcXVlIGRlYmVyLCB5IHRvZG9zIHNlIGxvIGVsb2dpYW4uIFBvciBlc28gbGEgY2FydGEgZXN0XHUwMGUxIGVuIHVuYSBsYXRhIGRlIGhhcmluYSB5IG5vIGVuIGxhIG1lc2EsIHkgcG9yIGVzbyBsYSBwZXJzb25hIHF1ZSBwb2RyXHUwMGVkYSBheXVkYXJsYSBhIGNhcmdhciBjb24gZWxsYSwgRGlkaSwgc2VyXHUwMGUxIGxhIFx1MDBmYWx0aW1hIGVuIGVudGVyYXJzZS4iLCAiKipFbCBob21icmUgZGUgbGEgZXNxdWluYS4qKiBBbGd1aWVuIGxhIGhhIHNlZ3VpZG8gYSBjYXNhIGRvcyB2ZWNlcyBlc3RhIHNlbWFuYS4gUHVlZGUgdHJhYmFqYXIgcGFyYSBlbCBuYXZpZXJvLCBvIHBhcmEgZWwgc29jaW8sIHF1ZSBoYSBlbXBlemFkbyBhIHByZWd1bnRhcnNlIGN1XHUwMGUxbnRvIHJlY3VlcmRhIGVsbGEuIExvIGRlY2lkZXMgdFx1MDBmYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIERhcmxlIGEgRGlkaSB1biBhXHUwMGYxbyBlbnRlcm8gc2luIHRlbmVyIHF1ZSBnYW5hciBuYWRhLiBQYXJhIGVsbGEsIHVuYSBvZmljaW5hIGNvbiBzdSBub21icmUgZW4gbGEgcHVlcnRhIHkgbGEgXHUwMGZhbmljYSBsbGF2ZS4iLCAiKipMbyBxdWUgbG8gY2FtYmlhclx1MDBlZGEgdG9kby4qKiBUcmVzIHRlc3RpZ29zIGhvbnJhZG9zIHkgdW5hIGhvcmEgY29uIGxvcyBsaWJyb3MgZGUgbGEgZmlybWEuIExhIHJlY29tcGVuc2EgcG9yIHJlY3VwZXJhciBzZWlzIGFcdTAwZjFvcyBkZSBkaW5lcm8gcm9iYWRvIG1hbnRlbmRyXHUwMGVkYSBsYSBjYXNhIG11Y2hvIHRpZW1wby4gTmVjZXNpdGEgZ2VudGUgcXVlIHNlIHBhcmUgYSBzdSBsYWRvIG1pZW50cmFzIGVsbGEgaGFjZSBsYSBjdWVudGEsIG5vIGdlbnRlIHF1ZSBsYSBoYWdhIHBvciBlbGxhLiIsICIqKkVuIGxhIG1lc2EuKiogTG8gcXVlIGxlIHBhc2EgYSBNZXJpdCBlcyB1bmEgaW5qdXN0aWNpYSwgbm8gdW4gY29xdWV0ZW8sIHkgbnVuY2EgZXMgY3VscGEgc3V5YS4gTXVcdTAwZTlzdHJhbG8gcG9yIGxvIHF1ZSBjdWVzdGE6IHVuIHB1ZXN0bywgdW4gY2FtaW5vIG1cdTAwZTFzIGxhcmdvIGEgY2FzYSwgdW5hIG1vbmVkYSBtZW5vcyBlbiBlbCBmcmFzY28uIERcdTAwZTlqYWxhIHJlc29sdmVyIGxhIG1pdGFkIGRlIGNhZGEgcHJvYmxlbWEgZW4gZWwgcXVlIGVzdFx1MDBlOS4iXX0="
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsbGEgbGEgb3llLioqIEFsZ3VuYXMgbm9jaGVzIERpZGkgYmFqYSBhbCBwYXRpbyBhIGxsb3JhciBkb25kZSBuYWRpZSBsYSB2ZWEuIE1lcml0IGhhIGVzdGFkbyBkZXNwaWVydGEgdG9kYXMgbGFzIHZlY2VzLiBVbmEgdmV6IGJhalx1MDBmMyBoYXN0YSBsYSB2dWVsdGEgZGUgbGEgZXNjYWxlcmEgeSB2aW8gbG8gclx1MDBlMXBpZG8gcXVlIGxhIG1hbmdhIHBhc1x1MDBmMyBwb3IgbGEgY2FyYSwgeSBkZXNkZSBlbnRvbmNlcyBzZSBxdWVkYSBkb25kZSBlc3RcdTAwZTEuIFBvciBsYSBtYVx1MDBmMWFuYSBwaXNhIGZ1ZXJ0ZSBlbCBlc2NhbFx1MDBmM24gcXVlIHN1ZW5hIGFudGVzIGRlIGVudHJhciBlbiBsYSBjb2NpbmEsIHBhcmEgcXVlIGhheWEgdGllbXBvIGRlIHBvbmVyIGJ1ZW5hIGNhcmEuIiwgIioqTGEgZ29ycmEuKiogU2FiZSBwYXJhIHF1XHUwMGU5IGVzLiBFbGxhIG1pc21hIGNvc2lcdTAwZjMgc3UgY2ludGEgZW4gZWwgZm9ycm8uIE51bmNhIHNlIGhhIHBlcmRvbmFkbyBzZXIgbGEgcmF6XHUwMGYzbiwgYXVucXVlIGxhIHJhelx1MDBmM24gbm8gZnVlIGVsbGE6IGZ1ZXJvbiBsb3MgaG9tYnJlcy4iLCAiKipMYSBidWZhbmRhIHkgbGEgZ29ycmEuKiogQ2FkYSBtYVx1MDBmMWFuYSBzYWxlbiBkb3MgZGUgZXNhIGNhc2EgY29uIGFsZ28gZXNjb25kaWRvLiBNZXJpdCBzZSB0YXBhIGxhIGNhcmEgcGFyYSBwb2RlciB0cmFiYWphciwgRGlkaSB0YXBhIG1cdTAwZTFzIHF1ZSBlc28sIHkgbmluZ3VuYSBsZSBoYSBkaWNobyBhIGxhIG90cmEgcXVlIHR1dmllcm9uIGxhIG1pc21hIGlkZWEuIERlIG5vY2hlIGxhcyBkb3MgY29zYXMgY3VlbGdhbiBkZWwgbWlzbW8gY2xhdm8uIiwgIioqRWwgc29jaW8geSBsYXMgdmVsYXMuKiogTGFzIHZlbGFzIGRlIG1lZGlhbm9jaGUsIGxhIGNhcnJldGEgcXVlIG51bmNhIGV4aXN0aVx1MDBmMyB5IGVsIHNvY2lvIHF1ZSBubyBsYSBkZWphYmEgZW4gcGF6IHNvbiBjb3NhIGRlbCBtaXNtbyBob21icmUuIExsZXZhIHNlaXMgYVx1MDBmMW9zIHJvYlx1MDBlMW5kb2xlIGEgbGEgZmlybWEuIFF1ZXJcdTAwZWRhIGEgTWVyaXQgZnVlcmEgZGUgbGEgb2ZpY2luYSB0YW50byBjb21vIHF1ZXJcdTAwZWRhIGxvIGRlbVx1MDBlMXMsIHkgc2UgZGVzaGl6byBkZSBlbGxhIGRlIGxhIG1hbmVyYSBxdWUgbmFkaWUgaWJhIGEgY3Vlc3Rpb25hci4gTWVyaXQgbG8gZW50ZW5kaVx1MDBmMyBjYW1pbm8gYSBjYXNhLiBSZWN1ZXJkYSBjYWRhIGNpZnJhLiBOYWRpZSBzZSBsYSBoYSBwcmVndW50YWRvLiIsICIqKkxhIGNhcnRhIGVuIGxhIGxhdGEgZGUgaGFyaW5hLioqIFVuIG5hdmllcm8gaGEgb2ZyZWNpZG8gcGFnYXIgZWwgYWxxdWlsZXIgZGUgbGEgZmFtaWxpYSBkdXJhbnRlIHVuIGFcdTAwZjFvLiBObyBoYSBkaWNobyBhIGNhbWJpbyBkZSBxdVx1MDBlOSwgeSBlbGxhIGxvIGVudGVuZGlcdTAwZjMgcGVyZmVjdGFtZW50ZS4gTm8gaGEgY29udGVzdGFkby4gTGFzIG5vY2hlcyBlbiBxdWUgb3llIGxhIHB1ZXJ0YSBkZWwgcGF0aW8sIHNhY2EgbGEgY2FydGEgeSBsYSB2dWVsdmUgYSBsZWVyLiBTaSBEaWRpIGxhIGVuY29udHJhcmEsIGxhIHF1ZW1hclx1MDBlZGEgeSB0cmFiYWphclx1MDBlZGEgZWwgZG9ibGUsIHkgcG9yIGVzbyBNZXJpdCBsYSBlc2NvbmRlLiIsICIqKkxhIHNlZGEuKiogRWwgY2FiYWxsZXJvIGRlIGxhIHNlZGEgeSBlbCBuYXZpZXJvIGRlIGxhIGNhcnRhIHNvbiBlbCBtaXNtbyBob21icmUuIE5vIGNyZWUgcXVlIHBlcmRpXHUwMGYzLiBDcmVlIHF1ZSBsYXMgdHJlaW50YSB5IHVuYSBPbGFzIGZ1ZXJvbiB1bmEgY29udmVyc2FjaVx1MDBmM24sIHkgcXVlIGxhIGNhcnRhIGVzIGxvIHF1ZSBsZSB0b2NhIGRlY2lyIGEgXHUwMGU5bC4gU2kgYXBhcmVjZSBsYSBsbGF2ZSBkZWwgY3VhcnRvLCB0YW1iaVx1MDBlOW4gZXMgc3V5YTogZXMgbGEgcHJpbWVyYSB2ZXogcXVlIGxlIG9mcmVjZSBhbGdvIHF1ZSBlbGxhIHF1aWVyZS4iLCAiKipMbyBxdWUgZWxsYSBsbGFtYSBidWVub3MgbW9kYWxlcy4qKiBQcmVmaWVyZSBwYXNhciBuZWNlc2lkYWQgYW50ZXMgcXVlIGRlYmVyLCB5IHRvZG9zIHNlIGxvIGVsb2dpYW4uIFBvciBlc28gbGEgY2FydGEgZXN0XHUwMGUxIGVuIHVuYSBsYXRhIGRlIGhhcmluYSB5IG5vIGVuIGxhIG1lc2EsIHkgcG9yIGVzbyBsYSBwZXJzb25hIHF1ZSBwb2RyXHUwMGVkYSBheXVkYXJsYSBhIGNhcmdhciBjb24gZWxsYSwgRGlkaSwgc2VyXHUwMGUxIGxhIFx1MDBmYWx0aW1hIGVuIGVudGVyYXJzZS4iLCAiKipFbCBob21icmUgZGUgbGEgZXNxdWluYS4qKiBBbGd1aWVuIGxhIGhhIHNlZ3VpZG8gYSBjYXNhIGRvcyB2ZWNlcyBlc3RhIHNlbWFuYS4gUHVlZGUgdHJhYmFqYXIgcGFyYSBlbCBuYXZpZXJvLCBvIHBhcmEgZWwgc29jaW8sIHF1ZSBoYSBlbXBlemFkbyBhIHByZWd1bnRhcnNlIGN1XHUwMGUxbnRvIHJlY3VlcmRhIGVsbGEuIExvIGRlY2lkZXMgdFx1MDBmYS4iLCAiKipMbyBxdWUgcXVpZXJlLioqIERhcmxlIGEgRGlkaSB1biBhXHUwMGYxbyBlbnRlcm8gc2luIHRlbmVyIHF1ZSBnYW5hciBuYWRhLiBQYXJhIGVsbGEsIHVuYSBvZmljaW5hIGNvbiBzdSBub21icmUgZW4gbGEgcHVlcnRhIHkgbGEgXHUwMGZhbmljYSBsbGF2ZS4iLCAiKipMbyBxdWUgbG8gY2FtYmlhclx1MDBlZGEgdG9kby4qKiBUcmVzIHRlc3RpZ29zIGhvbnJhZG9zIHkgdW5hIGhvcmEgY29uIGxvcyBsaWJyb3MgZGUgbGEgZmlybWEuIExhIHJlY29tcGVuc2EgcG9yIHJlY3VwZXJhciBzZWlzIGFcdTAwZjFvcyBkZSBkaW5lcm8gcm9iYWRvIG1hbnRlbmRyXHUwMGVkYSBsYSBjYXNhIG11Y2hvIHRpZW1wby4gTmVjZXNpdGEgZ2VudGUgcXVlIHNlIHBhcmUgYSBzdSBsYWRvIG1pZW50cmFzIGVsbGEgaGFjZSBsYSBjdWVudGEsIG5vIGdlbnRlIHF1ZSBsYSBoYWdhIHBvciBlbGxhLiIsICIqKlNlIGxsYW1hKiogU2VicmFuIEJ1ZW5hZ3JhY2lhLCB5IGVsIHB1ZXJ0byBsbyBhZG9yYSwgeSBwb3IgZXNvIGVsbGEgbm8gc2UgbG8gaGEgZGljaG8gYSBuYWRpZS4gU2FiZSBwZXJmZWN0YW1lbnRlIGNcdTAwZjNtbyBzb25hclx1MDBlZGEgbGEgZnJhc2UuIEVuIGxvcyBzZWNyZXRvcyBkZSBcdTAwZTlsIGVzdFx1MDBlMW4gbGEgY2FydGEsIGxhIGxsYXZlIHkgbG8gcXVlIG5vIGhhY2UuIiwgIioqTGFzIGNhcnRhcy4qKiBIYSBlbnRyYWRvIGVuIGVsIGN1YXJ0byBtdWNoYXMgbVx1MDBlMXMgZGUgdW5hIHZleiwgeSBsbyBxdWUgaGFjZSBhbGxcdTAwZWQgZXN0XHUwMGUxIGVuIGxvcyBzZWNyZXRvcyBkZWwgY3VhcnRvLiBFcyBlbCBcdTAwZmFuaWNvIHRyYWJham8gZGUgc3UgdmlkYSBkZWwgcXVlIG5hZGllIHBvZHJcdTAwZWRhIGRlc3BlZGlybGEuIiwgIioqRW4gbGEgbWVzYS4qKiBMbyBxdWUgbGUgcGFzYSBhIE1lcml0IGVzIHVuYSBpbmp1c3RpY2lhLCBubyB1biBjb3F1ZXRlbywgeSBudW5jYSBlcyBjdWxwYSBzdXlhLiBNdVx1MDBlOXN0cmFsbyBwb3IgbG8gcXVlIGN1ZXN0YTogdW4gcHVlc3RvLCB1biBjYW1pbm8gbVx1MDBlMXMgbGFyZ28gYSBjYXNhLCB1bmEgbW9uZWRhIG1lbm9zIGVuIGVsIGZyYXNjby4gRFx1MDBlOWphbGEgcmVzb2x2ZXIgbGEgbWl0YWQgZGUgY2FkYSBwcm9ibGVtYSBlbiBlbCBxdWUgZXN0XHUwMGU5LiJdfQ=="
    }
   ]
  },
@@ -66440,6 +66460,384 @@
      "Alguien le vende la misma casa del barrio viejo a tres compradores en la misma Monedía, y uno de los tres es el grupo.",
      "La casa barata está embrujada, y el fantasma tiene opiniones sobre las cortinas."
     ]
+   }
+  ]
+ },
+ "ingrith-farlight": {
+  "title": "Capitana Ingrith Luzlejana",
+  "gloss": "Captain Ingrith Farlight",
+  "subtitle": "Al mando de La Cena Tardía, y con una hamaca vacía",
+  "summary": "Capitana del mercante La Cena Tardía, que va de Ventoro al hielo y vuelve en cuatro meses. Ingrith Luzlejana sube a bordo casi a cualquiera, siempre que le hagan primero la pregunta correcta. En veintidós años al mando la ha oído una sola vez, de un guía con gorra de cuero, que después le dijo que no.",
+  "epigraph": {
+   "quote": "Todos me preguntan adónde. Adónde es fácil. Está en la carta de navegar.",
+   "by": "Ingrith Luzlejana, contratando gente en el Malecón Largo"
+  },
+  "facts": [
+   [
+    "Ocupación",
+    "Capitana mercante"
+   ],
+   [
+    "Barco",
+    "La Cena Tardía, tres palos, cincuenta y ocho tripulantes y una hamaca vacía"
+   ],
+   [
+    "Ruta",
+    "De Ventoro a Bastión de Escarcha y vuelta, cuatro meses"
+   ],
+   [
+    "Edad",
+    "Cuarenta y cuatro"
+   ],
+   [
+    "Cumpleaños",
+    "Ezra · Ganso · 21"
+   ],
+   [
+    "Se le conoce por",
+    "Guardarle un plato caliente a quien esté de guardia"
+   ],
+   [
+    "Aspecto",
+    "Alta, curtida por el viento, canas en las sienes; un abrigo de hombre con las mangas dobladas dos veces"
+   ],
+   [
+    "Busca",
+    "Un par de ojos"
+   ]
+  ],
+  "aliases": [
+   "Ingrith Luzlejana",
+   "Capitana Luzlejana",
+   "la capitana Luzlejana"
+  ],
+  "sections": [
+   {
+    "title": "La primera pregunta",
+    "paragraphs": [
+     "La capitana Luzlejana contrata mal a propósito.",
+     "Se para en el [[Malecón Largo|the Long Mole]] con las manos en el abrigo y explica en qué consiste el trabajo. Después se calla y espera a ver qué le preguntan primero. No avisa que esa es la entrevista.",
+     "Casi todos preguntan cuánto paga. No tiene nada en contra, y si le hace falta gente, los contrata. Los jóvenes preguntan adónde va el barco. Los listos preguntan qué le pasó al vigía anterior, y se enteran de que puso una quesería.",
+     "Nadie había preguntado nunca cuánto dura el viaje, hasta el día en que el contador de su barco salió volando de la punta del malecón, y en el lugar donde había estado quedó una figura menuda con una gorra de cuero.",
+     "Desde entonces lo ha pensado bastante. Tiene mucho tiempo para pensar. El hielo no es un lugar muy conversador."
+    ]
+   },
+   {
+    "title": "Una silla",
+    "paragraphs": [
+     "Tenía quince años cuando se embarcó. Un hombre en un muelle le ofreció todos los puertos de aquí hasta el hielo, y ella dijo que sí antes de que él terminara de decir hielo.",
+     "Era un buen barco. Fue feliz. Aprendió las estrellas y aprendió a dormir de pie, y con el primer dinero que tuvo en su vida le compró a su madre, en [[Bastión de Escarcha|Frosthold]], unos guantes de piel de foca.",
+     "Cuando volvió a casa tocó la puerta, porque traía las manos ocupadas. Abrió una mujer a la que no había visto nunca. Había otras cortinas. La familia de antes se había atrasado con el alquiler, le dijo la mujer, por el otoño, y no, qué pena, nadie había dicho adónde.",
+     "Después le preguntó si quería sentarse. Le trajo una silla.",
+     "A la capitana la gente le pregunta por las tormentas. Tiene algunas muy buenas. De la silla no le ha hablado a nadie."
+    ]
+   },
+   {
+    "title": "Almuerzo, uno",
+    "paragraphs": [
+     "El contador subió a bordo mojado hasta las rodillas y, como era contador, lo anotó todo. Anotó la hora y cómo estaba la marea. Anotó que en Ventoro se había contratado un guía por una tarifa de cinco Olas, pagadas, y el almuerzo.",
+     "La capitana lee el libro cada [[Reposadía|Restday]]. Puso el dedo en la última palabra.",
+     "«¿Se lo dio?»",
+     "El contador lo pensó. En ese momento él iba por el aire.",
+     "Así que ahí está, en las cuentas del barco, con su buena letra cuadrada, entre el aceite de las lámparas y el cerdo salado: *Ventoro. Almuerzo, uno. Se debe.* Lo ha pasado a la hoja siguiente todas las semanas durante cuatro meses. Una vez quiso darlo por perdido. Ella le dijo que su barco no era de esos."
+    ]
+   },
+   {
+    "title": "La oferta",
+    "paragraphs": [
+     "La hizo desde la borda, por encima del agua, en lo que tarda un casco en pasar frente a un malecón. Vista de cerca, es mejor de lo que sonó."
+    ],
+    "list": [
+     "**El trabajo:** mirar. Cuatro horas arriba y ocho abajo. Nada de cargar: para cargar tiene cincuenta y ocho personas.",
+     "**La paga:** la de un marinero de primera, un Ancla y media al mes, con cama y comida.",
+     "**La hamaca:** junto a la pared de la cocina, que es la caliente. El contramaestre se la ha pedido dos veces.",
+     "**Por adelantado:** nada. Es la costumbre. Últimamente la costumbre ha empezado a caerle mal.",
+     "**El plazo:** cuatro meses, ida y vuelta. Ahora es lo primero que dice, antes de la paga y antes de los puertos. La tripulación se ha fijado. Le ha costado dos buenos marineros."
+    ]
+   },
+   {
+    "title": "A bordo de La Cena Tardía",
+    "paragraphs": [
+     "Le puso ese nombre por la única regla que hay a bordo: nadie come de último. Cuando la guardia baja, a la hora negra que sea, hay un plato tapado con un paño, y está caliente.",
+     "Una vez un naviero le calculó lo que cuesta eso en leña al cabo de un año. Ella le dio las gracias. Mandó pintar la cifra en la puerta de la cocina, muy pequeña y muy pulcra, con una corona de laurel alrededor.",
+     "Cantan mal. Nunca llegan primero a puerto y nunca han perdido a nadie en el hielo. Cuando le preguntan cómo lo hace, dice que ellos se paran a mirar."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Es generosa, y lo es deprisa, como quien espera que no lo vean. Su tripulación la tiene por una mujer dura con una sola debilidad. Cada uno cree que la debilidad es él.",
+     "También está siempre a punto de irse. No tiene cuarto en tierra. Tiene amigos en once puertos y ha llegado tarde a la boda de todos, y lo cuenta riéndose, y la gente la quiere por eso."
+    ],
+    "list": [
+     "**Voz:** hecha para el viento. Bajo techo hay que pedirle que la guarde.",
+     "**Costumbre:** cuando camina por una ciudad mira las ventanas. Mira las cortinas.",
+     "**Nunca:** pregunta dos veces, ni deja firmar a nadie que no lo haya consultado con la almohada.",
+     "**Se gana su confianza:** quien dice que no por una buena razón.",
+     "**La pierde:** quien promete escribir.",
+     "**Lleva encima:** unos guantes de piel de foca, de mujer, pequeños, sin estrenar."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "La capitana quiere que alguien entregue un almuerzo. Lleva cuatro meses de retraso, se ha vuelto bastante grande, y le da vergüenza. Preferiría que fuera otro quien encontrara al guía de la gorra y se lo explicara.",
+     "La Cena Tardía necesita vigía antes de la próxima bajamar, y a todos los que se presentan les ha pagado la misma persona para que digan que sí.",
+     "Al libro del contador le falta una hoja: la que dice quién contrató a quién en Ventoro, y por cuánto. No tocaron nada más."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Le pregunté cuánto pagaba. Me lo dijo. Le pregunté qué le pasaba en la cara y me dijo “nada, está contratado”.» (un marinero de La Cena Tardía)",
+     "«Semana tras semana paso ese almuerzo a la hoja siguiente. Soy un hombre serio. Estudié en Puerto Gris.» (su contador)",
+     "«Una vez bajó por nuestra calle y se quedó una hora parada enfrente del número seis. Salí a preguntarle si estaba perdida. Me dijo que no. Me dijo que era bonito el color de la puerta.» (una lavandera del Común)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkxvIHF1ZSB2aW8gZGVzZGUgbGEgYm9yZGEuKiogU2UgaGl6byBhIGxhIG1hciBhIGxvcyBxdWluY2UgYVx1MDBmMW9zIGNvbiBlbCBhYnJpZ28gZGUgc3UgaGVybWFubywgeSBkdXJhbnRlIGRvcyBhXHUwMGYxb3MgcmVzcG9uZGlcdTAwZjMgYWwgbm9tYnJlIGRlIFx1MDBlOWwuIFN1cG8gbG8gcXVlIGhhYlx1MDBlZGEgZGViYWpvIGRlIGxhIGdvcnJhIGRlIERpZGkgYW50ZXMgZGUgcXVlIGVsIGNvbnRhZG9yIGFnYXJyYXJhIGxhIGN1ZXJkYS4gTm8gc2UgbG8gaGEgZGljaG8gYSBuYWRpZSwgbm8gc2UgbG8gZGlyXHUwMGUxIGEgbmFkaWUsIHkgc2kgRGlkaSBsZSBwcmVndW50YSBhbGdcdTAwZmFuIGRcdTAwZWRhIGNcdTAwZjNtbyBsbyBzdXBvLCBkZXNkb2JsYXJcdTAwZTEgdW5hIG1hbmdhIHkgbGUgZW5zZVx1MDBmMWFyXHUwMGUxIGVsIG5vbWJyZSBjb3NpZG8gcG9yIGRlbnRyby4iLCAiKipQb3IgcXVcdTAwZTkgcXVpZXJlIGEgRGlkaSBkZSB2ZXJkYWQuKiogVW5vcyBidWVub3Mgb2pvcyBubyBzb24gcmFyb3MuIExvIHF1ZSBxdWllcmUgZXMgYSBib3JkbyBhIGFsZ3VpZW4gcXVlIHNlcGEgbG8gcXVlIHVuIGJhcmNvIGRlamEgYXRyXHUwMGUxcyBlbiBlbCBtdWVsbGUuIE5vIGhhIGNhXHUwMGVkZG8gZW4gbGEgY3VlbnRhIGRlIHF1ZSBsbGV2YXJzZSBhIERpZGkgbGUgaGFyXHUwMGVkYSBhIGVzYSBjYXNhIGxvIG1pc21vIHF1ZSBsZSBoaWNpZXJvbiBhIGxhIHN1eWEuIEN1YW5kbyBsbyBlbnRpZW5kYSwgZWxsYSBtaXNtYSByZXRpcmFyXHUwMGUxIGxhIG9mZXJ0YSwgeSBsZXMgdmEgYSBkb2xlciBhIGxhcyBkb3MuIiwgIioqTGEgc2VndW5kYSBvZmVydGEuKiogU2kgZWwgZ3J1cG8gbGUgY3VlbnRhIHF1ZSBzb24gY2luY28gYSBsYSBtZXNhLCBvIHNpIHZlIGxhcyBjdWF0cm8gc2lsbGFzLCBoYWNlIG90cmE6IHRyZXMgc2VtYW5hcyBlbiB2ZXogZGUgY3VhdHJvIG1lc2VzLCBhIFB1ZXJ0byBQbGF0YSB5IGRlIHZ1ZWx0YTsgbGEgcGFnYSBjb250YWRhIHNvYnJlIGxhIG1lc2EgZGUgbGEgZmFtaWxpYSBhbnRlcyBkZSBxdWUgemFycGUgZWwgYmFyY287IHkgdW4gcHVlc3RvIHF1ZSBzZSBwdWVkZSB2b2x2ZXIgYSByZWNoYXphciBjYWRhIGFcdTAwZjFvLiBBIGVzYSBEaWRpIHNcdTAwZWQgcG9kclx1MDBlZGEgZGVjaXJsZSBxdWUgc1x1MDBlZC4gUXVlIHNlYSBNZXJpdCBxdWllbiBsbyBkaWdhIHByaW1lcm8uIiwgIioqUXVpXHUwMGU5biBtXHUwMGUxcyBwcmVndW50YS4qKiBFbiBzdSBzZWd1bmRvIGRcdTAwZWRhIGVuIHB1ZXJ0bywgdW4gZW1wbGVhZG8gbXV5IGNvcnRcdTAwZTlzIGxhIGludml0XHUwMGYzIGEgdW4gdHJhZ28geSBsZSBwcmVndW50XHUwMGYzIHF1XHUwMGU5IHNhYlx1MDBlZGEgZGUgbGEgZmFtaWxpYSBkZWwgZ3VcdTAwZWRhLiBRdWVyXHUwMGVkYSBzYWJlciwgc29icmUgdG9kbywgY3VcdTAwZTFuZG8gcG9kclx1MDBlZGEgZXN0YXIgZnVlcmEgZWwgZ3VcdTAwZWRhLiBBIGVsbGEgbm8gbGUgZ3VzdGFyb24gbG9zIHphcGF0b3MgZGUgYXF1ZWwgaG9tYnJlLiBUcmFiYWphIHBhcmEgU2VicmFuIEJ1ZW5hZ3JhY2lhLiIsICIqKkxhIGNhcnRhIChvcGNpb25hbCkuKiogU3UgbWFkcmUgc1x1MDBlZCBkZWpcdTAwZjMgZGljaG8gYWRcdTAwZjNuZGUgaWJhbi4gTm8gc2FiXHUwMGVkYSBlc2NyaWJpciwgYXNcdTAwZWQgcXVlIHN1YmlcdTAwZjMgbGEgZXNjYWxlcmEgZGUgZW5jaW1hIGRlIHVuIHRhbGxlciBkZSB2ZWxhcyB5IGxlIHBhZ1x1MDBmMyB1bmEgT2xhIGEgbGEgdmllamEgVGFuc3kgcGFyYSBxdWUgbG8gaGljaWVyYS4gTGEgY2FydGEgZnVlIGEgQmFzdGlcdTAwZjNuIGRlIEVzY2FyY2hhLCBubyBhbGNhbnpcdTAwZjMgZWwgYmFyY28sIHkgdm9sdmlcdTAwZjMgZG9zIGFcdTAwZjFvcyBkZXNwdVx1MDBlOXMgYSBsYSBcdTAwZmFuaWNhIGRpcmVjY2lcdTAwZjNuIHF1ZSBsbGV2YWJhLiBBaG9yYSBlc3RcdTAwZTEgZW4gZWwgY3VhcnRvLCBlbiBlbCBtb250XHUwMGYzbiwgdmVpbnRpc2lldGUgYVx1MDBmMW9zIHNpbiBhYnJpci4gTWVyaXQgaGEgbGVcdTAwZWRkbyBlbCBub21icmUgcXVlIHRpZW5lIHBvciBmdWVyYS4gTm8gc2FiZSBxdWUgZXMgZWwgZGUgbGEgY2FwaXRhbmEgZGUgc3UgaGVybWFuYS4gRGljZSBhZFx1MDBmM25kZSBmdWVyb24uIExvIHF1ZSBsYSBjYXBpdGFuYSBlbmN1ZW50cmUgYWxsXHUwMGVkIGxvIGRlY2lkZXMgdFx1MDBmYS4iLCAiKipFbiBsYSBtZXNhLioqIEVzIHVuYSBhZHVsdGEgcXVlIHZlIGEgRGlkaSBjb24gY2xhcmlkYWQgeSBxdWllcmUgc2VydmlybGUgZGUgYWxnby4gSnVcdTAwZTlnYWxhIGNvbW8gbGEgcHVlcnRhIHF1ZSBzZSBxdWVkYSBhYmllcnRhLCBudW5jYSBjb21vIHVuYSB0ZW50YWNpXHUwMGYzbiBkZSBodWlyLiJdfQ=="
+   }
+  ]
+ },
+ "sebran-wellgrace": {
+  "title": "Sebran Buenagracia",
+  "gloss": "Sebran Wellgrace",
+  "subtitle": "El hombre más generoso del puerto",
+  "summary": "Dueño de la Línea Buenagracia, seis barcos de grano y madera, y el primer nombre que se le ocurre a cualquiera en el puerto de Ventoro cuando se cae un techo. Sebran Buenagracia da con facilidad y nunca pide nada a cambio. Un número sorprendente de personas cruza la calle cuando lo ve, y no sabría explicar por qué.",
+  "epigraph": {
+   "quote": "¿Entre amigos? Por favor. No hay ninguna prisa.",
+   "by": "Sebran Buenagracia, sobre cualquier suma"
+  },
+  "facts": [
+   [
+    "Ocupación",
+    "Naviero, dueño de la Línea Buenagracia"
+   ],
+   [
+    "Vive en",
+    "Una casa del barrio viejo de Ventoro"
+   ],
+   [
+    "Flota",
+    "Seis barcos, grano y madera"
+   ],
+   [
+    "Edad",
+    "Cuarenta y uno"
+   ],
+   [
+    "Cumpleaños",
+    "Idel · Grajilla · 5"
+   ],
+   [
+    "Se le conoce por",
+    "Su generosidad"
+   ],
+   [
+    "Aspecto",
+    "Rubio, muy cuidado, guantes suaves de color gris; una cara que siempre está a punto de alegrarse"
+   ],
+   [
+    "En su casa",
+    "Bettrice Marga, el ama de llaves, que lleva las cuentas"
+   ]
+  ],
+  "aliases": [
+   "Buenagracia",
+   "la Línea Buenagracia"
+  ],
+  "sections": [
+   {
+    "title": "La mano abierta",
+    "paragraphs": [
+     "En [[Ventoro|Goldwind]] nadie ha logrado pagarle nunca.",
+     "Lo han intentado. Una remendadora de redes llegó con el dinero del médico de su hijo, completo, en sartas. Él se conmovió tanto que tuvo que sentarse. Le cerró los dedos sobre las monedas, con su propia mano por fuera de la sarta, sin tocar la de ella, y le preguntó por el niño, por su nombre.",
+     "Ella se volvió a casa con el dinero. Dijo que era como cuando alguien te sostiene la puerta y después no se va.",
+     "Se acuerda de cómo se llaman los hijos de todos. Se para a conversar con los cargadores. Ha pagado dos techos, una boda, una dentadura y un funeral muy bueno, y si le das las gracias mira hacia atrás, a ver a quién le hablas."
+    ]
+   },
+   {
+    "title": "No hay ninguna prisa",
+    "paragraphs": [
+     "El techo del cerero se cayó con las tormentas de Rhor. Buenagracia tuvo allí a los carpinteros antes de que dejara de llover.",
+     "Pasaron dos años. Siguió comprándole las velas, como siempre, y nunca lo mencionó. Después la hija del cerero se comprometió con un marinero de la [[Frontera|the Frontier]], y Buenagracia, que estaba escogiendo una vela, dijo que se alegraba muchísimo. Dijo que solo era una lástima. Él siempre se la había imaginado llevando la tienda.",
+     "Eso fue todo. Pagó la vela.",
+     "Esa misma semana al marinero le ofrecieron un puesto de oficial en un barco de Buenagracia, seis Anclas al mes, con veintitrés años. Todo el mundo lo felicitó. Era un viaje al sur. Era un viaje largo.",
+     "La hija lleva la tienda. Lo hace muy bien. Cuando entra Buenagracia, el padre baja al sótano a buscar algo, y se queda allí hasta que oye la campanilla de la puerta."
+    ]
+   },
+   {
+    "title": "La seda, contada por él",
+    "paragraphs": [
+     "La cuenta burlándose de sí mismo, y la cuenta bien.",
+     "Había una muchacha, dice, con una escoba. Él le había mandado un corte de seda azul, una tontería, a uno le gusta ver las cosas en su sitio. Ella se lo devolvió con una *cuenta*. Se apoya en la palabra y espera la risa. ¡Una Ola! Así que, claro, se la volvió a mandar. Y les hace el andar de ella, subiendo la calle con el paquete, la barbilla en alto, muy derecha, y se le parece tanto que los que la conocen dejan de reírse un momento antes que los demás.",
+     "Cinco días, dice. Treinta y una Olas. El dinero mejor gastado de su vida.",
+     "Siempre hay alguien que le pregunta qué fue de ella.",
+     "«Ah», dice él, «todavía estamos a mitad de la conversación.»"
+    ]
+   },
+   {
+    "title": "El otro lado de la hoja",
+    "paragraphs": [
+     "Bettrice Marga lleva diecinueve años a cargo de su casa y doce de sus cuentas. Fue ella quien hizo la suma.",
+     "La quinta noche le preguntó en voz baja si quería saber cuánto iba a costar el día treinta. Él dijo que sí. Ella lo vio leer la hoja por delante, sonriendo, darle la vuelta, y seguir sonriendo.",
+     "Entonces él le preguntó si la muchacha lo habría calculado de antemano.",
+     "Ella dijo que eso no podía saberlo, señor.",
+     "Él miró la hoja un rato más, como mira un barco que ha decidido comprar. Fue la única vez en diecinueve años que ella deseó haberse equivocado."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Es una compañía excelente. Escucha. En primavera se acuerda de lo que le contaste en otoño, y te manda justo eso. En el puerto se lo ponen de ejemplo a otros ricos.",
+     "Nunca le ha levantado la voz a nadie, y no ha faltado a su palabra ni una vez. Un año en que el precio de la madera se vino abajo, él ya le había prometido una tarifa a un astillero pequeño. No había nada escrito. La pagó, y le costó un barco. Esa historia la cuentan sus empleados. Él no."
+    ],
+    "list": [
+     "**Voz:** cálida, sin prisa, a la medida de una sola persona.",
+     "**Dice:** «Cuando usted quiera». «Ni lo piense». «Es que me fijé, nada más».",
+     "**Costumbre:** enderezar lo de los demás. El letrero de una tienda, el cuello de un niño, una pila de monedas que ya contó otro.",
+     "**Nunca:** pide. Menciona.",
+     "**No hace:** romper una promesa que haya dicho en voz alta. Está orgulloso de eso, y con razón.",
+     "**No soporta:** los recibos."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Una remendadora de redes quiere devolverle su dinero a Buenagracia, en público, delante de testigos, y que le entregue un recibo. Al grupo le paga la mitad de esa suma, aparte, por asegurarse de que ocurra.",
+     "El oficial de un barco de Buenagracia se escapó en Puerto Sur y viene abriéndose paso hacia el norte. Lo han ascendido tres veces en dos años, y cada vez un poco más lejos de su casa. Acaba de darse cuenta.",
+     "El pasaje del grupo, sus cuartos y su sanador los ha pagado alguien que les desea lo mejor. No hay ninguna nota. No hay ninguna prisa."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Pagó el funeral de mi madre. Unas flores preciosas. Todavía no sé cómo supo cuáles le gustaban.» (un cargador del Puerto Bajo)",
+     "«No se puede decir nada malo de él. Yo lo he intentado. Uno abre la boca y lo único que sale es lo que ha hecho por uno.» (un cerero)",
+     "«Hace doce años que llevo dos libros en esa casa. Uno es de dinero.» (su ama de llaves, que se había tomado una copa de vino y no lo volvió a decir)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKkVsIGxpYnJvIGdyaXMuKiogRWwgc2VndW5kbyBsaWJybyBlcyBkZSBcdTAwZTlsLiBObyB0aWVuZSBuaW5ndW5hIHN1bWEuIFRpZW5lIG5vbWJyZXMgeSBmZWNoYXMsIHkgYWwgbGFkbyBkZSBjYWRhIG5vbWJyZSB1bmEgbFx1MDBlZG5lYTogKnRlY2hvKiwgKmRpZW50ZXMqLCAqZWwgbVx1MDBlOWRpY28gZGVsIG5pXHUwMGYxbyouIE51bmNhIGhhIGNvYnJhZG8gdW5hIGRldWRhLCBwb3JxdWUgbGEgZGV1ZGEgcXVlIHNlIGNvYnJhIHNlIGFjYWJhLiBObyBsbyBjb25zaWRlcmEgdW5hIGFtZW5hemEuIENyZWUgcXVlIGVzbyBlcyBxdWUgYSB1bm8gbG8gcXVpZXJhbiwgeSBsbyBsZWUgZW4gbGEgY2FtYS4iLCAiKipMYSBjYXJ0YS4qKiBMYSBjYXJ0YSBxdWUgTWVyaXQgZ3VhcmRhIGVuIGxhIGxhdGEgZGUgaGFyaW5hIGxhIGVzY3JpYmlcdTAwZjMgXHUwMGU5bC4gT2ZyZWNlIHVuIGFcdTAwZjFvIGRlbCBhbHF1aWxlciBkZSBsYSBmYW1pbGlhLCBxdWUgc29uIGNpbmNvIEFuY2xhczsgZW4gdmVsYXMgZ2FzdGEgbVx1MDBlMXMuIExhIGNhcnRhIG5vIHBpZGUgbmFkYSwgeSBsbyBkaWNlLiBcdTAwYzlsIGxhIGNvbnNpZGVyYSBsbyBtXHUwMGUxcyBob25yYWRvIHF1ZSBoYSBlc2NyaXRvIGVuIHN1IHZpZGEuIiwgIioqUG9yIHF1XHUwMGU5IGVsbGEuKiogRXMgbGEgcHJpbWVyYSBwZXJzb25hIHF1ZSBsZSBtYW5kXHUwMGYzIHVuYSBjaWZyYS4gXHUwMGM5bCBsYSBwYWdcdTAwZjMsIHkgc2UgYWNhYlx1MDBmMywgeSBzZSBxdWVkXHUwMGYzIGRlIHBpZSBlbiBzdSBwcm9waW8gcmVjaWJpZG9yIHNpbiBxdWUgbmFkaWUgbGUgZGViaWVyYSBuYWRhLiBEZXNkZSBlbnRvbmNlcyBubyBoYSBwb2RpZG8gZGVqYXJsbyBlbiBwYXouIExhIGJlbGxlemEgZGUgZWxsYSBlcyBsYSByYXpcdTAwZjNuIHF1ZSBcdTAwZTlsIGRhLiIsICIqKkxhIGxsYXZlLioqIFNpIGEgZWxsYSBsZSBhcGFyZWNlIGFscXVpbGFkbyBwb3IgYWRlbGFudGFkbyBlbCBjdWFydG8gZGUgZW5jaW1hIGRlbCB0YWxsZXIgZGUgdmVsYXMsIGZ1ZSBcdTAwZTlsLiBTdXBvIHF1ZSBiYXJyZSBlc2EgZXNjYWxlcmEgcG9ycXVlIG1hbmRcdTAwZjMgYSBhbGd1aWVuIGEgdmlnaWxhcmxhLCB5IGxlIHBhcmVjaVx1MDBmMyBjb25tb3ZlZG9yLiBMZSBkb2xlclx1MDBlZGEgc2luY2VyYW1lbnRlIHF1ZSBhbGd1aWVuIGxvIGxsYW1hcmEgZGUgb3RyYSBtYW5lcmEuIiwgIioqRWwgZ3VcdTAwZWRhLioqIFNhYmUgcXVlIGVzYSBmYW1pbGlhIHNlIHNvc3RpZW5lIGVuIERpZGkuIFN1IGVtcGxlYWRvIGxlIGhhIHByZWd1bnRhZG8gYSBsYSBjYXBpdGFuYSBkZSBMYSBDZW5hIFRhcmRcdTAwZWRhIGN1XHUwMGUxbmRvIHphcnBhIHkgc2kgdG9kYXZcdTAwZWRhIGJ1c2NhIHZpZ1x1MDBlZGEuIFNlclx1MDBlZGEgaGFjZXJsZSB1biBmYXZvciBhIGVzYSBjcmlhdHVyYS4gQSBsYSBjYXNhIGxlIGZhbHRhclx1MDBlZGEgdW4gc3VlbGRvIGxhIHByaW1lcmEgTW9uZWRcdTAwZWRhLCB5IFx1MDBlOWwgZXN0YXJcdTAwZWRhIGFsbFx1MDBlZCBhbnRlcyBkZSBxdWUgZGVqYXJhIGRlIGxsb3Zlci4iLCAiKipMbyBxdWUgbm8gaGFjZS4qKiBQb25lcmxlIGxhIG1hbm8gZW5jaW1hIGEgbmFkaWUsIG1hbmRhciBxdWUgb3RybyBsbyBoYWdhIG8gZmFsdGFyIGEgdW5hIHBhbGFicmEgZGljaGEgZW4gdm96IGFsdGEuIEVsIGhvbWJyZSBxdWUgc2lndWUgYSBNZXJpdCB0aWVuZSBcdTAwZjNyZGVuZXMgZGUgcXVlIGxsZWd1ZSBiaWVuIGEgc3UgY2FzYS4gRXNlIGVzIHN1IHB1bnRvIGRcdTAwZTliaWwuIFNpIGFsZ3VpZW4gbG9ncmEgcXVlIGRpZ2EgZGVsYW50ZSBkZSB0ZXN0aWdvcyAqbm8gbWUgZGViZSBuYWRhKiwgbG8gY3VtcGxpclx1MDBlMSBlbCByZXN0byBkZSBzdSB2aWRhLCB5IGxlIGNvc3Rhclx1MDBlMSBtXHUwMGUxcyBxdWUgZWwgYmFyY28uIiwgIioqQmV0dHJpY2UuKiogVGllbmUgbGEgaG9qYSwgeSB0aWVuZSBsbGF2ZSBkZWwgY2FqXHUwMGYzbiBkb25kZSBlc3RcdTAwZTEgZWwgbGlicm8gZ3Jpcy4gXHUwMGM5bCBwYWdcdTAwZjMgbGEgY2FzYSBkZSBzdSBoZXJtYW5hLiBFbGxhIGVzdFx1MDBlMSBlbiBsYSBwcmltZXJhIHBcdTAwZTFnaW5hLiBOZWNlc2l0YSBxdWUgYWxndWllbiBsZSBwaWRhIGF5dWRhIGFudGVzIGRlIHBvZGVyIG9mcmVjZXJsYS4iLCAiKipFbiBsYSBtZXNhLioqIFF1ZSBudW5jYSBncml0ZSwgeSBxdWUgbnVuY2EgaGFnYSBuYWRhIHF1ZSBsb3MgdmVjaW5vcyBjb25kZW5hclx1MDBlZGFuLiBRdWUgYWxndWllbiBsZSBkXHUwMGU5IGxhcyBncmFjaWFzIGRlbGFudGUgZGVsIGdydXBvLiBMYSBwZWxlYSBjb250cmEgXHUwMGU5bCBlcyB1bmEgc3VtYTogY2FkYSBub21icmUgZGVsIGxpYnJvLCBzYWxkYWRvIGhhc3RhIGxhIFx1MDBmYWx0aW1hIE9sYSwgZW4gdm96IGFsdGEsIHVuIE1vbmVkXHUwMGVkYSwgY29uIHJlY2lib3MuIE1lcml0IHNhYnJcdTAwZWRhIGNcdTAwZjNtbyBoYWNlcmxvLiBFbCBwbGFuIGRlYmVyXHUwMGVkYSBzZXIgZGUgZWxsYS4iXX0="
+   }
+  ]
+ },
+ "room-over-the-sail-loft": {
+  "title": "El cuarto encima del taller de velas",
+  "gloss": "The Room over the Sail-Loft",
+  "subtitle": "Una puerta, una ventana y una escalera muy limpia",
+  "summary": "Un cuarto vacío en la fila de la orilla del Puerto Bajo de Ventoro, encima del taller de velas de Marthe Relinga. Durante treinta años, los marineros que no sabían escribir subieron esa escalera para que les escribieran las cartas. Desde entonces se alquila, y hay tres personas distintas que a todo el que pregunta le dicen que es húmedo.",
+  "epigraph": {
+   "quote": "Dígalo como se lo diría a ella. Las comas las pongo yo.",
+   "by": "La vieja Tansy Pluma, a un cliente"
+  },
+  "facts": [
+   [
+    "Dónde",
+    "La fila de la orilla, el Puerto Bajo, Ventoro"
+   ],
+   [
+    "Debajo",
+    "El taller de velas de Marthe Relinga"
+   ],
+   [
+    "Última inquilina",
+    "La vieja Tansy Pluma, que escribía cartas"
+   ],
+   [
+    "Alquiler",
+    "4 Mareas al mes: tres por el cuarto y una por la ventana"
+   ],
+   [
+    "Tamaño",
+    "Nueve pasos por cinco"
+   ],
+   [
+    "Vacío desde hace",
+    "Seis años"
+   ],
+   [
+    "Cumpleaños de Marthe",
+    "Okram · Lapalumbre · 20"
+   ]
+  ],
+  "aliases": [
+   "Marthe Relinga",
+   "Tansy Pluma"
+  ],
+  "sections": [
+   {
+    "title": "Es húmedo",
+    "paragraphs": [
+     "Es el cuarto más seco de toda la orilla.",
+     "Está encima de un taller lleno de lona, y quien hace velas y deja entrar la humedad no dura mucho haciendo velas. La estufa de abajo calienta las tablas. En invierno el gato se sube allí y hay que ir a buscarlo.",
+     "Aun así, pregúntale por él a Marthe Relinga, con el dinero en la mano, y ella aspirará entre los dientes y te dirá que es húmedo. Se lo ha dicho a un sastre, a dos empleados y a un hombre con loros. Pregúntales a las pescaderas, y es húmedo. Pregúntale a la joven que barre la escalera, y es húmedo, y la ventana se traba.",
+     "La ventana se trababa. Alguien la ha cepillado."
+    ]
+   },
+   {
+    "title": "A Ola la hoja",
+    "paragraphs": [
+     "Durante treinta años fue de la vieja Tansy Pluma, que escribía cartas para quienes no sabían.",
+     "Cobraba una Ola por hoja, y el llanto no lo cobraba. Subían oliendo a brea, se sentaban en el borde de la silla y le decían que no había mucho que contar. Ella se ponía a arreglar una pluma. Para cuando la pluma estaba arreglada, casi siempre habían empezado.",
+     "Nunca mejoró una carta. Una vez un calafate le dictó *estoy bien, la comida es mala, pienso en el portón*, y se detuvo, y dijo que no parecía gran cosa. Ella se la leyó. Él le pidió que quitara la palabra *portón*, y después le pidió que la volviera a poner.",
+     "Llenó la pared larga de repisas para las copias, porque los marineros lo pierden todo. Cuando murió había cuarenta libros. Se devolvieron, hoja por hoja, a todo el que vino por las suyas. Llevó un invierno entero, y había fila en la escalera."
+    ]
+   },
+   {
+    "title": "Lo que sigue llegando",
+    "paragraphs": [
+     "Las repisas están vacías, pero las cartas no han parado.",
+     "Vienen del hielo y del sur más lejano, de gente que se aprendió la dirección de memoria cuando era joven y no tiene otra. Llevan dos años en camino, o cinco. Los contadores de los barcos las suben y las meten por debajo de la puerta.",
+     "Mucho tiempo se quedaron donde caían. Después la escalera empezó a amanecer barrida, y ahora están sobre la mesa, bien cuadradas, por orden de fecha, con una piedra limpia encima."
+    ]
+   },
+   {
+    "title": "El taller",
+    "paragraphs": [
+     "Marthe Relinga tiene sesenta años y el ancho de una puerta, y sabe quién cosió una vela por la manera en que deja pasar el viento. Con ella trabajan seis mujeres, sobre un piso del tamaño de una vela mayor, en medias.",
+     "La ventana de atrás la deja sin pestillo. De vez en cuando entra por la puerta una figura menuda con gorra de cuero, les da los buenos días a las siete por su nombre y sale por la ventana con algún forastero detrás. A Marthe nadie le ha pedido permiso. Ha puesto un barril debajo de la ventana, por fuera, más o menos a la altura del pie de una persona baja.",
+     "Con la última campana, cuando el taller se queda en silencio, a veces se oyen pasos arriba. Nueve para un lado, cinco para el otro. Alguien está midiendo. Marthe sigue doblando lona, y al irse deja caer algo pesado, para que quien sea sepa que ya se fue."
+    ]
+   },
+   {
+    "title": "Lo que hay adentro",
+    "paragraphs": [],
+    "list": [
+     "**Las repisas.** Cuarenta libros de largo. La madera está más clara donde estaban los libros.",
+     "**La mesa.** Tinta metida en la veta, y una pata más corta que las otras. Debajo hay un papel doblado, y últimamente uno mejor doblado.",
+     "**La silla.** Solo la del cliente. Tansy se sentaba en un saco de velas y decía que así no se le subían los humos.",
+     "**La ventana.** Al sur, sobre el agua. Desde ahí se ve todo el Malecón Largo, y quién está parado en la punta.",
+     "**El clavo junto a la puerta.** Para un abrigo. Serviría para una bufanda."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Llegó una carta para un marinero al que ahorcaron con otro nombre hace once años. Trae dinero, y dice que ella lo sigue esperando.",
+     "El agente de un caballero le pagó a Marthe un año por adelantado por el cuarto, en oro, y ella había dicho que sí antes de que se le ocurriera preguntar para quién era. Quisiera devolver el dinero. El agente dice que no hay ninguna prisa.",
+     "Alguien vino a buscar su hoja de los libros con seis años de retraso, y ofrece demasiado por ella. Esa hoja Marthe se la dio a un hombre que dijo que era su hermano."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "«Nueve años le escribió a mi esposa por mí. Cuando por fin volví a casa, mi esposa me dijo que yo hablaba distinto.» (un viejo calafate)",
+     "«¿Húmedo? Yo he dormido en ese descanso. Es como el interior de un pan.» (un marinero)",
+     "«Algunas noches hay luz allá arriba, y nadie lo alquila. Se lo dije a Marthe. Me dijo que era la luna. Estaba lloviendo.» (un sereno)"
+    ]
+   },
+   {
+    "title": "Game Master’s secrets",
+    "paragraphs": [],
+    "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlF1aVx1MDBlOW4gY29udGVzdGEuKiogTGEgcHJpbWVyYSB2ZXogcXVlIE1lcml0IGVudHJcdTAwZjMgZnVlIHBhcmEgcmVjb2dlciBsYXMgY2FydGFzIGRlbCBwaXNvLiBMYSBzZWd1bmRhIHNlIHNlbnRcdTAwZjMuIExhcyBoYSBlc3RhZG8gY29udGVzdGFuZG8sIHVuYSBwb3Igc2VtYW5hLCBhIGxcdTAwZTFwaXo6IHF1ZSBUYW5zeSBtdXJpXHUwMGYzLCBxdWUgbG8gc2llbnRlIHksIGN1YW5kbyB1biBwdWVydG8gZW50ZXJvIHF1ZSBoYWJsYSBkZWxhbnRlIGRlIGxhIHF1ZSBiYXJyZSBsZSBoYSBwZXJtaXRpZG8gYXZlcmlndWFybG8sIGRcdTAwZjNuZGUgdml2ZSBhaG9yYSBsYSBwZXJzb25hIGEgbGEgcXVlIGJ1c2Nhbi4gTGFzIGZpcm1hICplbCBjdWFydG8gZW5jaW1hIGRlbCB0YWxsZXIgZGUgdmVsYXMqLiBIYSB2dWVsdG8gYSBqdW50YXIgYSBjdWF0cm8gZmFtaWxpYXMuIExvIGFwdW50YSBjb21vICpwYXBlbCwgMSBPbGEqLCB5IGxlIGRhIHZlcmdcdTAwZmNlbnphIGVsIGdhc3RvLiIsICIqKlF1aVx1MDBlOW4gbGFzIG1hbmRhLioqIERpZGkgc2UgbGFzIGVudHJlZ2EgYSBsb3MgY29udGFkb3JlcyBkZSBsb3MgYmFyY29zLiBBIERpZGkgbGUgZGlqZXJvbiBxdWUgZXJhbiBjdWVudGFzIHBvciBjb2JyYXIsIHkgbnVuY2EgaGEgY29tZW50YWRvIHF1ZSBsYXMgY3VlbnRhcyBwb3IgY29icmFyIG5vIHN1ZWxlbiBoYWNlciBxdWUgcXVpZW4gbGFzIGVzY3JpYmUgc2Ugc2VxdWUgbG9zIG9qb3MuIiwgIioqTG8gcXVlIGhhY2UgTWFydGhlLioqIEd1YXJkYXJsZSBlbCBjdWFydG8uIE95XHUwMGYzIGxvcyBwYXNvcywgbG9zIGNvbnRcdTAwZjMgeSBlbnRlbmRpXHUwMGYzLiBIYSByZWNoYXphZG8gc2VpcyBhXHUwMGYxb3MgZGUgYWxxdWlsZXIsIHkgZWwgXHUwMGZhbHRpbW8gaGEgc2lkbyBwb3IgZXN0bywgeSBubyBwdWVkZSBkZWNpcmxvLCBwb3JxdWUgbGEgbXVjaGFjaGEgaGFyXHUwMGVkYSBsYSBzdW1hIGEgY3VhdHJvIE1hcmVhcyBhbCBtZXMgZSBpbnRlbnRhclx1MDBlZGEgcGFnYXJsYS4gTWFydGhlIGVzcGVyYSBhIHF1ZSBzZSBsbyBwaWRhLiBNZXJpdCBlc3BlcmEgYSBwb2RlciBwYWdhcmxvLiIsICIqKkVsIG9yby4qKiBDdWF0cm8gQW5jbGFzIHBvciBlbCBhXHUwMGYxby4gU2kgbG8gcGFnXHUwMGYzIEJ1ZW5hZ3JhY2lhLCBNYXJ0aGUgZXN0XHUwMGUxIGVuZmVybWEgcG9yIGVzbzogbmVjZXNpdGFiYSB1bmEgdmlnYSBudWV2YSBwYXJhIGVsIHRlY2hvLCB5IGFjZXB0XHUwMGYzIGVsIGRpbmVybyBhbnRlcyBkZSBwZW5zYXJsby4gTm8gbG8gaGEgZ2FzdGFkby4gTWVyaXQgbm8gdm9sdmVyXHUwMGUxIGEgcG9uZXIgdW4gcGllIGVuIGVzZSBjdWFydG8gbWllbnRyYXMgc2VhIGRlIFx1MDBlOWwsIHkgXHUwMGU5bCBubyBlbnRpZW5kZSBxdWUgc2UgbG8gaGEgcXVpdGFkby4iLCAiKipMYSBjYXJ0YSBkZSBsYSBjYXBpdGFuYSAob3BjaW9uYWwpLioqIENhc2kgYWwgZm9uZG8gZGVsIG1vbnRcdTAwZjNuLCBjb24gbG9zIGJvcmRlcyB5YSBvc2N1cm9zLCBoYXkgdW5hIHBhcmEgKkluZ3JpdGggTHV6bGVqYW5hLCBhIGJvcmRvLCBlbiBCYXN0aVx1MDBmM24gZGUgRXNjYXJjaGEqLiBUYW5zeSBsYSBlc2NyaWJpXHUwMGYzIHBhcmEgdW5hIG11amVyIHF1ZSBzZSBtdWRhYmEgeSBubyBwb2RcdTAwZWRhIGRlY2lyIHBvciBjdVx1MDBlMW50byB0aWVtcG8uIE1pcmEgbG9zIHNlY3JldG9zIGRlIGxhIGNhcGl0YW5hIEx1emxlamFuYS4iLCAiKipDXHUwMGYzbW8gdGVybWluYSBiaWVuLioqIFNpbiBxdWUgbmFkaWUgc2UgbG8gcmVnYWxlLiBRdWUgbG8gcGFndWVuIGxhcyBjYXJ0YXMuIEhheSB0cmlwdWxhY2lvbmVzLCB2aXVkYXMgeSB1bm8gbyBkb3MgdGVtcGxvcyBxdWUgcG9uZHJcdTAwZWRhbiB1bmFzIE9sYXMgYWwgbWVzIHBvciB1biBzaXRpbyBkb25kZSBsYXMgY2FydGFzIHNlIGd1YXJkYW4geSBzZSBjb250ZXN0YW4uIE1lcml0IHlhIHRpZW5lIGxhcyBjaWZyYXMuIExhcyB0aWVuZSBhbCBkb3JzbyBkZSB1bmEgY3VlbnRhIHZpZWphLCBiYWpvIGVsIHRcdTAwZWR0dWxvICpjb3NhcyBxdWUgbm8gdmFuIGEgcGFzYXIqLiBDb24gZG9zIGNsaWVudGVzIGhvbnJhZG9zIGJhc3Rhclx1MDBlZGEsIHkgdW4gbGV0cmVyby4iXX0="
    }
   ]
  }
