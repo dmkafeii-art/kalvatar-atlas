@@ -32,7 +32,7 @@ import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { farewellSearch, farewellGroup, leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
-import { mealCorrection, dropMeal, disputedDebit, tableTurn, tableNames, tableTotal } from './table-orders.mjs';
+import { mealDebits, mealCorrection, dropMeal, disputedDebit, tableTurn, tableNames, tableTotal } from './table-orders.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
 import { SLOTS, equippedOf, setEquipped, slotOf, isOutfit, healingOf, healingEffects, categoryOf, resale, readPack, isPackChoice, PACK_KINDS } from './pack.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
@@ -3489,15 +3489,27 @@ export function createEngine({ world, scenarios = [] }) {
     if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
     return localReceipt(state,next,action.choiceId,result,'banking','local-reckoners');
   }
-  function settleMealCorrection(state,review,here){
+  function isMealReview(state,action){
+    if(state.status!=='active'||state.pendingCheck||!['free','direction'].includes(action.type))return false;
+    const input=splitPlayerInput(action.text||'');
+    const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
+    return /^(?:corrige el cobro duplicado de la comida|reverse the duplicate meal charge)[.!]?$/u.test(folded(note).trim());
+  }
+  function settleMealCorrection(state,review,here,entries){
     const next=structuredClone(state),es=state.language==='es';
-    const bits=review&&here?disputedDebit(state):0;
+    const bits=entries?entries.reduce((sum,x)=>sum+x.bits,0):review&&here?disputedDebit(state):0;
     let fact;
     if(bits&&state.purse.bits+bits<=LIMITS.bits){
       next.purse.bits+=bits;
       settlePurseCoins(state,next);
-      next.table.served.pop();
-      if(!next.table.served.length&&!next.table.menu)delete next.table;
+      if(here){
+        for(const debit of entries||[null]){
+          const i=next.table.served.findLastIndex(d=>!debit||d.name===debit.name&&d.qty===1&&d.price===debit.bits);
+          if(i>=0)next.table.served.splice(i,1);
+        }
+        dropMeal(next);
+        if(next.table&&!next.table.served.length&&!next.table.items.length&&!next.table.menu)delete next.table;
+      }
       fact={en:'Meal charge reversed. '+bits+' Bits returned. The original payment stands.',
         es:'Cobro duplicado de comida corregido. Recuperas '+bits+' Olas. El pago original sigue vigente.'};
     }else if(here&&dropMeal(next)){
@@ -3520,17 +3532,18 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, catalog = [], fate = [] }) {
+  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     if(!resume&&state.status==='active'&&!state.pendingCheck&&['free','direction'].includes(action.type)){
       const input=splitPlayerInput(action.text||'');
       const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
-      const review=/^(?:corrige el cobro duplicado de la comida|reverse the duplicate meal charge)[.!]?$/u.test(folded(note).trim());
-      const here=state.table&&activeInn(state)?.id===state.table.venue;
+      const review=isMealReview(state,action);
+      const inn=activeInn(state),here=state.table&&inn?.id===state.table.venue;
       if(review||here&&note&&mealCorrection(note,state.table.items)&&!requestedNpcSpeaker(note)){
-        const correction=settleMealCorrection(state,review,here);
+        const rows=review&&inn&&recallTable?await recallTable():null;
+        const correction=settleMealCorrection(state,review,here,rows?mealDebits(state,inn,rows):null);
         if(correction)return correction;
       }
     }
@@ -5230,7 +5243,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isMealReview, isLocalClock, isLocalBanking, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
 }
 
 
