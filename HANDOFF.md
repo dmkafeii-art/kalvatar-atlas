@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, journal-backed table corrections (`nova/solo-table-journal`)
+
+- The same explicit meal review now reads up to 160 committed turns of this save and timeline. Stop at a break in the visit or the last successful review. Match each single generic delivery to its actual negative delta and dispute. No narration or claimed credit amount determines a refund.
+- Server-deals-check exercises the API with two old disputed deliveries, expired short history and a second request. The correction is local and does not require narrator funding.
+
 ## 26 Dec — Nova, duplicate meal charge (`nova/solo-prepaid-table`)
 
 - A private or spoken correction about a paid meal drops pending generic meal lines, leaving other courses alone. No free delivery. A request to bring the paid meal should not queue another.
