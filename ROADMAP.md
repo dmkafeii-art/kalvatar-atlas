@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (27 Dec)** Didi and Merit portraits and shared dock scene with Nell.
+
 - **Implemented — Nova (22 Dec, owner-approved):** approved-only local places/people directory in city articles. Branch `nova/atlas-local-discoveries`; CI/deploy pending.
 
 - **Done (source) — Nova (21 Dec):** owner-approved canonical Araye Moss portrait: young-appearing fae with star-black skin, platinum-white hair, cross-legged levitation and independent shadow. EN/ES entry, responsive art, and share previews updated; CI and live verification pending.
