@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-27, Nova — Back from the shops
+
+Owner-approved tavern scene in all three galleries. App v334. Primary portraits unchanged.
+
 ## 2026-12-27, Nova — Threadgold portraits
 
 Kafeii approved Didi, Merit (straight broom) and the dock walk with Nell Brackwater. Galleries on all three entries, portraits and EN/ES share pages for didi and marit. App v333. New outfits remain a separate draft.
