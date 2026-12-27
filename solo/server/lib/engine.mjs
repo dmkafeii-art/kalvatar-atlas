@@ -737,7 +737,9 @@ export function createEngine({ world, scenarios = [] }) {
           ||/\b(?:shirt|camisa)\b/u.test(requested)&&/\b(?:trousers|pants|pantalon(?:es)?)\b/u.test(requested);
         const style=/\b(?:fine|elegant|formal|fancy|tailored|smart|nice|black|white|silk|linen|elegante|formal|fino|fina|negro|negra|blanco|blanca|seda|lino)\b/u.test(requested);
         const restricted=/\b(?:reefpurple|kin-knit|purple|purpura|enchanted|magic|magical|magia|encantad[oa]|armor|armadura|boots?|botas?|coats?|abrigos?|dresses?|vestidos?|two|three|dos|tres|[0-9]+)\b/u.test(requested);
-        if(outfit&&style&&!restricted&&clothingOffers(offered).some(a=>/^Clothes fit for the Turning$/i.test(world.item(a.item).item.en))){
+        // The comparable can itself be ambiguous in this market. Fall back
+        // to the local list rather than asking for the same quote again.
+        if(t!=='how much are fine clothes'&&outfit&&style&&!restricted&&clothingOffers(offered).some(a=>/^Clothes fit for the Turning$/i.test(world.item(a.item).item.en))){
           const comparable=marketRequest(state,offered,'How much are fine clothes?');
           if(comparable?.quote){
             comparable.outcome.text.en='A ready-made fine outfit is offered as the closest clothing category (exact cut and color are not guaranteed). '+comparable.outcome.text.en;
