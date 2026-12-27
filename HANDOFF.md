@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, walking to people the story has placed (`flare/solo-walk-to-them`)
+
+- Verified live on the test save: a job accepted and done now pays the player (+5 Bits) and the employer stays an employer.
+- "Camino hasta donde están las pescaderas" used to be answered with directions. `groupOf` reads the trade, `toldPlace` finds the one district the story named beside them (last replies, then the journal), and `walkToThem` takes the player there. One of them answers, through `awaited`.
+- Two districts named together, or none, settle nothing: the turn goes to the interpreter as before.
+- Whoever is told goodbye is no longer read as invited along (`parting`).
+- Test: `server-real-dm-check.mjs` (EN and ES).
+
 ## 26 Dec 2026: Flare, who works for whom (`flare/solo-deal-direction`)
 
 - Real GM test, turn 17: an NPC offered 5 Bits for a job, the player said "De acuerdo", did the work and asked for "Mis 5 Olas". The local agreement reader took it as the player hiring her: 5 Bits charged and the employer joined as a companion.
