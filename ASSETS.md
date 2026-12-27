@@ -13,6 +13,7 @@ Approved illustrations are not regenerated or replaced without Kafeii's approval
 
 | Date | File | Where | Note |
 | --- | --- | --- | --- |
+| 2026-12-27 | `assets/folk/didi-merit-nell-tavern-approved-v1-{480,960,1536}.webp` | Didi, Merit and Nell Brackwater | Approved tavern scene in new clothes. |
 | 2026-12-27 | `assets/folk/{didi-portrait,merit-threadgold-portrait,didi-merit-nell}-approved-v1-{480,960,1536}.webp` | Didi, Merit and Nell Brackwater | Approved portraits (Merit with straight broom) and shared dock gallery scene. Portraits capped at native 1024px. |
 | 2026-12-21 | `assets/folk/araye-moss-fae-approved-v1-{480,960,1536}.webp` | Araye Moss, main portrait | Owner-approved star-skinned Fae, apparent age fourteen, levitating cross-legged with independent storytelling shadow. Uncropped native full image 1086 × 1448; the incompatible old art remains unlisted. |
 | 2026-12-19 | `assets/folk/nell-brackwater-{apple,mooring,hazel-gaze}-approved-v1-{480,960,1536}.webp` | Nell Brackwater, gallery | Three approved standalone images; 480 and 960 responsive widths, uncropped 1086 × 1448 native full images. |

@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (27 Dec)** Approved tavern scene for Didi, Merit and Nell.
+- **Done — Nova (27 Dec)** Approved tavern scene for Didi, Merit and Nell.
 
 - **Done — Nova (27 Dec)** Didi and Merit portraits and shared dock scene with Nell.
 
