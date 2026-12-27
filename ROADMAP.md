@@ -1,7 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
 - **Merged — Flare (26 Dec):** the Atlas with the captain, the gentleman and the room. Branch `flare/solo-atlas-captain`.
-||||||| dd554b1
+- **Nova, 27 Dec** Keep shopping trips by companions separate from player purchases. `nova/solo-shopping-party`.
 - **Nova, 26 Dec** Keep requests to take others shopping in dialogue. `nova/solo-shopping-request`.
 - **Nova, 26 Dec** Reconcile repeated table charges against the turn journal. `nova/solo-table-journal`.
 - **Nova, 26 Dec** Prevent duplicate meal charges after a paid order or correction. `nova/solo-prepaid-table`.
