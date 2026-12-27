@@ -25,7 +25,7 @@ const STRONG = /\b(?:trae(?:me|nos|le|les)?|traiga(?:n|me|nos|le|les)?|traigan(?
 const WEAK = /\b(?:quiero|queremos|quisiera|quisieramos|dame|danos|deme|denos|para mi|para ella|para el|me gustaria|nos gustaria|(?:i|we)(?:'d| would) like|(?:i|we) want|(?:can|could|may) (?:i|we) (?:have|get)|give (?:me|us)|for me|for her|for him)\b/u;
 const SERVER = /\b(?:meser[oa]s?|moz[oa]s?|mos[oa]|camarer[oa]s?|posader[oa]s?|tabernero|tabernera|waiter|waitress|server|barmaid|barkeep|innkeeper)\b/u;
 const ALL = /\b(?:todo|eso|lo (?:que|de) (?:pedimos|pedi|ordenamos|ordene|siempre)|(?:nuestro|el|mi) pedido|(?:nuestra|la|mi) orden|everything|that|it all|what (?:we|i) (?:ordered|asked for)|(?:our|the|my) order)\b/u;
-const FETCH = /\b(?:(?:nuestra|la|mi) (?:comida|cena)|(?:our|the|my) (?:food|dinner|meal|supper))\b/u;
+const FETCH = /\b(?:(?:nuestra|la|mi) (?:comida|cena|almuerzo)|(?:our|the|my) (?:food|dinner|meal|supper|lunch))\b/u;
 const WHERE = /\b(?:donde esta|ya viene|cuando (?:llega|viene)|se (?:tarda|demora)|falta mucho|where(?:'s| is)|is (?:it|the food|our food) (?:coming|ready)|how long)\b/u;
 const CANCEL = /\b(?:cancel(?:a|e|o|en|amos|ar)?|olvid(?:a|e|en|emos)|forget|never mind|ya no quer(?:emos|o))\b[^.!?]{0,30}\b(?:pedido|orden|comida|cena|postre|order|food|dinner|dessert)\b/u;
 const NOT = /\b(?:no|nunca|never|don't|do not|not|sin|without|si|if|ayer|yesterday|manana|tomorrow|otro dia|someday|algun dia)\b/u;
@@ -66,9 +66,55 @@ export function dishesIn(raw) {
   for (const d of out.filter(d => d.kind === 'side' && !d.qty)) if ((main.name + d.name).length < TABLE_LIMITS.name - 6) main.name += (es ? ' con ' : ' with ') + d.name;
   return out.filter(d => d.kind !== 'side' || d.qty);
 }
+// A reference to an existing meal is not an order. Keep this narrow: a
+// correction about the room must never cancel drinks or another course.
+const mealWords = /\b(?:comidas?|almuerzos?|porciones|raciones|platos?|lunch(?:es)?|food|meals?|servings?|portions?)\b/u;
+const paidWords = /\b(?:ya (?:\w+ ){0,4}(?:pague|pagamos|cobraste|cobraron|pagad[oa]s?|pag[oa]s?)|already (?:\w+ ){0,3}(?:paid|charged)|paid (?:\w+ ){0,4}already|no (?:me )?(?:cobres|cobren|vuelvas a cobrar)(?: \w+){0,4} (?:otra vez|de nuevo|denuevo|dos veces)|do not charge (?:me |us )?(?:again|twice)|don't charge (?:me |us )?(?:again|twice))\b/u;
+const genericMeal = d => d.kind === 'meal' && /^(?:comidas?|almuerzos?|meals?|lunch(?:es)?)$/u.test(flat(d.name));
+export function mealCorrection(raw, items) {
+  const f = flat(raw);
+  if (/[?¿]/u.test(f) || !paidWords.test(f) || /\b(?:room|nights?|habitacion|cuarto|noches?|rent|renta|bebidas?|drinks?|postres?|desserts?)\b/u.test(f)) return false;
+  return mealWords.test(f) || items.length === 1 && genericMeal(items[0]) && /\b(?:eso|esto|that|it)\b/u.test(f);
+}
+// Cancel the queued generic line only. No free dishes, invented payment or purse change.
+export function dropMeal(state) {
+  const t = state.table;
+  if (!t?.items.some(genericMeal)) return false;
+  t.items = t.items.filter(d => !genericMeal(d));
+  if (!t.items.length && !t.served.length && !t.menu) delete state.table;
+  return true;
+}
+// Only a real, same-visit debit in the engine ledger can back a correction.
+// The narrator, player-supplied amounts and NPC memories are never receipts.
+export function priorMeal(state, before) {
+  const rows = state.history.outcomes || [];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const row = rows[i], line = row.text.en;
+    if (row.placeId !== state.location.placeId || (row.siteId ?? null) !== (state.location.siteId ?? null) ||
+        state.history.turns - row.turn > 40 || /(?:Inside: |Outside the premises|Arrival: |Returned to checkpoint|^Meal charge reversed)/u.test(line)) break;
+    if (row.turn >= before) continue;
+    if (/^Brought to the table:/u.test(line)) break;
+    const paid = line.match(/^Resolved action: Pay: ([^·;]+) · [^;]+; Actual coin change: -([1-9]\d*) Bits\b/u);
+    if (paid && mealWords.test(flat(paid[1]))) return Number(paid[2]);
+  }
+  return 0;
+}
+export function disputedDebit(state) {
+  const t = state.table, dish = t?.served.at(-1);
+  if (!dish || !genericMeal(dish) || t.items.length || dish.qty !== 1 || !dish.price) return 0;
+  // Legacy duplicate: the automatic delivery immediately followed a private
+  // correction. Never reverse an ordinary second order on a player's word.
+  if (!state.history.recent.some(r => r.turn === t.turn - 1 && r.action === 'ooc')) return 0;
+  const receipt = state.history.outcomes?.find(o => o.turn === t.turn);
+  if (!receipt?.text.en.startsWith('Brought to the table: '+tableNames([dish])+'. You pay ') ||
+      !receipt.text.en.match(new RegExp('Actual coin change: -'+dish.price+' Bits(?:;|$)'))) return 0;
+  return priorMeal(state, t.turn) >= dish.price ? dish.price : 0;
+}
+
 // What the line does to the table: { type: 'order'|'menu'|'deliver'|'cancel'|'count', … } or null.
 export function readTable(raw, { open = [], menu = [], toServer = false } = {}) {
   const f = flat(raw);
+  if (paidWords.test(f) && mealWords.test(f) && !/\b(?:otr[oa]s?|another|extra|more)\b/u.test(f)) return null;
   if (open.length && CANCEL.test(f)) return { type: 'cancel' };
   const parts = String(raw || '').normalize('NFC').split(/[.!?¿¡;\n"“”«»*]+|,?\s+(?:and|y)\s+(?=(?:bring|get|tr[aá]e|tr[aá]i|s[ií]rv|res[eé]rv|ap[aá]rt)\p{L}*)/iu).map(s => s.trim()).filter(Boolean);
   if (!open.length && STRONG.test(f) && /\b(?:lo que (?:pedimos|pedi|ordenamos)|what we ordered|(?:nuestro|our) (?:pedido|order))\b/u.test(f) || !open.length && WHERE.test(f) && FETCH.test(f)) return { type: 'none' };
@@ -77,6 +123,7 @@ export function readTable(raw, { open = [], menu = [], toServer = false } = {}) 
   let deliver = false, count = null;
   for (const p of parts) {
     const c = flat(p), strong = STRONG.test(c), asks = strong || WEAK.test(c) && served;
+    if (paidWords.test(c) || !open.length && /\b(?:lo que pedimos|que ya pedimos|we ordered|i ordered|que pedi|que ordenamos)\b/u.test(c)) continue;
     if (NOT.test(c) && !/\b(?:solo|only|just)\b/u.test(c)) { if (/\b(?:no|don't|not)\b/u.test(c)) continue; if (/\b(?:si|if|ayer|yesterday|manana|tomorrow|algun dia|someday)\b/u.test(c)) continue; }
     if (open.length && (WHERE.test(c) || strong && (ALL.test(c) || FETCH.test(c)))) { deliver = true; continue; }
     const dishes = dishesIn(p), us = pair || /\b(?:nos|\p{L}+nos|us|we|we'll|we'd|queremos|pedimos|ordenamos)\b/u.test(c);
@@ -110,6 +157,11 @@ export function tableTurn(state, { raw, turn, market, venue, toServer, quiet }) 
   if (read?.type === 'none') return { event: 'none', items: [] };
   if (read?.type === 'count' && open.length) { const last = open.at(-1); if (last.qty !== read.qty) { if (tableTotal(open) + (read.qty - last.qty) * last.price > state.purse.bits) return null; last.qty = read.qty; t.turn = turn; return { event: 'ordered', items: open }; } }
   if (read?.type === 'order') {
+    // "Bring the meal" after a separate payment asks for delivery. A fresh
+    // order ("another lunch", "two meals") still goes through normally.
+    if (read.items.every(genericMeal) && FETCH.test(flat(raw)) &&
+        !/\b(?:otr[oa]s?|mas|extras?|another|more|additional|new|nuev[oa]s?)\b/u.test(flat(raw)) &&
+        priorMeal(state, turn)) return null;
     const add = read.items.map(d => ({ d, row: rowOf(d.kind, market) })).filter(x => x.row).map(({ d, row }) => ({ kind: d.kind, name: d.name, qty: d.qty, item: row.id, price: row.price }));
     if (add.length) {
       const items = open.map(d => ({ ...d }));

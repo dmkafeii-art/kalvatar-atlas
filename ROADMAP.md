@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 26 Dec** Prevent duplicate meal charges after a paid order or correction. `nova/solo-prepaid-table`.
 - **Merged — Flare (26 Dec):** walking to people the story has placed. Branch `flare/solo-walk-to-them`.
 - **Merged — Flare (26 Dec):** whoever takes a job is paid for it, not charged. Branch `flare/solo-deal-direction`.
 - **Merged — #290 — Flare (26 Dec):** what the first test with the real GM showed: compound messages, people who never arrived, leads. Branch `flare/solo-real-dm`.
