@@ -207,6 +207,40 @@ for (const lang of ['es', 'en']) {
   version = after.body.version; const stale = await api.post(path + '/turns', { ...body, turnId: rid() }); ok(stale.status === 409 && bitsNow().purse.bits === 900, 'an old tab cannot pay again');
   const view = (await api.get(path)).body; ok(JSON.stringify(view).includes('"nightsLeft":7'), 'the stay is there when the game is reopened');
 }
+// Reproduce older journal entries through the live save API. The two
+// receipts survive a failed review and the loss of the transient table.
+{
+  let testTime=Date.now();
+  const {db,service}=makeService({narrator:mock,now:()=>testTime}), me=signIn(db,{email:'meals@example.test'}),api=client(service,me.cookie);
+  const made=await api.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'es'});
+  const id=made.body.save.id,path='/api/solo/saves/'+id+'/turns';
+  let version=made.body.save.version;
+  const send=async a=>{
+    testTime+=15000;
+    const body={turnId:rid(),expectedVersion:version,action:typeof a==='string'?{type:'free',text:a}:a};
+    const r=await api.post(path,body);
+    if(r.status!==200)throw Error('meal audit turn '+r.status+' '+JSON.stringify(r.body).slice(0,180));
+    version=r.body.version;
+    return r.body.turn;
+  };
+  await send(pick('shop:inn'));
+  const review='(Corrige el cobro duplicado de la comida)';
+  for(let i=0;i<2;i++){
+    await send('Tráeme una comida.');
+    await send('(Sigue la escena.)');
+    // Replay a correction that the old engine accepted only as narration.
+    db.sql.prepare("UPDATE solo_turns SET response=json_set(response,'$.journal.input.text',?) WHERE save_id=? AND base_version=?").run('(Las seis porciones ya estaban pagadas, no me cobres otra vez.)',id,version-1);
+    const charged=await send('Hablo de mi juventud.');
+    ok(charged.delta.bits===-3,'a committed automatic debit');
+    if(!i)await send('(Volvamos a la mesa.)');
+  }
+  const saved=JSON.parse(db.sql.prepare('SELECT state FROM solo_saves WHERE id=?').get(id).state);
+  delete saved.table; saved.history.outcomes=[]; saved.history.recent=[];
+  db.sql.prepare('UPDATE solo_saves SET state=? WHERE id=?').run(JSON.stringify(saved),id);
+  const back=await send(review);
+  ok(back.delta.bits===6,'journal recovers both disputed charges after state rotation: '+back.narration);
+  ok((await send(review)).delta.bits===0,'a fresh request cannot refund either receipt again');
+}
 ok(dealDays('jornada de trabajo').days == null && dealDays('5 olas al día').days == null && dealDays('hace tres días').days == null, 'work shifts, rates and the past are not stays');
 ok(readDeal('Hola, buenos días', { judge: notAnAct }) === null || !readDeal('Hola, buenos días', { judge: notAnAct }).act, 'a greeting is not a deal');
 ok(bargain({ id: 'a', relationship: { trust: 5 }, memory: [] }, 7, 70, 10).dc <= bargain({ id: 'a', relationship: { trust: 0 }, memory: [] }, 7, 70, 10).dc, 'trust makes bargaining no harder');

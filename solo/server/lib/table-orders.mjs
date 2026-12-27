@@ -70,10 +70,11 @@ export function dishesIn(raw) {
 // correction about the room must never cancel drinks or another course.
 const mealWords = /\b(?:comidas?|almuerzos?|porciones|raciones|platos?|lunch(?:es)?|food|meals?|servings?|portions?)\b/u;
 const paidWords = /\b(?:ya (?:\w+ ){0,4}(?:pague|pagamos|cobraste|cobraron|pagad[oa]s?|pag[oa]s?)|already (?:\w+ ){0,3}(?:paid|charged)|paid (?:\w+ ){0,4}already|no (?:me )?(?:cobres|cobren|vuelvas a cobrar)(?: \w+){0,4} (?:otra vez|de nuevo|denuevo|dos veces)|do not charge (?:me |us )?(?:again|twice)|don't charge (?:me |us )?(?:again|twice))\b/u;
+const dispute = /\b(?:ya (?:me |nos |te |lo |la |las |se |habia |habian |habias |he |hemos |habiamos |le |les |estaban |estaba |estan |esta |eso |todo |quedo |fue |fueron )*(?:pagad[oa]s?|pag[oa]s?|pague|pagamos|cobrad[oa]s?|cobraste|cobraron)|(?:cobro|cargo) (?:doble|duplicado)|(?:vuelves? a cobrar|cobrando (?:de nuevo|denuevo|otra vez))|(?:double|duplicate) charge|paid (?:for )?(?:this|that|it) already)\b/u;
 const genericMeal = d => d.kind === 'meal' && /^(?:comidas?|almuerzos?|meals?|lunch(?:es)?)$/u.test(flat(d.name));
 export function mealCorrection(raw, items) {
-  const f = flat(raw);
-  if (/[?¿]/u.test(f) || !paidWords.test(f) || /\b(?:room|nights?|habitacion|cuarto|noches?|rent|renta|bebidas?|drinks?|postres?|desserts?)\b/u.test(f)) return false;
+  const f = flat(raw).replace(/\s+/gu,' ');
+  if ((/[?¿]/u.test(f) && !/\b(?:ya (?:pague|pagamos)|i already paid|we already paid|cobro duplicado|duplicate charge)\b/u.test(f)) || !(paidWords.test(f)||dispute.test(f)) || /\b(?:room|nights?|habitacion|cuarto|noches?|rent|renta|bebidas?|drinks?|postres?|desserts?)\b/u.test(f)) return false;
   return mealWords.test(f) || items.length === 1 && genericMeal(items[0]) && /\b(?:eso|esto|that|it)\b/u.test(f);
 }
 // Cancel the queued generic line only. No free dishes, invented payment or purse change.
@@ -111,10 +112,46 @@ export function disputedDebit(state) {
   return priorMeal(state, t.turn) >= dish.price ? dish.price : 0;
 }
 
+// Newest first. A successful review closes the audited interval. A refusal
+// leaves it open. Only the engine's confirmed single-dish debit can be undone.
+export function mealDebits(state, venue, rows) {
+  const names = x => typeof x==='string'?[x]:[x?.en,x?.es].filter(Boolean);
+  const current = names(venue.venueName||venue.name);
+  const visit=[];
+  for(const r of rows){
+    if(r.turn!==state.history.turns-visit.length || r.placeId!==state.location.placeId ||
+       (r.siteId??null)!==(state.location.siteId??null) || !names(r.interior).some(n=>current.includes(n)) ||
+       (r.actionId==='table:review'&&r.bits>0))break;
+    visit.push(r);
+  }
+  const debits=[];
+  let paid=false, priorNote=false, disputed=-1;
+  for(const row of visit.reverse()){
+    const fact=row.fact||'', input=flat(row.input);
+    const m=fact.match(/^Brought to the table: 1 × (comida|almuerzo|meal|lunch)\. You pay ([1-9]) Bits?\./iu);
+    const dish={kind:'meal',name:m?.[1]||'comida'};
+    // A complaint before delivery withdraws authorization even if an old
+    // prepayment was recorded as a cash handover instead of a named bill.
+    const objection=mealCorrection(input,[dish]) ||
+      (mealWords.test(input)&&/\b(?:ya (?:\w+ ){0,6}(?:pagad[oa]s?|pague|pagamos|cobraste|cobraron)|already paid|otra vez|de nuevo|denuevo|again|twice|duplicad[oa]|doble|reintegro|refund)\b/u.test(input));
+    if(objection||row.actionId==='table:review'&&row.bits===0)disputed=row.turn;
+    else if(readTable(input,{toServer:true})?.items?.some(genericMeal)){disputed=-1;paid=false;}
+    if(m&&row.bits===-Number(m[2])&&fact.includes('Actual coin change: '+row.bits+' Bits')&&
+       (row.turn-disputed<=2&&disputed>=0 || paid&&priorNote)){
+      debits.push({turn:row.turn,name:m[1],bits:-row.bits});
+      disputed=-1;
+    }
+    if(row.bits<0&&/^Resolved action: Pay: /u.test(fact)&&mealWords.test(flat(fact.split(' · ')[0])))paid=true;
+    if(m)paid=false;
+    priorNote=row.kind==='ooc';
+  }
+  return debits;
+}
+
 // What the line does to the table: { type: 'order'|'menu'|'deliver'|'cancel'|'count', … } or null.
 export function readTable(raw, { open = [], menu = [], toServer = false } = {}) {
   const f = flat(raw);
-  if (paidWords.test(f) && mealWords.test(f) && !/\b(?:otr[oa]s?|another|extra|more)\b/u.test(f)) return null;
+  if ((paidWords.test(f)||dispute.test(f)) && mealWords.test(f) && !/\b(?:otr[oa]s?|another|extra|more)\b/u.test(f)) return null;
   if (open.length && CANCEL.test(f)) return { type: 'cancel' };
   const parts = String(raw || '').normalize('NFC').split(/[.!?¿¡;\n"“”«»*]+|,?\s+(?:and|y)\s+(?=(?:bring|get|tr[aá]e|tr[aá]i|s[ií]rv|res[eé]rv|ap[aá]rt)\p{L}*)/iu).map(s => s.trim()).filter(Boolean);
   if (!open.length && STRONG.test(f) && /\b(?:lo que (?:pedimos|pedi|ordenamos)|what we ordered|(?:nuestro|our) (?:pedido|order))\b/u.test(f) || !open.length && WHERE.test(f) && FETCH.test(f)) return { type: 'none' };
@@ -123,10 +160,12 @@ export function readTable(raw, { open = [], menu = [], toServer = false } = {}) 
   let deliver = false, count = null;
   for (const p of parts) {
     const c = flat(p), strong = STRONG.test(c), asks = strong || WEAK.test(c) && served;
-    if (paidWords.test(c) || !open.length && /\b(?:lo que pedimos|que ya pedimos|we ordered|i ordered|que pedi|que ordenamos)\b/u.test(c)) continue;
+    if (paidWords.test(c) || dispute.test(c) || !open.length && /\b(?:lo que pedimos|que ya pedimos|we ordered|i ordered|que pedi|que ordenamos)\b/u.test(c)) continue;
     if (NOT.test(c) && !/\b(?:solo|only|just)\b/u.test(c)) { if (/\b(?:no|don't|not)\b/u.test(c)) continue; if (/\b(?:si|if|ayer|yesterday|manana|tomorrow|algun dia|someday)\b/u.test(c)) continue; }
     if (open.length && (WHERE.test(c) || strong && (ALL.test(c) || FETCH.test(c)))) { deliver = true; continue; }
     const dishes = dishesIn(p), us = pair || /\b(?:nos|\p{L}+nos|us|we|we'll|we'd|queremos|pedimos|ordenamos)\b/u.test(c);
+    // "For me, the food ..." in conversation is not a new purchase.
+    if (!strong && dishes.length && dishes.every(genericMeal) && !/\b(?:dame|danos|deme|denos|quiero|quisiera|queremos|quisieramos|give|want|like|have|get|gustaria)\b/u.test(c)) continue;
     if (asks && dishes.length) { orders.push(...dishes.map(d => ({ ...d, qty: d.qty && !pair ? d.qty : pair ? 2 : us && d.kind !== 'dessert' ? 2 : 1 }))); continue; }
     const number = (c.match(/\b(dos|tres|cuatro|cinco|seis|un[oa]?|two|three|four|five|six|one|[1-9])\b/u) || [])[1], n = number ? COUNT[number] || Number(number) : null;
     if (asks && !dishes.length && menu.length && (n || ALL.test(c) || /\b(?:traenos|traeme|bring (?:us|me))$/u.test(c))) { orders.push(...menu.map(d => ({ ...d, qty: n || (us && d.kind !== 'dessert' ? 2 : 1) }))); continue; }
