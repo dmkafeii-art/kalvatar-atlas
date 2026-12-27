@@ -1,4 +1,4 @@
-import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } from './notebook.mjs';
+import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories, rememberPersonalPromises, personalPromise } from './notebook.mjs';
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
@@ -4723,6 +4723,15 @@ export function createEngine({ world, scenarios = [] }) {
         if(opportunity)r.unasked=opportunity.rule;
       }
     }
+    // Scoped promises are recalled only for the current, actually present addressee,
+    // after all cast and addressee changes (never through an absent speaker).
+    if(!restoring&&!oocOnly&&!direction&&!signal){
+      const here=npcsHere(next), id=narrateCtx.conversation.addressed?.id||narrateCtx.conversation.focus?.id||(here.length===1?here[0].id:null);
+      if(id&&!narrateCtx.conversation.absentAddressee&&!narrateCtx.conversation.calledName&&here.some(n=>n.id===id&&n.met)&&narrateCtx.npcs.some(n=>n.id===id)){
+        const about=[ctx.input.inCharacter,textOf(next.npcs[id].name,lang)].join(' ');
+        narrateCtx.notebook=notesFor(next,about,14,{listener:id,day:clockOf(next).dayOfStory}).map(n=>({...n,text:suggestive(n.text,lang)||n.text}));
+      }
+    }
     if(!restoring&&!oocOnly){
       if(ctx.archivedOutcomes?.length)narrateCtx.confirmedOutcomes=[...(narrateCtx.confirmedOutcomes||[]).slice(0,1),...ctx.archivedOutcomes,...(narrateCtx.confirmedOutcomes||[]).slice(1)].slice(0,4);
       if(ctx.journalRecall?.length){
@@ -5210,6 +5219,22 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&next.purse.bits>state.purse.bits&&(wagePaid||['work','quest'].includes(selected?.kind)))next.history.gained=turn;
     // What must outlive the last few turns: the GM's own notes, and whatever the player dictated in an aside.
     if(!restoring){
+      // Record actual words, not a proposal from the model. Never capture from
+      // asides, thought/actions, the wrong speaker, a private moment or a move.
+      if(!oocOnly&&!direction&&!signal&&!check&&!misvoiced&&!nv.value.interlude&&!state.history.intimate&&
+         action.type==='free'&&(!selected||selected.kind==='talk')&&!agreement&&!payment&&!ctx.input.outOfCharacter.length&&
+         !narrateCtx.conversation.absentAddressee&&!narrateCtx.conversation.calledName&&
+         JSON.stringify(state.location)===JSON.stringify(next.location)&&next.status==='active'){
+        const here=npcsHere(next), explicit=narrateCtx.conversation.addressed?.id;
+        const focus=narrateCtx.conversation.focus?.id;
+        const speakers=[...new Set((nv.value.speech||[]).map(q=>q.npc))];
+        const listener=explicit||(here.length===1?here[0].id:focus&&speakers.length===1&&speakers[0]===focus?focus:null);
+        if(listener&&state.npcs[listener]?.met&&here.some(n=>n.id===listener)&&narrateCtx.npcs.some(n=>n.id===listener)){
+          rememberPersonalPromises(next,{listener,alone:here.length===1,playerLine:ctx.input.inCharacter,
+            narration:nv.value.narration,speech:nv.value.speech,day:clockOf(next).dayOfStory,language:lang,
+            name:textOf(next.npcs[listener].name,lang),soften:x=>suggestive(x,lang)||x});
+        }
+      }
       if(!oocOnly&&noteRequests.length)record.rejected.push(...takeNotes(next,noteRequests,{day:clockOf(next).dayOfStory,soften:x=>suggestive(x,lang)||x}).map(r=>({stage:'notebook',...r})));
       const dictated=action.type==='free'?dictatedNote(ctx.input.outOfCharacter):null;
       if(dictated)try{addNote(next,{kind:'fact',text:dictated,by:'player',day:clockOf(next).dayOfStory})}catch(e){record.rejected.push({stage:'notebook',why:e.code||'invalid_note'})}
@@ -5226,7 +5251,8 @@ export function createEngine({ world, scenarios = [] }) {
          !selected&&!signal&&!check&&!misvoiced&&!ctx.input.outOfCharacter.length&&!nv.value.interlude&&
          !state.history.intimate&&npcsHere(next).some(n=>n.id===listener)){
         const detail=personalDetail(ctx.input.inCharacter);
-        if(detail){
+        const promise=personalPromise(ctx.input.inCharacter,textOf(next.npcs[listener].name,lang));
+        if(detail&&!(promise&&(next.history.notebook||[]).some(n=>n.personal?.npc===listener&&n.personal.from==='player'&&n.text.endsWith(promise.line)))){
           const person=next.npcs[listener];
           person.memory=person.memory.filter(m=>!m.text.startsWith(detail.key));
           applyEffects(next,[{type:'npc_memory',npc:listener,text:detail.text}],turn,scenario,notes);

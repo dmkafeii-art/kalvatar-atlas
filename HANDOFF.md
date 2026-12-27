@@ -7,6 +7,14 @@
 - Both sides must be worth the same and the coins must be in the purse. Otherwise, or elsewhere, nothing moves and the GM is told so (`resolution.coinExchange`).
 - Tests: `server-coin-change-check.mjs`. Server only.
 
+||||||| b610998
+## 27 Dec — Nova, personal promises that survive the scene (`nova/solo-personal-promises`)
+
+- Reuse `history.notebook` rather than add another ledger: an explicit, ordinary-life personal promise can carry `personal:{npc,from}` and an optional `dueDay` (only explicit tomorrow). Captured from the committed turn and present addressee; NPC pledges require an attributed quote in a one-on-one encounter. No inferred consent, payment, service, travel, trust effects or private-scene changes.
+- Scoped notes are recalled for the actual addressee after cast filtering, not for other NPCs; the prompt says to keep details discreet in company and never let reminders take over the answer. Existing generic notebook and legacy saves remain valid. Never close a scoped promise from a model proposal alone: the owner opens/closes it in Journal → Notes. A due day is not a failure; the game does not punish or advance the scene automatically.
+- Client v106 shows due day on open notes. The narrow bilingual detector deliberately skips ambiguous, conditional or commercial lines; the general GM notebook remains available for other plans. No retroactive inference.
+- Tests: `server-personal-promises-check.mjs` (also imported by `server-ties-check.mjs`), both languages, capture, date, deduplication, scope, manual completion and existing notes. Integration checks assert real addressee recall vs other NPC, no location change or charge. Local parser/validation checks passed; verify full CI and live behavior before calling the integration proven.
+
 ## 27 Dec 2026: Flare, bonds that grow and more to do with free days (`flare/solo-bonds`)
 
 - **Why the numbers barely moved:** the only source was a GM proposal, one point per person and story day. A save with hundreds of turns in a few story days stayed near zero.

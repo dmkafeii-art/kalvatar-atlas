@@ -8,6 +8,7 @@ import { editContact } from '../server/lib/contacts.mjs';
 import { editNote, editTie, editBondDate, canTie, tieRule, settleTie, tiesView, restoreTies, validateSecretTies } from '../server/lib/secret-ties.mjs';
 import { buildPrompt, estimateTokens } from '../server/lib/narrator/prompt.mjs';
 import { validateState } from '../server/lib/state.mjs';
+import './server-personal-promises-check.mjs';
 
 const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', MERIT = 'local:scene:7', KID = 'local:didi';
 let seen = null, reply = {};
@@ -98,6 +99,24 @@ for (const lang of ['en', 'es']) {
   const remembered=(await play(focused,detail)).state;
   validateState(remembered,E.world);
   ok(remembered.npcs[MERIT].memory.some(m=>m.text.endsWith(detail))&&!remembered.npcs[NELL].memory.some(m=>m.text.endsWith(detail)),lang+' only the listener remembers');
+  // A promise in a normal conversation is not a purchase, travel or new
+  // relationship stage. The actual listener, not the group, gets it back.
+  {
+    const spoken=structuredClone(focused);
+    reply={speaker:MERIT,speech:[{index:0,npc:MERIT}],narration:t('Merit nods. “I will be here.”','Merit asiente. «Estaré aquí.»')};
+    const line=t('Merit, I promise to visit tomorrow','Merit, te prometo que volveré mañana');
+    const result=await play(spoken,line), saved=result.state;
+    validateState(saved,E.world);
+    const promise=saved.history.notebook?.find(n=>n.personal?.npc===MERIT&&n.personal.from==='player');
+    ok(promise?.dueDay===promise.day+1,lang+' explicit personal promise survives the turn with its deadline');
+    ok(saved.purse.bits===spoken.purse.bits&&JSON.stringify(saved.location)===JSON.stringify(spoken.location),lang+' promise does not spend or move');
+    await play(saved,t('Merit, how are you?', 'Merit, ¿cómo estás?'));
+    ok(seen?.notebook?.some(n=>n.id===promise.id),lang+' actual addressee recalls the promise');
+    reply={speaker:NELL,speech:[{index:0,npc:NELL}],narration:t('Nell smiles. “Fine.”','Nell sonríe. «Bien.»')};
+    await play(saved,t('Nell, how are you?', 'Nell, ¿cómo estás?'));
+    ok(!seen?.notebook?.some(n=>n.id===promise.id),lang+' another speaker does not receive the promise note');
+    reply={};
+  }
   // The owner's report: a connection with the name of somebody already there.
   const contact = { name: 'Merit', kind: 'other', role: '', notes: 'x', lead: '' };
   ok(throws(() => editContact(s, E.world, contact), 'refused').code === 'contact_known', lang + ' and the reason is told');
