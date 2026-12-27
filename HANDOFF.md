@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, the captain, the gentleman and the room in the game (`flare/solo-atlas-captain`)
+
+- `main` merged in: 713 entries. The GM now knows Captain Farlight, Sebran Wellgrace, the room over the sail-loft and Didi's fee, with their walls as private lore. What was lived in a save still wins.
+
 ## 26 Dec — Nova, journal-backed table corrections (`nova/solo-table-journal`)
 
 - The same explicit meal review now reads up to 160 committed turns of this save and timeline. Stop at a break in the visit or the last successful review. Match each single generic delivery to its actual negative delta and dispute. No narration or claimed credit amount determines a refund.
@@ -1127,6 +1131,16 @@ Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/
 - `solo/index.html`: bilingual standalone scripted interface, four verified starts (Goldwind, Duskmire Haven, Slatemouth and Kaskan), approved existing art, five profession bonuses plus untrained, backstory, d20, three turns, limited keyword input and local save/resume. No AI, deployment, combat, travel or recruitment yet. No Atlas navigation or canonical entries changed. Browser QA pending; serve the branch checkout locally and open `/solo/`.
 - Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
 
+
+||||||| 8b4de7b
+## 2026-12-26, Flare: the captain, the gentleman and the room
+
+- Kafeii approved as canon the captain's offer, the gentleman of the silk, the room over the sail-loft and Didi's fee, and asked for more of all four.
+- New entries: `ingrith-farlight` (Captain of the Late Supper), `sebran-wellgrace` (the silk) and `room-over-the-sail-loft` (Old Tansy Plume's letters, Marthe Boltrope's loft). `didi` gains Five Bits, and lunch. `marit` gains a paragraph in the room and in the silk. New lines behind all five walls.
+- What Kafeii has not read yet: the names and the new scenes, all by Flare.
+- Before writing about Didi or the captain, read their walls. Public text gives nothing away, in either language.
+- No portraits yet for the captain, Wellgrace or the room (Nova leads art).
+- Versions: `entries.json` v188, `pack2` 192 / v200, `app.js` v332, expedition data v47 / js v49, economy v16, places v5.
 
 ## 2026-12-26, Flare: Merita Threadgold
 
