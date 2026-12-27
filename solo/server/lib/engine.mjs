@@ -6,7 +6,7 @@ import { runShareOuts, investmentContext } from './working-account.mjs';
 import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
 import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
-import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
+import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
@@ -1066,6 +1066,10 @@ export function createEngine({ world, scenarios = [] }) {
     const loc=state.location,rates=dealRates(world,loc.placeId),here=npcsHere(state).filter(n=>n.met||n.status==='companion');
     const host=innHost(state,p.text),open=openDeal(state),done=recentlySettled(state),room=activeRoom(state),mine=sameSpot(state,room);
     const named=here.filter(n=>namesIn(p.text,n)),focus=here.find(n=>n.id===state.history.focus)||null;
+    // A trip limit or job listing isn't a room reservation either.
+    if(p.days&&/\b(?:de viaje|de ida y vuelta|incluido el regreso|como maximo|maximo de|of travel|round trip|including the return|at most)\b/u.test(p.text)&&
+       !/\b(?:habitacion|cuarto|noches?|room|nights?)\b/u.test(p.text)&&
+       !authorizesWages(raw,p.hire||hireKindOf(focus),p.days,notAnAct))return null;
     // Paid service by a person or a mount, unless the talk is about a room.
     let kind='lodging',target=null;
     if(p.hire&&!(p.lodging&&host)&&rates[p.hire]!=null){
@@ -1074,7 +1078,19 @@ export function createEngine({ world, scenarios = [] }) {
         if(!target&&!host)return null;
       }
       if(target||!isHiredPerson(p.hire))kind=p.hire;
-    }else if(!host&&!open&&focus&&hireKindOf(focus)&&p.days&&!p.lodging){kind=hireKindOf(focus);target=focus;}
+    }else if(!host&&!open&&focus&&hireKindOf(focus)&&p.days&&!p.lodging){
+      if(!authorizesWages(raw,hireKindOf(focus),p.days,notAnAct))return null;
+      kind=hireKindOf(focus);target=focus;
+    }else if(open&&isHiredPerson(open.kind)&&!p.lodging&&!p.hire){
+      // An existing offer stays attached to its worker, never to a room.
+      if(p.days||!/^(?:si|yes|vale|ok|de acuerdo|trato hecho|acepto|pago|te pago|i pay|deal|agreed|i accept)[.!]?$/u.test(p.text))return null;
+      kind=open.kind;target=state.npcs[open.target];
+      if(!target||!here.includes(target)||target.id!==state.history.focus)return null;
+    }
+    if(isHiredPerson(kind)){
+      const confirming=open?.kind===kind&&open.target===target?.id&&!p.days&&!p.hire;
+      if(!confirming&&(p.act==='pay'||p.act==='accept'||p.act==='yes')&&!authorizesWages(raw,kind,p.days,notAnAct))return null;
+    }
     // A bath is ordered from the keeper, not wished for in talk with somebody else.
     const asksHost=Boolean(host)&&(state.history.focus===host.id||namesIn(p.text,host)||p.act==='pay');
     const orders=/\b(?:quier\w+|quisier\w+|prepar\w+|necesit\w+|pid\w+|orden\w+|agreg\w+|anad\w+|sum\w+|inclu\w+|want|would like|prepare|draw|need|order|add|include|have)\b/u.test(p.text);
