@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-27, Nova — Threadgold portraits
+
+Kafeii approved Didi, Merit (straight broom) and the dock walk with Nell Brackwater. Galleries on all three entries, portraits and EN/ES share pages for didi and marit. App v333. New outfits remain a separate draft.
+
 ## 2026-12-27, Flare: ready prompts for every character (for Nova)
 
 - Kafeii wants to say only a name and get the picture. `ART-BRIEFS.md` has a prompt for each of the 61 characters and scenes without art, in Spanish, plus an index of the 139 with approved art and the file to use as reference.
