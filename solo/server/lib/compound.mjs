@@ -21,6 +21,30 @@ export function walkOf(text, moves) {
   const want = ' ' + bare(to) + ' ', hits = moves.filter(m => m.names.some(n => parts(n).some(p => want.includes(' ' + p + ' '))));
   return hits.length === 1 ? hits[0].id : null;
 }
+// "Camino hasta donde están las pescaderas": people of a trade, whom the story has already placed somewhere.
+const GROUP = /(?<!\p{L})(?:(?:hasta |hacia |a )?donde (?:estan|trabajan|venden|se juntan|andan|suelen estar)|(?:busco|buscamos|a buscar|encuentro|a ver|hablo con|hablar con|saludo a|voy con|me acerco a|hasta|hacia)(?: a)?|(?:to |over to )?where|(?:look for|looking for|find|to see|talk to|talk with|speak to|speak with|greet|over to|up to|to)) (?:las|los|the) (\p{L}{4,}(?:es|as|os|s|men|women|folk))(?!\p{L})/u;
+const NOT_FOLK = /^(?:muelles|puertos|calles|docks|stairs|streets|escaleras|astilleros|tiendas|shops|shipyards|barcos|ships|boats|demas|others|cosas|things|banos|baths|afueras|outskirts|jardines|gardens|ruinas|ruins|establos|stables|murallas|walls|puertas|gates)$/u;
+export function groupOf(text) {
+  const act = doing(text); if (!act || act.length > 480 || OTHER.test(fold(act))) return null;
+  for (const c of fold(act).split(/[.!;:,\n()]+|(?<=\?)/u)) {
+    if (/[?¿]/u.test(c)) continue; const m = GROUP.exec(c);
+    if (m && !NOT_FOLK.test(m[1]) && !NOT_NOW.test(c.slice(0, m.index + m[0].length))) return m[1];
+  }
+  return null;
+}
+const stem = w => w.replace(/(?:es|as|os|s)$/u, '').slice(0, 9);
+// Where the story last put them, newest text first: the one district named beside them. Two at once settle nothing.
+export function toldPlace(texts, group, moves) {
+  const near = new RegExp('(?<!\\p{L})' + stem(group), 'u');
+  for (const x of texts) {
+    const s = String(x || '').split(/(?<=[.!?…])["”»]?\s+|\n+/u).filter(Boolean).map(p => ' ' + bare(p) + ' ');
+    const at = v => moves.filter(m => m.names.some(n => parts(n).some(p => v.includes(' ' + p + ' ')))).map(m => m.id);
+    for (let i = s.length - 1; i >= 0; i--) if (near.test(s[i])) for (const v of [s[i], s[i + 1] || '', s[i - 1] || '']) { const hit = [...new Set(at(v))]; if (hit.length === 1) return hit[0]; if (hit.length) return null; }
+  }
+  return null;
+}
+// "Las pescaderas" are reached: one of them answers.
+export const oneOf = (group, es) => (es ? (/as$/u.test(group) ? 'una de las ' : 'uno de los ') : 'one of the ') + group;
 // Whether the act also looks for somebody: "voy al Puerto Soberano y busco a Merit".
 export function looksFor(text, name) {
   const f = ' ' + fold(doing(text)).replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/gu, ' ') + ' ', who = fold(name), first = who.split(/\s+/u)[0];

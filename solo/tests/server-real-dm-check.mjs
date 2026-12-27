@@ -6,7 +6,7 @@ import { epochAt } from '../server/lib/calendar.mjs';
 import { editContact, contactsHere } from '../server/lib/contacts.mjs';
 import { worksForThem } from '../server/lib/wages.mjs';
 import { validateState } from '../server/lib/state.mjs';
-import { walkOf, looksFor, spokenAfter, awaitedRole, dropWrongHour, FOUND } from '../server/lib/compound.mjs';
+import { walkOf, groupOf, toldPlace, looksFor, spokenAfter, awaitedRole, dropWrongHour, FOUND } from '../server/lib/compound.mjs';
 
 const E = engine(), counter = makeCounter(), ok = counter.assert, W = E.world;
 // Reading, on its own.
@@ -21,6 +21,8 @@ ok(dropWrongHour('Trabajas una hora. Son las diez y treinta y ocho. Nadie llega.
 ok(dropWrongHour('Son las nueve y media. Sopla el viento.', 21) === 'Son las nueve y media. Sopla el viento.' && dropWrongHour("It's ten in the morning. Gulls.", 9) === 'Gulls.' && dropWrongHour('Son las velas del puerto.', 3) === 'Son las velas del puerto.', 'a right one stays');
 for (const [text, reply, player, want] of [['De acuerdo.', '«Si me haces ese trabajo, las cinco Olas son tuyas. ¿De acuerdo?»', '', true], ['"Deal."', '"I will pay you 5 Bits for the morning."', '', true], ['Aquí están. Mis 5 Olas, por favor.', '', '', true], ['Trato hecho', '«Son 5 Olas.»', '¿Me pagas 5 Olas si cotejo la carga?', true],
   ['Trato hecho', '«Te guío por 5 Olas al día.»', 'Necesito un guía', false], ['"Deal, here you are."', '"I charge 5 Bits a day as a guide."', 'I need a guide', false], ['Te contrato por 5 Olas', '«Las cinco Olas son tuyas»', '', false], ['*miro el mar*', '', '', false]]) ok(worksForThem(text, { reply, player }) === want, 'who works for whom: ' + text + ' / ' + reply);
+for (const [t, g] of [['"Gracias." *me despido de las dos, camino hasta donde están las pescaderas del muelle y saludo a una de ellas* "Buenas."', 'pescaderas'], ['*busco a los estibadores*', 'estibadores'], ['*I walk over to where the fishwives are*', null], ['*I go to look for the fishwives*', 'fishwives'], ['*camino hasta los muelles*', null], ['*mañana busco a las pescaderas*', null], ['"¿Dónde están las pescaderas?"', null], ['*no busco a las pescaderas*', null]]) ok(groupOf(t) === g || g === null && t.includes('where the') && groupOf(t) === 'fishwives', 'people of a trade: ' + t + ' → ' + groupOf(t));
+ok(toldPlace(['No hay nadie.', 'Pregunta a las pescaderas. Las verás en el Puerto Bajo.'], 'pescaderas', MOVES) === 'move:b' && toldPlace(['Ask the fishwives at the Lower Harbor.'], 'fishwives', MOVES) === 'move:b' && toldPlace(['Las pescaderas van de los Muelles del Centinela al Puerto Bajo.'], 'pescaderas', MOVES) === null && toldPlace(['El Puerto Bajo es grande.'], 'pescaderas', MOVES) === null, 'and where the story put them');
 // In the game.
 let seen = null, reply = {}; const dm = { id: 's', live: false, pick: null, async interpret() { return { proposal: { affordance: dm.pick, intent: 'x', check: null }, usage: {} }; }, async narrate(c) { seen = c; return { proposal: { narration: 'Gulls.', speaker: null, choices: [], proposals: [], summary: 'x', ...(typeof reply === 'function' ? reply(c) : reply) }, usage: {} }; } };
 const play = async (s, text) => { const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text }, narrator: dm, dice: diceRoller([10, 10]) }); validateState(JSON.parse(JSON.stringify(r.state)), W); return r; };
@@ -54,6 +56,10 @@ for (const lang of ['en', 'es']) {
   r = await play(r.state, t('"See you soon, Ada." *I head back to the Sentinel Docks* "Nell, do you remember my grandfather?"', '"Nos vemos pronto, Ada." *vuelvo a los Muelles del Centinela con Nell* "Nell, ¿te acuerdas de mi abuelo?"'));
   ok(r.state.location.siteId === 'sentinel-docks' && r.state.history.focus === 'local:nell' && /Nell/.test(seen.resolution.sequence), lang + ' and Nell is the one who answers: ' + r.state.location.siteId + ' ' + r.state.history.focus);
   ok(/never add them again/.test(seen.resolution.clockRule), lang + ' the walk is already on the clock');
+  // Goodbye to both, the walk to people the story has placed, and the greeting.
+  const away = structuredClone(s); away.history.lastExchange = { ...(r.state.history.lastExchange), npc: 'local:nell', reply: t('"Ask the fishwives. You will find them at the Lower Harbor."', '«Pregunta a las pescaderas. Las encontrarás en el Puerto Bajo.»') };
+  r = await play(away, t('"See you later, Nell." *I say goodbye, walk to where the fishwives are and greet one of them* "Good afternoon. Do you know Merit?"', '"Nell, nos vemos luego." *me despido, camino hasta donde están las pescaderas del muelle y saludo a una de ellas* "Buenas tardes. ¿Conoce usted a Merit?"'));
+  ok(r.state.location.siteId === 'commons-harbor' && seen.resolution.awaited?.who === t('one of the fishwives', 'una de las pescaderas'), lang + ' there, with one of them: ' + r.state.location.siteId + ' ' + seen.resolution.awaited?.who);
   // The day and the month together.
   await play(s, t('"Nell, when is your birthday?"', '"Nell, ¿cuándo es tu cumpleaños?"'));
   const own = seen.lore.find(l => l.entry === 'nell-brackwater')?.text || ''; ok(own.includes(t('Ezra 11th (birth sign: Albatross)', '11 de Ezra (signo: Albatros)')), lang + ' birthday: ' + own.slice(0, 160));

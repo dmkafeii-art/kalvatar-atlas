@@ -46,7 +46,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
-import { doing, walkOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
+import { doing, walkOf, groupOf, toldPlace, oneOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
 import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
 import { rememberNight, nightRule, metAfter } from './night.mjs';
@@ -1709,6 +1709,16 @@ export function createEngine({ world, scenarios = [] }) {
     if(inFight(state)||lawStop(state))return null;
     const moves=offered.filter(a=>a.available&&a.kind==='move'&&a.id.startsWith('move:')).map(a=>{const s=world.siteOf(state.location.placeId,a.id.slice(5)),n=s?.name||s?.label;return {id:a.id,names:[n?.en,n?.es].filter(Boolean)};});
     const id=walkOf(text,moves);return id?offered.find(a=>a.id===id):null;
+  }
+  // "Hasta donde están las pescaderas": the way there is the one the story gave, lately or in the journal.
+  async function walkToThem(state,offered,text,recallPerson){
+    if(inFight(state)||lawStop(state)||['question','negation','hypothetical'].includes(notAnAct(doing(text))))return null;
+    const group=groupOf(text);if(!group)return null;
+    const moves=offered.filter(a=>a.available&&a.kind==='move'&&a.id.startsWith('move:')).map(a=>{const s=world.siteOf(state.location.placeId,a.id.slice(5)),n=s?.name||s?.label;return {id:a.id,names:[n?.en,n?.es].filter(Boolean)};});
+    const texts=[state.history.lastExchange?.reply,...[...(state.history.replies||[])].reverse()];
+    let id=moves.length?toldPlace(texts,group,moves):null;
+    if(!id&&moves.length&&recallPerson)try{id=toldPlace((await recallPerson(group)).filter(r=>state.history.turns-r.turn<=60).sort((a,b)=>b.turn-a.turn).map(r=>r.narration),group,moves);}catch{ /* a journal read never blocks a turn */ }
+    return id?offered.find(a=>a.id===id):null;
   }
   const metHere=state=>npcsHere(state).filter(n=>n.met||n.status==='companion').map(n=>({id:n.id,name:n.name.en}));
   function contactLeadRoute(state,offered,text){
@@ -3723,7 +3733,7 @@ export function createEngine({ world, scenarios = [] }) {
         const greeting=/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(plain);
         const candidates=offered.filter(a=>a.available&&a.kind==='talk'&&/^(talk|meet):/.test(a.id));
         const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(!ctx.conversation.addressed&&candidates.length===1?candidates[0]:null);
-        const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter)||walkBy(state,offered,ctx.input.inCharacter));
+        const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter)||walkBy(state,offered,ctx.input.inCharacter)||await walkToThem(state,offered,ctx.input.inCharacter,recallPerson));
         const roomText=plain.replace(/^\*+|[.!*]+$/gu,'').trim();
         const roomRent=/^(?:(?:i (?:want to|would like to)|i|we|quiero|queremos|quisiera|voy a|vamos a)\s+)?(?:rent|book|alquilo|alquilamos|alquilar|reservo|reservamos|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?(?: (?:for (?:two|us|the two of us|both of us)|para (?:dos|nosotros|los dos|las dos|ambos)))?$/u.test(roomText);
         const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|go up to|head up to|subo a|subir a|me voy a|regreso a|regresar a|vuelvo a|volver a|voy a|subimos a|subamos a|vamos a|regresamos a|volvemos a|nos vamos a|we (?:go(?: back| up)? to|return to|head (?:back|up) to))\s*(?:l )?\s*(?:my room|our room|the room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion|nuestr[oa] (?:cuarto|habitacion)|la habitacion|el cuarto|cuarto)(?: (?:juntos|juntas|together|de la mano|hand in hand))?$/u.test(roomText);
@@ -3928,7 +3938,9 @@ export function createEngine({ world, scenarios = [] }) {
       // "Vuelvo a los muelles con Nell", who works there: the way to her, not an invitation to whoever is here.
       const withWhom=/(?:^|\s)(?:con|with) (?:the |el |la )?([\p{L}]{2,})/u.exec(folded(doing(ctx.input.inCharacter)))?.[1];
       const waiting=withWhom&&!npcsHere(state).some(n=>folded(n.name.en).split(/\s+/u)[0]===withWhom)&&Object.values(state.npcs).some(n=>n.met&&folded(n.name.en).split(/\s+/u)[0]===withWhom);
-      if(t&&!companion&&!partyWalk&&!waiting&&!selected.sceneRoute){
+      // Whoever is told goodbye is not asked along.
+      const parting=!withWhom&&/(?<!\p{L})(?:me despido|nos vemos|adios|hasta (?:luego|pronto|manana|la vista)|goodbye|good bye|farewell|see you|take my leave)(?!\p{L})/u.test(folded(ctx.input.inCharacter));
+      if(t&&!companion&&!partyWalk&&!waiting&&!parting&&!selected.sceneRoute){
         record.rejected.push({stage:'interpret',why:'left with '+t+' without agreement'});
         selected=offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'walk-company'};
@@ -4546,7 +4558,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
       // Everybody spoke of whoever pays the crews and nobody ever saw them: gone to, looked for or waited for, they come.
-      const who=action.type==='free'&&!inFight(next)&&!['question','negation','hypothetical'].includes(notAnAct(doing(ctx.input.inCharacter)))?awaitedRole(ctx.input.inCharacter):null;
+      const who=action.type==='free'&&!inFight(next)&&!['question','negation','hypothetical'].includes(notAnAct(doing(ctx.input.inCharacter)))?awaitedRole(ctx.input.inCharacter)||(selected?.kind==='move'&&groupOf(ctx.input.inCharacter)?oneOf(groupOf(ctx.input.inCharacter),lang==='es'):null):null;
       if(who&&narrateCtx.nameCandidates.length&&!Object.values(next.npcs).some(n=>n.placeId===next.location.placeId&&n.memory.some(m=>m.text===FOUND+' '+who))){
         narrateCtx.resolution.awaited=awaitedRule(who);delete narrateCtx.resolution.unasked;delete narrateCtx.resolution.dialogue_director;
       }
