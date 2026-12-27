@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, the GM hears the Coinsday accounts (`flare/solo-accounts-told`)
+
+- Real GM test: the payment was right, but the GM had just written "you have received no payment". The accounts are closed after the telling.
+- `resolution.accounts` now carries the same lines, worked out on a copy of the state before the GM writes. The real ones still close on the final clock.
+- Tests: `server-holdings-check.mjs`. Server only.
+
 ## 27 Dec 2026: Flare, a wait before a line of talk (`flare/solo-wait-and-talk`)
 
 - Real GM test: "Espero una hora. \"Ceryn, ...?\"" was read as talk and the clock moved one minute.

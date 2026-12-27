@@ -53,6 +53,8 @@ for (const lang of ['en', 'es']) {
   // In play: the turn in which it falls due, and what the GM knows.
   const eve = structuredClone(a); toCoinsday(eve); eve.time.elapsedMinutes -= 1; const told = await E.playTurn({ state: eve, action: { type: 'free', text: lang === 'es' ? '*miro el mar un rato*' : '*I watch the sea for a while*' }, narrator: dm, dice: diceRoller([10, 10]) });
   ok(/Coinsday accounts|Cuentas del Monedía/.test(told.response.narration) && told.state.reckonersAccount.balanceBits > 0 && dm.seen.holdings.owned.length === 2, lang + ' in the story');
+  ok(told.response.narration.includes(dm.seen.resolution.accounts.settledNow), lang + ' the GM hears the same accounts first');
+  { const quiet = await E.playTurn({ state: told.state, action: { type: 'free', text: lang === 'es' ? '*miro el mar*' : '*I watch the sea*' }, narrator: dm, dice: diceRoller([10, 10]) }); ok(!dm.seen.resolution.accounts && dm.seen.holdings.owned.some(o => /already in savings|ya en los ahorros/.test(o.lastAccounts)) && !/Coinsday accounts|Cuentas del Monedía/.test(quiet.response.narration), lang + ' and only once'); }
   { const sells = holdingsContext(s, lang, lang === 'es' ? 'quiero comprar una casa' : 'I want to buy a house').forSaleHere; ok(sells.length === 9 && sells.some(x => x.price === (lang === 'es' ? '15 Orsales' : '15 Orsals')) && sells.filter(x => x.at).length === 3 && !JSON.stringify(sells).includes('Bits'), lang + ' prices as people say them, and where the hulls are'); }
   ok( holdingsContext(s, lang, 'Hello') === null, lang + ' the GM quotes the real prices');
 }
