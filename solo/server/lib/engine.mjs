@@ -2,11 +2,12 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories } f
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
+import { exchangeAsked, exchangePurse, exchangeText } from './coin-change.mjs';
 import { practiceBonus } from './practice.mjs';
 import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView, drawDays } from './downtime.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
 import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
-import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
+import { bankAccess, coinsForBits, coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { nextGrowth, shareDays, personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
@@ -3593,6 +3594,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {state:next,response:{turn,language:lang,narration:fact[lang],speaker:null,speech:[],action:{id:'clock',kind:'clock',label:lang==='es'?'Corregir el reloj':'Correct the clock'},check:null,delta:{...summarizeDelta(state,next),minutes:0},choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'local-clock',affordance:'clock',rejected:[],calls:[],dice:[]},checkpoint:null};
   }
   function isLocalBanking(state,action){return action.type==='choice'&&bankChoice(action.choiceId)}
+  const lang0=s=>s.language;
   function settleBanking(state,action){
     const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
     next.history.turns=turn;
@@ -3686,6 +3688,18 @@ export function createEngine({ world, scenarios = [] }) {
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
     const daysAsk=resume?null:downtimeAsk(state,action);
     if(daysAsk?.local)return settleDowntime(state,{...daysAsk,choice:action.type==='choice'},{fate,luck,chance});
+    // Coins changed in words. At the Reckoners' it is done before the telling, so the GM and the purse agree; anywhere
+    // else, or when it does not add up, the GM is told that nothing changed.
+    let coinSwap=null;
+    if(!resume&&!daysAsk&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)){
+      const input=splitPlayerInput(action.text||''),note=action.type==='direction'||input.oocOnly,x=exchangeAsked(action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join('. '):input.inCharacter,state.history.lastExchange,state.purse.coins||coinsForBits(state.purse.bits));
+      const coins=x?.get&&exchangePurse(state.purse,x);
+      if(x)coinSwap=x.mismatch?{why:'The two sides are not worth the same: '+coinMoney(x.mismatch[0],lang0(state))+' against '+coinMoney(x.mismatch[1],lang0(state))+'.'}:!coins?{why:'Those exact coins are not in the purse.'}:!bankAccess(world,state)?{why:'Coins are exchanged at the Reckoners’ Hall in Goldwind’s Banking Quarter, and the player is not there.'}:{done:x};
+      if(coinSwap?.done){
+        if(note)return settleBanking(state,{type:'choice',choiceId:'bank:change:'+['orsals','anchors','tides','bits'].map(k=>coins[k]).join(':')});
+        state={...state,purse:{...state.purse,coins}};
+      }
+    }
     if(!resume&&state.status==='active'&&!state.pendingCheck&&['free','direction'].includes(action.type)){
       const input=splitPlayerInput(action.text||'');
       const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
@@ -3904,6 +3918,10 @@ export function createEngine({ world, scenarios = [] }) {
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'job-terms'};
     } else if(daysAsk&&!oocOnly&&!direction&&action.type==='free'){
       selected=downtimeStep(state,daysAsk,chance);record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-downtime'};
+    } else if(coinSwap?.done&&!oocOnly&&!direction&&action.type==='free'&&!/(?<!\p{L})(?:voy|vamos|regres\p{L}*|volvemos|vuelvo|salgo|salimos|compr\p{L}*|pag\p{L}*|then|go|leave|buy|pay)(?!\p{L})/iu.test(ctx.input.inCharacter)){
+      // Nothing else was asked: no reading needed, and no other rule may take the same coins for a payment.
+      selected={id:'coins:change',kind:'coins',minutes:5,label:{en:'Exchange coins at the Reckoners',es:'Cambia monedas en los Tesoreros'},outcome:{text:null,effects:[]}};
+      record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-coins'};
     } else if(shoppingAsk){
       record.interpretation={affordance:null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'shopping-invitation'};
     } else if (handoff&&!direction&&!directNavigation?.keeperId) {
@@ -4544,6 +4562,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
         ...(selected?.kind==='downtime'?{downtime:{facts:textOf(downtimeText(selected.plan,coinMoney),lang),days:selected.plan.days,rule:'The player let these days go by. Tell them as a short montage: two or three concrete moments, built on what the player said they would do and with whom, then arrive at the present moment, here, now, with something ordinary to answer or do. The facts are what happened: work the happenings and any rumor into the montage in your own words. The server prints them under your text: do not repeat the figures. Nobody waited on the spot all this time. Decide nothing important for the player: no promises, purchases, romance steps, injuries, deaths, new debts or quests solved off screen.'}}:{}),
+        ...(coinSwap?{coinExchange:coinSwap.done?{done:true,facts:textOf(exchangeText(coinSwap.done),lang),rule:'The Reckoners have just made this exchange: tell it as done, briefly, with whoever is here. The new coins are in the purse now. The server prints the figures under your text. Nothing is left to count, sign or confirm.'}:{done:false,why:coinSwap.why,rule:'No coins changed. Say so in character and what is missing; never tell the exchange as done.'}}:{}),
         ...(waited?{timePassed:waited+' minutes have gone by first, as the player said; clock is the time now. Show them pass in a sentence, then answer what was said.'}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
         ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
@@ -5001,6 +5020,7 @@ export function createEngine({ world, scenarios = [] }) {
         nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
       }
     }
+    if(coinSwap?.done){const x=exchangeText(coinSwap.done);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     // Whatever fell due at the Reckoners' Hall while time went by.
     if(selected?.kind==='downtime'){const x=downtimeText(selected.plan,coinMoney);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),rents=restoring?null:runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney});

@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, coins changed in words (`flare/solo-coin-change`)
+
+- Kafeii asked Didi to change 2 Orsals outside the Reckoners'. She agreed and got the sum right, but only the bank panel could move the coins.
+- New `coin-change.mjs`: "cámbiame 2 Orsales por 10 Anclas, 50 Mareas y 500 Olas", "un Orsal en Anclas", "todo a Anclas", or "cámbiame eso" and "sí, dale" after it was agreed in the last exchange. In the Banking Quarter it happens before the telling, and the server prints it. In parentheses it is free.
+- Both sides must be worth the same and the coins must be in the purse. Otherwise, or elsewhere, nothing moves and the GM is told so (`resolution.coinExchange`).
+- Tests: `server-coin-change-check.mjs`. Server only.
+
 ## 27 Dec 2026: Flare, bonds that grow and more to do with free days (`flare/solo-bonds`)
 
 - **Why the numbers barely moved:** the only source was a GM proposal, one point per person and story day. A save with hundreds of turns in a few story days stayed near zero.

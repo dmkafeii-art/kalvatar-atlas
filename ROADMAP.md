@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (27 Dec):** coins changed in words at the Reckoners'. Branch `flare/solo-coin-change`.
 - **Merged — Flare (27 Dec):** bonds grow with shared life; free days with practice, company, rumors and carousing. Branch `flare/solo-bonds`.
 - **Merged — Flare (27 Dec):** days let go by in one stroke (rest, work, until Coinsday or a feast). Branch `flare/solo-downtime`.
 - **Nova, 27 Dec** Show known companions and let players correct a recorded relationship date. `nova/solo-bond-dates`.
