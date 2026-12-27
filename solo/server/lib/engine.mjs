@@ -27,7 +27,7 @@ import { bearing, BEARING_RULE, effortless } from './bearing.mjs';
 import { STRENGTHS, weaponKind, inFight, makeFoe, canFight, fightActions, improvised, applyFight, readAttack, strengthOf, readMove, fightRule, fightContext } from './fight.mjs';
 import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTick, stopText, readTheft, theftAction, readLaw, readsOffence, lawRule, lawContext, lawView } from './crime.mjs';
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
-import { WAGE, wageIntent, wageFigures, wageOutcome, wageRule, mayWage, saidByGm, paidToday, noteWage } from './wages.mjs';
+import { worksForThem, claimsPay, WAGE, wageIntent, wageFigures, wageOutcome, wageRule, mayWage, saidByGm, paidToday, noteWage } from './wages.mjs';
 import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { farewellSearch, farewellGroup, leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
@@ -1861,6 +1861,8 @@ export function createEngine({ world, scenarios = [] }) {
     const text=ctx.input.inCharacter,t=folded(text);
     const intent=agreementIntent(text,{judge:notAnAct,before:state.history.lastExchange});
     if(!intent)return null;
+    // Whoever is offered pay for a job is taking it, not hiring.
+    if(intent.form!=='hire'&&worksForThem(text,state.history.lastExchange))return null;
     // A song, a portrait or a massage is a thing done once, not somebody who joins the party.
     if(oneOff(text)&&!intent.bits)return null;
     const here=physicallyHere(state),name=hiredName(text),byName=name?knownAs(state,name):[];
@@ -4272,7 +4274,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
     // Work that was agreed in the story can be paid by whoever agreed to it.
     const heardLately=[...(state.history.replies||[]).slice(-6),state.history.lastExchange?.reply||''].filter(Boolean);
-    if(billTurn&&!wagePay&&selected?.kind!=='pay'&&next.purse.bits===state.purse.bits&&(state.history.wages?.at(-1)?.turn??-9)<turn-1&&npcsHere(next).length&&mayWage(billText)){
+    if(billTurn&&!wagePay&&selected?.kind!=='pay'&&next.purse.bits===state.purse.bits&&(state.history.wages?.at(-1)?.turn??-9)<turn-1&&npcsHere(next).length&&(mayWage(billText)||claimsPay(billText))){
       const f=wageFigures([...heardLately].reverse());narrateBase.wageRule=wageRule(f.earned??f.offer);
     }
     let tableMark=null;

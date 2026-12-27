@@ -4,6 +4,7 @@ import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { editContact, contactsHere } from '../server/lib/contacts.mjs';
+import { worksForThem } from '../server/lib/wages.mjs';
 import { validateState } from '../server/lib/state.mjs';
 import { walkOf, looksFor, spokenAfter, awaitedRole, dropWrongHour, FOUND } from '../server/lib/compound.mjs';
 
@@ -18,6 +19,8 @@ for (const [t, w] of [['*voy con Nell a hablar con quien paga las cuadrillas*', 
   ['*busco a quien me robó la bolsa*', null], ['*I look for whoever killed him*', null], ['*busco a Ada*', null], ['"¿Quién paga las cuadrillas?"', null], ['*no espero al capataz*', null], ['*miro el mar*', null]]) ok(awaitedRole(t) === w, 'awaited: ' + t + ' → ' + awaitedRole(t));
 ok(dropWrongHour('Trabajas una hora. Son las diez y treinta y ocho. Nadie llega.\n\n«Son las diez», dice Ada.', 9) === 'Trabajas una hora. Nadie llega.\n\n«Son las diez», dice Ada.', 'a wrong hour goes, and what somebody says stays');
 ok(dropWrongHour('Son las nueve y media. Sopla el viento.', 21) === 'Son las nueve y media. Sopla el viento.' && dropWrongHour("It's ten in the morning. Gulls.", 9) === 'Gulls.' && dropWrongHour('Son las velas del puerto.', 3) === 'Son las velas del puerto.', 'a right one stays');
+for (const [text, reply, player, want] of [['De acuerdo.', '«Si me haces ese trabajo, las cinco Olas son tuyas. ¿De acuerdo?»', '', true], ['"Deal."', '"I will pay you 5 Bits for the morning."', '', true], ['Aquí están. Mis 5 Olas, por favor.', '', '', true], ['Trato hecho', '«Son 5 Olas.»', '¿Me pagas 5 Olas si cotejo la carga?', true],
+  ['Trato hecho', '«Te guío por 5 Olas al día.»', 'Necesito un guía', false], ['"Deal, here you are."', '"I charge 5 Bits a day as a guide."', 'I need a guide', false], ['Te contrato por 5 Olas', '«Las cinco Olas son tuyas»', '', false], ['*miro el mar*', '', '', false]]) ok(worksForThem(text, { reply, player }) === want, 'who works for whom: ' + text + ' / ' + reply);
 // In the game.
 let seen = null, reply = {}; const dm = { id: 's', live: false, pick: null, async interpret() { return { proposal: { affordance: dm.pick, intent: 'x', check: null }, usage: {} }; }, async narrate(c) { seen = c; return { proposal: { narration: 'Gulls.', speaker: null, choices: [], proposals: [], summary: 'x', ...(typeof reply === 'function' ? reply(c) : reply) }, usage: {} }; } };
 const play = async (s, text) => { const r = await E.playTurn({ state: structuredClone(s), action: { type: 'free', text }, narrator: dm, dice: diceRoller([10, 10]) }); validateState(JSON.parse(JSON.stringify(r.state)), W); return r; };
@@ -33,6 +36,13 @@ for (const lang of ['en', 'es']) {
   let r = await play(s, said); ok(/now they meet/.test(seen.resolution.awaited?.rule) && !seen.resolution.unasked, lang + ' they are to be met now');
   const boss = Object.values(r.state.npcs).find(n => n.memory.some(m => m.text.startsWith(FOUND))); ok(boss && r.response.speaker, lang + ' and are: ' + boss?.name.en);
   reply = {}; await play(r.state, said); ok(!seen.resolution.awaited, lang + ' not a second one');
+  // The job itself: accepting it costs nothing, doing it is paid, and the employer is nobody's hired hand.
+  const told = structuredClone(r.state), offer = t('"Check the two sheets before noon and the 5 Bits are yours. Agreed?"', '«Quiero las sumas revisadas antes del mediodía. Si me haces ese trabajo, las cinco Olas son tuyas. ¿De acuerdo?»');
+  told.history.focus = boss.id; told.history.lastExchange = { ...told.history.lastExchange, npc: boss.id, reply: offer }; told.history.replies = [offer]; const purse = told.purse.bits;
+  reply = { narration: t('"Good," she says.', '«Bien», dice.') }; let job = await play(told, t('"Agreed."', '"De acuerdo."')); ok(job.state.purse.bits === purse && !job.state.party.companions.includes(boss.id), lang + ' accepting a job neither costs nor hires');
+  reply = { narration: t('"Five Bits, as agreed," she says.', '«Cinco Olas, como acordamos», dice.'), proposals: [{ type: 'wage', bits: 5, npc: boss.id }] };
+  job = await play(told, t('"Agreed." *I check the two sheets until noon and hand them over* "Here they are. My 5 Bits, please."', '"De acuerdo." *cotejo las dos hojas hasta el mediodía, reviso las sumas y se las entrego* "Aquí están. Mis 5 Olas, por favor."'));
+  ok(job.state.purse.bits === purse + 5 && !job.state.party.companions.includes(boss.id) && job.state.time.elapsedMinutes > told.time.elapsedMinutes, lang + ' the work is paid to whoever did it: ' + (job.state.purse.bits - purse)); reply = {};
   // A contact the Atlas ties to the Lower Harbor is looked for there; one with a district in its notes, there.
   const c = structuredClone(s); editContact(c, W, { name: 'Merit', kind: 'friend', role: '', notes: t('She once corrected a sum.', 'Una vez corrigió una suma.'), lead: '' }); editContact(c, W, { name: 'Ada', kind: 'friend', role: '', notes: 'x', lead: t('Last seen at the Sovereign Harbor.', 'La vi en el Puerto Soberano.') });
   ok(contactsHere(c, W).map(a => a.contactSite).join() === 'commons-harbor,sovereign-harbor', lang + ' the right side of town: ' + contactsHere(c, W).map(a => a.contactSite));

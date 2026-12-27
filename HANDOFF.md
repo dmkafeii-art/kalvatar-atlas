@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec 2026: Flare, who works for whom (`flare/solo-deal-direction`)
+
+- Real GM test, turn 17: an NPC offered 5 Bits for a job, the player said "De acuerdo", did the work and asked for "Mis 5 Olas". The local agreement reader took it as the player hiring her: 5 Bits charged and the employer joined as a companion.
+- `worksForThem(text, before)` in `wages.mjs` tells the direction of a deal. When the other side offered the pay, or the player asks for theirs, `agreementFor` stands aside. An explicit hire ("te contrato", "I will pay you") still works as before.
+- `claimsPay` opens the wage rule for "Mis 5 Olas, por favor". A message that holds the whole job and its hours goes to the narrator, which pays through the `wage` proposal.
+- Test: `server-real-dm-check.mjs` (EN and ES).
+
 ## 26 Dec 2026: Flare, first test with the real GM (`flare/solo-real-dm`)
 
 - Kafeii authorized up to 5 USD. Fourteen turns in a new save of his ("Prueba Flare"), 0.79 USD, 5.6 cents a turn. No other save was opened.
