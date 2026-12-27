@@ -63,6 +63,20 @@ for (const lang of ['en', 'es']) {
       }
     }
     reply={};
+    reply={speaker:NELL,narration:t('Nell asks Merit, “Shall we go to the clothing shop?”','Nell le pregunta a Merit. “¿Vamos a la tienda de ropa?”')};
+    const order=await play(inn,t('Nell, go to the clothing shop with Merit and Didi. I stay here.','Nell, vayan a la tienda de ropa con Merit y Didi. Me quedo aquí.'));
+    ok(seen?.resolution.shoppingInvitation&&order.state.history.publicInn===inn.history.publicInn&&!order.state.history.clothingShop,lang+' sending others keeps the inn');
+    reply={};
+    const yes=await play(order.state,t('Yes','Sí'));
+    ok(yes.state.history.publicInn===inn.history.publicInn&&!yes.state.history.clothingShop,lang+' assent to the errand does not move the player');
+    const out=await play(yes.state,t('I leave the tavern','Salgo de la taberna'));
+    ok(/leave the inn|sales de la posada/iu.test(out.response.narration)&&!out.state.history.publicInn,lang+' exit describes the actual inn');
+    const returned=await play(out.state,t('I return to the tavern counter','Vuelvo al mostrador de la taberna'));
+    ok(returned.state.history.publicInn===inn.history.publicInn,lang+' recover the same inn from the street');
+    const trip=await play(inn,t('All three of them go to the clothing shop. I wait here.','Las tres se van a la tienda de ropa. Las espero aquí.'));
+    ok(trip.state.history.publicInn===inn.history.publicInn&&[NELL,MERIT,KID].every(id=>trip.state.npcs[id].offDuty),lang+' only the companions leave');
+    const visit=await play(inn,t('I go to the clothing shop','Voy a la tienda de ropa'));
+    ok(visit.state.history.clothingShop&&!visit.state.history.publicInn,lang+' player can still visit the shop');
     const browse=await play(inn,t('How much are fine clothes?','¿Cuánto cuesta la ropa de gala?'));
     ok(!seen?.resolution?.shoppingInvitation&&browse.response.delta.bits===0,lang+' actual price question stays a price question');
   }
