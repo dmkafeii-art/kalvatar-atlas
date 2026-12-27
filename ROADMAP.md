@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 27 Dec** Show known companions and let players correct a recorded relationship date. `nova/solo-bond-dates`.
 - **Merged — Flare (27 Dec):** the GM hears the Coinsday accounts before writing. Branch `flare/solo-accounts-told`.
 - **Merged — Flare (27 Dec):** a wait before a line of talk moves the clock. Branch `flare/solo-wait-and-talk`.
 - **Merged — Flare (27 Dec):** the deed is signed where the story agrees. Branch `flare/solo-live-check`.
