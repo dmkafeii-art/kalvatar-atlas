@@ -32,7 +32,7 @@ import { bedtime, sleepMinutes } from './bedtime.mjs';
 import { takesTime, spentMinutes } from './scene-time.mjs';
 import { farewellSearch, farewellGroup, leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
-import { tableTurn, tableNames, tableTotal } from './table-orders.mjs';
+import { mealCorrection, dropMeal, disputedDebit, tableTurn, tableNames, tableTotal } from './table-orders.mjs';
 import { brokerActions, applyBrokerStep, isBrokerChoice, KRYSTA_BROKER_ID } from './krysta-broker.mjs';
 import { SLOTS, equippedOf, setEquipped, slotOf, isOutfit, healingOf, healingEffects, categoryOf, resale, readPack, isPackChoice, PACK_KINDS } from './pack.mjs';
 import { applyInventoryCorrection, customInventoryContext, correctionRequest, draftInstructions, editableItem, examinationActions, recordExamination, appraisableKrysta } from './inventory-corrections.mjs';
@@ -3487,12 +3487,36 @@ export function createEngine({ world, scenarios = [] }) {
     next.history.turns=turn;
     const result=applyBanking(world,next,action.choiceId,turn,LIMITS);
     if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
+    return localReceipt(state,next,action.choiceId,result,'banking','local-reckoners');
+  }
+  function settleMealCorrection(state,review,here){
+    const next=structuredClone(state),es=state.language==='es';
+    const bits=review&&here?disputedDebit(state):0;
+    let fact;
+    if(bits&&state.purse.bits+bits<=LIMITS.bits){
+      next.purse.bits+=bits;
+      settlePurseCoins(state,next);
+      next.table.served.pop();
+      if(!next.table.served.length&&!next.table.menu)delete next.table;
+      fact={en:'Meal charge reversed. '+bits+' Bits returned. The original payment stands.',
+        es:'Cobro duplicado de comida corregido. Recuperas '+bits+' Olas. El pago original sigue vigente.'};
+    }else if(here&&dropMeal(next)){
+      fact={en:'Pending meal removed. No coins changed hands.',es:'Retiré la comida pendiente. La bolsa no cambió.'};
+    }else if(review){
+      fact={en:'I could not verify two meal charges here. No coins changed hands.',
+        es:'No pude comprobar dos cobros de comida aquí. La bolsa no cambió.'};
+    }else return null;
+    next.history.turns++;
+    return localReceipt(state,next,'table:review',{fact,label:es?'Revisar cobro de comida':'Review meal charge'},'table','local-table');
+  }
+  function localReceipt(state,next,id,result,kind,source){
+    const turn=next.history.turns,lang=state.language;
     next.history.outcomes=[...(next.history.outcomes||[]),{turn,placeId:next.location.placeId,siteId:next.location.siteId,text:{en:result.fact.en.slice(0,LIMITS.outcomeText),es:result.fact.es.slice(0,LIMITS.outcomeText)}}].slice(-LIMITS.outcomes);
-    next.history.recent.push({turn,action:action.choiceId,summary:result.fact[lang].slice(0,200)});
+    next.history.recent.push({turn,action:id,summary:result.fact[lang].slice(0,200)});
     if(next.history.recent.length>LIMITS.recentTurns){const old=next.history.recent.shift();if(old.action!=='ooc')next.history.summary=(next.history.summary+' ['+old.turn+'] '+old.summary).slice(-LIMITS.summary);}
     validateState(next,world);
     const choices=suggestedActions(affordances(next).filter(a=>a.available),[],next.history.focus).map(a=>({id:a.id,label:textOf(a.label,lang)}));
-    return {state:next,response:{turn,language:lang,narration:result.fact[lang],speaker:null,speech:[],action:{id:action.choiceId,kind:'banking',label:result.label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:'local-reckoners',affordance:action.choiceId,rejected:[],calls:[],dice:[]},checkpoint:null};
+    return {state:next,response:{turn,language:lang,narration:result.fact[lang],speaker:null,speech:[],action:{id,kind,label:result.label},check:null,delta:summarizeDelta(state,next),choices,lore:[],clock:clockOf(next),status:next.status,checkpoint:next.checkpoint||null},record:{narrator:source,affordance:id,rejected:[],calls:[],dice:[]},checkpoint:null};
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
@@ -3500,6 +3524,16 @@ export function createEngine({ world, scenarios = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
+    if(!resume&&state.status==='active'&&!state.pendingCheck&&['free','direction'].includes(action.type)){
+      const input=splitPlayerInput(action.text||'');
+      const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
+      const review=/^(?:corrige el cobro duplicado de la comida|reverse the duplicate meal charge)[.!]?$/u.test(folded(note).trim());
+      const here=state.table&&activeInn(state)?.id===state.table.venue;
+      if(review||here&&note&&mealCorrection(note,state.table.items)&&!requestedNpcSpeaker(note)){
+        const correction=settleMealCorrection(state,review,here);
+        if(correction)return correction;
+      }
+    }
     if(action.type==='direction'&&state.status!=='active')throw new TurnError('save_ended','Story direction requires an active character',409);
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
@@ -4224,7 +4258,9 @@ export function createEngine({ world, scenarios = [] }) {
     // Food ordered in talk: the engine keeps the order, brings it and charges it at the published price.
     const tableTalk=!selected||['talk','social','wait'].includes(selected.kind)||selected.kind==='look'&&!selected.marketResult&&!selected.dealStage;
     if(restoring)delete next.table;
-    const tableChange=restoring||oocOnly||next.status!=='active'?null:tableTurn(next,{raw:action.type==='free'&&!direction&&tableTalk&&!agreement?ctx.input.inCharacter:'',turn,market:world.marketAt(next.location.placeId),venue:activeInn(next)?.id||null,toServer:Boolean(activeInn(next)&&(ctx.conversation.addressed?.id||state.history.focus)===activeInn(next).id),quiet:direction||!tableTalk||Boolean(check)});
+    const correction=action.type==='free'&&next.table&&activeInn(next)?.id===next.table.venue&&
+      mealCorrection([ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' '),next.table.items)&&dropMeal(next);
+    const tableChange=correction?{event:'cancelled',items:[]}:restoring||oocOnly||next.status!=='active'?null:tableTurn(next,{raw:action.type==='free'&&!direction&&tableTalk&&!agreement?ctx.input.inCharacter:'',turn,market:world.marketAt(next.location.placeId),venue:activeInn(next)?.id||null,toServer:Boolean(activeInn(next)&&(ctx.conversation.addressed?.id||state.history.focus)===activeInn(next).id),quiet:direction||!tableTalk||Boolean(check)});
     if(tableChange?.event==='served'){
       const before={purse:{...next.purse}};
       applyEffects(next,[{type:'bits',delta:-tableChange.bits,why:'purchase'}],turn,scenario,notes);
