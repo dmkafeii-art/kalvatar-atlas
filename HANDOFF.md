@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, a wait before a line of talk (`flare/solo-wait-and-talk`)
+
+- Real GM test: "Espero una hora. \"Ceryn, ...?\"" was read as talk and the clock moved one minute.
+- `minutesBeforeTalk` in `scene-time.mjs`: when the player's own act fills time and a line follows, that time goes by first. A wait only promised, asked or spoken ("le digo que espero una hora") still counts as talk. "Hasta después de la campana del mediodía" is understood.
+- Tests: `server-evening-check.mjs`. Server only.
+
 ## 27 Dec 2026: Flare, signing the deed where the story agrees (`flare/solo-live-check`)
 
 - Real GM test with property: the seller agreed and no coin was lost, but the player had to guess that the purchase lived in the Properties panel.

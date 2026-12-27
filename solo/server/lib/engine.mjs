@@ -30,7 +30,7 @@ import { CRIMES, commit, addName, nameHere, lawStop, lawActions, applyLaw, lawTi
 import { gameAction, gameChoices, readGame } from './table-games.mjs';
 import { worksForThem, claimsPay, WAGE, wageIntent, wageFigures, wageOutcome, wageRule, mayWage, saidByGm, paidToday, noteWage } from './wages.mjs';
 import { bedtime, sleepMinutes } from './bedtime.mjs';
-import { takesTime, spentMinutes } from './scene-time.mjs';
+import { takesTime, spentMinutes, minutesBeforeTalk } from './scene-time.mjs';
 import { farewellSearch, farewellGroup, leavesBehind, callsBack, partsInProse, sendAway, bringBack, castOf, absentVoice, withoutAbsent } from './presence.mjs';
 import { isOff, sentHome, sendHome, backOnDuty } from './off-duty.mjs';
 import { mealDebits, mealCorrection, dropMeal, disputedDebit, tableTurn, tableNames, tableTotal } from './table-orders.mjs';
@@ -4209,7 +4209,8 @@ export function createEngine({ world, scenarios = [] }) {
     const noBed=Boolean(bed&&bed!=='nap'&&!activeRoom(state)?.inside&&(publicKeeper(state)||activeRoom(state)));
     const asleep=bed&&!noBed&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)?sleepMinutes(bed,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
     const spent=action.type==='free'&&!selected&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter)?spentMinutes(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute)??asleep:asleep;
-    const minutes = oocOnly || blockedCheck ? 0 : direction ? (signal==='out'&&!handoff?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
+    const waited=action.type==='free'&&selected?.kind==='talk'&&!selected.shopVerb&&!selected.check&&!narratorCheck&&!direction&&!oocOnly&&!inFight(state)&&!lawStop(state)&&!notAnAct(ctx.input.inCharacter.replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu,' '))?minutesBeforeTalk(ctx.input.inCharacter,clockOf(state).time.hour*60+clockOf(state).time.minute):null;
+    const minutes = oocOnly || blockedCheck ? 0 : waited ? waited+(selected.minutes||0) : direction ? (signal==='out'&&!handoff?10:TALK_MINUTES) : (selected?.minutes ?? (narratorCheck ? TRY_MINUTES : spent ?? (chatting ? TALK_MINUTES : takesTime(ctx.input.inCharacter) ? 5 : ACT_MINUTES)));
     for (const e of effects) {
       if (!TRUSTED_EFFECTS.has(e.type) || !checkEffect(state, e, scenario)) throw new TurnError('effect_rejected', `Engine refused ${e.type}`, 409);
     }
@@ -4496,6 +4497,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(ease?{ease:'No roll: with their '+ease+' this is easy. It works; show how little it costs them.'}:{}),
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
+        ...(waited?{timePassed:waited+' minutes have gone by first, as the player said; clock is the time now. Show them pass in a sentence, then answer what was said.'}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
         ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
         ...(wentHome.length?{leaving:wentHome.map(n=>textOf(n.name,lang)).join(', ')+' takes leave and goes home now. They are still hired and return later. Do not keep them in the scene.'}:{}),

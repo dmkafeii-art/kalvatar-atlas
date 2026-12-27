@@ -4,15 +4,17 @@ import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { validateState } from '../server/lib/state.mjs';
 import { normalizeNarrative } from '../character.mjs';
-import { spentMinutes } from '../server/lib/scene-time.mjs';
+import { spentMinutes, minutesBeforeTalk } from '../server/lib/scene-time.mjs';
 
+const waits = [['Espero hasta después del mediodía. "Hola"', 32], ['I wait until after noon. "Hi"', 32], ['Le digo que espero una hora', null], ['I tell her I will wait an hour', null], ['Le pregunto si espera una hora', null], ['"Espero una hora"', null]];
 const E = engine(), counter = makeCounter(), ok = counter.assert, NELL = 'local:nell', t = (l, en, es) => l === 'es' ? es : en, H = 60;
 for (const [s, now, want] of [['*bailamos una hora entera*', 20 * H, 60], ['*we dance for two hours*', 20 * H, 120], ['*caminamos media hora*', 9 * H, 30], ['*esperamos hasta el atardecer*', 10 * H, 480], ['*we wait until midnight*', 22 * H, 120], ['*paseamos por el muelle hasta tarde*', 20 * H, 180], ['*bailamos toda la noche*', 21 * H, 300], ['*descansamos un buen rato*', 9 * H, 45], ['*esperamos hasta el amanecer*', 2 * H, 240], ['*caminamos una hora y media*', 9 * H, 90]]) ok(spentMinutes(s, now) === want, s + ' → ' + spentMinutes(s, now));
 for (const s of ['"bailemos una hora"', '¿caminamos una hora?', '*bailamos*', '*recuerdo que hace una hora caminamos*', '*caminamos desde hace una hora*', '*paseamos y en una hora vuelvo*', '*una hora antes de dormir*', '*la miro toda la noche*', '*esperamos hasta el atardecer*']) ok(spentMinutes(s, 19 * H) === null, 'no time in: ' + s + ' → ' + spentMinutes(s, 19 * H));
 
-let seen = null, reply = {};
+for (const [s, want] of waits) ok(minutesBeforeTalk(s, 11 * H + 33) === want, 'before talk: ' + s + ' → ' + minutesBeforeTalk(s, 11 * H + 33));
+let seen = null, reply = {}, pick = null;
 const narrator = { id: 'script', live: false,
-  async interpret() { return { proposal: { affordance: null, intent: 'test', check: null }, usage: {} }; },
+  async interpret() { return { proposal: { affordance: pick, intent: 'test', check: null }, usage: {} }; },
   async narrate(ctx) { seen = ctx; return { proposal: { speaker: null, choices: [], proposals: [], summary: 'x', narration: 'Nell.', ...reply }, usage: {} }; } };
 const play = async (state, text, dice = [20, 20, 20]) => { seen = null; const r = await E.playTurn({ state: structuredClone(state), action: { type: 'free', text }, narrator, dice: diceRoller(dice) }); validateState(r.state, E.world); return r; };
 
@@ -41,6 +43,12 @@ for (const lang of ['en', 'es']) {
   ok(!r.response.choices.some(c => c.id.startsWith('dismiss:')) && E.affordances(r.state).some(a => a.id === 'dismiss:' + NELL), lang + ' nobody suggests sending a partner away');
 
   r = await play(base, t(lang, '*I steal a purse from a merchant*', '*le robo la bolsa a un mercader*')); ok(/Tide|Marea|Bit|Ola/.test(r.response.narration), lang + ' what was taken is always told');
+  // The real interpreter reads "I wait an hour. 'Nell, ...?'" as talk: the hour still goes by first.
+  pick = 'talk:' + NELL;
+  r = await play(base, t(lang, 'I wait an hour, until after the noon bell. "Nell, how did it go?"', 'Espero una hora, hasta después de la campana del mediodía. "Nell, ¿cómo te fue?"'));
+  ok(r.record.affordance === pick && r.response.delta.minutes >= 60 && r.response.delta.minutes <= 62 && /60 minutes/.test(seen.resolution.timePassed), lang + ' the wait, then the talk: ' + r.response.delta.minutes);
+  r = await play(base, t(lang, '"Nell, wait an hour for me."', '"Nell, espérame una hora."')); ok(r.response.delta.minutes <= 2 && !seen.resolution.timePassed, lang + ' only said: ' + r.response.delta.minutes);
+  pick = null;
   r = await play(base, t(lang, '*I punch the drunk*', '*golpeo al borracho*')); ok(/mercy|merced/.test(r.response.narration), lang + ' and how a fight stands');
   r = await play(r.state, t(lang, '*I walk away*', '*me voy*')); ok(!r.state.combat, lang + ' walking away spares them');
 }
