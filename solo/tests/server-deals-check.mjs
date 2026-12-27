@@ -173,6 +173,23 @@ for (const lang of ['es', 'en']) {
 // Hired hands by the day: at the published wage, only for someone who really works for the player.
 {
   const s = await atInn('es'); s.npcs['local:scene:9'] = { id: 'local:scene:9', entry: null, saveLocal: true, name: { en: 'Didi', es: 'Didi' }, role: { en: 'Guide', es: 'Guía' }, placeId: s.location.placeId, siteId: s.location.siteId, status: 'companion', met: true, relationship: { trust: 0, respect: 0, affection: 0, grievances: [] }, memory: [], service: { kind: 'guide', since: 1, bits: 0, paid: true } }; s.party.companions = ['local:scene:9'];
+  const street = (await play(s, pick('shop:leave'), { narrator: mock })).state;
+  street.history.focus = 'local:scene:9';
+  for (const line of [
+    'Anótame para combate, duelos y navegación. Máximo 15 días de viaje, incluido el regreso.',
+    'Apúntame para misiones de quince días.',
+    'Te dejo la lista. Tengo quince días disponibles.',
+    'Put me down for sailing. At most 15 days of travel including the return.',
+    'Put me down for navigation and combat. I have 15 days.',
+    'I stay for 15 days.',
+    'Didi, eres mi guía. Anótame para quince días.',
+    'Te pago la cena. Didi es mi guía durante 15 días.'
+  ]) {
+    const x = await play(reload(street), line, { narrator: mock });
+    ok(x.state.purse.bits === street.purse.bits && !x.state.services?.length && !x.state.history.deal && !x.state.lodging, 'no inferred wages: ' + line + ' ' + x.response.action.id + ' ' + x.response.delta.bits);
+  }
+  const explicit = await play(reload(street), 'I hire you for 15 days.', { narrator: mock });
+  ok(explicit.response.delta.bits === -75 && explicit.state.services?.[0]?.days === 15, 'actual fifteen-day hire');
   const r = await play(s, 'Didi, te pago como guía los próximos siete días.'); ok(s.purse.bits - r.state.purse.bits === 35 && r.state.services[0].npc === 'local:scene:9' && r.state.services[0].days === 7 && !r.state.lodging, 'a guide paid a week of days ahead at 5 Bits');
   ok(E.contextFor(r.state, { type: 'free', text: 'hola' }, E.affordances(r.state), []).trade.services[0].daysLeft === 7, 'the DM sees the guide is paid');
   ok(!(await play(await atInn('es'), 'Alquilo un caballo por siete días.', { narrator: mock })).state.services, 'no horse is rented where the Atlas does not price one');
