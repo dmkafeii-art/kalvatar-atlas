@@ -104,6 +104,22 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
       ...(name ? [lowerAscii(name), lowerAscii(name)] : ranges.flat()), MENTION_ROWS * 2).all()).results || [];
     return rows.reverse().map(({ placeId, siteId, ...t }) => ({ ...t, end: placeId ? { placeId, siteId: siteId ?? null } : null }));
   }
+  // Audit only on explicit request. Keep the save, timeline and retcon
+  // filters used for continuity. Never use model narration as a receipt.
+  async function tableJournal(id,state){
+    const rows=(await stmt(`SELECT ${turnSql} AS turn,
+        json_extract(response,'$.turn.action.id') AS actionId,
+        json_extract(response,'$.turn.action.kind') AS kind,
+        json_extract(response,'$.turn.delta.bits') AS bits,
+        json_extract(response,'$.journal.confirmed.text.en') AS fact,
+        json_extract(response,'$.journal.end.placeId') AS placeId,
+        json_extract(response,'$.journal.end.siteId') AS siteId,
+        json_extract(response,'$.journal.end.interior') AS interior,
+        ${inputSql} AS input
+      FROM solo_turns WHERE ${thisTimeline} ORDER BY base_version DESC LIMIT 160`,
+      id,state.history.restores||0,Math.max(0,state.history.turns-160),state.history.turns).all()).results||[];
+    return rows.map(r=>({...r,interior:typeof r.interior==='string'&&r.interior.startsWith('{')?JSON.parse(r.interior):r.interior}));
+  }
   // An older save catches up with its own story when it is read. Nothing is written here: the next turn
   // commits it. If the journal cannot be read or does not fit, the save is used exactly as it was.
   async function upToDate(id, state) {
@@ -797,7 +813,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     const localObjective=save.state.status==='active'&&action.type==='free'&&Boolean(objectiveCommand(action.text));
     const localAppraisal=!plan&&engine.isLocalAppraisal?.(save.state,action);
     const localCatalog=await catalogFor(save.state.location.placeId);
-    const localOnly=localObjective||localAppraisal||!plan&&(engine.isLocalClock?.(save.state,action)||engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog)||engine.isLocalDeal?.(save.state,action,localCatalog));
+    const localOnly=localObjective||localAppraisal||!plan&&(engine.isMealReview?.(save.state,action)||engine.isLocalClock?.(save.state,action)||engine.isLocalBroker?.(save.state,action)||engine.isLocalBanking?.(save.state,action)||engine.isLocalMarket?.(save.state,action,localCatalog)||engine.isLocalDeal?.(save.state,action,localCatalog));
     // Money first: a live narrator needs a reservation for the worst case of this turn.
     let reservation = null, turnNarrator=narrator;
     const fund = async () => {
@@ -839,7 +855,7 @@ export function createSoloService({ db, engine, auth, origin, narrator, pricing 
     try {
       const dice = diceRoller(await turnDice(save.secret.seed, id, basis));
       const checkpoint = save.state.status === 'defeated' && save.row.checkpoint_state ? JSON.parse(save.row.checkpoint_state) : null;
-      result = await engine.playTurn({ fate: save.state.reckonersInvestmentAccount?.books ? await turnDice(save.secret.seed, 'reckoners:'+id, basis, RULES.dice) : [], catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
+      result = await engine.playTurn({ fate: save.state.reckonersInvestmentAccount?.books ? await turnDice(save.secret.seed, 'reckoners:'+id, basis, RULES.dice) : [], catalog:localCatalog, state: save.state, action, narrator: tracked, dice, checkpoint, deferChecks:interactiveChecks, resume:plan||null, recallJournal:ctx=>recallJournal(id,save.state,ctx), recallTable:()=>tableJournal(id,save.state), recallPerson:name=>confirmedTurns(id,save.state,{name}) });
     } catch (e) {
       await release();
       // A refusal at the provider's door has no usage of its own. Leave a zero-cost mark for the owner's panel.
