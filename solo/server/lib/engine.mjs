@@ -4544,7 +4544,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
       // Everybody spoke of whoever pays the crews and nobody ever saw them: gone to, looked for or waited for, they come.
-      const who=action.type==='free'&&!inFight(next)&&!['question','negation','hypothetical'].includes(notAnAct(ctx.input.inCharacter))?awaitedRole(ctx.input.inCharacter):null;
+      const who=action.type==='free'&&!inFight(next)&&!['question','negation','hypothetical'].includes(notAnAct(doing(ctx.input.inCharacter)))?awaitedRole(ctx.input.inCharacter):null;
       if(who&&narrateCtx.nameCandidates.length&&!Object.values(next.npcs).some(n=>n.placeId===next.location.placeId&&n.memory.some(m=>m.text===FOUND+' '+who))){
         narrateCtx.resolution.awaited=awaitedRule(who);delete narrateCtx.resolution.unasked;delete narrateCtx.resolution.dialogue_director;
       }

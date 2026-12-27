@@ -27,6 +27,9 @@ for (const lang of ['en', 'es']) {
   // Whoever pays the crews turns up, by a name of this save, once.
   reply = c => ({ narration: t('"Five, then," says ', '«Cinco, entonces», dice ') + c.nameCandidates[0].name + '.', speaker: c.nameCandidates[0].id, speech: [{ index: 0, npc: c.nameCandidates[0].id }], newNpc: { id: c.nameCandidates[0].id, role: 'worker' } });
   const said = t('*I go with Nell to talk to whoever pays the crews* "I will check your manifest for 5 Bits."', '*voy con Nell a hablar con quien paga las cuadrillas* "Cotejo su manifiesto por 5 Olas."');
+  // The very words of the live test: a question said aloud does not turn the act into one.
+  for (const picked of [null, 'talk:local:nell']) { dm.pick = picked; await play(s, t('"Yes, tell them." *I go with Nell to talk to whoever pays the crews* "Good morning. I will check your manifest until noon for 5 Bits. Deal?"', '"Sí, cuéntaselo." *voy con Nell a hablar con quien paga las cuadrillas* "Buenos días. Soy escribiente. Cotejo su manifiesto hasta el mediodía por 5 Olas. ¿Trato hecho?"')); ok(seen.resolution.awaited && seen.nameCandidates.length, lang + ' with a question at the end, ' + picked); }
+  dm.pick = null;
   let r = await play(s, said); ok(/now they meet/.test(seen.resolution.awaited?.rule) && !seen.resolution.unasked, lang + ' they are to be met now');
   const boss = Object.values(r.state.npcs).find(n => n.memory.some(m => m.text.startsWith(FOUND))); ok(boss && r.response.speaker, lang + ' and are: ' + boss?.name.en);
   reply = {}; await play(r.state, said); ok(!seen.resolution.awaited, lang + ' not a second one');
