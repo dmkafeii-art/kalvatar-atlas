@@ -6,7 +6,7 @@ import { runShareOuts, investmentContext } from './working-account.mjs';
 import { coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
-import { recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
+import { personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
@@ -4385,7 +4385,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(own)initiativeOwner=talker.id;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
-      if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
+      if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!metNight&&!refused&&!holds.length&&!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
       const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
@@ -4424,6 +4424,19 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!signal&&ctx.sceneScope===narrateBase.sceneScope){
       const progression=sceneProgressDirection(narrateCtx,{echo:ctx.sceneEcho&&Boolean(narrateCtx.replies)});
       if(progression)narrateCtx.resolution.scene_director=progression;
+    }
+    // The final cast can be smaller than the room. Keep personal asides out of
+    // company, and leave private scenes and the partner's initiative untouched.
+    if(initiativeOwner&&narrateCtx.resolution.unasked&&!narrateCtx.resolution.scene_director&&
+       !ctx.input.outOfCharacter.length&&!dialogueLeaving&&!check&&!direction&&!restoring&&
+       !state.history.intimate&&!narrateCtx.lawRule&&!narrateCtx.fightRule&&!/[?¿]/u.test(ctx.input.inCharacter)&&
+       !isCouple(bondOf(next,next.npcs[initiativeOwner]))&&Math.floor(turn/3)%2===0){
+      const visible=narrateCtx.npcs.map(n=>n.id);
+      if(visible.length>1||npcsHere(next).length===1){
+        const move=socialBeat(state,initiativeOwner,visible,clockOf(next).dayOfStory,turn);
+        if(move)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(next.npcs[initiativeOwner].name,lang)+
+          ' may '+move+'. One short beat in character. No transaction or change of scene.';
+      }
     }
     if(initiativeOwner&&next.npcs[initiativeOwner]?.said&&isCouple(bondOf(next,next.npcs[initiativeOwner]))){
       const r=narrateCtx.resolution, person=next.npcs[initiativeOwner], here=npcsHere(next);
@@ -4918,6 +4931,17 @@ export function createEngine({ world, scenarios = [] }) {
     if(castDraft&&oocOnly)next.history.castOffer={turn,placeId:state.location.placeId,siteId:state.location.siteId??null,name:requestedSpeaker,note:directorNote.slice(0,500),candidateId:castDraft.id};
     if(!restoring&&!oocOnly&&!direction&&state.status==='active'){
       const speech=nv.value.speech||[],witnesses=narrateCtx.npcs.map(n=>n.id);
+      const listener=narrateCtx.conversation.addressed?.id||narrateCtx.conversation.focus?.id;
+      if(listener&&witnesses.includes(listener)&&state.npcs[listener]?.met&&action.type==='free'&&
+         !selected&&!signal&&!check&&!misvoiced&&!ctx.input.outOfCharacter.length&&!nv.value.interlude&&
+         !state.history.intimate&&npcsHere(next).some(n=>n.id===listener)){
+        const detail=personalDetail(ctx.input.inCharacter);
+        if(detail){
+          const person=next.npcs[listener];
+          person.memory=person.memory.filter(m=>!m.text.startsWith(detail.key));
+          applyEffects(next,[{type:'npc_memory',npc:listener,text:detail.text}],turn,scenario,notes);
+        }
+      }
       recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected});
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
