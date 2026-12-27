@@ -45,9 +45,24 @@ function groups(t) {
 const same = (a, b) => KEYS.every(k => a[k] === b[k]);
 // All of `bits` in one coin and, for what does not fit, the smaller ones.
 function inUnit(bits, unit) { const out = none(); let left = bits; for (const k of KEYS.slice(KEYS.indexOf(unit))) { out[k] = Math.floor(left / COIN_VALUES[k]); left %= COIN_VALUES[k]; } return out; }
+// A ledger line: "-2 orsales, +10 anclas, +50 mareas", or "quita 2 orsales y pon 10 anclas".
+function readSigned(t, g) {
+  const out = none(), into = none(); let minus = false, plus = false;
+  const each = [...t.matchAll(new RegExp('(?:(?<sign>[-−–+])\\s?|(?<out>quit\\p{L}*|rest\\p{L}*|sac\\p{L}*|remove|subtract|take(?: away)?|minus|menos)\\s(?:me\\s)?|(?<in>pon\\p{L}*|sum\\p{L}*|agreg\\p{L}*|anad\\p{L}*|add|put|plus|mas)\\s(?:me\\s)?)?(?<![\\p{L}\\p{N}.,])(?<n>\\d{1,7}) (?<unit>' + UNIT + ')(?!\\p{L})', 'gu'))];
+  let sign = 0;
+  for (const m of each) {
+    const s = m.groups; if (s.sign) sign = s.sign === '+' ? 1 : -1; else if (s.out) sign = -1; else if (s.in) sign = 1;
+    if (!sign) return null;
+    if (sign < 0) { minus = true; out[UNITS[s.unit]] += Number(s.n); } else { plus = true; into[UNITS[s.unit]] += Number(s.n); }
+  }
+  if (!minus || !plus) return null;
+  const a = coinTotal(out), b = coinTotal(into);
+  return a !== b ? { mismatch: [a, b] } : same(out, into) ? null : { give: out, get: into, bits: a };
+}
 // What is given and what comes back, when the text says both and they are worth the same.
 export function readExchange(text, purse = null) {
-  const t = digits(text), g = groups(t), into = '(?:por|en|a|for|into|to)(?: (?:puras?|solo|all|only))?';
+  const t = digits(text), g = groups(t), signed = readSigned(t, g); if (signed) return signed;
+  const into = '(?:por|en|a|for|into|to)(?: (?:puras?|solo|all|only))?';
   for (let i = 0; i + 1 < g.length; i++) if (new RegExp('^\\s*' + into + '\\s*$', 'u').test(t.slice(g[i].end, g[i + 1].start))) {
     const give = g[i].coins, get = g[i + 1].coins, a = coinTotal(give), b = coinTotal(get);
     if (a && a === b && !same(give, get)) return { give, get, bits: a };
@@ -72,6 +87,23 @@ export function exchangeAsked(text, last, purse) {
   if (!last || !CHANGE.test(fold((last.player || '') + ' ' + (last.reply || '')))) return null;
   for (const said of [last.reply, last.player]) { const x = readExchange(said || '', null); if (x?.get) return x; }
   return null;
+}
+// "No se actualizaron las monedas", "corrige mi bolsa": an exchange the story already told and the purse never saw.
+const PURSE = /(?<!\p{L})(?:monedas?|bolsa|dinero|denominacion\p{L}*|desglose|orsal(?:es|s)?|anclas?|mareas?|olas?|coins?|purse|money|anchors?|tides?|bits?)(?!\p{L})/u;
+const REPAIR = /(?<!\p{L})(?:actualiz\p{L}*|corri[gj]\p{L}*|correg\p{L}*|arregl\p{L}*|ajust\p{L}*|reflej\p{L}*|modific\p{L}*|registr\p{L}*|aplic\p{L}*|update\p{L}*|fix\p{L}*|correct\p{L}*|adjust\p{L}*|reflect\p{L}*|apply)(?!\p{L})|(?<!\p{L})(?:no|not|n't|nunca|never)(?!\p{L}).{0,40}(?:cambi|movi|sal[eio]|aparec|chang|mov|show)/u;
+const DONE = /(?:cambio hecho|coins exchanged):/u;
+export function exchangeRepair(text, told, purse) {
+  const f = fold(text); if (!PURSE.test(f) || !REPAIR.test(f)) return null;
+  const own = readExchange(text); if (own) return own;
+  for (const said of told) { // newest first
+    if (!said) continue; const s = fold(said); if (DONE.test(s)) return { already: true };
+    const x = readExchange(said); if (x?.get) return x;
+    if (!CHANGE.test(s)) continue;
+    // "Ten Anchors, fifty Tides and five hundred Bits," she counts, and you hand over the two Orsals.
+    const g = groups(digits(said));
+    for (let i = 0; i + 1 < g.length; i++) { const [a, b] = [g[i].coins, g[i + 1].coins], bits = coinTotal(a); if (!bits || bits !== coinTotal(b) || same(a, b)) continue; const top = c => KEYS.findIndex(k => c[k]), order = top(a) <= top(b) ? [a, b] : [b, a], pick = [order, [...order].reverse()].find(([give]) => exchangePurse(purse, { give, get: none() })); if (pick) return { give: pick[0], get: pick[1], bits }; }
+  }
+  return { missing: true };
 }
 // The purse afterwards, or null when those very coins are not in it.
 export function exchangePurse(purse, x) {
