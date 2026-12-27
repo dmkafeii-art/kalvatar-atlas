@@ -1379,7 +1379,7 @@ function renderNotebook(){
  set('notebookLabel',tr('Pídele que recuerde algo','Ask her to remember something'));set('notebookSave',tr('Añadir','Add'));$('notebookSave').disabled=locked;$('notebookText').disabled=locked;
  textList('journal',[...list.filter(n=>!n.done),...list.filter(n=>n.done)].map(n=>{
   const card=el('article',null,'journal-entry'+(n.done?' note-done':''));
-  card.append(el('p',loc(noteKinds[n.kind])+' · '+tr('Día ','Day ')+n.day+(n.by==='player'?' · '+tr('Lo pediste tú','You asked for it'):'')+(n.done?' · '+tr('Cumplido','Done'):''),'journal-place'),el('p',n.text,'journal-prose'));
+  card.append(el('p',loc(noteKinds[n.kind])+' · '+tr('Día ','Day ')+n.day+(n.by==='player'?' · '+tr('Lo pediste tú','You asked for it'):'')+(n.dueDay!=null&&!n.done?' · '+tr('Para el día ','Due day ')+n.dueDay:'')+(n.done?' · '+tr('Cumplido','Done'):''),'journal-place'),el('p',n.text,'journal-prose'));
   const tools=el('div',null,'note-tools');
   tools.append(btn(n.done?tr('Sigue pendiente','Still open'):tr('Ya se cumplió','Mark as done'),()=>changeNote({op:n.done?'open':'done',id:n.id}),locked),btn(tr('Borrar','Delete'),()=>changeNote({op:'remove',id:n.id}),locked));
   card.append(tools);return card;
