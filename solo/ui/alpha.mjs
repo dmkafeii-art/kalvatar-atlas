@@ -911,7 +911,7 @@ function renderRequestStall(locked){
  if(root.hidden)return;
  root.append(el('strong',tr('La petición podría seguir pendiente','This request may still be unresolved')),el('p',tr('Has repetido la misma petición sin un cambio confirmado. Pide al DM una resolución concreta o el requisito que falta; no se confirma ningún resultado automáticamente.','You have repeated this request without a confirmed change. Ask the GM for a concrete resolution or the missing requirement; no outcome is granted automatically.'),'muted'),btn(tr('Pedir resolución al DM','Ask for a resolution'),()=>{$('directorPanel').open=true;$('directorText').value=tr('Resuelve mi última petición si existe una acción válida. Si no, dime exactamente qué requisito falta y ofrece un paso concreto disponible; no repitas la promesa ni inventes un resultado.','Resolve my last request if there is a valid action. Otherwise tell me exactly what requirement is missing and offer one available concrete next step; do not repeat the promise or invent an outcome.');$('directorText').focus();$('directorPanel').scrollIntoView({block:'nearest'})},locked));
 }
-const bondLabels={strained:['Tensa','Strained'],wary:['Cautelosa','Wary'],neutral:['Por conocerse','Getting acquainted'],warm:['Cordial','Cordial'],trusted:['De confianza','Trusted']};
+const bondLabels={strained:['Tensa','Strained'],wary:['Cautelosa','Wary'],neutral:['Se conocen','Acquainted'],warm:['Cordial','Cordial'],trusted:['De confianza','Trusted']};
 const tieLabels={warm:['Buena sintonía','Warm rapport'],strained:['Relación tensa','Strained rapport'],cordial:['Trato cordial','Cordial rapport'],tense:['Algo de tensión','Some tension'],travel:['Han viajado juntos','Travel companions'],exchange:['Han conversado','Shared exchange']};
 const milestoneLabels={met:['Primer encuentro registrado','First recorded meeting'],reunited:['Volvieron a conversar','Rejoined the encounter'],joined:['Se unió al grupo','Joined your party'],parted:['Se separaron','Parted ways'],journey:['Viajaron juntos','Travelled together'],quest:['Compartieron un logro','Shared an accomplishment'],standing:['Cambio en la relación','Relationship changed']};
 const dimensionLabels={trust:['Confianza','Trust'],respect:['Respeto','Respect'],affection:['Afecto','Affection']};
@@ -954,14 +954,40 @@ function renderTies(locked){
  box.append(d);
 }
 let tiesOpen=false;
+function relationshipBadge(n,mood){
+ if(mood!=='neutral'&&bondLabels[mood])return loc(bondLabels[mood]);
+ if(['together','engaged','married'].includes(n.bond?.stage))return tr('Pareja','Partner');
+ if(view.party?.companions?.includes(n.id))return tr('En tu grupo','In your party');
+ return loc(bondLabels.neutral);
+}
+function relationshipDate(n,locked){
+ const {stage,since}=n.bond;
+ const labels={together:['En pareja','Together'],engaged:['Compromiso','Engagement'],married:['Boda','Wedding']};
+ const wrap=el('div',null,'relationship-bond');
+ if(!labels[stage]){
+  wrap.textContent=stage==='ended'?tr('Fueron pareja','Once together'):tr('Hay algo entre ustedes','There is something between you');
+  return wrap;
+ }
+ const start=loc(labels[stage]);
+ wrap.append(el('small',since?start+(stage==='together'?tr(' desde el día ',' since day '):tr(' · Día ',' · Day '))+since:start+tr(' · Sin fecha',' · Date unknown')));
+ const edit=el('details'),form=el('form'),label=el('label',start+tr(' (día de la historia)',' (story day)'));
+ edit.append(el('summary',tr('Corregir fecha','Correct date')));
+ const day=el('input');day.type='number';day.min='1';day.max=String(view.clock.dayOfStory);day.required=true;day.disabled=locked;
+ if(since)day.value=String(since);
+ label.append(day);
+ const submit=el('button',tr('Guardar fecha','Save date'));submit.type='submit';submit.disabled=locked;
+ form.append(label,el('small',tr('Guardar la fecha impide deshacer el turno anterior.','Saving the date prevents undoing the previous turn.')),submit);edit.append(form);wrap.append(edit);
+ form.onsubmit=async e=>{e.preventDefault();await saveAuthor({bondDate:{id:n.id,stage,since:day.valueAsNumber}})};
+ return wrap;
+}
 function relationshipCard(n,locked,compact=false){
  if(!n)return el('div');
  const b=view.socialRelationships?.bonds?.[n.id]||{},mood=b.mood||'neutral',card=el('article',null,'relationship-card');
  const header=el('div',null,'relationship-header'),url=asset(n.image);
  if(url){const img=el('img');img.src=url;img.alt='';img.loading='lazy';header.append(img)}
  const info=el('div',null,'relationship-identity');info.append(el('strong',loc(n.name)),el('small',loc(n.role),'muted'));
- const badge=el('span',loc(bondLabels[mood]||bondLabels.neutral),'relationship-mood '+mood);info.append(badge);
- if(n.bond){const since=n.bond.since?tr(' desde el día ',' since day ')+n.bond.since:'';info.append(el('small',n.bond.stage==='together'?tr('Están juntos','Together')+since:n.bond.stage==='engaged'?tr('Se han prometido','Engaged')+since:n.bond.stage==='married'?tr('Se casaron','Married')+since:n.bond.stage==='ended'?tr('Fueron pareja','Once together'):tr('Hay algo entre ustedes','There is something between you'),'relationship-bond'))}
+ const badge=el('span',relationshipBadge(n,mood),'relationship-mood '+mood);info.append(badge);
+ if(n.bond)info.append(relationshipDate(n,locked));
  if(compact){
   const presence=view.companionPresence?.find(p=>p.id===n.id);
   if(presence)info.append(el('small',presence.present?tr('Contigo','With you'):tr('Espera afuera','Waiting outside'),'muted'));
