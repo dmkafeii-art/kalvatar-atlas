@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 26 Dec — Nova, asking someone else to take friends shopping (`nova/solo-shopping-request`)
+
+- A social request to take others shopping keeps the group here. Resolve the addressee using the request clause, a directed glance and an established partner where unambiguous. Let them answer before any separation or purchase.
+- EN/ES server-ties-check covers the change of speaker at an inn, packed prompt, money, group and inventory. Direct price questions still use the market.
+
 ## 26 Dec — Nova, journal-backed table corrections (`nova/solo-table-journal`)
 
 - The same explicit meal review now reads up to 160 committed turns of this save and timeline. Stop at a break in the visit or the last successful review. Match each single generic delivery to its actual negative delta and dispute. No narration or claimed credit amount determines a refund.

@@ -27,6 +27,27 @@ for (const lang of ['en', 'es']) {
   s.npcs[KID] = { ...structuredClone(s.npcs[MERIT]), id: KID, name: { en: 'Didi', es: 'Didi' }, role: { en: 'guide', es: 'guía' }, status: 'away' };
   validateState(s, E.world);
   ok(!isYoung(s, s.npcs[MERIT]) && isYoung(s, s.npcs[KID]), lang + ' the sister is an adult');
+  // A change of speaker in the middle of an inn conversation. The person
+  // taking the others shopping is not the keeper, buyer or passenger.
+  {
+    const group=structuredClone(s);
+    for(const id of [MERIT,KID]){group.npcs[id].status='companion';group.party.companions.push(id);}
+    const inn=(await play(group,{type:'choice',choiceId:'shop:inn'})).state;
+    inn.history.focus=inn.history.publicInn;
+    const request=t('"I am sure we can agree on a figure." *I look at Nell and Didi* "My love... would you take Merit shopping for clothes for the meetings? Take Didi too and the three of you can buy dresses and shoes."',
+      '"estoy seguro que podemos encontrar una cifra que funcione." *miro a Nell y a Didi* "mi amor... llevarías a Merit a comprar ropa para las reuniones? llevate a Didi tambien y las tres pueden comprarse algunos vestidos y zapatos."');
+    reply={speaker:NELL,narration:t('Nell turns to Merit. “Would you like to go with me?”','Nell se vuelve hacia Merit. “¿Te gustaría venir conmigo?”')};
+    for(const line of [request,t('Nell, could you take Merit shopping for shoes?', 'Nell, ¿podrías llevar a Merit a comprar zapatos?')]){
+      const result=await play(inn,line);
+      ok(seen?.conversation.addressed?.id===NELL&&seen.conversation.focus?.id===NELL&&result.state.history.focus===NELL,lang+' Nell answers instead of the keeper');
+      ok(seen?.resolution.shoppingInvitation&&!seen.clothingMarket&&!seen.billRule&&buildPrompt('narrate',seen).turn.includes('shoppingInvitation'),lang+' invitation reaches narrator without catalog');
+      ok(result.response.speaker?.id===NELL&&!/vendedores de ropa|clothing sellers/iu.test(result.response.narration),lang+' in-character answer');
+      ok(!result.response.delta.bits&&!result.state.history.purchaseOffer&&result.state.history.publicInn===inn.history.publicInn&&JSON.stringify(inn.party)===JSON.stringify(result.state.party)&&JSON.stringify(inn.inventory)===JSON.stringify(result.state.inventory),lang+' nobody moved or bought anything');
+    }
+    reply={};
+    const browse=await play(inn,t('How much are fine clothes?','¿Cuánto cuesta la ropa de gala?'));
+    ok(!seen?.resolution?.shoppingInvitation&&browse.response.delta.bits===0,lang+' actual price question stays a price question');
+  }
   const focused=structuredClone(s); focused.history.focus=MERIT;
   const detail=t('My favorite dish is fish','Mi plato favorito es el pescado');
   const remembered=(await play(focused,detail)).state;
