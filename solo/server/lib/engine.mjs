@@ -46,6 +46,7 @@ import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
+import { doing, walkOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
 import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
 import { rememberNight, nightRule, metAfter } from './night.mjs';
@@ -357,6 +358,7 @@ export function createEngine({ world, scenarios = [] }) {
   // her own published facts. And where somebody the player knows shares a name with an entry, what was lived here wins.
   // Somebody known by the short name of a published person also learns their full one: Merit is Merita Threadgold.
   const PUBLISHED_SELF={'local:nell':'nell-brackwater'},ABOUT_SELF=/\b(?:birthday|born|family|mother|mom|father|brothers?|sisters?|siblings?|surname|(?:last|full|real|whole|your|her|his) name|dreams?|cumpleanos|naciste|nacio|nacida|familia|madre|mama|padre|papa|herman[oa]s?|apellidos?|nombre|te llamas|se llama|suenos?|suenas?)\b/u;
+  const FAMILY=new Set(['didi','marit','house-of-four-chairs']),byName=lang=>lang==='es'?'[De Didi se habla solo por su nombre, sin decir hermano ni hermana, él ni ella] ':'[Didi is spoken of by name only, never brother or sister, he or she] ';
   const namesOf=n=>(typeof n?.name==='string'?[n.name]:[n?.name?.en,n?.name?.es]).filter(Boolean).map(foldNpcName);
   const folkByName=new Map();
   for(const e of world.entries.values())if(e.category==='folk')for(const x of [...(e.aliases?.en||[]),...(e.aliases?.es||[]),e.title.en,e.title.es])folkByName.set(foldNpcName(x),e);
@@ -367,9 +369,10 @@ export function createEngine({ world, scenarios = [] }) {
     const lore=await world.retrieve({...q,priorityIds:[...self,...(q.priorityIds||[])]});
     const known=new Map();for(const n of people){const e=publishedAs(n);if(e?.category==='folk')known.set(e.id,n);}
     return lore.map(l=>{
-      const n=known.get(l.entry);if(!n)return l;
+      // The family of the four chairs speaks of Didi by name. A save that already says more keeps it.
+      const n=known.get(l.entry);if(!n)return FAMILY.has(l.entry)?{...l,text:byName(lang)+l.text}:l;
       const e=world.entry(l.entry),called=textOf(typeof n.name==='string'?{en:n.name,es:n.name}:n.name,lang),full=e.title[lang],also=foldNpcName(called)!==foldNpcName(full)&&!foldNpcName(e.title.en).includes(' and ');
-      return {...l,text:(lang==='es'?'[Atlas publicado; si algo choca, vale lo vivido en esta partida'+(also?'. '+called+' es como le dicen; su nombre completo es '+full:'')+'] ':'[Published Atlas; if anything clashes, what happened in this save stands'+(also?'. '+called+' is what they are called; the full name is '+full:'')+'] ')+l.text};
+      return {...l,text:(lang==='es'?'[Atlas publicado; si algo choca, vale lo vivido en esta partida'+(also?'. '+called+' es como le dicen; su nombre completo es '+full:'')+'] ':'[Published Atlas; if anything clashes, what happened in this save stands'+(also?'. '+called+' is what they are called; the full name is '+full:'')+'] ')+(FAMILY.has(l.entry)&&!known.has('didi')?byName(lang):'')+l.text};
     });
   }
   const clockOf = state => clockAt(state.time.epoch, state.time.elapsedMinutes);
@@ -1701,6 +1704,13 @@ export function createEngine({ world, scenarios = [] }) {
 
   // Searching again for a personal contact whose lead points to another district of this town walks there,
   // instead of asking around in the same place without progress. Only the exact search phrasings.
+  // The walk inside a longer message, by the name of the district.
+  function walkBy(state,offered,text){
+    if(inFight(state)||lawStop(state))return null;
+    const moves=offered.filter(a=>a.available&&a.kind==='move'&&a.id.startsWith('move:')).map(a=>{const s=world.siteOf(state.location.placeId,a.id.slice(5)),n=s?.name||s?.label;return {id:a.id,names:[n?.en,n?.es].filter(Boolean)};});
+    const id=walkOf(text,moves);return id?offered.find(a=>a.id===id):null;
+  }
+  const metHere=state=>npcsHere(state).filter(n=>n.met||n.status==='companion').map(n=>({id:n.id,name:n.name.en}));
   function contactLeadRoute(state,offered,text){
     const t=folded(text).replace(/[.!]+$/u,'').trim();
     const m=/^(?:(?:i )?(?:look for|search for|ask around for|go looking for|try to find)|(?:yo )?(?:busco a|pregunto por|quiero buscar a|voy a buscar a))\s+(.+?)(?: again| de nuevo| otra vez)?$/u.exec(t);
@@ -3711,7 +3721,7 @@ export function createEngine({ world, scenarios = [] }) {
         const greeting=/^(?:hello|hi|hey|good morning|good afternoon|good evening|hola|buenas|buenos dias|buenas tardes|buenas noches)[!.?]*$/u.test(plain);
         const candidates=offered.filter(a=>a.available&&a.kind==='talk'&&/^(talk|meet):/.test(a.id));
         const target=candidates.find(a=>a.npc===ctx.conversation.focus?.id)||(!ctx.conversation.addressed&&candidates.length===1?candidates[0]:null);
-        const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter));
+        const contactSearch=!ctx.input.outOfCharacter.length&&(directContactSearch(ctx.input.inCharacter,offered)||contactLeadRoute(state,offered,ctx.input.inCharacter)||walkBy(state,offered,ctx.input.inCharacter));
         const roomText=plain.replace(/^\*+|[.!*]+$/gu,'').trim();
         const roomRent=/^(?:(?:i (?:want to|would like to)|i|we|quiero|queremos|quisiera|voy a|vamos a)\s+)?(?:rent|book|alquilo|alquilamos|alquilar|reservo|reservamos|reservar)\s+(?:a |un |una )?(?:private room|room|cuarto(?: privado)?|habitacion(?: privada)?)(?: (?:at|in|en) (?:the |an |a |la |una )?(?:inn|posada))?(?: (?:for (?:two|us|the two of us|both of us)|para (?:dos|nosotros|los dos|las dos|ambos)))?$/u.test(roomText);
         const roomReturn=/^(?:(?:i (?:want to|would like to)|i|quiero|quisiera|voy a)\s+)?(?:return to|go back to|head back to|go to|go up to|head up to|subo a|subir a|me voy a|regreso a|regresar a|vuelvo a|volver a|voy a|subimos a|subamos a|vamos a|regresamos a|volvemos a|nos vamos a|we (?:go(?: back| up)? to|return to|head (?:back|up) to))\s*(?:l )?\s*(?:my room|our room|the room|my rented room|mi cuarto|mi cuarto alquilado|mi habitacion|nuestr[oa] (?:cuarto|habitacion)|la habitacion|el cuarto|cuarto)(?: (?:juntos|juntas|together|de la mano|hand in hand))?$/u.test(roomText);
@@ -3913,7 +3923,10 @@ export function createEngine({ world, scenarios = [] }) {
       const company=companyIntent(state,ctx),t=company?.target,companion=t&&state.party.companions.includes(t);
       // With a party, "we" is the party: only a named outsider or "take her" makes it an invitation.
       const partyWalk=state.party.companions.length>0&&!company?.pronoun&&!(company?.named||[]).some(id=>!state.party.companions.includes(id));
-      if(t&&!companion&&!partyWalk&&!selected.sceneRoute){
+      // "Vuelvo a los muelles con Nell", who works there: the way to her, not an invitation to whoever is here.
+      const withWhom=/(?:^|\s)(?:con|with) (?:the |el |la )?([\p{L}]{2,})/u.exec(folded(doing(ctx.input.inCharacter)))?.[1];
+      const waiting=withWhom&&!npcsHere(state).some(n=>folded(n.name.en).split(/\s+/u)[0]===withWhom)&&Object.values(state.npcs).some(n=>n.met&&folded(n.name.en).split(/\s+/u)[0]===withWhom);
+      if(t&&!companion&&!partyWalk&&!waiting&&!selected.sceneRoute){
         record.rejected.push({stage:'interpret',why:'left with '+t+' without agreement'});
         selected=offered.find(a=>a.available&&a.kind==='talk'&&a.npc===t)||null;narratorCheck=null;
         record.interpretation={affordance:selected?.id||null,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'walk-company'};
@@ -4172,7 +4185,12 @@ export function createEngine({ world, scenarios = [] }) {
         next.history.focus=null;next.history.lastExchange=null;
       }
     }
-    const reunited=selected?.routinePlan?null:advanceContact(next,selected);
+    let reunited=selected?.routinePlan?null:advanceContact(next,selected);
+    // "Voy al Puerto Soberano y busco a Merit", with the lead that they are there: one message, one meeting.
+    if(!reunited&&selected?.kind==='move'&&action.type==='free'&&!restoring){
+      const c=(next.personalContacts||[]).find(c=>c.stage==='lead'&&c.placeId===next.location.placeId&&c.siteId===next.location.siteId&&!next.npcs[c.id]&&looksFor(ctx.input.inCharacter,c.name));
+      if(c)reunited=advanceContact(next,{kind:'contact',contactId:c.id});
+    }
     if(!selected?.routinePlan&&!restoring&&!oocOnly){
       preserveRoutineEncounter(state,next,selected,ctx.conversation.addressed?.id);
       if(selected?.kind==='dismiss')holdRoutinePhase(world,next,next.npcs[selected.npc],clockOf(next));
@@ -4200,6 +4218,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(selected?.routinePlan){if(selected.routinePlan.finalNpc)next.history.focus=selected.routinePlan.finalNpc;}
     else if(reunited)next.history.focus=reunited;
+    // Whoever is spoken to on arrival, and is there, is who the player is with now.
+    else if(selected?.kind==='move'&&spokenAfter(ctx.input?.inCharacter,metHere(next)))next.history.focus=spokenAfter(ctx.input.inCharacter,metHere(next));
     else if(sceneChanged&&next.party.companions.includes(state.history.focus)&&npcsHere(next).some(n=>n.id===state.history.focus)&&!selected?.npc&&!ctx.conversation.newAddressee)next.history.focus=state.history.focus;
     else if(selected?.npc&&npcsHere(next).some(n=>n.id===selected.npc&&(n.met||n.status==='companion')))next.history.focus=selected.npc;
     else if(ctx.conversation.visit&&selected&&npcsHere(next).some(n=>n.id===ctx.conversation.visit.id&&(n.met||n.status==='companion')))next.history.focus=ctx.conversation.visit.id;
@@ -4523,6 +4543,16 @@ export function createEngine({ world, scenarios = [] }) {
     const shoppingMessage=(selected?.checkoutSequence&&branch.text?textOf(branch.text,lang):null)||shopDialogue||marketMessage||(oocClothing?textOf(oocClothing.outcome.text,lang):null);
     if(!restoring&&!oocOnly&&!direction&&!directedNpc&&!privateScene(next)&&next.status==='active'&&!blockedCheck&&!goalMessage&&!appraisalMessage&&!mealMessage&&!directedUnavailableText&&!brokerMessage&&!shoppingMessage&&!dealMessage){
       narrateCtx.nameCandidates=npcNameCandidates(world,next,LIMITS.npcs,publicNames);
+      // Everybody spoke of whoever pays the crews and nobody ever saw them: gone to, looked for or waited for, they come.
+      const who=action.type==='free'&&!inFight(next)&&!['question','negation','hypothetical'].includes(notAnAct(ctx.input.inCharacter))?awaitedRole(ctx.input.inCharacter):null;
+      if(who&&narrateCtx.nameCandidates.length&&!Object.values(next.npcs).some(n=>n.placeId===next.location.placeId&&n.memory.some(m=>m.text===FOUND+' '+who))){
+        narrateCtx.resolution.awaited=awaitedRule(who);delete narrateCtx.resolution.unasked;delete narrateCtx.resolution.dialogue_director;
+      }
+    }
+    if(!restoring&&!oocOnly){
+      const spent=next.time.elapsedMinutes-state.time.elapsedMinutes;
+      if(spent>=10)narrateCtx.resolution.clockRule='clock is already the time after these '+spent+' minutes; never add them again. Say the hour by its bell, if at all.';
+      if(selected?.kind==='move'&&action.type==='free'&&/["“«]/u.test(ctx.input.inCharacter)&&/["”»]\s*\*/u.test(ctx.input.inCharacter)&&next.history.focus)narrateCtx.resolution.sequence='One message, in order: words before the walk belong to where the player was; then they arrive; words after it are said to '+textOf(next.npcs[next.history.focus]?.name||{en:'whoever is here',es:'quien esté aquí'},lang)+', who answers now.';
     }
     const narrated=async()=>{if(tableMark)next.history.tableRolls=tableMark;try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||'')||/^narrator_provider_/u.test(e.code))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
     const told = transition?{proposal:{narration:transition,speaker:null,speech:[],choices:[],proposals:[],summary:transition.slice(0,200)}}:dealMessage?{proposal:dealMessage}:shoppingMessage?{proposal:{narration:shoppingMessage,speaker:shopDialogue?shoppingSpeaker:null,speech:shopDialogue?[{index:0,npc:shoppingSpeaker}]:[],choices:[],proposals:[],summary:shoppingMessage.slice(0,200)}}:brokerMessage?{proposal:{narration:brokerMessage,speaker:null,speech:[],choices:[],proposals:[],summary:brokerMessage.slice(0,200)}}:directedUnavailableText?{proposal:{narration:directedUnavailableText,speaker:null,speech:[],choices:[],proposals:[],summary:directedUnavailableText.slice(0,200)}}:mealMessage?{proposal:{narration:mealMessage,speaker:null,speech:[],choices:[],proposals:[],summary:mealMessage.slice(0,200)}}:appraisalMessage?{proposal:{narration:appraisalMessage,speaker:appraisalSpeaker,speech:appraisalSpeaker&&/^[“«]/u.test(appraisalMessage)?[{index:0,npc:appraisalSpeaker}]:[],choices:[],proposals:[],summary:appraisalMessage.slice(0,200)}}:goalMessage?{proposal:{narration:goalMessage,speaker:null,speech:[],choices:[],proposals:[],summary:goalMessage.slice(0,200)}}:blockedCheck?{proposal:{narration:textOf(branch.text,lang),speaker:null,speech:[],choices:[],proposals:[],summary:textOf(branch.text,lang)}}:await narrated();
@@ -4714,9 +4744,10 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
+    nv.value.narration=dropWrongHour(nv.value.narration,clockOf(next).time.hour);
     if(nv.value.newNpc){
       const n=nv.value.newNpc, name={en:n.name,es:n.name},role=NAME_ROLES[n.role];
-      next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:[]};
+      next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:narrateCtx.resolution.awaited?[{turn,text:FOUND+' '+narrateCtx.resolution.awaited.who}]:[]};
       narrateCtx.npcs.push({id:n.id,name:n.name,role:textOf(role,lang),companion:false,relationship:next.npcs[n.id].relationship,memory:[]});
     }
     // People, lines and agreements the scene just made real are saved with it, whoever they are.
@@ -4890,7 +4921,7 @@ export function createEngine({ world, scenarios = [] }) {
       const previous = next.history.focus;
       const speakers = [...new Set((nv.value.speech||[]).map(s=>s.npc).filter(canFocus))];
       const spoken = canFocus(nv.value.speaker)?nv.value.speaker:speakers.length===1?speakers[0]:null;
-      const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || selected?.guide || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:null);
+      const addressed = selected?.routinePlan?selected.routinePlan.finalNpc:reunited || selected?.npc || selected?.guide || (selected&&ctx.conversation.visit?ctx.conversation.visit.id:null) || (!moved?ctx.conversation.addressed?.id:selected?.kind==='move'?spokenAfter(ctx.input?.inCharacter,metHere(next)):null);
       next.history.focus = (['part','dismiss'].includes(selected?.kind)||selected?.routinePlan?.steps.at(-1)?.kind==='part') ? null : canFocus(addressed) ? addressed : ctx.conversation.newAddressee ? (canFocus(spoken)?spoken:null) : (!moved||next.party.companions.includes(previous)) && canFocus(previous) ? previous : canFocus(spoken) ? spoken : null;
     }
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
