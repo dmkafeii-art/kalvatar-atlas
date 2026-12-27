@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-27, Nova — Realistic dockside art
+
+Ten approved v2 images for didi, marit and nell-brackwater, including the shared shortcut, the three covers and the hazel close-up. The shared tavern scene remains v1. App v336. Regenerated all six affected share pages.
+
 ## 2026-12-27, Nova — Tavern portraits
 
 Added the three approved photorealistic portraits to the galleries of didi, marit and nell-brackwater. Covers unchanged. App v335.

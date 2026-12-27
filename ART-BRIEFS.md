@@ -970,9 +970,9 @@ La ruta es la base del archivo: añade `-1536.webp` para la versión grande. «E
 | Mirasol Alesse Aguaclara · Sunward Alesse Brightwater | `alesse-brightwater` | `assets/folk/alesse-brightwater-approved-v1` | Alesse Brightwater permanece en un claustro costero iluminado por el sol. |
 | Momumba, Señor de los Simios · Momumba, Lord of Apes | `momumba-lord-of-apes` | `assets/savage-lords/momumba-kaiju-v1` | Momumba, a colossal white four-armed girallon, bares his canines above a jungle acropolis whose ruined towers fit beneath his hands. |
 | Morgha Sostenmuros · Morgha Wall-Holder | `morgha-wall-holder` | `assets/folk/morgha-wall-holder-approved-v1` | Morgha Wall-Holder se apoya en unas cajas de carga en el muelle. |
-| Didi | `didi` | `assets/folk/didi-portrait-approved-v1` | Didi señala el camino en el Puerto Bajo de Ventoro. |
-| Merita Hilodoro · Merita Threadgold | `marit` | `assets/folk/merit-threadgold-portrait-approved-v1` | Merit corrige una suma con la escoba al hombro. |
-| Nell Brackwater | `nell-brackwater` | `assets/folk/nell-brackwater-portrait-approved-v1` | Nell Brackwater en los Muelles del Centinela de Ventoro. |
+| Didi | `didi` | `assets/folk/didi-portrait-approved-v2` | Didi señala el camino en el Puerto Bajo de Ventoro. |
+| Merita Hilodoro · Merita Threadgold | `marit` | `assets/folk/merit-threadgold-portrait-approved-v2` | Merit corrige una suma con la escoba al hombro. |
+| Nell Brackwater | `nell-brackwater` | `assets/folk/nell-brackwater-portrait-approved-v2` | Nell Brackwater en los Muelles del Centinela de Ventoro. |
 | Nell Merrow | `nell-merrow` | `assets/folk/nell-merrow-storm-portrait-v1` | Nell Merrow sostiene una moneda entre los dedos en el muelle. |
 | Ninthalarion · Ninthalarion Halueth of Clan Balrora | `ninthalarion` | `assets/folk/ninthalarion-discord-v2` | Ninthalarion, a tall and slender Frost Elf with long white braids, stands beside an ordinary traveler in a snowy village; his pointed ears, red-and-black coat and turquoise left-arm markings are visible. |
 | Noel | `noel` | `assets/folk/noel-discord-v1` | Noel, a small bandaged healer with white-and-black hair, a covered left eye and a battered witch hat, tends a traveler’s hand in an icy roadside shelter while her crow perches on her staff. |

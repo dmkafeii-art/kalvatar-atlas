@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (27 Dec)** Realistic portraits and gallery scenes for Didi, Merit and Nell.
+- **Done — Nova (27 Dec)** Realistic portraits and gallery scenes for Didi, Merit and Nell.
 
 - **Done — Nova (27 Dec)** Three photorealistic tavern portraits.
 
