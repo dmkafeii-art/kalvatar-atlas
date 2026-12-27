@@ -1,6 +1,6 @@
 // Scoped narrative progression, fictional state only. No live provider or game saves.
 import {engine,CHARACTER,makeCounter} from './server-helpers.mjs';
-import {sceneKey,sceneFlowFor,sceneReplies,recordSceneFlow,validSceneFlow,unqualifiedForward,sceneProgressDirection} from '../server/lib/scene-flow.mjs';
+import {sceneKey,sceneFlowFor,sceneReplies,recordSceneFlow,validSceneFlow,unqualifiedForward,sceneProgressDirection,walkingContinuation,inTransit,scenePulseDue} from '../server/lib/scene-flow.mjs';
 import {repeatedRequest,updateRequestStall} from '../server/lib/request-stall.mjs';
 import {validateState} from '../server/lib/state.mjs';
 import {buildPrompt,BUDGET} from '../server/lib/narrator/prompt.mjs';
@@ -44,6 +44,13 @@ ok(sceneProgressDirection({...baseCtx,repeatedRequest:null},{echo:true}).mode===
 ok(!sceneProgressDirection({...baseCtx,repeatedRequest:null}),'ordinary leisure does not force an advance');
 ok(!sceneProgressDirection({...baseCtx,resolution:{check:{skill:'insight'}}}),'never over a check');
 ok(!sceneProgressDirection({...baseCtx,input:{inCharacter:'',oocOnly:true}}),'not OOC');
+for(const line of ['*Seguimos caminando.*','We keep walking.','avanza hasta que lleguemos','Skip to the destination'])ok(walkingContinuation(line),'walk continuation '+line);
+for(const line of ['¿Seguimos caminando?','No seguimos caminando','Seguimos caminando y compramos botas','"We keep walking"','Maybe we keep walking'])ok(!walkingContinuation(line),'not a plain walking continuation '+line);
+for(const line of ['Siguen caminando hacia el puerto.','You keep walking toward the harbor.'])ok(inTransit(line,line.startsWith('You')?'harbor':'puerto'),'actual transit '+line);
+for(const line of ['«Siguen caminando hacia el puerto.»','Si siguen caminando hacia el puerto.','¿Siguen caminando hacia el puerto?','Siguen caminando hacia el puerto. Ya están allí.','You keep walking toward the harbor?','You keep walking toward the harbor. You arrive.'])ok(!inTransit(line),'not actual transit '+line);
+ok(!inTransit('You keep walking toward the harbor.','market'),'do not recover a different destination');
+ok(scenePulseDue({beats:4,turn:4,progress:null})&&scenePulseDue({beats:9,turn:19,progress:16}),'periodic quiet scene beat');
+ok(!scenePulseDue(null)&&!scenePulseDue({beats:3,turn:3,progress:null})&&!scenePulseDue({beats:4,turn:4,progress:3}),'no pulse early or after recent progress');
 let seen,number=0;
 const narrator={id:'scene-flow-test',live:false,async interpret(){return {proposal:{affordance:null,intent:'conversation',check:null},usage:{}}},
 async narrate(ctx){seen=ctx;const n=++number;return {proposal:{speaker:null,speech:[],choices:[],proposals:[],summary:'A conversation.',narration:'A reply about the subject '+n+'. '+['The gulls crowd the rigging while he listens to the street musician.','The shop bell rings and the carpenter smiles at the open window.','A blue scarf lies folded beside a chipped mug on the bench.','A wooden cart rattles along the uneven stones in the lane.'][n%4]},usage:{}}}};
@@ -77,8 +84,24 @@ for(const lang of ['en','es']){
  const shop=await play(aside.state,{type:'choice',choiceId:available.id});
  ok(shop.state.location.placeId===aside.state.location.placeId&&shop.state.location.siteId===aside.state.location.siteId,lang+' venue changes inside same district');
  ok(shop.state.history.sceneFlow.key!==aside.state.history.sceneFlow.key&&shop.state.history.sceneFlow.beats===1,lang+' entering actual shop starts a new scene');
+ ok(Boolean(shop.response.arrival?.[lang]),lang+' actual venue arrival visible in response');
  const leave=await play(shop.state,{type:'choice',choiceId:'shop:leave'});
  ok(leave.state.history.sceneFlow.key!==shop.state.history.sceneFlow.key&&leave.state.history.sceneFlow.beats===1,lang+' actual exit starts new scene');
+ // A predecessor left the player at the origin while describing a walk. Complete
+ // the specific free district route, without charging or making up a new place.
+ const stranded=structuredClone(leave.state);
+ const move=E.affordances(stranded).find(a=>a.kind==='move'&&a.available&&a.id.startsWith('move:'));
+ ok(Boolean(move),lang+' free district route exists');
+ const site=E.world.siteOf(stranded.location.placeId,move.id.slice(5)),name=(site.name||site.label)[lang];
+ stranded.history.recent.at(-1).action='free';
+ stranded.history.lastExchange={...stranded.location,player:t(lang,'We go to '+name+'.','Vamos a '+name+'.'),reply:t(lang,'You keep walking toward '+name+'.','Siguen caminando hacia '+name+'.')};
+ const continued=await play(stranded,t(lang,'*We keep walking.*','*Seguimos caminando.*'));
+ ok(continued.state.location.siteId===site.id,lang+' continues and completes the known walk');
+ ok(Boolean(continued.response.arrival?.[lang])&&continued.state.purse.bits===stranded.purse.bits,lang+' arrival confirmed without charge');
+ const noWalk=structuredClone(stranded);
+ noWalk.history.lastExchange.reply=t(lang,'If you keep walking toward '+name+'.','Si siguen caminando hacia '+name+'.');
+ const stayed=await play(noWalk,t(lang,'*We keep walking.*','*Seguimos caminando.*'));
+ ok(stayed.state.location.siteId===stranded.location.siteId&&!stayed.response.arrival,lang+' conditional reply does not relocate the player');
 
 }
 console.log(counter.count+' scene flow checks passed');

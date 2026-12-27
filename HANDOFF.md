@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, arrive and let the world breathe (`nova/solo-living-scene-v2`)
+
+- A resolved arrival is derived from the actual new district/venue/story place, never model prose. It reaches the narrator as a resolved fact and the client as a bilingual arrival label (v107). No changes to fares, travel times, private scenes or saves in production.
+- A narrow bilingual walking continuation can finish an immediately preceding explicit, still-ongoing free route to a known destination. No recovery from hypothetical/quoted/arrived prose, pending transaction, private scene or stale exchange; no paid travel, new invented destination or arbitrary relocation.
+- Every fifth calm public scene beat without recent structural progress can prompt one observable background happening (using the existing Atlas table or NPC initiative when possible). The player gets their answer first; no forced time skip, mechanical effect, departure, task, relationship change or extra model call. Private/romance, business, quest, combat, check and correction rules win. The narrator is encouraged to ask a single necessary question rather than having everybody interview the PC. No new save fields.
+- Regression coverage in `server-scene-flow-check.mjs`: both languages, actual arrival, continuation and rejection of hypothetical travel; periodic calm pacing. Model-independent tests do not guarantee live prose compliance.
+
 ## 27 Dec 2026: Flare, coins changed in words (`flare/solo-coin-change`)
 
 - Kafeii asked Didi to change 2 Orsals outside the Reckoners'. She agreed and got the sum right, but only the bank panel could move the coins.
