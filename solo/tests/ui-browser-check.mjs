@@ -209,6 +209,7 @@ try{
  check(await ev("!document.querySelector('#check').hidden && document.querySelector('#rollPanel').hidden && !document.querySelector('#freeForm').hidden && !document.querySelector('#directorPanel').hidden"),'dice result visible only after Roll');
  await action('beat:nell-crate');await action('move:sovereign-harbor');await action('beat:satchel-return');check(await ev("document.querySelector('#checkpointText').textContent.includes('Quest completed')"),'quest checkpoint visible');await action('move:sentinel-docks');await action('beat:nell-news');await action('recruit:local:nell');
  check(await ev("document.querySelector('#party').textContent.includes('Nell Brackwater')"),'companion shown');
+ check(await ev("!document.querySelector('#party').textContent.includes('Getting acquainted') && !document.querySelector('#npcs').textContent.includes('Getting acquainted')"),'met contacts and companions are already acquainted');
  check(await ev("!!document.querySelector('#party details')"),'companion memories visible');
  check(await ev("document.querySelectorAll('#party [role=meter]').length===3"),'three independent companion standing meters');
  check(await ev("!!document.querySelector('#npcs .relationship-card .relationship-history') && !!document.querySelector('#relationshipShortcut')"),'relationship histories and shortcut rendered');
