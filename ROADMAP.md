@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (27 Dec):** coins changed in words at the Reckoners'. Branch `flare/solo-coin-change`.
+||||||| b610998
 - **Nova, 27 Dec:** Keep explicit personal promises in the existing notebook, with speaker, witness and optional next-day deadline. `nova/solo-personal-promises`.
 - **Merged — Flare (27 Dec):** bonds grow with shared life; free days with practice, company, rumors and carousing. Branch `flare/solo-bonds`.
 - **Merged — Flare (27 Dec):** days let go by in one stroke (rest, work, until Coinsday or a feast). Branch `flare/solo-downtime`.
