@@ -27,6 +27,11 @@ for (const lang of ['en', 'es']) {
   s.npcs[KID] = { ...structuredClone(s.npcs[MERIT]), id: KID, name: { en: 'Didi', es: 'Didi' }, role: { en: 'guide', es: 'guía' }, status: 'away' };
   validateState(s, E.world);
   ok(!isYoung(s, s.npcs[MERIT]) && isYoung(s, s.npcs[KID]), lang + ' the sister is an adult');
+  const focused=structuredClone(s); focused.history.focus=MERIT;
+  const detail=t('My favorite dish is fish','Mi plato favorito es el pescado');
+  const remembered=(await play(focused,detail)).state;
+  validateState(remembered,E.world);
+  ok(remembered.npcs[MERIT].memory.some(m=>m.text.endsWith(detail))&&!remembered.npcs[NELL].memory.some(m=>m.text.endsWith(detail)),lang+' only the listener remembers');
   // The owner's report: a connection with the name of somebody already there.
   const contact = { name: 'Merit', kind: 'other', role: '', notes: 'x', lead: '' };
   ok(throws(() => editContact(s, E.world, contact), 'refused').code === 'contact_known', lang + ' and the reason is told');
@@ -50,6 +55,8 @@ for (const lang of ['en', 'es']) {
   editTie(s, { a: NELL, b: MERIT, stage: 'unnamed', auto: true }, { day: 1 }); throws(() => editTie(s, { a: MERIT, b: NELL, stage: 'named', auto: true }, { day: 1 }), 'twice');
   validateState(s, E.world); ok(s.secretTies[0].id === 'tie:1', lang + ' kept');
   // The first turn may belong to the couple; the tie waits its turn.
+  const gesture=t('Nell and Merit exchange a glance.','Nell y Merit cruzan una mirada.');
+  reply={narration:gesture};
   let r = await play(s, t('I look at the sea', 'Miro el mar')), waited = 0; ok(/neither understands/.test(seen.tieRule), lang + ' the DM knows');
   while (!r.state.secretTies[0].shown && waited++ < 4) r = await play(r.state, t('I look at the sea', 'Miro el mar'));
   ok(/neither understands/.test(seen.tieRule) && /Nobody names it/.test(seen.tieRule) && /in passing/.test(seen.tieRule), lang + ' one small thing');
@@ -57,13 +64,17 @@ for (const lang of ['en', 'es']) {
   ok(r.state.secretTies[0].shown === 1 && r.state.secretTies[0].turn === r.state.history.turns, 'counted');
   r = await play(r.state, t('I look at the sky', 'Miro el cielo')); ok(/Do not show it again/.test(seen.tieRule) && r.state.secretTies[0].shown === 1, lang + ' and not twice running');
   // Family company: nothing shows.
+  reply={};
+  const silent=structuredClone(s);
+  settleTie(silent,{id:silent.secretTies[0].id,shows:true,signs:['Nell','Merit']},{day:2,turn:2,narration:'The kettle sings.'});
+  ok(!silent.secretTies[0].shown, lang+' no advancement on an omitted beat');
   const home = structuredClone(s); home.npcs[KID].status = 'present'; await play(home, t('I look at the sea', 'Miro el mar')); ok(!/in passing/.test(seen.tieRule || ''), lang + ' nothing in front of the young');
   // Weeks of ordinary talk, simulated: it grows in order, is told in quiet by the partner, and never before.
   const long = structuredClone(s), stages = []; let early = false, confessedBy = null;
   for (let turn = 1; turn < 120; turn++) {
     const day = 1 + Math.floor(turn / 6), here = turn % 3 ? [long.npcs[NELL], long.npcs[MERIT]] : [long.npcs[NELL]]; long.history.turns = turn - 1;
     const rule = tieRule(long, here, { lang, day }); if (rule?.confess) { confessedBy = rule.text; if (long.secretTies[0].stage !== 'secret') early = true; }
-    const moved = settleTie(long, rule, { day, turn, narration: rule?.confess ? 'It is Merit, she says.' : '' }); if (moved) stages.push(moved);
+    const moved = settleTie(long, rule, { day, turn, narration: rule?.confess ? t('I love Merit.', 'Estoy enamorada de Merit.') : gesture }); if (moved) stages.push(moved);
   }
   ok(stages.join() === 'named,secret,open' && !early, lang + ' in order: ' + stages); ok(/Nell[^.]*decides to tell the player/.test(confessedBy) && /never write how the player/.test(confessedBy), lang + ' the partner tells it');
   // Held back by the DM: it is not taken as told.
@@ -71,6 +82,7 @@ for (const lang of ['en', 'es']) {
   const rule = tieRule(held, [held.npcs[NELL]], { lang, day: 9 }); ok(rule.confess && settleTie(held, rule, { day: 9, turn: 51, narration: 'She looks at the sea.' }) === null && held.secretTies[0].stage === 'secret', lang + ' only when it is said');
   ok(!tieRule(held, [held.npcs[NELL]], { lang, day: 9, calm: false })?.confess && !tieRule(held, [held.npcs[MERIT]], { lang, day: 9 })?.confess, lang + ' never over business, never by the other one first');
   // By hand, it stays where the player put it.
+  ok(!settleTie(held,rule,{day:9,turn:51,narration:t('Merit is downstairs.', 'Merit está abajo.')}),lang+' a name alone is not a confession');
   editTie(held, { id: 'tie:1', stage: 'secret', auto: false }, { day: 9 }); ok(!tieRule(held, [held.npcs[NELL]], { lang, day: 9 })?.confess, lang + ' by hand');
   ok(/dodges, badly/.test(tieRule({ ...held, secretTies: [{ ...held.secretTies[0], turn: 50 }] }, [held.npcs[NELL]], { lang, day: 9, text: t('What is it with Merit?', '¿Qué pasa con Merit?') }).text), lang + ' asked outright');
   // Going back keeps what the player wrote and the older progress.

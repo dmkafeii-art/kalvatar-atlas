@@ -79,7 +79,7 @@ const SHOWS = {
     one: ['mentions {o} for no reason, and changes the subject', 'defends {o} from something nobody said', 'loses the thread for a moment, looking the way {o} would come', 'asks, too casually, whether anybody has seen {o} today'],
   },
   named: {
-    both: ['one is about to say it, and talks about the price of flour', 'they are careful not to touch, and it shows more than touching', 'one leaves early with a bad excuse', 'one is suddenly very polite to the other', 'they agree about everything, too quickly'],
+    both: ['one is about to say it, and talks about the price of flour', 'they are careful not to touch, and it shows more than touching', 'one quietly asks the other for a word later', 'one is suddenly very polite to the other', 'they agree about everything, too quickly'],
     one: ['answers a question about {o} a little late', 'is kinder than usual to the player, like somebody who owes something', 'starts to tell the player something and asks about supper instead', 'keeps something small that belongs to {o}'],
   },
   secret: {
@@ -90,7 +90,7 @@ const SHOWS = {
 const STATE = {
   unnamed: 'are drawn to each other and neither understands it: they call it gratitude, looking after someone, habit',
   named: 'want each other, each of them knows it now, and neither has said it, not even to the other',
-  secret: 'have something between them and are hiding it from the player: a kiss, and what came after. They are not cruel; they are afraid of losing somebody',
+  secret: 'have something between them and are hiding it from the player: do not assume a specific act or commitment. They are not cruel; they are afraid of losing somebody',
   open: 'love each other and the player knows',
 };
 const PACE = { unnamed: { shown: 4, days: 2 }, named: { shown: 4, days: 2 }, secret: { shown: 5, days: 3 } };
@@ -114,26 +114,38 @@ export function tieRule(state, present, { lang = 'en', day = 1, calm = true, tex
   const law = ' Nobody names it, confesses it or explains it, the narration does not point at it, and the player character has not worked it out.';
   const rest = !calm || young;
   // The time has come and there is quiet: whoever owes the player the truth tells it, and leaves the answer to them.
-  if (t.stage === 'secret' && t.auto && !rest && !both && who && (!lover || lover === who) && t.shown >= PACE.secret.shown && day - t.since >= PACE.secret.days)
+  if (t.stage === 'secret' && t.auto && !rest && !both && who && (!lover || lover === who) && (t.turn == null || turn - t.turn >= 3) && t.shown >= PACE.secret.shown && day - t.since >= PACE.secret.days)
     return { id: t.id, confess: true, other: name(other), text: head + ' In this reply ' + name(who) + ' decides to tell the player, before they find out some other way. Answer the player first, briefly. It costs them: they begin badly, and say it plainly, with ' + name(other) + '’s name. No excuses, no speech. End there: never write how the player takes it.' };
   const due = !rest && (both || asked || (seed(t.id) + turn) % 2 === 0) && (t.turn == null || turn - t.turn >= (asked ? 2 : 4));
   if (!both && !due) return asked ? { id: t.id, text: head + law + ' If asked outright, ' + name(who) + ' dodges, badly; they do not swear to a lie.' } : null;
   const list = SHOWS[t.stage][both ? 'both' : 'one'], show = list[(seed(t.id) + t.shown) % list.length].replaceAll('{o}', name(other));
-  return { id: t.id, shows: due, text: head + law + (due ? ' Answer the player first. Then, once and in passing, if it fits: ' + (both ? '' : name(who) + ' ') + show + '. Change it to suit who they are; no comment on it.' : ' Do not show it again in this reply.') + (t.stage === 'secret' && asked ? ' If asked outright, they dodge, badly; they do not swear to a lie.' : '') };
+  return { id: t.id, signs: [name(t.a), name(t.b)], shows: due, text: head + law + (due ? ' Answer the player first. Then, once and in passing, if it fits, use both first names in the small gesture: ' + (both ? '' : name(who) + ' ') + show + '. Change it to suit who they are; no comment on it.' : ' Do not show it again in this reply.') + (t.stage === 'secret' && asked ? ' If asked outright, they dodge, badly; they do not swear to a lie.' : '') };
 }
 // After the reply was told. Returns the stage it moved to, or null.
 export function settleTie(state, rule, { day, turn, narration = '' }) {
   const t = rule && (state.secretTies || []).find(x => x.id === rule.id);
   if (!t) return null;
   if (rule.confess) {
+    t.turn = turn;
     const first = fold(rule.other).split(/\s+/u)[0];
     // Said out loud, with the name. If the DM held it back, it is tried again when there is quiet.
-    if (!first || !new RegExp('(?<!\\p{L})' + first.replace(/[^\p{L}]/gu, '') + '(?!\\p{L})', 'u').test(fold(narration))) return null;
+    const admission=fold(narration).split(/[.!?\n]/u).find(line=>line.includes(first)&&/\b(?:estoy enamorad[ao]|siento algo|la quiero|le quiero|lo quiero|nos besamos|hay algo entre|estamos junt[ao]s|me gusta |i love|i have feelings|i['’]m in love|we kissed|we['’]re together|something between|i['’]ve been seeing)\b/u.test(line));
+    if(admission&&/\b(?:me gusta|i love)\b/u.test(admission)&&!['me gusta ','i love '].some(p=>admission.includes(p+first)))return null;
+    if(!admission||/\b(?:no|not|never|nunca|don[’']t)\b/u.test(admission))return null;
+    if (!first || !new RegExp('(?<!\\p{L})' + first.replace(/[^\p{L}]/gu, '') + '(?!\\p{L})', 'u').test(admission)) return null;
     Object.assign(t, { stage: 'open', since: day, shown: 0, turn, told: day });
     return 'open';
   }
   if (!rule.shows) return null;
-  t.shown++; t.turn = turn;
+  t.turn = turn; // Space attempted cues too, even if the narrator skipped one.
+  // A prompt is not a witnessed moment. Require the pair in the same
+  // short passage and a perceptible cue, not merely a cast list.
+  const names=rule.signs?.map(name=>fold(name).match(/[\p{L}]+/u)?.[0]);
+  if(!names||new Set(names).size!==2||!fold(narration).split(/\n+/u).some(line=>{
+    const words=new Set(line.match(/[\p{L}]+/gu));
+    return names.every(n=>words.has(n))&&/\b(?:mir|ojos|sonri|ris|roj|rubi|mano|toc|roz|call|baj|voz|silenc|brom|pregunt|susurr|apart|acerc|enderez|look|glanc|watch|smil|laugh|blush|hand|touch|brush|quiet|eyes|joke|ask|whisper|turn|lean|straighten)/u.test(line);
+  }))return null;
+  t.shown++;
   const pace = PACE[t.stage];
   if (t.auto && t.stage !== 'secret' && t.shown >= pace.shown && day - t.since >= pace.days) { Object.assign(t, { stage: TIE_STAGES[TIE_STAGES.indexOf(t.stage) + 1], since: day, shown: 0 }); return t.stage; }
   return null;

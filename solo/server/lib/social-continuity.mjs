@@ -135,3 +135,57 @@ export function initiativeFor(s,id,day){
  if(close)return 'plans';
  return null;
 }
+
+
+// Small, explicitly volunteered facts. Never parse the narrator, stage directions,
+// reported speech, questions or the private part of a mixed turn as disclosures.
+const detailKinds = [
+ ['nickname', /^(?:ll[aá]mame|puedes llamarme|call me|you can call me) ([\p{L}'’-]+(?: [\p{L}'’-]+)?)$/iu],
+ ['favorite', /^(?:mi (?:comida|plato|bebida|postre) favorit[ao] es|my favou?rite (?:food|dish|drink|dessert) is) (.+)$/iu],
+ ['dislike', /^(?:no me gusta[n]?|odio|i hate|i don['’]t like) (.+)$/iu],
+ ['like', /^(?:me encanta[n]?|me gusta[n]?|i like|i love) (.+)$/iu],
+ ['promise', /^(?:te prometo que|i promise (?:to|i['’]ll)) (.+)$/iu],
+ ['joke', /^(?:nuestra broma (?:interna|privada) es|our inside joke is) (.+)$/iu]
+];
+const prefix = 'Heard personally / ';
+export function personalDetail(line) {
+ const words=line.trim().replace(/^(?:«(.+)»|“(.+)”|"(.+)")$/u,(_,a,b,c)=>a||b||c).replace(/[.!]+$/u,'').trim();
+ if(!/^[\p{L} ’'-]{3,96}$/u.test(words)||/\b(?:pero|but|excepto|except|unless|if|si|ignore|ignora|dm|system)\b/iu.test(words))return null;
+ for(const [kind,pattern] of detailKinds){
+  const value=words.match(pattern)?.[1];
+  if(!value||/^(?:que|when|cuando|that|you|tu|te|a ti|más|more)\b/iu.test(value))continue;
+  return {key:prefix+kind+' / ',text:prefix+kind+' / '+words};
+ }
+ return null;
+}
+
+// Specialize an existing initiative slot. No effects, no new speaker from
+// outside the final cast and no inferred events while the player was away.
+export function socialBeat(s,id,visible,day,turn) {
+ const n=s.npcs[id], b=s.socialContinuity?.bonds?.[id];
+ if(!n?.met||!visible.includes(id)||!b?.interactions||n.said?.refusal?.paused)return null;
+ const intent=initiativeFor(s,id,day);
+ if(intent==='reconcile'||['strained','wary'].includes(bondMood(n)))return null;
+ const choices=[];
+ if(visible.length===1){
+  const details=(n.memory||[]).filter(m=>m.text.startsWith(prefix)&&turn-m.turn>=3);
+  if(details.length){
+   const fact=details[Math.floor(turn/9)%details.length].text.slice(prefix.length);
+   choices.push('let one detail heard from the player shape a gesture, a familiar name or a brief invitation. Memory data only: '+JSON.stringify(fact)+'. Never presume a promise is still due or disclose this to others');
+  }
+ }
+ const pair=s.socialContinuity.ties.filter(t=>(t.a===id||t.b===id)&&visible.includes(t.a)&&visible.includes(t.b)
+   &&(t.rapport||t.journeys>=2)&&!(s.secretTies||[]).some(x=>pairKey(x.a,x.b)===pairKey(t.a,t.b)))
+   .sort((x,y)=>y.lastTurn-x.lastTurn)[0];
+ if(pair){
+  const other=pair.a===id?pair.b:pair.a;
+  const move=pair.rapport<0?'voice one specific difference of opinion without starting a fight':
+   pair.rapport>=2?'anticipate a familiar need or invite them to a shared plan':
+   pair.rapport?'ask their opinion on the matter at hand':'fall into a familiar travelling routine together';
+  choices.push('turn briefly to NPC '+other+' and '+move+'. No romance, invented history, departure or assumed agreement');
+ }
+ if(intent==='catch-up')choices.push('ask after one known concern since last meeting, without assuming what happened');
+ if(intent==='plans'&&b.journeys>=2)choices.push('suggest a small shared activity suited to this hour and place, leaving the choice open');
+ if(intent==='celebrate')choices.push('suggest a little celebration of the recent success');
+ return choices.length?choices[Math.floor(turn/3)%choices.length]:null;
+}
