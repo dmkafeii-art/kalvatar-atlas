@@ -24,43 +24,15 @@ Añádela a todos los prompts:
 
 Usa 3:2 horizontal en las escenas marcadas con ↔.
 
-## Prompts listos (61)
+## Prompts listos (59)
 
-- **Goldwind:** Didi, Merita Hilodoro, La casa de las cuatro sillas, Capitana Ingrith Luzlejana, Sebran Buenagracia, Kiera Tallis, Cassius, Delphine Lockwood, Isolde Aldermere, Ithrel Aldermere, Andy, Hesper Quarrie, El Mayordomo, Sable Wren, Ivo Calmaviento, Skitt Dos-Olas, Augustin Fell, Julian Fell, Iselda Corran
+- **Goldwind:** La casa de las cuatro sillas, Capitana Ingrith Luzlejana, Sebran Buenagracia, Kiera Tallis, Cassius, Delphine Lockwood, Isolde Aldermere, Ithrel Aldermere, Andy, Hesper Quarrie, El Mayordomo, Sable Wren, Ivo Calmaviento, Skitt Dos-Olas, Augustin Fell, Julian Fell, Iselda Corran
 - **Cazadores y sus barcos:** Capitán Bramgard, Los Hermanos Malatormenta, Sandros Magnus, Rhona Cravoch, Lucan Alastor, Petra Sauce, "Cuchillo Viejo", Dante, El Karnivool, Bravata, Odran Halloway, El Capitán Magnus y Leoric, Hoskelis Torrallama
 - **Piratas y forajidos:** Seren Corazón Negro, "la Última Sonrisa", Sombra Colmillosierpe, Sharin Hojasangre, Silas Sarrow, el Sinpárpados, Capitán Tormenta Negra, Corvath Trae Tormentas, Grogar el Implacable, Lirelai la Sirena, Morga Tambor de Tormenta, Mara, "la Roja", Bellamy el Audaz, Cora, "la Pintada", Harrow Melena, Abuela Ylva Skerrow
 - **Kaskan, Monumak y el sur:** Agari de la Casa Alastor, Beck, Grolsh, Viktor Vetaoro, Rhal, Hadros Kelloran, Otto vol Drakmar
 - **Personajes de jugadores o de mesa:** Cassian Virel, Lyle Lynch, Mithras Corazacero, Crys, Astra, Harkmir, Juanillo, Zumito, Ibraprime
 
 ## Goldwind
-
-### Didi
-
-`didi`
-
-> Plano medio largo a la altura de los ojos de Didi, en una esquina del Puerto Bajo de Goldwind a media mañana. Una figura menuda y rápida, con una gorra vieja de cuero, de ala agrietada y hecha para una cabeza más grande, encajada hasta las cejas. Camina de espaldas delante de un cliente alto del que solo vemos los baúles y las botas, y con el pulgar le señala por encima del hombro una calle que todavía no se ve. Media sonrisa de quien ya sabe la respuesta. Ropa una talla más grande, muy limpia, zurcida en codos y rodillas. Del bolsillo del abrigo asoma la mitad de un pan envuelto en un paño. Detrás, mástiles, redes y ropa tendida. Sol lateral cálido, sombra azul bajo el ala de la gorra.
-
-**Imprescindible**
-
-- La gorra puesta y calada: nunca se la quita
-- Aparenta unos catorce años; tono alegre, ropa de trabajo completa
-- La ropa zurcida, pero limpísima
-
-**Libre:** Color del abrigo, qué calle es, quién es el cliente.
-
-### Merita Hilodoro · Merita Threadgold
-
-`marit`
-
-> Plano medio de Merit, 19 años, de pie junto a un escritorio ajeno en una oficina del puerto, en la última luz de la tarde. Tiene la escoba apoyada en el hombro, y con la mano derecha corrige a lápiz una suma en un libro de cuentas abierto. La bufanda gris se le ha bajado hasta el cuello y deja ver la cara, con una mancha de hollín en la nariz que no tapa nada. Es bellísima y no le está prestando atención a eso: mira la columna de números, con el ceño apenas fruncido. El pelo oscuro, que siempre recoge con ese lápiz, se le acaba de soltar. Vestido gris liso, abotonado hasta el cuello, remendado en los puños. Una sola ventana baja a la izquierda, polvo en el aire.
-
-**Imprescindible**
-
-- La atención puesta en los números, no en el espectador
-- La escoba en el hombro y el lápiz en la mano
-- Vestido gris cerrado hasta el cuello: nada de pose de seducción
-
-**Libre:** Muebles, forma de la ventana, edad exacta de los libros.
 
 ### La casa de las cuatro sillas · The House of Four Chairs ↔
 
@@ -74,7 +46,7 @@ Usa 3:2 horizontal en las escenas marcadas con ↔.
 - La gorra y la bufanda en el mismo clavo; Didi de espaldas o en tres cuartos, con la cara en penumbra
 - Pobreza digna: todo remendado y todo limpio
 
-**Libre:** Color del gato, qué hay en la olla. Usa los retratos de Didi y Merit como referencia si ya existen.
+**Libre:** Color del gato, qué hay en la olla. Usa los retratos aprobados de Didi y Merit como referencia.
 
 ### Capitana Ingrith Luzlejana · Captain Ingrith Farlight
 
@@ -898,7 +870,7 @@ Su aspecto pertenece a quien los juega. Pregunta a Kafeii, o a su jugador, antes
 
 **Libre:** Rasgos y ropa.
 
-## Ya tienen arte aprobado (139)
+## Ya tienen arte aprobado (141)
 
 La ruta es la base del archivo: añade `-1536.webp` para la versión grande. «Escena» significa que solo hay arte de galería, sin retrato principal.
 
@@ -998,6 +970,8 @@ La ruta es la base del archivo: añade `-1536.webp` para la versión grande. «E
 | Mirasol Alesse Aguaclara · Sunward Alesse Brightwater | `alesse-brightwater` | `assets/folk/alesse-brightwater-approved-v1` | Alesse Brightwater permanece en un claustro costero iluminado por el sol. |
 | Momumba, Señor de los Simios · Momumba, Lord of Apes | `momumba-lord-of-apes` | `assets/savage-lords/momumba-kaiju-v1` | Momumba, a colossal white four-armed girallon, bares his canines above a jungle acropolis whose ruined towers fit beneath his hands. |
 | Morgha Sostenmuros · Morgha Wall-Holder | `morgha-wall-holder` | `assets/folk/morgha-wall-holder-approved-v1` | Morgha Wall-Holder se apoya en unas cajas de carga en el muelle. |
+| Didi | `didi` | `assets/folk/didi-portrait-approved-v1` | Didi señala el camino en el Puerto Bajo de Ventoro. |
+| Merita Hilodoro · Merita Threadgold | `marit` | `assets/folk/merit-threadgold-portrait-approved-v1` | Merit corrige una suma con la escoba al hombro. |
 | Nell Brackwater | `nell-brackwater` | `assets/folk/nell-brackwater-portrait-approved-v1` | Nell Brackwater en los Muelles del Centinela de Ventoro. |
 | Nell Merrow | `nell-merrow` | `assets/folk/nell-merrow-storm-portrait-v1` | Nell Merrow sostiene una moneda entre los dedos en el muelle. |
 | Ninthalarion · Ninthalarion Halueth of Clan Balrora | `ninthalarion` | `assets/folk/ninthalarion-discord-v2` | Ninthalarion, a tall and slender Frost Elf with long white braids, stands beside an ordinary traveler in a snowy village; his pointed ears, red-and-black coat and turquoise left-arm markings are visible. |
