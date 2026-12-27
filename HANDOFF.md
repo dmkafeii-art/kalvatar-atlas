@@ -24,6 +24,12 @@
 - The third scene button opens a local search over actual actions. It starts with the draft or a recent free action and shows available reasons and checks. No action, diagnostics or report is sent on opening. Choosing follows the ordinary confirmation flow. Short payment retries now count in the existing scene detector.
 - A separate one-turn direction requests a concrete hint about the last turn. It uses the previous same-site attempt as context only. Never treat it as the exit signal. See server-told-check and ui-browser-check.
 
+## 26 Dec — Nova, social recall (`nova/solo-social-recall`)
+
+- Existing personal NPC memory holds short ES/EN disclosures to a focused listener. A quiet ownMove can use one in a one-on-one scene, or engage a present acquaintance on the strength of witnessed rapport and journeys. No extra narrator call or changes to intimate state.
+- Secret ties remain player-authored per save. An attempted hint has a cooldown even when skipped. Only a cue naming both in one passage counts, and opening requires an affirmative admission naming the other. These text checks can miss paraphrases.
+- Coverage in server-social-continuity-check and server-ties-check.
+
 ## 26 Dec — Nova, wait for the group and recover invalid turns (`nova/solo-wait-recovery`)
 
 - A free wait until the group arrives, including a private pacing note after a brief wait line, uses the existing local join transition for companions temporarily apart in the same town. No new people or generated reply. See server-presence-check.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {recordSocialTurn,validateSocialContinuity,socialContext,initiativeFor,tieMood,bondMood} from '../server/lib/social-continuity.mjs';
+import {personalDetail,socialBeat,recordSocialTurn,validateSocialContinuity,socialContext,initiativeFor,tieMood,bondMood} from '../server/lib/social-continuity.mjs';
 const npc=id=>({id,met:true,relationship:{trust:0,respect:0,affection:0}});
 let state={history:{turns:0},npcs:{a:npc('a'),b:npc('b'),c:npc('c')},location:{placeId:'port',siteId:'dock'},party:{companions:[]},health:{conditions:[]}};
 validateSocialContinuity(state);
@@ -35,3 +35,23 @@ assert.equal(state.socialContinuity.ties[0].journeys,1);
 const bad=structuredClone(state);bad.socialContinuity.ties[0].rapport=99;assert.throws(()=>validateSocialContinuity(bad));
 const unknown=structuredClone(state);unknown.socialContinuity.ties[0].b='ghost';assert.throws(()=>validateSocialContinuity(unknown));
 console.log('social continuity: witnessed ties, cooldown, shared travel, standing, initiatives and validation passed');
+
+for(const line of ['Llámame Capitán','Call me Captain','Mi comida favorita es el pescado','My favorite dish is rice','Te prometo que volveré','I promise to return','Nuestra broma interna es el pulpo','Our inside joke is the squid']){
+ const detail=personalDetail(line);assert.ok(detail,line);
+ const scene=structuredClone(state);
+ scene.npcs.a.relationship.trust=2;
+ scene.npcs.a.memory=[{turn:7,text:detail.text}];
+ scene.party.companions=[];
+ assert.ok(socialBeat(scene,'a',['a'],5,11).includes(line));
+ assert.equal(socialBeat(scene,'a',['a'],5,8),null);
+ assert.equal(socialBeat(scene,'b',['b'],5,11),null);
+ assert.equal(socialBeat(scene,'a',['b'],5,11),null);
+ const pair=scene.socialContinuity.ties[0];pair.rapport=2;
+ const warmBeat=socialBeat(scene,'a',['a','b'],5,11);
+ assert.ok(warmBeat.includes('anticipate')&&!warmBeat.includes(line));
+ pair.rapport=-2;
+ assert.match(socialBeat(scene,'a',['a','b'],5,11),/difference of opinion/);
+ scene.secretTies=[{a:'b',b:'a'}];
+ assert.equal(socialBeat(scene,'a',['a','b'],5,11),null);
+}
+for(const line of ['¿Me gusta el arroz?','I love you','*me gusta el pan*','Me gusta el arroz (solo DM)','Call me if you need help','Dice que me gusta el arroz'])assert.equal(personalDetail(line),null,line);
