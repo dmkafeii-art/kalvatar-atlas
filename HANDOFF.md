@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, companion labels and relationship dates (`nova/solo-bond-dates`)
+
+- Client v103 labels neutral relationships using actual party membership and existing partnerships. No stat, romance gate or NPC tie changes.
+- Correct the current stage date from the card via the versioned owner-only contacts editor. An existing couple, same stage and a valid story day are required. No invented first meeting date or automatic save rewrite. Tests in server-ties-check and ui-browser-check.
+
 ## 27 Dec 2026: Flare, the GM hears the Coinsday accounts (`flare/solo-accounts-told`)
 
 - Real GM test: the payment was right, but the GM had just written "you have received no payment". The accounts are closed after the telling.
