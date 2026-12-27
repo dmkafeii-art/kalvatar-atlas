@@ -51,6 +51,16 @@ for (const lang of ['es', 'en']) {
     const paid = await payMeal(meal, es ? 'le pago.' : 'I pay him.');
     ok(paid.response.delta.bits === -18 && paid.state.history.recent.at(-1).action === 'bill:pay', 'meal quote takes priority over old receipt' + tag);
     ok(JSON.stringify(paid.state.lodging) === JSON.stringify(meal.lodging), 'no change to room or board' + tag);
+    const deliver=await payMeal(reload(paid.state),es?'Trae la comida.':'Bring the food.');
+    ok(!deliver.state.table?.items.length&&deliver.state.purse.bits===paid.state.purse.bits,'collect paid meal without a second order'+tag);
+    const order=await payMeal(reload(paid.state),es?'Tráeme una comida.':'Bring me a meal.');
+    const paused=await payMeal(order.state,es?'(Sigue la escena.)':'(Keep the scene going.)');
+    const extra=await payMeal(paused.state,es?'Hablo de mi juventud.':'I talk about my youth.');
+    ok(extra.response.delta.bits===-3,'legacy table debit after a private note'+tag);
+    const review=es?'(Corrige el cobro duplicado de la comida)':'(Reverse the duplicate meal charge)';
+    const reversed=await play(reload(extra.state),review);
+    ok(reversed.response.delta.bits===3&&reversed.state.purse.bits===paid.state.purse.bits,'only the second charge reversed'+tag);
+    ok((await play(reload(reversed.state),review)).response.delta.bits===0,'cannot reverse twice'+tag);
     const retry = structuredClone(meal);
     retry.history.lastExchange.reply = es ? '«Ya me pagaste, 7 noches. Guarda eso.»' : '“You’ve paid already, 7 nights. Put that away.”';
     ok(readDeal(again).servings.lunch === 6, 'count servings even with intervening words' + tag);
