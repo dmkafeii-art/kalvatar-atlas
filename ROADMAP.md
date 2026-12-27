@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 27 Dec:** decisive arrivals, pending walks, and ambient scene pacing. `nova/solo-living-scene-v2`.
 - **Merged — Flare (27 Dec):** coins changed in words at the Reckoners'. Branch `flare/solo-coin-change`.
 ||||||| b610998
 - **Nova, 27 Dec:** Keep explicit personal promises in the existing notebook, with speaker, witness and optional next-day deadline. `nova/solo-personal-promises`.
