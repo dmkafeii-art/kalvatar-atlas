@@ -210,11 +210,13 @@ for (const lang of ['es', 'en']) {
 // Reproduce older journal entries through the live save API. The two
 // receipts survive a failed review and the loss of the transient table.
 {
-  const {db,service}=makeService({narrator:mock}), me=signIn(db,{email:'meals@example.test'}),api=client(service,me.cookie);
+  let testTime=Date.now();
+  const {db,service}=makeService({narrator:mock,now:()=>testTime}), me=signIn(db,{email:'meals@example.test'}),api=client(service,me.cookie);
   const made=await api.post('/api/solo/saves',{requestId:rid(),character:CHARACTER,startId:'goldwind',language:'es'});
   const id=made.body.save.id,path='/api/solo/saves/'+id+'/turns';
   let version=made.body.save.version;
   const send=async a=>{
+    testTime+=15000;
     const body={turnId:rid(),expectedVersion:version,action:typeof a==='string'?{type:'free',text:a}:a};
     const r=await api.post(path,body);
     if(r.status!==200)throw Error('meal audit turn '+r.status+' '+JSON.stringify(r.body).slice(0,180));
