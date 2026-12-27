@@ -5,7 +5,7 @@ import { epochAt } from '../server/lib/calendar.mjs';
 import { normalizeNarrative } from '../character.mjs';
 import { isYoung, romancePossible } from '../server/lib/romance.mjs';
 import { editContact } from '../server/lib/contacts.mjs';
-import { editNote, editTie, canTie, tieRule, settleTie, tiesView, restoreTies, validateSecretTies } from '../server/lib/secret-ties.mjs';
+import { editNote, editTie, editBondDate, canTie, tieRule, settleTie, tiesView, restoreTies, validateSecretTies } from '../server/lib/secret-ties.mjs';
 import { buildPrompt, estimateTokens } from '../server/lib/narrator/prompt.mjs';
 import { validateState } from '../server/lib/state.mjs';
 
@@ -27,6 +27,19 @@ for (const lang of ['en', 'es']) {
   s.npcs[KID] = { ...structuredClone(s.npcs[MERIT]), id: KID, name: { en: 'Didi', es: 'Didi' }, role: { en: 'guide', es: 'guía' }, status: 'away' };
   validateState(s, E.world);
   ok(!isYoung(s, s.npcs[MERIT]) && isYoung(s, s.npcs[KID]), lang + ' the sister is an adult');
+  {
+    const saved=structuredClone(s),date={id:NELL,stage:'together',since:1};
+    saved.npcs[NELL].bond.since=4;
+    const before=structuredClone(saved);
+    editBondDate(saved,date,4);
+    before.npcs[NELL].bond.since=1;
+    ok(JSON.stringify(saved)===JSON.stringify(before),lang+' date is the only change');
+    validateState(JSON.parse(JSON.stringify(saved)),E.world);
+    for(const bad of [{since:0},{since:5},{since:1.5},{stage:'married'},{id:MERIT},{id:KID},{id:'missing'}])
+      throws(()=>editBondDate(saved,{...date,...bad},4),lang+' invalid date, stage or partner');
+    saved.preferences.romance='off';
+    throws(()=>editBondDate(saved,date,4),lang+' unavailable bond is protected');
+  }
   // A change of speaker in the middle of an inn conversation. The person
   // taking the others shopping is not the keeper, buyer or passenger.
   {
