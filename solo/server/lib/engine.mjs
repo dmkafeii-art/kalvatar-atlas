@@ -60,7 +60,7 @@ import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, 
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
-import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection } from './scene-flow.mjs';
+import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection, walkingContinuation, inTransit, scenePulseDue, SCENE_PULSE } from './scene-flow.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
@@ -2741,11 +2741,24 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
+  // Derive arrivals from the resolved movement, not from the narrator's prose.
+  function arrivalFact(before,after,selected){
+    if(!selected||privateScene(after))return null;
+    const moved=!sameSpot(before,after.location);
+    const entered=Boolean(publicKeeper(after)&&publicKeeper(before)?.id!==publicKeeper(after).id);
+    const story=Boolean(selected.storyTrip&&storyHere(after)&&storyHere(before)?.turn!==storyHere(after).turn);
+    if(!(moved||entered||story))return null;
+    const place=world.entry(after.location.placeId),site=after.location.siteId?world.siteOf(after.location.placeId,after.location.siteId):null;
+    const label=lang=>[interiorName(after),site?.name||site?.label,place?.title].filter(Boolean).map(x=>textOf(x,lang)).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · ');
+    return {en:label('en'),es:label('es')};
+  }
+
   // The ledger records actual committed changes, never a narrator's intent, summary or proposals.
   // It is historical evidence, not a grant of NPC knowledge or a replacement for current state.
   function confirmedOutcome(before,after,selected,check,turn,restoring){
     const d=summarizeDelta(before,after);
-    const important=restoring||check||d.bits!==0||d.items.length||d.location||Object.hasOwn(d,'interior')||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
+    const arrived=restoring?null:arrivalFact(before,after,selected);
+    const important=restoring||arrived||check||d.bits!==0||d.items.length||d.location||Object.hasOwn(d,'interior')||d.health!==0||d.conditions.added.length||d.conditions.removed.length||
       d.quests.length||d.examined?.length||d.appraised?.length||d.appraisalDocuments?.length||d.director.length||d.met.length||d.party!==null||d.status||Object.hasOwn(d,'lodging')||Object.hasOwn(d,'personalPlace')||Object.hasOwn(d,'outfit')||['work','part','dismiss','approach','rest','recruit','sequence','consume','equip','stow','use','sell','give'].includes(selected?.kind);
     if(!important)return null;
     const sign=n=>n>0?'+'+n:String(n);
@@ -2773,7 +2786,8 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.routinePlan||selected?.checkoutSteps)parts.push((es?'Pasos: ':'Steps: ')+(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>textOf(s.label,lang).slice(0,60)+(s.bits?' ('+sign(s.bits)+')':'')).join(' → '));
       if(d.met.length)parts.push((es?'Conociste a: ':'Met: ')+d.met.slice(0,4).map(n=>textOf(n.name,lang)).join(', '));
       if(Object.hasOwn(d,'interior'))parts.push(d.interior?(es?'Dentro de: ':'Inside: ')+textOf(d.interior,lang):(es?'Fuera del local, en la calle.':'Outside the premises, in the street.'));
-      if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
+      if(arrived)parts.push((es?'Llegada: ':'Arrival: ')+textOf(arrived,lang));
+      else if(d.location){const place=world.entry(d.location.placeId),site=d.location.siteId?world.siteOf(d.location.placeId,d.location.siteId):null;parts.push((es?'Llegada: ':'Arrival: ')+textOf(place?.title,lang)+(site?' / '+textOf(site.name||site.label,lang):''));}
       if(d.party!==null)parts.push((es?'Compañía: ':'Party: ')+(d.party.map(id=>textOf(after.npcs[id]?.name,lang)).join(', ')||(es?'ninguna':'none')));
       if(d.health)parts.push((es?'Salud: ':'Health: ')+sign(d.health));
       if(d.conditions.added.length||d.conditions.removed.length)parts.push((es?'Estados: ':'Conditions: ')+[...d.conditions.added.map(x=>'+'+x),...d.conditions.removed.map(x=>'-'+x)].join(', '));
@@ -3359,13 +3373,23 @@ export function createEngine({ world, scenarios = [] }) {
       if(yes&&last?.player&&sameSpot(state,last)&&shoppingInvitation(state,{type:'free',text:last.player}))return null;
       if(yes&&last?.reply&&last.placeId===state.location.placeId&&!state.history.purchaseOffer&&!openDeal(state)&&!openBill(state)){const p=proposedPlace(last.reply,siteNames(state));if(p&&(yes==='go'||p.asked)){target=p.name;agreed=true;}}
     }
+    let continuing=false;
+    const previous=state.history.lastExchange;
+    if(!target&&walkingContinuation(note||said)&&(!note||!said)&&!privateScene(state)&&!state.history.intimate&&
+       !state.history.purchaseOffer&&!openDeal(state)&&!openBill(state)&&sameSpot(state,previous)&&
+       state.history.recent.at(-1)?.action==='free'&&(!state.history.sceneFlow||sceneFlowFor(state,sceneKey(state)))){
+      const destination=headedTo(previous.player);
+      if(destination&&inTransit(previous.reply,destination)){target=destination;continuing=true;}
+    }
     if(!target)return null;
     // A district by its own name, whole or by either half of a double one ("El Común · Puerto Bajo").
     const bare=v=>folded(v).replace(/[^\p{L}\p{N}]+/gu,' ').replace(/^(?:the|el|la|los|las) /u,'').trim(),want=bare(target);
     const all=' '+bare(note||said)+' ',district=siteNames(state).filter(n=>[n,...n.split('·')].some(x=>bare(x)===want)||bare(n).startsWith(want.split(' ')[0]+' ')&&all.includes(' '+bare(n)+' '));
     if(district.length===1)target=district[0];
     const way=wayTo(state,offered,target,guide);
-    if(way&&(note||agreed||way.offer.shopVerb==='enter'))return {action:{type:'free',text:way.line},leave:way.leave===true,offer:way.offer.id};
+    // Never turn a continuation into a fare, transaction or an invented destination.
+    if(continuing&&(!way||way.offer.price!=null||!(way.offer.kind==='move'||way.offer.shopVerb==='enter')))return null;
+    if(way&&(note||agreed||continuing||way.offer.shopVerb==='enter'))return {action:{type:'free',text:way.line},leave:way.leave===true,offer:way.offer.id};
     // No door for it in the engine, but plainly a place: the story takes them there instead of answering a note.
     return note&&!way&&PLACE_WORD.test(target)&&!exitOffer(state,offered,note)?{action:{type:'free',text:guide+(state.language==='es'?'vamos a '+target:'let\'s go to '+target)},leave:false}:null;
   }
@@ -4521,10 +4545,11 @@ export function createEngine({ world, scenarios = [] }) {
     if(billTurn&&!wagePay&&selected?.kind!=='pay'&&next.purse.bits===state.purse.bits&&(state.history.wages?.at(-1)?.turn??-9)<turn-1&&npcsHere(next).length&&(mayWage(billText)||claimsPay(billText))){
       const f=wageFigures([...heardLately].reverse());narrateBase.wageRule=wageRule(f.earned??f.offer);
     }
+    const arrived=restoring||oocOnly?null:arrivalFact(state,next,selected);
     let tableMark=null;
     // A row of the Adventurers tables, as background. Not over anything that already has the scene.
     if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
-      const reason=rollReason({inn:Boolean(activeInn(next)),text:ctx.input.inCharacter,selected,moved:JSON.stringify(state.location)!==JSON.stringify(next.location)});
+      const reason=rollReason({inn:Boolean(activeInn(next)),text:ctx.input.inCharacter,selected,moved:Boolean(arrived)||JSON.stringify(state.location)!==JSON.stringify(next.location)});
       const rolled=rollTable(world,next,{reason,turn,inn:Boolean(activeInn(next))}),row=rolled?.row;
       if(row){tableMark=rolled.mark;narrateBase.tableRoll=rollNote(row,lang);record.tableRoll={reason,id:row.id};}
     }
@@ -4558,6 +4583,7 @@ export function createEngine({ world, scenarios = [] }) {
         ...(selected?.wearItem?{outfitChange:true}:{}),
         ...(selected?.routinePlan||selected?.checkoutSteps?{steps:(selected.routinePlan?.steps||selected.checkoutSteps).map(s=>({id:s.id,label:textOf(s.label,lang).slice(0,100),bits:s.bits,minutes:s.minutes}))}:{}),
         delta: summarizeDelta(state, next),
+        ...(arrived?{arrival:{at:textOf(arrived,lang),rule:"The journey or entrance is complete. Start at the destination after at most one brief transition. Show what is happening there now; do not keep walking, ask whether to go, repeat the fare or put the player back at the origin. Answer any speech meant for the arrival."}}:{}),
         ...(ease?{ease:'No roll: with their '+ease+' this is easy. It works; show how little it costs them.'}:{}),
         ...(shopTalk?{market:shopTalk}:{}),
         ...(tableChange?{table:tableNote(tableChange)}:{}),
@@ -4721,6 +4747,26 @@ export function createEngine({ world, scenarios = [] }) {
           partner:!youngHere(next,here), quiet:quietNow(state), mood:bondMood(person)
         });
         if(opportunity)r.unasked=opportunity.rule;
+      }
+    }
+    // A quiet public scene can breathe on its own. Respect active requests,
+    // private moments and existing initiatives; never select an action here.
+    const pulseFlow=sceneFlowFor(state,ctx.sceneScope);
+    if(!restoring&&!oocOnly&&!direction&&!signal&&!goalCommand&&!check&&!blockedCheck&&
+       !arrived&&!coinSwap&&!agreement&&!payment&&!tableChange&&!pursuing&&!newOpportunity&&!shoppingAsk&&
+       !narrateCtx.billRule&&!narrateCtx.wageRule&&!openBill(state)&&!openBill(next)&&!openDeal(state)&&!openDeal(next)&&
+       !state.history.purchaseOffer&&!next.history.purchaseOffer&&!activeShop(next)&&
+       !state.history.intimate&&!next.history.intimate&&!privateScene(state)&&!privateScene(next)&&
+       !sceneOver&&!unwilling&&!metNight&&!resumeFor&&!tie&&!narrateCtx.romanceRule&&
+       !inFight(next)&&!lawStop(next)&&!narrateCtx.fightRule&&!narrateCtx.lawRule&&next.status==='active'&&
+       action.type==='free'&&(!selected||selected.kind==='talk')&&!ctx.input.outOfCharacter.length&&
+       !lineHolds(ctx.input.inCharacter).some(k=>k!=='question')&&
+       !narrateCtx.resolution.scene_director&&!narrateCtx.resolution.onward&&
+       ctx.sceneScope===narrateBase.sceneScope&&scenePulseDue(pulseFlow)){
+      narrateCtx.resolution.scene_pulse=SCENE_PULSE;
+      if(!tableMark&&!narrateCtx.resolution.unasked){
+        const rolled=rollTable(world,next,{reason:'idle',turn,inn:Boolean(activeInn(next))});
+        if(rolled?.row){tableMark=rolled.mark;narrateCtx.tableRoll=rollNote(rolled.row,lang);record.tableRoll={reason:'idle',id:rolled.row.id};}
       }
     }
     // Scoped promises are recalled only for the current, actually present addressee,
@@ -5303,6 +5349,7 @@ export function createEngine({ world, scenarios = [] }) {
       turn,
       language: lang,
       narration: withAside(nv.value.narration,aside,lang),
+      ...(arrived?{arrival:arrived}:{}),
       ...(oocOnly&&nv.value.inventoryCorrection?{inventoryCorrection:nv.value.inventoryCorrection}:{}),
       ...(nv.value.interlude === 'privacy' && !restoring && !oocOnly && privacyInterlude(next.preferences, turn, lang) ? { interlude: privacyInterlude(next.preferences, turn, lang), aftermath: nv.value.aftermath } : {}),
       speaker: !oocOnly && nv.value.speaker ? { id: nv.value.speaker, name: next.npcs[nv.value.speaker]?.name || null, image:NPC_ART[next.npcs[nv.value.speaker]?.entry]||null } : null,
