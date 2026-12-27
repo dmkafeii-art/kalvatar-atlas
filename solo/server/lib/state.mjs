@@ -10,6 +10,7 @@ import { validateSecretTies } from './secret-ties.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
+import { validateHoldings } from './holdings.mjs';
 import { validateEquipment } from './pack.mjs';
 import { validateCustomInventory } from './inventory-corrections.mjs';
 // Versioned save state for Kalvatar: Tales of the Isles.
@@ -127,6 +128,7 @@ export function validateState(state, world) {
   if(state.character.advanced&&h.max!==characterMaxHealth(state.character))fail('advanced health maximum');
   if (!isInt(state.purse?.bits, 0, LIMITS.bits)) fail('purse');
   validateBanking(state,LIMITS);
+  validateHoldings(state,world,LIMITS,fail);
   if (state.workDay != null) {
     const w=state.workDay;
     if (!isInt(w.day,1,1+Math.ceil(LIMITS.elapsedMinutes/1440)) || !isInt(w.minutes,0,480) || !isInt(w.base,0,5) || !isInt(w.bonus,0,2)) fail('work day ledger');

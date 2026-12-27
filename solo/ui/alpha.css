@@ -457,3 +457,4 @@ body[data-screen="game"] .budget-detail{margin-top:.35rem}
 #stuckPanel input,#stuckPanel button{min-width:0;width:100%;min-height:44px;white-space:normal}
 #stuckPanel label{font-weight:700;color:var(--gold)}
 #signalStuck:not(.signal-on){border-color:#d9a477;color:#f6cea7}
+.holding{border-top:1px solid var(--line);padding:10px 0}.holding p{margin:4px 0}.holding-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.holding-actions>*{flex:1 1 9rem;min-width:0}

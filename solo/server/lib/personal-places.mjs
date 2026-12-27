@@ -6,7 +6,8 @@ const clean=(value,max)=>{if(typeof value!=='string'||!value.trim()||value.lengt
 export const activePersonalPlace=s=>(s.personalPlaces||[]).find(p=>p.inside)||null;
 export const privateInterior=s=>activePersonalPlace(s)||(s.lodging?.inside&&s.time.elapsedMinutes<s.lodging.expiresAt?s.lodging:null);
 export function placeSites(world,placeId){
- const sites=(world.place(placeId)?.sites||[]).filter(s=>s.kind!=='venue');
+ // The Commons is mapped as a venue, but people live there.
+ const sites=(world.place(placeId)?.sites||[]).filter(s=>s.kind!=='venue'||s.id==='commons-harbor');
  return sites.map(s=>({id:s.id,name:s.name||s.label}));
 }
 export function validatePersonalPlaces(state,world){
