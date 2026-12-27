@@ -14,10 +14,18 @@ const WORDS = { un: 1, una: 1, one: 1, an: 1, a: 1, dos: 2, two: 2, tres: 3, thr
 const SPENT = new RegExp('(?<before>[\\p{L}]+ (?:[\\p{L}]+ )?)?(?<!\\p{L})(?:(?<half>media hora|half an hour)|(?<n>\\d{1,2}|' + Object.keys(WORDS).join('|') + ')(?: \\p{L}+)? (?<unit>horas?|hours?|minutos?|minutes?)(?<more> y media| and a half)?|(?<while>(?:un )?(?:buen |largo )?rato|(?:for )?a (?:good |long )?while))(?!\\p{L})(?! (?:antes|despues|atras|tarde|ago|before|after|later|earlier))', 'u');
 const NOT_NOW = /(?:^| )(?:hace|dentro de|en|desde|desde hace|cada|llevo|llevamos|faltan?|in|every|within|since|been|dentro|quedan?|left)(?: \p{L}+)? $/u;
 const UNTIL = [
-  [/(?<!\p{L})(?:hasta (?:el )?mediodia|until (?:noon|midday))(?!\p{L})/u, 12 * 60], [/(?<!\p{L})(?:hasta (?:el atardecer|que (?:se ponga|cae|caiga) el sol)|toda la tarde|until (?:sunset|dusk)|all afternoon)(?!\p{L})/u, 18 * 60],
+  [/(?<!\p{L})(?:hasta (?:despues|pasad[ao])(?: de)?(?: la campana)?(?: del?| el)? mediodia|until (?:after|past) (?:the )?(?:noon|midday)(?: bell)?)(?!\p{L})/u, 12 * 60 + 5],
+  [/(?<!\p{L})(?:hasta (?:el |la campana del )?mediodia|until (?:noon|midday))(?!\p{L})/u, 12 * 60], [/(?<!\p{L})(?:hasta (?:el atardecer|que (?:se ponga|cae|caiga) el sol)|toda la tarde|until (?:sunset|dusk)|all afternoon)(?!\p{L})/u, 18 * 60],
   [/(?<!\p{L})(?:hasta (?:el anochecer|la noche|que (?:anochezca|caiga la noche))|todo el dia|until (?:nightfall|night|evening)|all day)(?!\p{L})/u, 19 * 60 + 30], [/(?<!\p{L})(?:hasta (?:la )?(?:medianoche|media noche)|until midnight)(?!\p{L})/u, 24 * 60],
   [/(?<!\p{L})(?:hasta (?:muy |bien )?tarde|until late|late into the night)(?!\p{L})/u, 23 * 60], [/(?<!\p{L})(?:hasta (?:el amanecer|que amanezca|el alba)|until (?:dawn|sunrise))(?!\p{L})/u, 30 * 60], [/(?<!\p{L})(?:toda la noche|all night(?: long)?)(?!\p{L})/u, 26 * 60],
 ];
+// "I wait an hour. 'Ceryn, how did it go?'": the hour goes by first, and the line is said after it. Only what the player
+// does themself: "I tell her I will wait an hour" is still only talk.
+const TOLD = /(?<!\p{L})(?:dig\p{L}*|deci\p{L}*|cuent\p{L}*|explic\p{L}*|pregunt\p{L}*|pid\p{L}*|promet\p{L}*|propon\p{L}*|tell\p{L}*|say\p{L}*|ask\p{L}*|promis\p{L}*|offer\p{L}*|suggest\p{L}*)(?!\p{L})[^.;]*?(?<!\p{L})(?:que|si|esperar|that|if|to|i will|we will|i'll|we'll)(?!\p{L})/u;
+export function minutesBeforeTalk(text, now) {
+  const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . '));
+  return takesTime(text) && !TOLD.test(f) ? spentMinutes(text, now) : null;
+}
 export function spentMinutes(text, now) {
   const f = fold(String(text || '').replace(/"[^"]*"|“[^”]*”|«[^»]*»/gu, ' . ').replace(/[*_]/gu, ' ')).replace(/\s+/gu, ' ');
   if (!LONG.test(f) || /[?¿]/u.test(f)) return null;
