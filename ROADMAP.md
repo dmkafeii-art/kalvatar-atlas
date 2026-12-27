@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 26 Dec** Personal callbacks and initiatives between familiar NPCs. `nova/solo-social-recall`.
 - **Nova, 26 Dec** Recover invalid narrator turns and wait for a temporarily parted group. `nova/solo-wait-recovery`.
 - **Nova, 26 Dec** Private help for stuck players and actionable repeat detection. `nova/solo-frustration`.
 - **In review — Flare (26 Dec):** the game's copy of the Atlas brought up to date with `main`. Branch `flare/solo-atlas-sync`.
