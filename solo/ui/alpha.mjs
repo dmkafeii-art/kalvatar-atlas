@@ -790,6 +790,7 @@ function tidyBeats(parts){
 }
 function renderStory(text,ooc,turn){
  const root=$('story');root.replaceChildren();
+ if(!ooc&&turn?.arrival)root.append(el('p',tr('Llegada confirmada: ','Arrival confirmed: ')+loc(turn.arrival),'muted'));
  const tagged=Array.isArray(turn?.speech),speech=tagged?turn.speech:[];
  const parts=storyParts(text,ooc,speech),count=parts.filter(p=>p.kind==='dialogue').length;
  for(const part of tidyBeats(parts)){
