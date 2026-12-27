@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 27 Dec** Require clear authorization before buying days of guide service. `nova/solo-guide-pay`.
 - **Merged — Flare (27 Dec):** houses, workshops and ships that pay. Branch `flare/solo-holdings`.
 - **Nova, 27 Dec** Keep the player at the inn when others head to the shop. `nova/solo-inn-whereabouts`.
 - **Merged — Flare (26 Dec):** the Atlas with the captain, the gentleman and the room. Branch `flare/solo-atlas-captain`.
