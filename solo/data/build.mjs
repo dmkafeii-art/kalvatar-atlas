@@ -321,6 +321,8 @@ export function buildRuntime(lore) {
     demographics: lore.demographics || {},
     homelands: lore.homelands, factions: lore.factions.map(f => ({ id: f.id, name: f.name, category: f.category, region: f.region })),
     starts: lore.starts,
+    // Feasts with a fixed date, for days let go by (downtime.mjs).
+    calendar: { months: lore.calendar.months.map(m => ({ name: m.name })), fixedFeasts: lore.calendar.fixedFeasts.map(f => ({ month: f.month, day: f.day, feast: f.feast })) },
     // The Adventurers tables the narrator may draw from. Rumours already travel above.
     tables: compactTables(lore.encounterTables),
   };

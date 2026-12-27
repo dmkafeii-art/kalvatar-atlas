@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (27 Dec):** days let go by in one stroke (rest, work, until Coinsday or a feast). Branch `flare/solo-downtime`.
 - **Nova, 27 Dec** Show known companions and let players correct a recorded relationship date. `nova/solo-bond-dates`.
 - **Merged — Flare (27 Dec):** the GM hears the Coinsday accounts before writing. Branch `flare/solo-accounts-told`.
 - **Merged — Flare (27 Dec):** a wait before a line of talk moves the clock. Branch `flare/solo-wait-and-talk`.

@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, days let go by (`flare/solo-downtime`)
+
+- Kafeii does not want to play every day one by one. New `solo/server/lib/downtime.mjs`: rest or work for 1 to 36 days, until Coinsday, or until the next fixed feast.
+- **Panel** "Dejar pasar los días" (Actions pane, plus a quick shortcut): choices `downtime:<n|coinsday|feast>:<rest|work>`, local, no model call. "Que lo cuente el DM" sends the same thing as an ordinary turn with a note of what the player does.
+- **In words**: "Dejo pasar 5 días entrenando con Nell" is told by the GM as a short montage (`resolution.downtime`), figures printed by the server. A private note, "(adelanta tres días)", is free.
+- One pure plan (`planDowntime`) is shown, charged and told. Rest pays a shared bed per night unless the player has a home or a paid room there. Work pays the Atlas's monthly wage for the character's own trade, bed and board included. Reckoners' accounts and property income are settled for every Coinsday crossed.
+- It stops early for a debt that falls due or when the purse runs out, and refuses in a fight, a pending roll, or before the law.
+- The light Worker index now carries the fixed feasts (`solo/data/build.mjs`). The full projection had them, the live server did not.
+- **Flare's reading, for Kafeii to judge:** wages by trade (day laborer 1 Anchor a month, sailor and guard 1.5, artisan and healer's assistant 2, clerk, scribe and counter clerk 3); three days clear bruised, shaken and seasick, ten days of rest clear wounded.
+- Tests: `server-downtime-check.mjs`. Not yet played with the live GM.
+
 ## 27 Dec — Nova, companion labels and relationship dates (`nova/solo-bond-dates`)
 
 - Client v103 labels neutral relationships using actual party membership and existing partnerships. No stat, romance gate or NPC tie changes.
