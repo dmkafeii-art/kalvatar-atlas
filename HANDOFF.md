@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, the purse shows the coins one carries (`flare/solo-real-coins`)
+
+- Kafeii changed coins and saw nothing: the large figure was the value in the chosen unit ("7 Orsales"), and the real coins (49 Anchors, 111 Tides, 1,015 Bits) were in the small print.
+- When coins are tracked, the sheet and the top bar show those coins; the unit picker now gives the small "Equivale a ..." line. Untracked purses look as before.
+- "(cambia todo a Orsales)" works as a private note, anywhere.
+
 ## 27 Dec 2026: Flare, an exchange told but never made (`flare/solo-coin-fix`)
 
 - Kafeii's exchange was told by the GM just before coin changes in words went live. The note asking to put it right got "I cannot edit the coins".

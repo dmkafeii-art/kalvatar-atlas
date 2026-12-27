@@ -3725,7 +3725,7 @@ export function createEngine({ world, scenarios = [] }) {
       // A private note is bookkeeping: an exchange the story told and the purse never saw is put right anywhere, for free.
       if(note){
         const said=action.type==='direction'?action.text:input.outOfCharacter.join('. '),last=state.history.lastExchange,told=[...(state.history.outcomes||[]).filter(o=>state.history.turns-o.turn<8&&/^(?:Coins exchanged|Cambio hecho):/u.test(textOf(o.text,state.language))).slice(-1).map(o=>textOf(o.text,state.language)),last?.reply,last?.player,...[...(state.history.replies||[])].reverse(),...[...(state.history.recent||[])].reverse().map(r=>r.summary)];
-        const plain=readExchange(said),x=plain?.get?plain:exchangeRepair(said,told,state.purse),coins=x?.get&&exchangePurse(state.purse,x);
+        const plain=readExchange(said,state.purse.coins||coinsForBits(state.purse.bits)),x=plain?.get?plain:exchangeRepair(said,told,state.purse),coins=x?.get&&exchangePurse(state.purse,x);
         if(coins)return settleCoins(state,x,coins);
         if(x&&!x.get)return settleCoins(state,null,null,x.already?COIN_NO.already:x.missing?COIN_NO.missing:COIN_NO.uneven);
         if(x)return settleCoins(state,null,null,COIN_NO.absent);

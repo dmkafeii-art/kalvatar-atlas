@@ -280,11 +280,14 @@ function renderBank(locked){
 
 function renderPurse(){
  if(!view?.purse)return;
- set('bits',formatCoins(view.purse.bits,purseUnit));set('hudCoins',formatCoins(view.purse.bits,purseUnit));
+ // Once the very coins are tracked, they are the purse. The unit picker only says what they are worth.
+ const real=view.purse.coins,worth=formatCoins(view.purse.bits,purseUnit),shown=real?physicalCoinText(real):worth;
+ set('bits',shown);set('hudCoins',shown);
  $('bits').title=formatCoins(view.purse.bits,1);
  $('purseUnit').value=String(purseUnit);
- $('physicalCoins').hidden=!view.purse.coins;
- if(view.purse.coins)set('physicalCoins',tr('Monedas físicas: ','Coins carried: ')+physicalCoinText(view.purse.coins));
+ for(const n of document.querySelectorAll('.purse-unit-label'))n.textContent=real?tr('Ver a cuánto equivale en','Show what it is worth in'):t('purseDisplay');
+ $('physicalCoins').hidden=!real;
+ if(real)set('physicalCoins',tr('Equivale a ','Worth ')+worth);
 }
 
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n};
