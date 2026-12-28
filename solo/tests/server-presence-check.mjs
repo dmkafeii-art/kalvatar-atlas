@@ -151,4 +151,17 @@ for(const lang of ['es','en']){
   const combined=await run(group,t(lang,'I say goodbye to them and look for Tovan','Me despido de ellas y cuando se van busco a Tovan'));
   ok(combined.state.history.publicInn===host.id&&combined.state.history.focus===host.id&&combined.state.party.companions.every(id=>combined.state.npcs[id].offDuty?.stays),lang+' group goodbye reaches counter');
 }
+// Several at once, said or corrected.
+{ const P = ['Nell Brackwater', 'Didi', 'Merit'].map(x => ({ id: x.split(' ')[0], name: { en: x, es: x }, status: 'companion', met: true })), who = (text, note) => leavesBehind(text, P, 'Didi', { note }).map(n => n.id).join();
+  for (const text of ['Didi y Merit se fueron de compras', 'pero didi y merit se iban a comprar, solo nell y yo regresamos al puerto', 'la idea era que Didi y Merit disfrutaran de su tarde libre y nell y yo regresaramos solos', '¿no que Didi y Merit tenían la tarde libre?', '¿por qué didi y merit siguen aquí si se fueron de compras?', 'separa a Didi y a Merit del grupo', 'solo estamos Nell y yo', 'Didi and Merit are not with us', 'just Nell and I']) ok(who(text, true) === 'Didi,Merit', 'note: ' + text + ' → ' + who(text, true));
+  for (const text of ['¿dónde están Didi y Merit?', 'Didi y Merit se quedan conmigo', '¿Didi está bien?', 'Nell y Didi van de compras con nosotros', 'que Merit hable más']) ok(who(text, true) === '', 'nobody leaves: ' + text);
+  for (const text of ['Didi y Merit se van de compras. Nell y yo volvemos al Puerto Soberano a solas', 'Me despido de Didi y Merit', 'Dejo a Didi y a Merit de compras', 'Nell and I walk back alone']) ok(who(text) === 'Didi,Merit', 'story: ' + text);
+  for (const text of ['Quiero estar solo con Nell', 'Si Didi y Merit se van de compras, yo espero', '¿Didi y Merit se van de compras?', 'Voy de compras con Didi y Merit', 'hablo a solas con Nell']) ok(who(text) === '', 'nobody left: ' + text); }
+for (const lang of ['en', 'es']) {
+  const s = base(lang), mates = ['Valen', 'Orrin'].map(name => { const n = registerPerson(s, { name, ...s.location, turn: 2, limit: 120, status: 'companion' }); n.met = true; s.party.companions.push(n.id); return n; });
+  s.history.focus = mates[0].id;
+  const r = await run(s, t(lang, '(Valen and Orrin went shopping, just Nell and I walked back)', '(Valen y Orrin se fueron de compras, solo Nell y yo regresamos)')), after = validateState(JSON.parse(JSON.stringify(r.state)), E.world);
+  ok(mates.every(n => after.npcs[n.id].offDuty?.stays && after.party.companions.includes(n.id)) && !after.npcs[NELL].offDuty && after.history.focus !== mates[0].id && r.response.delta.minutes === 0 && /Nell/.test(r.response.narration), lang + ' corrected for free: ' + r.response.narration);
+  const back = await run(after, t(lang, 'I meet Valen and Orrin', 'Me reúno con Valen y Orrin')); ok(mates.every(n => !back.state.npcs[n.id].offDuty), lang + ' and together again');
+}
 console.log(counter.count + ' presence assertions passed');
