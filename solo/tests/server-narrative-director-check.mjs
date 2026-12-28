@@ -40,7 +40,7 @@ const play=async(state,text)=>{seen=null;return E.playTurn({state:structuredClon
 for(const lang of ['en','es']){
  const fresh=()=>{const s=E.createState({characterInput:CHARACTER,startId:'goldwind',language:lang,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});const n=s.npcs[NELL];s.location={placeId:n.placeId,siteId:n.siteId};n.met=true;s.history.focus=NELL;s.preferences=PRIVATE;n.bond={stage:'together',since:1,moments:0};return s;};
  const base=fresh(),words=t(lang,'"Stay with me tonight, Nell. Can we talk about your day?"','«Quédate conmigo esta noche, Nell. ¿Podemos hablar de tu día?»');
- reply={speaker:NELL,narration:t(lang,'"I would like to stay," Nell says.','«Me gustaría quedarme», dice Nell.'),speech:[{index:0,npc:NELL}]};
+ reply={speaker:NELL,narration:t(lang,'Nell folds her hands. "I would like to stay," Nell says.','Nell junta las manos. «Me gustaría quedarme», dice Nell.'),speech:[{index:0,npc:NELL}]};
  let r=await play(base,words);
  let d=seen.resolution.dialogue_director;
  ok(d?.npc===NELL&&d.rule.includes('adult romance'),lang+' relationship reply gets scoped instruction');
@@ -49,7 +49,10 @@ for(const lang of ['en','es']){
  ok(packed.resolution.dialogue_director.npc===NELL&&packed.resolution.dialogue_director.rule.includes('specific question'),lang+' instruction reaches narrator');
  ok(p.system.length<=BUDGET.narrate.system&&p.turn.length<=BUDGET.narrate.turn,lang+' unchanged prompt budget');
  ok(!r.state.history.intimate&&!r.state.npcs[NELL].bond.moments,lang+' direct rule creates no consent or private outcome');
- await play(r.state,t(lang,'"Not tonight, Nell. Can we talk instead?"','«Esta noche no, Nell. ¿Podemos hablar?»'));
+ ok(r.response.narration.includes(t(lang,'Nell folds her hands.','Nell junta las manos.'))&&r.response.narration.includes(t(lang,'I would like to stay','Me gustaría quedarme')),lang+' gate preserves a valid gesture and direct answer');
+ reply={speaker:NELL,narration:t(lang,'Nell nods. "Of course. We can just talk," Nell says.','Nell asiente. «Claro. Podemos simplemente hablar», dice Nell.'),speech:[{index:0,npc:NELL}]};
+ const stopped=await play(r.state,t(lang,'"Not tonight, Nell. Can we talk instead?"','«Esta noche no, Nell. ¿Podemos hablar?»'));
+ ok(stopped.response.narration.includes(t(lang,'We can just talk','Podemos simplemente hablar'))&&!stopped.state.history.intimate&&stopped.state.purse.bits===r.state.purse.bits,lang+' boundary reply stays and creates no intimate or monetary effect');
  d=seen.resolution.dialogue_director;
  ok(d?.rule.includes('no renewed invitation')&&!d.rule.includes('adult romance'),lang+' withdrawal is immediately respected');
  for(const [name,change] of [
