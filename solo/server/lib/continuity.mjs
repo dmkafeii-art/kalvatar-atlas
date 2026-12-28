@@ -400,6 +400,32 @@ export function paymentIntent(text, { judge = () => null } = {}) {
   return { bits: amounts[0] };
 }
 
+// A complete, explicitly performed payment to several named people.
+// A leading *action* can be followed by ordinary dialogue (including questions).
+// Never extract payments from speech or a conditional, or guess a shared amount.
+export function groupPaymentIntent(text,{judge=()=>null}={}){
+  const raw=String(text||'').trim(),marked=raw.match(/^\*([^*\n]+)\*/u);
+  const act=marked?marked[1]:raw;
+  if(/["“”«»*?¿]/u.test(act)||judge(act)||PUT_OFF.test(fold(act)))return null;
+  const line=fold(act).replace(/[.!]+$/u,'').trim();
+  const verb=/^(?:(?:i|yo) )?(?:(?:le|les|te) )?(?:pay|give|hand|pago|doy|entrego)\s+/u;
+  if(!verb.test(line))return null;
+  const parts=line.replace(verb,'').split(/\s*,\s*(?:(?:y|and)\s+)?|\s+(?:y|and)\s+/u);
+  if(parts.length<2||parts.length>6)return null;
+  const name=/^[\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,4}$/u;
+  const payments=parts.map(part=>{
+    const s=part.replace(verb,'').trim(),tail=s.match(/^(.+?) (?:a|to) (.+)$/u);
+    if(tail&&name.test(tail[2])&&exactCoins(tail[1]))return {name:tail[2],bits:exactCoins(tail[1])};
+    const words=s.replace(/^a /u,'').split(' ');
+    for(let i=1;i<words.length;i++){
+      const who=words.slice(0,i).join(' '),bits=exactCoins(words.slice(i).join(' '));
+      if(name.test(who)&&bits)return {name:who,bits};
+    }
+    return null;
+  });
+  return payments.every(Boolean)?payments:null;
+}
+
 // ---------------------------------------------------------------- people in the save
 // A personal contact the player wrote on their sheet has their own search and reunion: prose never finds them early.
 export const isContactName = (state, name) => (state.personalContacts || []).some(c => sameName(c, name) && !state.npcs[c.id]);
