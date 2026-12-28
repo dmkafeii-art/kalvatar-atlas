@@ -179,7 +179,7 @@ export function validateState(state, world) {
     if(n.belongings!=null&&(!Array.isArray(n.belongings)||!n.belongings.length||n.belongings.length>12||n.belongings.some(b=>!b||!isBilingual(b.name,120)||!isInt(b.qty,1,9999)||!isInt(b.turn,0,1e7))))fail('npc belongings');
     if(n.seenTurn!=null&&!isInt(n.seenTurn,0,1e7))fail('npc last seen');
     if(n.unnamed!=null&&n.unnamed!==true)fail('npc unnamed');
-    if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)||n.offDuty.stays!=null&&n.offDuty.stays!==true||n.offDuty.spot!=null&&!isText(n.offDuty.spot,240)))fail('npc off duty');
+    if(n.offDuty!=null&&(typeof n.offDuty!=='object'||!isInt(n.offDuty.until,0,LIMITS.elapsedMinutes+4320)||!isText(n.offDuty.placeId,120)||n.offDuty.stays!=null&&n.offDuty.stays!==true||n.offDuty.spot!=null&&!isText(n.offDuty.spot,240)||n.offDuty.appointment!=null&&n.offDuty.appointment!==true))fail('npc off duty');
     if(n.softCount!=null&&!isInt(n.softCount,1,3)||n.softTurn!=null&&!isInt(n.softTurn,0,1e7))fail('npc nudges');
     if(n.voiceTurn!=null&&!isInt(n.voiceTurn,0,1e9))fail('npc voice');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
