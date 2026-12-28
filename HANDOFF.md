@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, a meeting tonight is not an immediate reunion (`nova/solo-rendezvous`)
+
+- The shared inn was being treated as an instant reunion spot for companions away shopping. Store an optional `offDuty.appointment` marker using the existing `until` clock, with evening beginning at 18:00 when no precise hour was given. A group given the afternoon off or explicitly meeting tonight cannot automatically return before then; a visit to the shared inn at the due time (or a later turn there) reunites them. Explicit summons can change plans. Unscheduled shopping no longer invents an immediate reunion spot; older matching grouped departures cannot auto-rejoin early.
+- Explicit wait for a group at the meeting spot advances to the scheduled time. A mention of tonight is not itself a summons. No party removal, extra payment or production save edit. `server-presence-check.mjs` covers the existing-save private correction, early inn exit, later reunion and explicit wait in both languages.
+
 ## 27 Dec — Nova, same-district story arrivals leave the room (`nova/solo-scene-position`)
 
 - `go:story` commits a new scene even if district coordinates do not change. Close rented-room and personal-interior occupancy (including guest/invitation), and prior shop context; keep the paid booking. Previously `storyHere` hid the new destination behind stale private occupancy and the next turn could delete it.

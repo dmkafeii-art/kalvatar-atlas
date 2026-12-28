@@ -2,7 +2,7 @@
 // The engine owns it: the player's own words send somebody away or bring them back, a goodbye told by the DM counts,
 // and nobody who is away can be quoted, heard or seen. No model call, no fixed names.
 import { fold, quoteNames } from './continuity.mjs';
-import { returnAt } from './off-duty.mjs';
+import { returnAt, eveningMeeting } from './off-duty.mjs';
 import { absentActs } from './narrator/review.mjs';
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -89,6 +89,7 @@ export function leavesBehind(text, people, focus, { note = false } = {}) {
 // People the player calls, fetches or speaks to by name: the player knows who is in front of them.
 export function callsBack(text, people, { spoken = false } = {}) {
   const raw = fold(text), each = clauses(text).flatMap(c => eachOf(c, people));
+  if(eveningMeeting(text,0)!==null&&!/\b(?:llamo|llamar|busco|buscarlos|call for|send for|fetch|pick up)\b/u.test(raw))return [];
   return people.filter(n => {
     const N = nameRe(n);
     if (new RegExp(N + '(?: ya)? ' + STAY + '|(?:sin|without) ' + N, 'u').test(raw)) return false;
@@ -111,11 +112,11 @@ export function partsInProse(narration, people) {
 
 // Away: a companion keeps their place in the party and is simply not here. Hired people return at their hour; the
 // others when they are called, spoken to, or found where they stayed.
-export function sendAway(state, people, spot = null) {
+export function sendAway(state, people, spot = null, text = '') {
   // Hired or not, whoever leaves with others comes back with them, not on a shift of their own.
-  const together = people.length > 1;
+  const together = people.length > 1, appointment=eveningMeeting(text,state.time.elapsedMinutes);
   for (const n of people) {
-    if (n.status === 'companion') state.npcs[n.id].offDuty = { until: returnAt('', state.time.elapsedMinutes), placeId: state.location.placeId, ...(n.service && !together ? {} : { stays: true }), ...(spot ? { spot } : {}) };
+    if (n.status === 'companion') state.npcs[n.id].offDuty = { until: appointment??returnAt('', state.time.elapsedMinutes), placeId: state.location.placeId, ...(n.service && !together && appointment===null ? {} : { stays: true }), ...(appointment!==null?{appointment:true}:{}), ...(spot ? { spot } : {}) };
     else state.history.sceneApart = [...new Set([...(state.history.sceneApart || []), n.id])];
     if (state.history.focus === n.id) { state.history.focus = null; state.history.lastExchange = null; }
   }
@@ -135,7 +136,7 @@ export function moodOf(state, n) {
 export function castOf(state, here, { text = '', name = n => n.name.en, where = () => '' } = {}) {
   const ids = new Set(here.map(n => n.id)), t = fold(text + ' ' + (state.history.lastExchange?.reply || '') + ' ' + state.history.recent.slice(-3).map(r => r.text || r.summary || '').join(' '));
   const away = Object.values(state.npcs).filter(n => n.met && !n.unnamed && !ids.has(n.id) && (n.status === 'companion' || new RegExp(nameRe(n), 'u').test(t))).slice(0, 5);
-  return { here: here.slice(0, 6).map(n => ({ name: name(n), state: moodOf(state, n) })), ...(away.length ? { away: away.map(n => ({ name: name(n), where: n.offDuty ? 'stayed behind' : where(n) || 'elsewhere' })) } : {}),
+  return { here: here.slice(0, 6).map(n => ({ name: name(n), state: moodOf(state, n) })), ...(away.length ? { away: away.map(n => ({ name: name(n), where: n.offDuty ? (n.offDuty.appointment?'away until the agreed evening meeting; not here before that time':'stayed behind') : where(n) || 'elsewhere' })) } : {}),
     rule: 'Only those here speak, act or can be touched. Those away may be mentioned or missed, never heard, seen or quoted, and do not arrive on their own.' };
 }
 
