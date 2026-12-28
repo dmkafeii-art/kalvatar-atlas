@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, same-district story arrivals leave the room (`nova/solo-scene-position`)
+
+- `go:story` commits a new scene even if district coordinates do not change. Close rented-room and personal-interior occupancy (including guest/invitation), and prior shop context; keep the paid booking. Previously `storyHere` hid the new destination behind stale private occupancy and the next turn could delete it.
+- Current place/interior outranks older exchanges; a paid room with `inside:false` is not the player’s current scene. Regression in `server-trips-check.mjs` covers leaving the paid room for a house, retaining the booking and continued conversation in both languages. No live saves altered.
+
 ## 27 Dec 2026: Flare, several people part ways (`flare/solo-part-ways`)
 
 - Two companions were meant to go shopping while the player walked home with a third. The GM kept them in the scene and, corrected in a note, could only apologise: "they still need to be separated from the group".
