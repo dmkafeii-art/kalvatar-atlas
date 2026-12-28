@@ -46,6 +46,31 @@ ok(mixed.text === 'Nell sonríe. «Qué día», dice. La brisa huele a sal.', 'o
 ok(plainTruth(['paid'], facts('es', { said: 'Pago la cena' }), { place: 'x', clock: '11:00', lang: 'es' }) === 'No se ha cobrado nada todavía.', 'whoever tried to pay is told that nothing was charged');
 ok(plainTruth(['paid'], facts('es', { said: 'Miro el mar' }), { place: 'x', clock: '11:00', lang: 'es' }) === '', 'whoever did not is not bothered');
 
+// Narrative review: legitimate relational beats, quoted decisions, remembered scenes and promises.
+for (const [lang, line, more] of [
+  ['es', 'Nell te toma de la mano. «Esta noche no; prefiero quedarme aquí contigo.»'],
+  ['en', 'Nell takes your hand. “Not tonight; I would rather stay here with you.”'],
+  ['es', 'Le das un beso en la frente. Nell sonríe.'],
+  ['en', 'You give her a kiss on the forehead. Nell smiles.'],
+  ['es', 'Nell te mira como si fueras la luna.'],
+  ['en', 'Nell looks at you as if you were the moon.'],
+  ['es', 'Nell apoya la frente contra la tuya. «¿Te acuerdas de aquella noche?»'],
+  ['en', 'Nell rests her forehead against yours. “Do you remember that night?”'],
+  ['es', '«Te quiero», dice Nell. «No tienes que responder.»'],
+  ['en', '“I love you,” Nell says. “You do not have to answer.”'],
+  ['es', '«Te pagaré diez Olas mañana», promete Nell.'],
+  ['en', '“I will pay you ten Bits tomorrow,” Nell promises.'],
+  ['es', 'Recuerdas aquella noche junto a la ventana.'],
+  ['en', 'You remember that night beside the window.'],
+  ['es', 'Al día siguiente, Nell te sonríe.', { minutes: 480, dayChanged: true }],
+  ['en', 'The next morning, Nell smiles at you.', { minutes: 480, dayChanged: true }],
+  ['es', '«No quiero ir más lejos. ¿Podemos hablar?»'],
+  ['en', '“I do not want to go any further. Can we talk?”'],
+]) {
+  const result = withoutFalseClaims(line, facts(lang, { outdoors: false, ...more }));
+  ok(result.text === line && !result.removed.length, lang + ' legitimate relational beat stays verbatim: ' + line);
+}
+
 // ------------------------------------------------------------------ a GM with one fixed story, through the engine
 const says = (es, extra = {}) => ({ id: 's', live: false, async interpret() { return { proposal: { affordance: null, intent: 'x', check: null }, usage: {} }; }, async narrate(c) { says.ctx = c; return { proposal: { narration: es, speaker: null, speech: [], choices: [], proposals: [], summary: es.slice(0, 180), ...extra }, usage: {} }; } });
 const go = (state, text, dm, type = 'free') => E.playTurn({ state: copy(state), action: { type, text }, narrator: dm, dice: diceRoller([12, 12, 12]) });

@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec — Nova, narrative compatibility audit of #325 (`nova/solo-truth-narrative-review`)
+
+- Read TRUTH.md at the merged branch, reviewed the gate, narrative director, private-moment/next-day memory and refusal paths. No prompt, intimacy, director, gate or truth implementation changes. Added EN/ES verbatim gate regression cases for legitimate gestures, limits, confidences, dialogue, promises, memories and a committed next morning; added engine-level assertions for a directed reply and a refusal in server-narrative-director-check.mjs.
+- **For Flare — reproduced false positives in gate.mjs directly, at 11:00, 5-minute turn, no coins moved, interior, owned only rope.** Exact synthetic sentences that are cut (not reports from a live game):
+  - `item`: “You slip your fingers into your pocket.” / “Metes los dedos en tu bolsillo. Nell se ríe.” (the fingers are part of the actor, not inventory; the Spanish laugh survives.)
+  - `paid`: “You give her a kiss worth ten Bits.” / “Le das un beso que ella dice que vale diez Olas.” (metaphorical value, not payment.)
+  - `gained`: “Nell gives you a kiss; her necklace costs ten Bits.” / “Nell te da un beso, su collar cuesta diez Olas.” (separate price mention, not money received.)
+  - `time`: “Moonlight glimmers in the painting above the bed.” / “En el cuadro, las lunas brillan sobre el agua.” (depicted light, not the present sky; check the existing dropWrongHour path too.)
+  - `item`: “You slip the note she wrote you into your pocket.” (possible legitimate incidental prop, but whether notes should be inventory is a design question; do not broadly exempt letters.)
+- These are intentional audit findings, NOT new exemptions or assertions that current false positives are correct. Money, clock and inventory guard narrowing should be coordinated with Flare; keep real payments, false hours and fabricated loot blocked. The existing full suite includes the 1,800-turn truth soak and private-scene checks. No live-model calls or player save edits.
+
 ## 28 Dec 2026: Flare, one truth per save (`flare/solo-truth-audit`)
 
 - Architecture audit asked by Kafeii. Read `solo/TRUTH.md` before touching continuity: causes, what decides each matter, numbers and limits.
