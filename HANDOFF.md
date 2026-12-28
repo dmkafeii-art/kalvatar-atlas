@@ -1,5 +1,12 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026: Flare, an apple pie can be bought (`flare/solo-small-buys`)
+
+- Kafeii spent several turns trying to buy an apple pie: the price list has none, so the sale depended on the GM proposing a bill, and in the end the GM said it "did not have the action available".
+- `treats.mjs`: the engine sells small baked things, fruit, sweets, honey, jam and cheese at once and at a fixed small price (pie 3 Bits, large 5). Only on a clear buying line; a wish still goes to the GM to price. **The prices are Flare's play values, not Atlas canon.**
+- "Compramos la tarta y vamos a casa de su mamá" does both. "Busquemos otra pastelería" and "visitemos a la mamá de Nell" are trips.
+- `withoutMachineTalk` also removes talk of actions that are not available. Check: `server-treats-check.mjs`.
+
 ## 28 Dec — Nova, narrative compatibility audit of #325 (`nova/solo-truth-narrative-review`)
 
 - Read TRUTH.md at the merged branch, reviewed the gate, narrative director, private-moment/next-day memory and refusal paths. No prompt, intimacy, director, gate or truth implementation changes. Added EN/ES verbatim gate regression cases for legitimate gestures, limits, confidences, dialogue, promises, memories and a committed next morning; added engine-level assertions for a directed reply and a refusal in server-narrative-director-check.mjs.

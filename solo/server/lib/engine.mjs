@@ -21,6 +21,7 @@ import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
 import { storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
+import { readTreat } from './treats.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
@@ -1243,6 +1244,17 @@ export function createEngine({ world, scenarios = [] }) {
       outcome:available?{text:{en:'You pay'+to('en')+' '+M('en')+': '+b.name+'. It is settled.',es:(who?'Le pagas':'Pagas')+to('es')+' '+M('es')+': '+b.name+'. Queda saldado.'},
         effects:[{type:'bits',delta:-b.bits,why:'service'},...(who?[{type:'npc_memory',npc:who.id,text:'The player paid '+b.bits+' Bits for '+b.name+'.'}]:[])]}
         :{text:room?{en:'It is '+M('en')+', and you are carrying '+dealMoney(state.purse.bits,'en')+'. No coin changed hands.',es:'Son '+M('es')+', y llevas '+dealMoney(state.purse.bits,'es')+'. No ha cambiado de manos ninguna moneda.'}:{en:'You have no room for it. No coin changed hands.',es:'No tienes espacio. No ha cambiado de manos ninguna moneda.'},effects:[]}};
+  }
+  // An apple pie is bought by saying so: in the street, at an inn or wherever the story stands, never behind a private door.
+  function treatRequest(state,action){
+    if(!['free','direction'].includes(action.type)||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state)||privateScene(state)||activeShop(state)||activeArmory(state)||openDeal(state))return null;
+    const parts=splitPlayerInput(action.text||''),raw=action.type==='direction'?action.text:parts.oocOnly?parts.outOfCharacter.join('. '):parts.inCharacter,last=state.history.lastExchange;
+    if(openBill(state)&&answersBill(raw,openBill(state),{judge:notAnAct,latest:true}))return null;
+    const t=readTreat(raw,{judge:notAnAct,heard:sameSpot(state,last)?(last.player||'')+' . '+(last.reply||''):''});if(!t)return null;
+    const listed=world.marketAt(state.location.placeId).some(r=>[r.name.en,r.name.es].some(n=>[t.name.en,t.name.es].some(x=>productName(n)===productName(x))));
+    if(listed)return null;
+    const bill={turn:state.history.turns+1,placeId:state.location.placeId,siteId:state.location.siteId??null,name:t.name[state.language],kind:'goods',bits:t.bits,npc:null},pay=payBill(state,bill),M=l=>dealMoney(t.bits,l);
+    return {...pay,treat:true,minutes:5,label:{en:'Buy: '+t.name.en+' · '+M('en'),es:'Compra: '+t.name.es+' · '+M('es')},outcome:{...pay.outcome,...(pay.available?{text:{en:'You find a stall nearby and pay '+M('en')+'. You now carry: '+t.name.en+'.',es:'Encuentras un puesto cercano y pagas '+M('es')+'. Ahora llevas: '+t.name.es+'.'}}:{})}};
   }
   function billRequest(state,raw){
     const b=openBill(state);if(!b||(state.history.deal?.turn||0)>b.turn)return null;
@@ -3936,7 +3948,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const rentPay=!shoppingAsk&&!signal&&!resume&&!gift?await rentRequest(state,action,recallPerson):null;
     const wagePay=!shoppingAsk&&!rentPay&&!signal&&!resume&&!gift?await wageRequest(state,action,recallPerson):null;
-    if(rentPay||wagePay){
+    const treat=!shoppingAsk&&!rentPay&&!wagePay&&!signal&&!resume&&!gift?treatRequest(state,action):null;
+    if(rentPay||wagePay||treat){
       const parts=splitPlayerInput(action.text||'');
       if(action.type==='direction'||parts.oocOnly)action={type:'free',text:'*'+(action.type==='direction'?action.text:parts.outOfCharacter.join('. ')).replace(/[*()]/gu,' ').trim()+'*'};
     }
@@ -3955,7 +3968,15 @@ export function createEngine({ world, scenarios = [] }) {
       if(trip){const join=l=>trip.outcome.text[l]+' '+rentPay.outcome.text[l],paid=rentPay.rentPaid&&rentPay.available;
         payThere={...trip,...(paid?{price:rentPay.price,billPaid:rentPay.billPaid,available:true,label:{en:rentPay.label.en+' · '+trip.label.en,es:rentPay.label.es+' · '+trip.label.es}}:{rentAsk:rentPay.id==='look:rent'}),outcome:{text:{en:join('en'),es:join('es')},effects:paid?rentPay.outcome.effects:[]}};}
     }
-    const spokenDeal=payThere||rentPay||wagePay||(!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
+    // "Compramos la tarta y vamos a casa de su mamá": both, in the order that makes sense.
+    if(treat&&action.type==='free'){
+      const trip=storyAct(state,storyTrip(splitPlayerInput(action.text).inCharacter));
+      if(trip){
+        const shop=/(?:pasteler|panader|puesto|mercado|bakery|pastry|stall|market)/iu.test(textOf(trip.label,lang)),two=shop?[trip,treat]:[treat,trip],join=l=>two.map(x=>x.outcome.text[l]).join(' ');
+        payThere={...trip,...(treat.available?{price:treat.price,billPaid:treat.billPaid,available:true}:{}),label:{en:two.map(x=>x.label.en).join(' · '),es:two.map(x=>x.label.es).join(' · ')},outcome:{text:{en:join('en'),es:join('es')},effects:treat.outcome.effects}};
+      }
+    }
+    const spokenDeal=payThere||rentPay||wagePay||treat||(!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
     const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
