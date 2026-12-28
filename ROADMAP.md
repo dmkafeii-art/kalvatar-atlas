@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 27 Dec:** separated companions respect evening rendezvous and do not reappear at an inn prematurely. `nova/solo-rendezvous`.
 - **Nova, 27 Dec:** keep story arrivals and private-room occupancy mutually exclusive. `nova/solo-scene-position`.
 - **Merged — Flare (27 Dec):** several companions part ways, said or corrected in a note. Branch `flare/solo-part-ways`.
 - **Nova, 27 Dec:** named payments to multiple companions; atomic debit, individual receipts. `nova/solo-group-payment`.
