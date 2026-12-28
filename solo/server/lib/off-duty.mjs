@@ -43,11 +43,16 @@ export function returnAt(text, elapsed) {
 export function eveningMeeting(text, elapsed) {
   const f=fold(text).replace(/\s+/gu,' ');
   const cue=/(?<!\p{L})(?:esta noche|a la noche|por la noche|tonight|this evening|the evening)(?!\p{L})/u;
-  const meet=/(?<!\p{L})(?:nos vemos|nos encontramos|nos reunimos|reunir\p{L}*|(?:se )?(?:venian|vienen|vendran|llegan|llegaran|regresan|regresaran|volvian|vuelven|volveran)|quedamos|cita|meet|see you|rejoin|(?:they )?(?:return|come back|arrive))(?!\p{L})/u;
-  if(/(?<!\p{L})(?:no (?:nos vemos|vienen|vuelven|regresan)|not (?:coming|returning)|tomorrow|manana)(?!\p{L})/u.test(f))return null;
+  const meet=/(?<!\p{L})(?:nos vemos|nos encontramos|nos reunimos|reunir\p{L}*|(?:se )?(?:venia|venian|viene|vienen|vendra|vendran|llega|llegan|llegara|llegaran|regresa|regresan|regresara|regresaran|volvia|volvian|vuelve|vuelven|volvera|volveran)|quedamos|cita|meet|see you|rejoin|(?:they )?(?:returns?|comes? back|arrives?))(?!\p{L})/u;
+  if(/(?<!\p{L})(?:tomorrow|manana)(?!\p{L})/u.test(f)||/(?<!\p{L})(?:no (?:nos vemos|vienen|vuelven|regresan)|not (?:coming|returning))(?!\p{L})/u.test(f)&&!/\b(?:hasta|until)\b/u.test(f))return null;
   if(!(cue.test(f)&&(meet.test(f)||/\b(?:esta noche en|tonight at|this evening at)\b/u.test(f)))&&!/(?<!\p{L})(?:tarde libre|afternoon off|free afternoon)(?!\p{L})/u.test(f))return null;
   const now=OPENING+elapsed;
-  return Math.max(elapsed,Math.floor(now/DAY)*DAY+18*60-OPENING);
+  // An explicit evening hour wins over the default. 8 tonight is 20:00.
+  const at=cue.test(f)&&f.match(/\b(?:a las?|at) (\d{1,2})(?::([0-5]\d))?(?![\d:])/u);
+  let hour=at?Number(at[1]):18;if(hour>=1&&hour<=11)hour+=12;
+  const minute=at&&hour>=12&&hour<=23?Number(at[2]||0):0;
+  if(hour<12||hour>23)hour=18;
+  return Math.max(elapsed,Math.floor(now/DAY)*DAY+hour*60+minute-OPENING);
 }
 export function sendHome(state, ids, text) {
   for (const id of ids) state.npcs[id].offDuty = { until: returnAt(text, state.time.elapsedMinutes), placeId: state.location.placeId };
