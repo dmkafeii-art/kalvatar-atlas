@@ -184,5 +184,7 @@ for(const lang of ['es','en']){
   ok(waited.state.time.elapsedMinutes>=600&&mates.every(n=>!waited.state.npcs[n.id].offDuty),lang+' explicitly waiting advances to the appointment');
   const mentioned=await run(early.state,t(lang,'Valen and Orrin return tonight.','Valen y Orrin vuelven esta noche.'));
   ok(mates.every(n=>mentioned.state.npcs[n.id].offDuty),lang+' future meeting mentioned is not a recall');
+  const singular=await run(early.state,t(lang,'Valen arrives tonight.','Valen llega esta noche.'));
+  ok(mates.every(n=>singular.state.npcs[n.id].offDuty),lang+' singular future arrival is not a recall');
 }
 console.log(counter.count + ' presence assertions passed');
