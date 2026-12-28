@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 28 Dec:** validate live scene location and absent cast before narration effects; prevent stale prose entering memory. `nova/solo-continuity-guard`.
 - **Nova, 27 Dec:** separated companions respect evening rendezvous and do not reappear at an inn prematurely. `nova/solo-rendezvous`.
 - **Nova, 27 Dec:** keep story arrivals and private-room occupancy mutually exclusive. `nova/solo-scene-position`.
 - **Merged — Flare (27 Dec):** several companions part ways, said or corrected in a note. Branch `flare/solo-part-ways`.
