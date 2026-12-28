@@ -65,7 +65,7 @@ import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , r
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
-import { reviewNarration } from './narrator/review.mjs';
+import { reviewNarration, withoutStaleRoom } from './narrator/review.mjs';
 import { splitPlayerInput, requestedNpcSpeaker } from './narrator/prompt.mjs';
 import { editPersonalPlace, activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
@@ -1499,7 +1499,7 @@ export function createEngine({ world, scenarios = [] }) {
     return {...r,town:world.entry(r.placeId)?.title,district:site?.name||site?.label||null,minutesLeft:r.expiresAt-state.time.elapsedMinutes,nightsLeft:nightsLeft(r,state.time.elapsedMinutes),until:clockAt(state.time.epoch,r.expiresAt),board:MEALS.filter(m=>r.meals?.[m]>0).map(m=>({meal:m,name:MEAL_NAMES[m],left:r.meals[m],today:mealToday(state,r,m)})),shares:(r.guests||[]).map(id=>state.npcs[id]?.name).filter(Boolean),
       guest:r.guestId?state.npcs[r.guestId]?.name:null,invited:r.invitedId?state.npcs[r.invitedId]?.name:null};
   };
-  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:activePersonalPlace(state)?(state.language==='es'?'Dentro de '+activePersonalPlace(state).name+'. Acceso personal establecido; no es una posada. Solo los invitados están dentro; los demás compañeros esperan afuera.':'Inside '+activePersonalPlace(state).name+'. Established personal access; not an inn. Only invited guests are inside; other companions wait outside.'):(state.language==='es'?'Interior de tu cuarto privado en la posada. Solo las personas invitadas están dentro. Los compañeros no invitados esperan afuera, sin abandonar el grupo.':'Inside your rented private inn room. Only invited people are inside. Uninvited companions wait outside, without leaving the party.')} : publicKeeper(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Dentro de '+(activeInn(state)?'una posada':'una tienda de ropa')+' del distrito, atendida por '+publicKeeper(state).name.es+'. Los compañeros están contigo. No narres llegadas o salidas que no se hayan resuelto.':'Inside '+(activeInn(state)?'an inn':'a clothing shop')+' in this district, attended by '+publicKeeper(state).name.en+'. Your companions are here. Do not narrate uncommitted arrivals or exits.'}:(()=>{const scene=livingScene(world,state,clockOf(state)),at=storyHere(state);return {...scene,...(at?{spatialFacts:state.language==='es'?'El grupo YA llegó: '+at.name.es+', en este distrito. El trayecto terminó y la escena ocurre aquí, no en la calle ni en los muelles. Nunca digas que el traslado está pendiente o que falta una ruta. Inventa cómo es el sitio.'+(hostOf(state,at.name.es)?' Es un hogar: quienes viven aquí y están en la escena salen a recibirlos y contestan; no digas que nadie responde.':''):'The party HAS arrived: '+at.name.en+', in this district. The walk is over and the scene happens here, not in the street. Never say the trip is pending or lacks a route. Invent what the place is like.'+(hostOf(state,at.name.en)?' It is a home: those who live here and are in the scene come to meet them and answer; never say that nobody replies.':'')}:{}),present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
+  const roomScene = state => privateScene(state)?{venue:null,present:[],karnivool:null,spatialFacts:activePersonalPlace(state)?(state.language==='es'?'Dentro de '+activePersonalPlace(state).name+'. Acceso personal establecido; no es una posada. Solo el reparto presente está dentro. Quienes están ausentes siguen fuera de escena.':'Inside '+activePersonalPlace(state).name+'. Established personal access; not an inn. Only the present cast is inside. Away companions remain off-scene.'):(state.language==='es'?'Interior de tu cuarto privado en la posada. Solo el reparto presente está dentro. Los ausentes siguen fuera de escena.':'Inside your rented private inn room. Only the present cast is inside. Away companions remain off-scene.')} : publicKeeper(state)?{venue:null,present:[],karnivool:null,spatialFacts:state.language==='es'?'Dentro de '+textOf(interiorName(state),'es')+' del distrito, atendida por '+publicKeeper(state).name.es+'. Solo el reparto presente está aquí; los ausentes no han llegado. Tu cuarto reservado no es esta escena. No narres llegadas o salidas que no se hayan resuelto.':'Inside '+textOf(interiorName(state),'en')+' in this district, attended by '+publicKeeper(state).name.en+'. Only the present cast is here; away companions have not arrived. Your rented room is not this scene. Do not narrate uncommitted arrivals or exits.'}:(()=>{const scene=livingScene(world,state,clockOf(state)),at=storyHere(state);return {...scene,...(at?{spatialFacts:state.language==='es'?'El grupo YA llegó: '+at.name.es+', en este distrito. El trayecto terminó y la escena ocurre aquí, no en la calle ni en los muelles. Nunca digas que el traslado está pendiente o que falta una ruta. Inventa cómo es el sitio.'+(hostOf(state,at.name.es)?' Es un hogar: quienes viven aquí y están en la escena salen a recibirlos y contestan; no digas que nadie responde.':''):'The party HAS arrived: '+at.name.en+', in this district. The walk is over and the scene happens here, not in the street. Never say the trip is pending or lacks a route. Invent what the place is like.'+(hostOf(state,at.name.en)?' It is a home: those who live here and are in the scene come to meet them and answer; never say that nobody replies.':'')}:{}),present:scene.present.filter(entry=>npcsHere(state).some(n=>n.entry===entry))};})();
   function expireRoom(state){
     if(state.lodging&&!activeRoom(state))delete state.lodging;
   }
@@ -4967,6 +4967,45 @@ export function createEngine({ world, scenarios = [] }) {
     record.rejected.push(...nv.errors.map(why => ({ stage: 'narrate', why })));
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
+    // Somebody who is not here was heard or seen: their sentences go, the rest of the scene stays.
+    const ghost=!oocOnly&&!restoring?absentVoice(nv.value.narration,narrateCtx):null;
+    if(ghost){
+      record.rejected.push({stage:'narrate',why:'removed lines of somebody who is not in the scene: '+ghost.id});
+      const kept=withoutAbsent(nv.value.narration,narrateCtx);
+      const text=kept||narrateCtx.resolution.authored||(lang==='es'?ghost.names[0]+' no está aquí. A tu alrededor, todo sigue su curso.':ghost.names[0]+' is not here. Around you, things go on.');
+      const voices=quoteNames(text).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
+      Object.assign(nv.value,{narration:text,summary:text.slice(0,200),speech:voices,speaker:voices[0]?.npc||null,choices:kept?nv.value.choices:[],proposals:[]});
+      if(told.proposal){told.proposal.speaker=nv.value.speaker;told.proposal.speech=voices;}
+      delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
+      if(!kept&&costless)held={reason:'absent',npc:null,line:text};
+    }
+    // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
+    const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
+    const apartIds=new Set((next.history.sceneApart||[]));
+    const wrongScene=id=>absentSpeaker(id)&&(apartIds.has(id)||Boolean(ctx.conversation.newAddressee)||Boolean(state.npcs[id]?.met));
+    const absentKeeperQuote=quoteNames(nv.value.narration).some(q=>knownAs(next,q.name).some(n=>n.shopKind&&!npcsHere(next).some(x=>x.id===n.id)));
+    if(!oocOnly&&(absentKeeperQuote||wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
+      record.rejected.push({stage:'narrate',why:'discarded prose attributed to an absent or unrelated NPC'});
+      const authored=narrateCtx.resolution.authored;
+      const fallback=selected&&['part','dismiss'].includes(selected.kind)
+        ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
+        : (again('absent')?(lang==='es'?'No das con esa persona entre la gente que hay aquí.':'You do not find them among the people here.'):(lang==='es'?'Miras alrededor en busca de la persona con quien quieres hablar.':'You look around for the person you want to speak to.'));
+      if(costless)held={reason:'absent',npc:null,line:fallback};
+      Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
+      delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
+    }
+    // An active booking is not a location. Stale room staging must not reach the ledger or memory.
+    if(!oocOnly&&!restoring&&activeRoom(state)&&!privateScene(state)&&!privateScene(next)){
+      const clean=withoutStaleRoom(nv.value.narration,lang);
+      if(clean.removed){
+        record.rejected.push({stage:'narrate',why:'removed staging in a room the player is not in'});
+        const line=clean.text||narrateCtx.resolution.authored||(lang==='es'?'Sigues donde estás.':'You remain where you are.');
+        Object.assign(nv.value,{narration:line,summary:line.slice(0,200),proposals:[]});
+        if(!clean.text)Object.assign(nv.value,{speaker:null,speech:[],choices:[]});
+        delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
+      }
+    }
+
     // A bill the narrator wrote for something small. The engine decides if it stands, and if the player has paid it.
     let billNotice=selected?.groupPayments?selected.outcome.text:null,wagePaid=selected?.earned||null;
     const billAsked=nv.value.proposals.filter(p=>p.type==='bill');
@@ -5016,18 +5055,6 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
 
-    // Somebody who is not here was heard or seen: their sentences go, the rest of the scene stays.
-    const ghost=!oocOnly&&!restoring?absentVoice(nv.value.narration,narrateCtx):null;
-    if(ghost){
-      record.rejected.push({stage:'narrate',why:'removed lines of somebody who is not in the scene: '+ghost.id});
-      const kept=withoutAbsent(nv.value.narration,narrateCtx);
-      const text=kept||narrateCtx.resolution.authored||(lang==='es'?ghost.names[0]+' no está aquí. A tu alrededor, todo sigue su curso.':ghost.names[0]+' is not here. Around you, things go on.');
-      const voices=quoteNames(text).flatMap(q=>{const hit=knownAs(next,q.name).filter(n=>npcsHere(next).some(x=>x.id===n.id));return hit.length===1?[{index:q.index,npc:hit[0].id}]:[];});
-      Object.assign(nv.value,{narration:text,summary:text.slice(0,200),speech:voices,speaker:voices[0]?.npc||null,choices:kept?nv.value.choices:[],proposals:(nv.value.proposals||[]).filter(p=>p.npc!==ghost.id)});
-      if(told.proposal){told.proposal.speaker=nv.value.speaker;told.proposal.speech=voices;}
-      delete nv.value.interlude;delete nv.value.aftermath;
-      if(!kept&&costless)held={reason:'absent',npc:null,line:text};
-    }
     // "«…» Se alisa la falda. «…»": a line nobody was given goes on with whoever spoke before it, when the prose names no one.
     if(!oocOnly&&!restoring&&nv.value.speech?.length){
       const text=nv.value.narration,quotes=[...text.matchAll(/"[^"\r\n]+"|“[^”\r\n]+”|«[^»\r\n]+»/gu)],people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang)}));
@@ -5057,21 +5084,6 @@ export function createEngine({ world, scenarios = [] }) {
         if(i===0&&nv.value.speaker===mine.npc)nv.value.speaker=who;
         mine.npc=who;
       }
-    }
-    // Dropping a bad speaker label is not enough: that would leave impossible dialogue in prose.
-    const absentSpeaker=id=>typeof id==='string'&&!narrateCtx.npcs.some(n=>n.id===id)&&nv.value.newNpc?.id!==id;
-    const apartIds=new Set((next.history.sceneApart||[]));
-    const wrongScene=id=>absentSpeaker(id)&&(apartIds.has(id)||Boolean(ctx.conversation.newAddressee)||Boolean(state.npcs[id]?.met));
-    const absentKeeperQuote=quoteNames(nv.value.narration).some(q=>knownAs(next,q.name).some(n=>n.shopKind&&!npcsHere(next).some(x=>x.id===n.id)));
-    if(!oocOnly&&(absentKeeperQuote||wrongScene(told.proposal?.speaker)||(Array.isArray(told.proposal?.speech)&&told.proposal.speech.some(x=>wrongScene(x?.npc))))){
-      record.rejected.push({stage:'narrate',why:'discarded prose attributed to an absent or unrelated NPC'});
-      const authored=narrateCtx.resolution.authored;
-      const fallback=selected&&['part','dismiss'].includes(selected.kind)
-        ? (lang==='es'?'Te despides y cada uno sigue su camino.':'You part company and each go your own way.')
-        : (again('absent')?(lang==='es'?'No das con esa persona entre la gente que hay aquí.':'You do not find them among the people here.'):(lang==='es'?'Miras alrededor en busca de la persona con quien quieres hablar.':'You look around for the person you want to speak to.'));
-      if(costless)held={reason:'absent',npc:null,line:fallback};
-      Object.assign(nv.value,{narration:authored||fallback,speaker:null,speech:[],choices:[],proposals:[],summary:authored?.slice(0,200)||fallback});
-      delete nv.value.interlude;delete nv.value.aftermath;delete nv.value.newNpc;
     }
     // The person the player spoke to is here: nobody else's answer takes its place.
     // Never twice in a row: if it happens again the scene goes on as told, still facing the person addressed.

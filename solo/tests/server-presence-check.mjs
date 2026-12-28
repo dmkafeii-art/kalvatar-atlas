@@ -2,6 +2,7 @@
 // called comes back, and ordinary sentences send nobody away. Invented people, no provider.
 import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
+import { withoutStaleRoom } from '../server/lib/narrator/review.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
 import { validateState } from '../server/lib/state.mjs';
@@ -177,6 +178,15 @@ for(const lang of ['es','en']){
   const early=await run(away,t(lang,'I leave my room','Salgo de mi cuarto'));
   ok(mates.every(n=>early.state.npcs[n.id].offDuty)&&!seen.npcs.some(n=>mates.some(m=>m.id===n.id)),lang+' inn visit before evening does not summon companions');
   ok(early.state.party.companions.length===3 && early.state.purse.bits===s.purse.bits,lang+' party and purse intact');
+  // Production repro: the party is still on its afternoon off, not silently back at the inn.
+  const ghostLine=t(lang,'Valen and Orrin are there. Nell smiles softly at you. The keeper polishes a glass behind the counter.','Valen y Orrin están allí. Nell te sonríe con dulzura. El posadero limpia un vaso detrás del mostrador.');
+  const protectedTurn=await run(early.state,t(lang,'I look around.','Miro alrededor.'),ghostLine);
+  ok(!/Valen|Orrin/.test(protectedTurn.response.narration)&&/keeper|posadero/.test(protectedTurn.response.narration),lang+' group apparition removed, valid scene stays');
+  ok(mates.every(n=>protectedTurn.state.npcs[n.id].offDuty)&&protectedTurn.state.purse.bits===early.state.purse.bits,lang+' apparition cannot rejoin or charge');
+  ok(seen.localScene?.spatialFacts?.includes(host.venueName[lang]),lang+' named inn, not generic staging');
+  const stale=t(lang,'You are still in your room. Nell smiles softly at you. The keeper polishes a glass behind the counter.','Sigues en tu cuarto. Nell te sonríe con dulzura. El posadero limpia un vaso detrás del mostrador.');
+  const clean=await run(early.state,t(lang,'I look around.','Miro alrededor.'),stale);
+  ok(!/still in your room|Sigues en tu cuarto/.test(clean.response.narration)&&/keeper|posadero/.test(clean.response.narration)&&!clean.state.lodging.inside,lang+' paid room is not current location');
   const late=structuredClone(early.state);late.time.elapsedMinutes=600;
   const joined=await run(late,t(lang,'I look around.','Miro alrededor.'));
   ok(mates.every(n=>!joined.state.npcs[n.id].offDuty&&seen.npcs.some(x=>x.id===n.id)),lang+' meeting happens when due at the inn');
@@ -186,5 +196,14 @@ for(const lang of ['es','en']){
   ok(mates.every(n=>mentioned.state.npcs[n.id].offDuty),lang+' future meeting mentioned is not a recall');
   const singular=await run(early.state,t(lang,'Valen arrives tonight.','Valen llega esta noche.'));
   ok(mates.every(n=>singular.state.npcs[n.id].offDuty),lang+' singular future arrival is not a recall');
+}
+for(const lang of ['es','en']){
+  const ctx={language:lang,npcs:[{id:'n',name:'Nell Brackwater'}],absent:[{id:'v',names:['Valen']},{id:'o',names:['Orrin']}]};
+  for(const x of t(lang,['Valen and Orrin are there.','Valen is here.','Valen and Orrin smile.'],['Valen y Orrin están allí.','Valen está aquí.','Valen y Orrin sonríen.']))ok(absentVoice(x,ctx),lang+' catches staging: '+x);
+  for(const x of t(lang,['Valen and Orrin are not here.','Valen and Orrin arrive tonight.','“Valen and Orrin are here.”','If Valen and Orrin are here, we can go.'],['Valen y Orrin no están aquí.','Valen y Orrin llegan esta noche.','«Valen y Orrin están aquí».','Si Valen y Orrin están aquí, podemos ir.']))ok(!absentVoice(x,ctx),lang+' not actual staging: '+x);
+  const line=t(lang,'Nell brushes her hair. She seems eager to leave the room. “Shall we go?”','Nell se acomoda el pelo. Ya parece impaciente por salir del cuarto, pero te sonríe. «¿Vamos?»');
+  const clean=withoutStaleRoom(line,lang);
+  ok(clean.removed&&/Shall we go|Vamos/.test(clean.text),lang+' stale room beat only');
+  ok(!withoutStaleRoom(t(lang,'“You are still in your room.”','«Sigues en tu cuarto».') ,lang).removed,lang+' quoted room reference allowed');
 }
 console.log(counter.count + ' presence assertions passed');
