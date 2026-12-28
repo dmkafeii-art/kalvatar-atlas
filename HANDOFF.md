@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec — Nova, pay several people in one action (`nova/solo-group-payment`)
+
+- The ordinary payment reader used to reject two coin amounts. A narrowly parsed leading action or standalone line now maps each explicitly named amount to a unique present known non-shop NPC. Exact coin values in both languages; all-or-nothing debit, individual debt settlement and receipt memories. The rest of a marked roleplay line remains dialogue; no implied relationship, purchase or ownership. The server prints the actual handover. Missing funds, absent or duplicate recipients change no coins.
+- `server-group-payment-check.mjs` reproduces the two-recipient mixed dialogue case and covers both languages, insufficient funds, missing and duplicate recipients, rejecting questions and conditional/quoted payments. No production save edited.
+
 ## 27 Dec 2026: Flare, the purse shows the coins one carries (`flare/solo-real-coins`)
 
 - Kafeii changed coins and saw nothing: the large figure was the value in the chosen unit ("7 Orsales"), and the real coins (49 Anchors, 111 Tides, 1,015 Bits) were in the small print.
