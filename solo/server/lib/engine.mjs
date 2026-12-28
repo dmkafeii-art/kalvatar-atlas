@@ -2846,7 +2846,7 @@ export function createEngine({ world, scenarios = [] }) {
       const home=(next.personalPlaces||[]).find(p=>p.id===selected?.personalPlaceId);
       const moved=JSON.stringify(before.location)!==JSON.stringify(next.location);
       for(const p of next.personalPlaces||[]){
-        if(moved||selected?.personalPlaceVerb==='enter'||selected?.id==='lodging:rent'||selected?.id.startsWith('lodging:return')){p.inside=false;p.guestId=null;p.invitedId=null;}
+        if(moved||selected?.storyTrip||selected?.personalPlaceVerb==='enter'||selected?.id==='lodging:rent'||selected?.id.startsWith('lodging:return')){p.inside=false;p.guestId=null;p.invitedId=null;}
       }
       if(home&&selected.personalPlaceVerb==='enter'){
         if(next.lodging)next.lodging.invitedId=null;
@@ -2882,8 +2882,8 @@ export function createEngine({ world, scenarios = [] }) {
       else if(r&&selected?.id.startsWith('lodging:return')){
         r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
         if(r.guestId)placeNpc(next,r.guestId,r.placeId,r.siteId);
-      }else if(r&&JSON.stringify(before.location)!==JSON.stringify(next.location)){r.inside=false;r.guestId=null;r.invitedId=null;}
-      if(moved||privateScene(next)||selected?.shopVerb||selected?.kind==='work'||selected?.broker||selected?.id==='look:meal'||selected?.id==='look:krysta-appraiser'){clearPublicInterior(next);if(publicKeeper(before))delete next.history.purchaseOffer;}
+      }else if(r&&(moved||selected?.storyTrip)){r.inside=false;r.guestId=null;r.invitedId=null;}
+      if(moved||selected?.storyTrip||privateScene(next)||selected?.shopVerb||selected?.kind==='work'||selected?.broker||selected?.id==='look:meal'||selected?.id==='look:krysta-appraiser'){clearPublicInterior(next);if(publicKeeper(before))delete next.history.purchaseOffer;}
     }
   }
 
