@@ -38,6 +38,17 @@ export function returnAt(text, elapsed) {
   let at = target; while (at < now + 180) at += DAY;
   return at - OPENING;
 }
+// A meeting tonight is a lower bound, not permission to teleport on entering the inn.
+// "Free afternoon" is treated as until the start of evening, unless called sooner.
+export function eveningMeeting(text, elapsed) {
+  const f=fold(text).replace(/\s+/gu,' ');
+  const cue=/(?<!\p{L})(?:esta noche|a la noche|por la noche|tonight|this evening|the evening)(?!\p{L})/u;
+  const meet=/(?<!\p{L})(?:nos vemos|nos encontramos|nos reunimos|reunir\p{L}*|(?:se )?(?:venian|vienen|vendran|llegan|llegaran|regresan|regresaran|volvian|vuelven|volveran)|quedamos|cita|meet|see you|rejoin|(?:they )?(?:return|come back|arrive))(?!\p{L})/u;
+  if(/(?<!\p{L})(?:no (?:nos vemos|vienen|vuelven|regresan)|not (?:coming|returning)|tomorrow|manana)(?!\p{L})/u.test(f))return null;
+  if(!(cue.test(f)&&(meet.test(f)||/\b(?:esta noche en|tonight at|this evening at)\b/u.test(f)))&&!/(?<!\p{L})(?:tarde libre|afternoon off|free afternoon)(?!\p{L})/u.test(f))return null;
+  const now=OPENING+elapsed;
+  return Math.max(elapsed,Math.floor(now/DAY)*DAY+18*60-OPENING);
+}
 export function sendHome(state, ids, text) {
   for (const id of ids) state.npcs[id].offDuty = { until: returnAt(text, state.time.elapsedMinutes), placeId: state.location.placeId };
   if (ids.includes(state.history.focus)) { state.history.focus = null; state.history.lastExchange = null; }
