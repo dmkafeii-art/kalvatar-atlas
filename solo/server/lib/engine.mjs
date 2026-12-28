@@ -1,6 +1,6 @@
 import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories, rememberPersonalPromises, personalPromise } from './notebook.mjs';
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
-import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
+import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, groupPaymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
 import { exchangeAsked, exchangeRepair, exchangePurse, exchangeText, readExchange } from './coin-change.mjs';
 import { practiceBonus } from './practice.mjs';
@@ -1943,6 +1943,24 @@ export function createEngine({ world, scenarios = [] }) {
     served:'This food arrives NOW and is already paid. Show it being served in a sentence or two, then go on with the scene. Do not say it is late, pending or unpaid.',
     cancelled:'The order is cancelled.',left:'They left before the food came.',short:'They cannot afford it; the server says so kindly.',
     none:'Nothing is on order. The server asks what to bring; do not claim anything was ordered, served or paid.'}[c.event]});
+  function groupPaymentFor(state,text){
+    const asked=groupPaymentIntent(text,{judge:notAnAct});
+    if(!asked||inFight(state)||lawStop(state))return null;
+    const people=npcsHere(state).filter(n=>(n.met||n.status==='companion')&&!n.offDuty&&!n.shopKind);
+    const rows=asked.map(p=>{
+      const matches=people.filter(n=>Object.values(n.name).some(v=>[folded(v),folded(v).split(' ')[0]].includes(p.name)));
+      return matches.length===1?{npc:matches[0].id,bits:p.bits}:null;
+    });
+    const total=asked.reduce((n,p)=>n+p.bits,0);
+    const valid=rows.every(Boolean)&&new Set(rows.map(r=>r?.npc)).size===rows.length;
+    const ok=valid&&Number.isSafeInteger(total)&&total<=state.purse.bits;
+    const list=l=>rows.map(r=>textOf(state.npcs[r.npc].name,l)+': '+coinMoney(r.bits,l)).join('; ');
+    const fact=ok?{en:'Payments completed: '+list('en')+'.',es:'Pagos realizados: '+list('es')+'.'}:valid?
+      {en:'You cannot afford both payments. No coins changed hands.',es:'No tienes suficiente para todos los pagos. No cambió de manos ninguna moneda.'}:
+      {en:'Not all named recipients are confirmed present or distinct. No coins changed hands.',es:'No pude confirmar que todos los destinatarios estén presentes y sean distintos. No cambió de manos ninguna moneda.'};
+    return {id:'pay:group',kind:'pay',minutes:2,groupPayments:ok?rows:[],label:ok?{en:'Pay '+list('en'),es:'Paga a '+list('es')}:{en:'Unresolved group payment',es:'Pago conjunto sin resolver'},
+      ...(ok?{price:total}:{}),outcome:{text:fact,effects:ok?[{type:'bits',delta:-total,why:'payment'}]:[]}};
+  }
   function paymentFor(state,ctx){
     const text=ctx.input.inCharacter,p=paymentIntent(text,{judge:notAnAct});
     if(!p&&state.debts?.length&&!notAnAct(text)&&/\b(?:pay|settle|clear|pago|saldo|liquido|entrego|doy)\b[^.!?]{0,40}\b(?:i owe|my debt|the debt|lo que (?:le|te|les) debo|mi deuda|la deuda)\b/u.test(folded(text))){
@@ -2802,7 +2820,8 @@ export function createEngine({ world, scenarios = [] }) {
   function applyResolvedStep(before,next,selected,effects,minutes,turn,scenario,notes,{restoring=false,oocOnly=false,direction=false}={}){
     const priorOutfit=outfitState(next);
     applyEffects(next, effects, turn, scenario, notes);
-    if(selected?.kind==='pay')payDebts(next,selected.npc,-effects.filter(e=>e.type==='bits').reduce((n,e)=>n+e.delta,0));
+    if(selected?.groupPayments){for(const p of selected.groupPayments)payDebts(next,p.npc,p.bits);}
+    else if(selected?.kind==='pay')payDebts(next,selected.npc,-effects.filter(e=>e.type==='bits').reduce((n,e)=>n+e.delta,0));
     if(!restoring&&!oocOnly&&!direction){
       const priorQuote=next.history.purchaseOffer;
       if(selected?.sellQuote)next.history.sellOffer={turn,...selected.sellQuote};else delete next.history.sellOffer;
@@ -3927,8 +3946,9 @@ export function createEngine({ world, scenarios = [] }) {
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
     const storyGo=(!resume&&!claimed&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&groupWait(state,action))||(!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
       ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null);
-    const agreement=spokenAct&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
-    const payment=spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null;
+    const groupPayment=spokenAct&&!coinSwap?groupPaymentFor(state,ctx.input.inCharacter):null;
+    const agreement=spokenAct&&!groupPayment&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
+    const payment=groupPayment||(spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null);
     const mealRequest=!resume&&!spokenDeal&&!goalCommand&&!direction&&state.status==='active'&&action.type==='free'&&(oocOnly||!ctx.input.outOfCharacter.length)?resolveCompanionMeal(state,offered,oocOnly?ctx.input.outOfCharacter.join(' '):ctx.input.inCharacter):null;
     // Recall is opportunistic and bounded; a journal read failure must never block a turn.
     if(recallJournal&&!oocOnly&&state.status==='active'&&action.type==='free'){
@@ -3947,6 +3967,8 @@ export function createEngine({ world, scenarios = [] }) {
       narratorCheck=resume.selected?null:resume.check;
       if(resume.selected&&(!selected?.check||selected.check.skill!==resume.check.skill||selected.check.dc!==resume.check.dc||(selected.check.mode||'normal')!==resume.check.mode))
         throw new TurnError('pending_check_invalid','The pending check is no longer available',409);
+    } else if(groupPayment){
+      selected=groupPayment;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'local-group-payment'};
     } else if(action.type==='free'&&!oocOnly&&!direction&&!inFight(state)&&!lawStop(state)&&!spokenDeal&&
         /\b(?:anotame|apuntame|put me down|sign me up|misiones|encargos|assignments|jobs)\b/u.test(folded(ctx.input.inCharacter))&&
         /\b(?:de viaje|de ida y vuelta|incluido el regreso|como maximo|maximo de|of travel|round trip|including the return|at most)\b/u.test(folded(ctx.input.inCharacter))&&
@@ -4239,7 +4261,7 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.id==='rest:inn'&&/\b(?:rent|book|alquil\w*|reserv\w*)\b/u.test(speech)&&/\b(?:room|cuarto|habitacion)\b/u.test(speech)){
         selected=null;narratorCheck=null;
       }
-      const inquiry=['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?null:informationIntent(ctx.input.inCharacter);
+      const inquiry=['local-sequence','local-shop-visit','local-deal','local-group-payment'].includes(record.interpretation?.source)?null:informationIntent(ctx.input.inCharacter);
       if(selected?.kind==='consume'&&record.interpretation?.source!=='local-consume'){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'consumption requires explicit owned item and consent'});}
       if(['buy','change'].includes(selected?.kind)&&!['local-market','local-outfit','local-shop-checkout','local-deal'].includes(record.interpretation?.source)){selected=null;narratorCheck=null;record.rejected.push({stage:'interpret',why:'purchase requires an explicit confirmed market request'});}
       if(inquiry==='meal'){
@@ -4375,7 +4397,12 @@ export function createEngine({ world, scenarios = [] }) {
       applyLaw(next,branch.law,{turn,day,region});
       if(branch.law?.op==='crime'&&branch.law.seen)witnessed(state,next,branch.law.crime,branch.law.victim,turn,scenario,notes);
     }
-    if(selected?.kind==='pay'&&effects.length&&!restoring){
+    if(selected?.groupPayments?.length&&effects.length&&!restoring){
+      for(const p of selected.groupPayments){
+        const n=next.npcs[p.npc];if(n?.service)n.service.paid=true;
+        applyEffects(next,[{type:'npc_memory',npc:p.npc,text:'Received '+p.bits+' Bits from the player.'}],turn,scenario,notes);
+      }
+    }else if(selected?.kind==='pay'&&effects.length&&!restoring){
       const n=next.npcs[selected.npc];
       if(n?.service)n.service.paid=true;
       if(n)applyEffects(next,[{type:'npc_memory',npc:n.id,text:'Received '+selected.price+' Bits from the player.'}],turn,scenario,notes);
@@ -4551,7 +4578,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(newOpportunity)narrateBase.directorOffer=directorView(next,after).find(e=>e.id===newOpportunity.id);
     if(goalCommand)narrateBase.input=ctx.input;
     const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
-    const billTurn=!shoppingAsk&&!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
+    const billTurn=!groupPayment&&!shoppingAsk&&!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
     if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
     // Work that was agreed in the story can be paid by whoever agreed to it.
     const heardLately=[...(state.history.replies||[]).slice(-6),state.history.lastExchange?.reply||''].filter(Boolean);
@@ -4586,7 +4613,8 @@ export function createEngine({ world, scenarios = [] }) {
       ...narrateBase,
       resolution: {
         ...(shoppingAsk?{shoppingInvitation:'Stay here. This is a request for someone else to take others shopping. Respect the change of addressee. Let '+(shoppingAsk.to?.name||'the intended person if clearly present')+' answer the request in character, including who else was invited. Others present may react. Leave any earlier negotiation open. No catalogue, prices, agreement on anyone’s behalf, departure, purchases or payment.'}:{}),
-        information: !shoppingAsk&&action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
+        ...(selected?.groupPayments?{groupPayment:{done:selected.groupPayments.length>0,facts:textOf(selected.outcome.text,lang),rule:'These are the exact resolved payments. Do not leave money in hand, add another charge, infer ownership, or ask for confirmation. Answer the rest of the player’s message. If no coins moved, say why.'}}:{}),
+        information: !shoppingAsk&&!groupPayment&&action.type==='free'&&!oocOnly&&!['local-sequence','local-shop-visit','local-deal'].includes(record.interpretation?.source)?informationIntent(ctx.input.inCharacter):null,
         oocOnly, ...(selected?.initiative?{personalInitiative:selected.initiative}:{}), ...(direction?{direction:true}:{}), intent: record.interpretation?.intent || null,
         affordance: selected ? { id: selected.id, kind: selected.kind, label: textOf(selected.label, lang), ...(selected.npc?{npc:selected.npc}:{}) } : null,
         check: check ? { skill: check.skill, dc: check.dc, total: check.total, success: check.success, natural: check.natural, stakes: check.stakes } : null,
@@ -4914,7 +4942,7 @@ export function createEngine({ world, scenarios = [] }) {
     if (!nv.ok) throw new TurnError('narrator_invalid', 'The narrator returned an unusable narration', 502);
 
     // A bill the narrator wrote for something small. The engine decides if it stands, and if the player has paid it.
-    let billNotice=null,wagePaid=selected?.earned||null;
+    let billNotice=selected?.groupPayments?selected.outcome.text:null,wagePaid=selected?.earned||null;
     const billAsked=nv.value.proposals.filter(p=>p.type==='bill');
     nv.value.proposals=nv.value.proposals.filter(p=>p.type!=='bill');
     if(billAsked.length){
