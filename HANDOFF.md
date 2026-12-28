@@ -1,5 +1,9 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec — Nova, scene continuity before narrator effects (`nova/solo-continuity-guard`)
+
+- Live cast and named venue override old staging. Absent group assertions and explicit stale rented-room prose are removed before narrator-generated bills/wages; rejected prose cannot introduce a new NPC or proposals, and its summary is replaced. Both languages have regressions for the evening rendezvous, valid future references, and room staging. No save migration or additional AI calls.
+
 ## 27 Dec — Nova, a meeting tonight is not an immediate reunion (`nova/solo-rendezvous`)
 
 - The shared inn was being treated as an instant reunion spot for companions away shopping. Store an optional `offDuty.appointment` marker using the existing `until` clock, with evening beginning at 18:00 when no precise hour was given. A group given the afternoon off or explicitly meeting tonight cannot automatically return before then; a visit to the shared inn at the due time (or a later turn there) reunites them. Explicit summons can change plans. Unscheduled shopping no longer invents an immediate reunion spot; older matching grouped departures cannot auto-rejoin early.

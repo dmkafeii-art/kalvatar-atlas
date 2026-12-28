@@ -60,6 +60,8 @@ function absentSpeaks(text, facts, lang) {
       let hit = null;
       for (const re of forms) { const m = re.exec(text); if (m && (!hit || m.index < hit.index)) hit = m; }
       if (!hit) continue;
+      // A scheduled arrival is not an arrival now, even when expressed in the present tense.
+      if (/\b(?:llega|vuelve|arrives|joins)\s*$/iu.test(hit[0]) && /^\s+(?:esta noche|mañana|más tarde|tonight|tomorrow|later)\b/iu.test(text.slice(hit.index+hit[0].length))) continue;
       const sentenceStart = Math.max(text.lastIndexOf('.', hit.index), text.lastIndexOf('\n', hit.index), text.lastIndexOf('!', hit.index), text.lastIndexOf('?', hit.index)) + 1;
       if ((RECALL[lang] || RECALL.en).test(text.slice(sentenceStart, hit.index + hit[0].length))) continue;
       out.push({ code: 'absent_speaks', npc: person.id, excerpt: excerpt(text, hit.index, hit[0].length) });
@@ -67,6 +69,46 @@ function absentSpeaks(text, facts, lang) {
     }
   }
   return out;
+}
+
+
+// A silent arrival or a group standing here can contradict the cast just as much as dialogue.
+function absentPresence(text, facts, lang) {
+  const present = new Set((facts.present || []).flatMap(n => [fold(n), fold(n).split(/\s+/u)[0]]));
+  const aliases = p => [...new Set((p.names || []).flatMap(n => [fold(n), fold(n).split(/\s+/u)[0]]))].filter(n => n.length >= 3);
+  const names = [...new Set([...(facts.present || []).flatMap(n => aliases({names:[n]})), ...(facts.absent || []).flatMap(aliases)])].sort((a,b) => b.length-a.length).map(esc);
+  if (!names.length) return [];
+  const name = '(?:'+names.join('|')+')', join = '(?:\\s*,\\s*|\\s+(?:y|e|and)\\s+)';
+  const subject = new RegExp('^('+name+'(?:'+join+name+')*)\\s+(.*)$','u');
+  const predicate = lang === 'es'
+    ? /^(?:(?:ya|todavia|aun)\s+)?(?:(?:estan?|siguen?)\s+(?:aqui|alli|ahi|contigo|con ustedes|en la mesa|a tu lado)\b|(?:se (?:rien|sientan|acercan)|sonrien|asienten|tamborilean|llegan|aparecen)\b)/u
+    : /^(?:(?:already|still)\s+)?(?:(?:is|are|remain)\s+(?:(?:already|still)\s+)?(?:here|there|with you|at the table|beside you)\b|(?:smile|laugh|nod|sit|arrive|appear|join you)\b)/u;
+  const future = /^(?:llegan|aparecen|arrive|appear|join you)\s+(?:esta noche|manana|mas tarde|tonight|tomorrow|later)\b/u;
+  const out = [];
+  for (const part of unquoted(text).matchAll(/[^.!?…\n]+[.!?…]?/gu)) {
+    if (/[?¿]/u.test(part[0])) continue;
+    const m = subject.exec(fold(part[0]).trim());
+    if (!m || !predicate.test(m[2]) || future.test(m[2])) continue;
+    for (const p of facts.absent || []) {
+      if (aliases(p).some(n => !present.has(n) && word(n).test(m[1]))) out.push({code:'absent_speaks',npc:p.id,excerpt:excerpt(text,part.index,part[0].length)});
+    }
+  }
+  return out;
+}
+
+// The rented room is not the current scene: only remove explicit assertions, never a plan or a quote.
+export function withoutStaleRoom(narration, lang) {
+  const pattern = lang === 'es'
+    ? /(?:\b(?:sigues|siguen|estas|estan|te encuentras|permaneces) (?:todavia |aun |ya )?en tu (?:cuarto|habitacion)\b|^(?:ya )?parece impaciente por salir del cuarto\b|\b(?:sales|salen) de (?:tu|el) (?:cuarto|habitacion)\b|^sales del cuarto\b)/u
+    : /(?:\byou (?:are|remain) (?:still |already )?in your (?:room|bedroom)\b|\b(?:is|seems) eager to leave (?:your|the) room\b|^you (?:leave|step out of) (?:your|the) room\b)/u;
+  let removed = false;
+  const text = String(narration || '').replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»|[^.!?…\n"“«]+[.!?…]*/gu, part => {
+    if (/^["“«]/u.test(part.trim()) || /[?¿]/u.test(part)) return part;
+    const s = fold(part).trim();
+    if (!pattern.test(s) || (RECALL[lang] || RECALL.en).test(part) || /\b(?:si|if|cuando|when|antes|before|despues|after)\b/u.test(s)) return part;
+    removed = true; return /^\s+/u.exec(part)?.[0] || '';
+  }).replace(/ {2,}/gu,' ').replace(/\n{3,}/gu,'\n\n').trim();
+  return {text, removed};
 }
 
 // ------------------------------------------------------------------ money
@@ -208,12 +250,12 @@ function timeOfDay(text, facts, lang) {
 }
 
 // The first check on its own, for the engine's guard.
-export const absentActs = (text, facts, lang) => absentSpeaks(String(text || ''), facts, lang === 'es' ? 'es' : 'en');
+export const absentActs = (text, facts, lang) => [...absentSpeaks(String(text || ''), facts, lang === 'es' ? 'es' : 'en'), ...absentPresence(String(text || ''), facts, lang === 'es' ? 'es' : 'en')];
 export function reviewNarration(narration, facts = {}) {
   const text = String(narration || '');
   if (!text.trim()) return [];
   const lang = facts.language === 'es' ? 'es' : 'en';
-  const flags = [...absentSpeaks(text, facts, lang), ...money(text, facts, lang), ...gear(text, facts, lang), ...timeOfDay(text, facts, lang)];
+  const flags = [...absentActs(text, facts, lang), ...money(text, facts, lang), ...gear(text, facts, lang), ...timeOfDay(text, facts, lang)];
   const seen = new Set();
   return flags.filter(f => { const k = f.code + '|' + f.excerpt; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, REVIEW_LIMIT);
 }
