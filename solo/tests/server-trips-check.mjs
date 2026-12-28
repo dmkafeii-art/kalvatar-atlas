@@ -81,3 +81,25 @@ console.log('server-trips-check: ' + checks + ' assertions passed');
   }
   console.log('server-trips-check: ' + checks + ' assertions with returns and voices');
 }
+
+// Walking to a save-local house inside the same district leaves the rented room,
+// keeps the booking, and anchors even later conversation at the new destination.
+for (const lang of ['es','en']) {
+  const s=make(lang), start=s.time.elapsedMinutes;
+  s.lodging={...s.location,paidBits:20,startAt:start,expiresAt:start+1440,inside:true,guestId:'local:nell',invitedId:null};
+  const go=lang==='es'?'Nell, vamos a tu casa':"Nell, let's go to your house";
+  const r=await run(s,go), next=r.state;
+  eq(next.location,s.location,'same district');
+  eq(next.lodging.inside,false,'no longer inside rented room');
+  eq(next.lodging.guestId,null,'no guest left in room');
+  eq(next.lodging.expiresAt,s.lodging.expiresAt,'booking stays paid');
+  eq(next.purse.bits,s.purse.bits,'no second charge');
+  ok(next.history.storyPlace?.name[lang].includes('Nell'),'arrived at her house');
+  ok(T[lang].done.test(seen.localScene.spatialFacts),'arrival overrides room');
+  const chat=await run(next,lang==='es'?'Le sonrío a Nell':'I smile at Nell');
+  ok(chat.state.history.storyPlace,'later talk stays at house');
+  eq(seen.lodging.inside,false,'narrator knows booking is not occupancy');
+  ok(T[lang].done.test(seen.localScene.spatialFacts),'still at house after talking');
+  ok(seen.npcs.some(n=>n.id==='local:nell'),'Nell is here');
+}
+console.log('server-trips-check: '+checks+' assertions with same-district room exits');
