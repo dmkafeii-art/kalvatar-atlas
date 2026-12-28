@@ -3554,6 +3554,18 @@ export function createEngine({ world, scenarios = [] }) {
     next.history.turns++;
     return localReceipt(state,next,'shopping:depart',{fact,label:es?'Salida de compras':'Shopping trip'},'look','local-shopping');
   }
+  // Where they will be found again: indoors, right there; gone off together from the street, at the inn they share.
+  const partingSpot=(state,group)=>spotOf(state)||(group.length>1&&state.lodging?.innId&&state.lodging.placeId===state.location.placeId?[state.location.placeId,state.lodging.siteId||'','at:'+state.lodging.innId].join('|').slice(0,240):null);
+  function settleParting(state,group){
+    const next=structuredClone(state),people=group.map(n=>next.npcs[n.id]),many=people.length>1,join=(l,and)=>people.length>1?people.slice(0,-1).map(n=>textOf(n.name,l)).join(', ')+and+textOf(people.at(-1).name,l):textOf(people[0].name,l);
+    sendAway(next,people,partingSpot(state,people));for(const n of people)if(n.status==='companion')next.npcs[n.id].offDuty.stays=true;
+    const with_=npcsHere(next).filter(n=>n.status==='companion'),party=people.some(n=>n.status==='companion');
+    const w=l=>with_.map(n=>textOf(n.name,l)).join(', ');
+    next.history.turns++;
+    return localReceipt(state,next,'party:part',{label:textOf({en:'Correct who is here',es:'Corrige quién está aquí'},state.language),fact:{
+      en:'Corrected: '+join('en',' and ')+(many?' are':' is')+' not with you now.'+(party?' '+(many?'They are':join('en',''))+(many?'':' is')+' still in your party and will be back when you call for them or meet them again.':'')+(with_.length?' With you: '+w('en')+'.':' You are on your own.'),
+      es:'Corregido: '+join('es',' y ')+' no '+(many?'están':'está')+' contigo ahora.'+(party?' '+(many?'Siguen':'Sigue')+' en tu grupo y '+(many?'vuelven':'vuelve')+' cuando '+(many?'los llames o se reúnan':'lo pidas o se reúnan')+'.':'')+(with_.length?' Contigo: '+w('es')+'.':' Vas por tu cuenta.')}},'look','local-parting');
+  }
   function shoppingInvitation(state,action){
     if(action.type!=='free'||state.status!=='active'||state.pendingCheck||inFight(state)||lawStop(state))return null;
     const line=folded(splitPlayerInput(action.text||'').inCharacter);
@@ -3865,9 +3877,17 @@ export function createEngine({ world, scenarios = [] }) {
       for(const name of new Set([calledName(line)?.name,hiredName(line)].filter(Boolean)))await bringCalled(state,name,recallPerson);
     }
     // "(Didi went home a while ago)": the player corrects who is here before anything is decided or told.
-    if(!resume&&action.type==='free'&&privateInput?.outOfCharacter.length){const note=privateInput.outOfCharacter.join(' . ');sendHome(state,sentHome(note,physicallyHere(state),null,{note:true}).map(n=>n.id),note);
-      // The same for a friend or a partner: "(Nell is not here, she stayed home)".
-      sendAway(state,leavesBehind(note,npcsHere(state).filter(n=>n.met&&!n.shopKind),null),spotOf(state));}
+    const partNote=resume||state.status!=='active'||directedNpc||directionUnavailable?null:action.type==='direction'?action.text:privateInput?.outOfCharacter.length?privateInput.outOfCharacter.join(' . '):null;
+    if(partNote){
+      const parted=leavesBehind(partNote,npcsHere(state).filter(n=>n.met&&!n.shopKind),null,{note:true}),alone=action.type==='direction'||privateInput?.oocOnly;
+      // Nothing else in the note: put right at once and for free. The GM can only apologise for it.
+      if(parted.length&&alone&&partNote.split(/\s+/u).length<=45&&!headedTo(partNote,{note:true})&&!inFight(state)&&!state.pendingCheck)return settleParting(state,parted);
+      if(action.type==='free'){
+        sendHome(state,sentHome(partNote,physicallyHere(state),null,{note:true}).map(n=>n.id),partNote);
+        // The same for a friend or a partner: "(Nell is not here, she stayed home)".
+        sendAway(state,parted.filter(n=>!state.npcs[n.id].offDuty),partingSpot(state,parted));
+      }
+    }
     // Whoever the player calls, fetches or speaks to is here again.
     if(!resume&&action.type==='free'&&state.status==='active'){
       const gone=Object.values(state.npcs).filter(n=>n.offDuty?.stays&&n.status==='companion'&&n.offDuty.placeId===state.location.placeId||(state.history.sceneApart||[]).includes(n.id)&&physicallyHere(state).some(x=>x.id===n.id));
@@ -4512,7 +4532,7 @@ export function createEngine({ world, scenarios = [] }) {
     // Friends and partners too: left behind in the player's own words, or found again where they stayed.
     const leftBehind=handoff?handoff.group:!shoppingAsk&&!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss','approach','recruit'].includes(selected?.kind)?leavesBehind(ctx.input.inCharacter,npcsHere(state).filter(n=>n.met&&!n.shopKind&&!wentHome.includes(n)),state.history.focus):[];
     const stayedAt=spotOf(state);
-    if(leftBehind.length)sendAway(next,leftBehind,stayedAt);
+    if(leftBehind.length)sendAway(next,leftBehind,leftBehind.length>1?partingSpot(state,leftBehind):stayedAt);
     else if(!restoring&&!oocOnly&&spotOf(next)&&spotOf(next)!==stayedAt){const there=Object.values(next.npcs).filter(n=>n.offDuty?.stays&&n.offDuty.spot===spotOf(next));bringBack(next,there);for(const n of there)placeNpc(next,n.id,next.location.placeId,next.location.siteId);}
     if(wentHome.length){sendHome(next,wentHome.map(n=>n.id),ctx.input.inCharacter);}
     // Food ordered in talk: the engine keeps the order, brings it and charges it at the published price.

@@ -15,7 +15,10 @@ const QUOTES = /"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu;
 const clauses = text => fold(text).replace(/[^.!?¿\n"“”«»*;()]*\?/gu, ' ').split(/[.!;\n"“”«»*()]+/u).map(s => s.trim()).filter(Boolean);
 
 const STILL_HERE = '(?! ?(?:conmigo|con nosotros|a mi lado|junto a mi|cerca|aqui conmigo|callad|quiet|mirand|en silencio|dormid|sin palabras|pensativ|with me|with us|beside me|by my side|close|silent|still|quiet|asleep|looking|staring))';
-const STAY = '(?:se (?:queda|quedo|ha quedado|quedara)' + STILL_HERE + '|(?:no (?:viene|vino|me acompana|nos acompana|esta|anda)(?: aqui| conmigo| con (?:nosotros|idem))?)(?= *(?:,|$|y |porque|sino|ahora|hoy|aqui|en ))|(?:sigue|esta|estaba|espera|duerme) en (?:su |la |mi |nuestra )?casa|(?:ya )?se (?:fue|ha ido|marcho|habia ido)(?! conmigo| con (?:nosotros|migo))|(?:stays|stayed|is staying)' + STILL_HERE + '|(?:is not|isn\'?t|is no longer|was not|wasn\'?t) (?:here|with (?:me|us))|(?:is|stayed|waits) (?:at )?home|(?:went|has gone|had gone|already left) (?:home|away|back)?|(?:did not|didn\'?t|does not|doesn\'?t) come)';
+// Several at once, or off on an errand of their own: "se quedaron", "no están", "se fueron de compras".
+const NOT_WITH_ME = '(?!.{0,40}(?:conmigo|con (?:nosotros|nosotras|migo)|with (?:me|us)))', FREE = '(?:de (?:compras|paseo|tiendas)|a (?:comprar|pasear|la tienda|las tiendas|la sastreria|la zapateria)|(?:haciendo|a hacer) (?:las |sus |unas )?compras|comprando|por su (?:lado|cuenta)|shopping|on their own|on an errand)';
+const PLURAL_STAY = '(?:se (?:quedan|quedaron|han quedado|quedaran|quedaban)' + STILL_HERE + '|(?:ya )?se (?:fueron|han ido|marcharon|habian ido|iban|separaron|separan|separo|retiraron)' + NOT_WITH_ME + '|no (?:vienen|vinieron|venian|estan|estaban|andan|deben estar|debe estar|deberian estar|deberia estar)(?= *(?:$|,|y |aqui|ahi|con (?:nosotr[oa]s|idem|el|ella)|conmigo|en ))|(?:(?:se )?(?:van|va|fueron|fue|iban|iba|irian|salen|salieron|salio|estan|esta|estaban|estaba|andan|anda|siguen|sigue)|went|go|goes|gone|are|is|were|was|left to go|have gone|has gone) ' + FREE + NOT_WITH_ME + '|(?:tienen|tenian|tiene|tenia|disfrut\\p{L}*|have|has|had|enjoy\\p{L}*) (?:de )?(?:la|su|una|the|their|an?) (?:tarde|dia|noche|afternoon|day|evening)(?: libre| off)?' + NOT_WITH_ME + '|(?:stay|are staying)(?!\\p{L})' + STILL_HERE + '|(?:are not|aren\'?t|were not|weren\'?t|should not be|shouldn\'?t be|are no longer) (?:here|with (?:me|us)))';
+const STAY = '(?:se (?:queda|quedo|ha quedado|quedara)(?!\\p{L})' + STILL_HERE + '|(?:no (?:viene|vino|me acompana|nos acompana|esta|anda)(?: aqui| conmigo| con (?:nosotros|idem))?)(?= *(?:,|$|y |porque|sino|ahora|hoy|aqui|en ))|(?:sigue|esta|estaba|espera|duerme) en (?:su |la |mi |nuestra )?casa|(?:ya )?se (?:fue|ha ido|marcho|habia ido)(?! conmigo| con (?:nosotros|migo))|(?:stays|stayed|is staying)' + STILL_HERE + '|(?:is not|isn\'?t|is no longer|was not|wasn\'?t) (?:here|with (?:me|us))|(?:is|stayed|waits) (?:at )?home|(?:went|has gone|had gone|already left) (?:home|away|back)?|(?:did not|didn\'?t|does not|doesn\'?t) come|' + 'PLURAL)'.replace('PLURAL', PLURAL_STAY);
 const ORDER = /(?:^|, ?)(?:quedate|espera(?:me)? (?:aqui|en casa|en el cuarto)|ve(?:te)? a (?:tu |la )?casa|vuelve a casa|descansa(?: tu)?$|hasta (?:luego|manana|pronto|la vista)|nos vemos (?:luego|manana|despues)|stay (?:here|home|behind)|wait (?:here|at home)|go home|see you (?:later|tomorrow|soon))(?! conmigo| with me)/u;
 const ALONE = /(?<!\p{L})(?<!no )(?:(?:voy|vuelvo|salgo|sigo|camino|bajo|subo|parto|viajo|me voy|continuo|regreso)(?: \p{L}+){0,4} (?:sol[oa]|a solas|por mi cuenta)|(?:estoy|vengo|ando) sol[oa]|i (?:go|leave|walk|head|set|am|travel|continue)(?: \p{L}+){0,4} (?:alone|on my own|by myself)|i'?m (?:alone|by myself))(?!\p{L})/u;
 
@@ -39,15 +42,42 @@ export function farewellGroup(state,people,target,count) {
   return group.length>=2&&(!count||count===group.length)?group:[];
 }
 
+// "Didi y Merit se fueron" is said of each of them.
+function eachOf(c, people) {
+  const all = people.flatMap(called).sort((a, b) => b.length - a.length); if (all.length < 2) return [c];
+  const N = '(?:' + all.map(esc).join('|') + ')', list = new RegExp(START + N + WORD + '(?:(?:, (?:y |and |a )?| (?:y|e|and)(?: a)? )' + N + WORD + ')+', 'u').exec(c);
+  if (!list) return [c];
+  return [...new Set(list[0].match(new RegExp(START + N + WORD, 'gu')))].map(x => c.slice(0, list.index) + x + c.slice(list.index + list[0].length));
+}
+// "Nell y yo regresamos solos", "solo estamos Nell y yo": whoever travels along and is not named is not here.
+const WISH = /(?<!\p{L})(?:quier\p{L}*|quisiera|necesit\p{L}*|pued\p{L}*|podemos|podria\p{L}*|want|wish|need|can|could|would)(?!\p{L})/u;
+function onlyWith(c, people, note) {
+  if (!note && WISH.test(c)) return null;
+  const named = people.filter(n => new RegExp(nameRe(n), 'u').test(c)); if (!named.length) return null;
+  const N = '(?:' + named.flatMap(called).sort((a, b) => b.length - a.length).map(esc).join('|') + ')', L = START + N + WORD + '(?:(?:, | (?:y|e|and) )' + N + WORD + ')*', GO = '(?:regres|volv|vuelv|vamos|fuimos|ibamos|estamos|estabamos|salimos|seguimos|caminamos|viajamos|partimos|quedamos|go|went|walk|return|head|are|were|leave|left|travel|come|came)\\p{L}*';
+  const only = new RegExp('(?<!\\p{L})(?:solo|solamente|nada mas|unicamente|just|only)(?: (?:estamos|vamos|regresamos|volvemos|somos|quedamos|deberiamos (?:estar|ir)|a|me and|with))? ' + L + ' (?:y yo|conmigo|and (?:i|me|myself))(?!\\p{L})|(?:' + L + ' (?:y yo|and (?:i|me))|(?:yo y|(?:me|i) and) ' + L + ')(?: (?!no )\\p{L}+){0,2} ' + GO + '(?: \\p{L}+){0,6} (?:sol[oa]s|a solas|alone|by ourselves)(?!\\p{L})' + (note ? '|(?:' + GO + '|estoy|estaba|iba|voy)(?: \\p{L}+){0,3} (?:sol[oa]s?|a solas|alone) (?:con|with) ' + L : ''), 'u');
+  return only.test(c) ? people.filter(n => n.status === 'companion' && !named.includes(n)) : null;
+}
+// A correction may come as a question or with a condition: "¿por qué Didi sigue aquí si se fue de compras?"
+const CORRECTS = /(?<!\p{L})(?:no que|se supon\p{L}*|deb\p{L}*|pero|aun|todavia|sigue\p{L}*|por que|why|suppos\p{L}*|should\p{L}*|still|but|wasn'?t|weren'?t)(?!\p{L})/u;
+const PULL = /(?<!\p{L})(?:separ(?:a|ar|alas|alos|arlas|arlos|e)|saca(?:r)?|quita(?:r)?|aparta(?:r)?|separate|split|take|remove)(?!\p{L})/u;
 // People the player leaves behind, or says are not here. `focus` is who they were talking to.
-export function leavesBehind(text, people, focus) {
+export function leavesBehind(text, people, focus, { note = false } = {}) {
   const out = new Map(), quoted = [...String(text || '').matchAll(QUOTES)].flatMap(m => clauses(m[0]));
-  for (const c of clauses(text)) {
-    if (UNSURE.test(c)) continue;
+  const said = note ? fold(text).replace(/[^.!?¿\n]*\?/gu, q => CORRECTS.test(q) && !/(?<!\p{L})(?:donde|where)(?!\p{L})/u.test(q) ? q.slice(0, -1) + '.' : ' ') : text;
+  for (const whole of clauses(said)) {
+    const rest = onlyWith(whole, people, note); if (rest) for (const n of rest) out.set(n.id, n);
+    // "Separa a Didi y a Merit del grupo": apart for now, never dismissed.
+    if (note && PULL.test(whole) && /(?<!\p{L})(?:grupo|party|group|escena|scene|de (?:mi|nosotros)|from (?:me|us))(?!\p{L})/u.test(whole)) for (const n of people) if (n.status === 'companion' && new RegExp(nameRe(n), 'u').test(whole)) out.set(n.id, n);
+  }
+  for (const c of clauses(said).flatMap(c => eachOf(c, people))) {
+    // "Why is Didi still here?"
+    if (note && /(?<!\p{L})(?:por que|why)(?!\p{L})/u.test(c)) for (const n of people) if (new RegExp('(?:' + nameRe(n) + ' (?:todavia |aun |still )?|(?:is|are) ' + nameRe(n) + ' still )(?:(?:siguen?|estan?|aparecen?|is|are|shows? up) )?(?:still )?(?:aqui|ahi|present\\p{L}*|con nosotr[oa]s|here|with us)', 'u').test(c)) out.set(n.id, n);
+    if (!note && UNSURE.test(c)) continue;
     const named = people.filter(n => new RegExp(nameRe(n), 'u').test(c));
     for (const n of named) {
       const N = nameRe(n);
-      if (new RegExp('(?<!\\p{L})(?<!no )(?:dejo|dejamos|dejando) a ' + N + '(?= *$| (?:en (?!(?:la cama|el suelo|la silla|la mesa|paz))|con |atras|alli|alla|aqui|durmiendo|dormid|descansando|y ))|(?<!\\p{L})(?:i |we )?(?:leave|left|leaving) ' + N + '(?= *$| (?:at|in|with|behind|sleeping|asleep|there|here|and ))|(?:me despido|nos despedimos|me separo) de ' + N + '|say(?:ing)? goodbye to ' + N + '|part ways with ' + N + '|(?:salgo|voy|sigo|parto|camino|vuelvo|go|leave|walk|head)(?: \\p{L}+){0,4} (?:sin|without) ' + N + '|' + N + '(?: ya)? ' + STAY, 'u').test(c)) out.set(n.id, n);
+      if (new RegExp('(?<!\\p{L})(?<!no )(?:dejo|dejamos|dejando) a ' + N + '(?= *$| (?:en (?!(?:la cama|el suelo|la silla|la mesa|paz))|con |de compras|comprando|atras|alli|alla|aqui|durmiendo|dormid|descansando|y ))|(?<!\\p{L})(?:i |we )?(?:leave|left|leaving) ' + N + '(?= *$| (?:at|in|with|behind|sleeping|asleep|there|here|and ))|(?:me despido|nos despedimos|me separo) de ' + N + '|say(?:ing)? goodbye to ' + N + '|part ways with ' + N + '|(?:salgo|voy|sigo|parto|camino|vuelvo|go|leave|walk|head)(?: \\p{L}+){0,4} (?:sin|without) ' + N + '|' + N + '(?: ya)? ' + STAY, 'u').test(c)) out.set(n.id, n);
       else if (new RegExp(N, 'u').test(c.slice(0, 40)) && ORDER.test(c)) out.set(n.id, n);
     }
     // "go home" is the player going home; «quédate aquí», or anything said aloud, is told to somebody.
@@ -58,12 +88,12 @@ export function leavesBehind(text, people, focus) {
 }
 // People the player calls, fetches or speaks to by name: the player knows who is in front of them.
 export function callsBack(text, people, { spoken = false } = {}) {
-  const raw = fold(text);
+  const raw = fold(text), each = clauses(text).flatMap(c => eachOf(c, people));
   return people.filter(n => {
     const N = nameRe(n);
     if (new RegExp(N + '(?: ya)? ' + STAY + '|(?:sin|without) ' + N, 'u').test(raw)) return false;
     return new RegExp('(?:^|["“«¡¿.!?*(\\n]) *(?:oye |hey |hola |amor |buenos dias |hello |hi )?' + N + ' *[,!?:]|, ' + N + ' *[.!?"”»]', 'u').test(raw)
-      || !spoken && clauses(text).some(c => !UNSURE.test(c) && new RegExp('(?<!\\p{L})(?:busco a|a buscar a|llamo a|mando (?:a )?llamar a|recojo a|despierto a|abrazo a|beso a|me (?:reuno|encuentro) con|(?:vuelvo|regreso) (?:con|a donde esta|junto a)|(?:voy|vamos|salgo|salimos|camino|viajo|parto)(?: \\p{L}+){0,5} con|visito a|voy (?:a ver )?a(?: donde)?|fetch|pick up|wake|call for|send for|meet|visit|go (?:back )?to|return to|(?:go|walk|leave|travel)(?: \\p{L}+){0,5} with) ' + N + '|' + N + ' (?:vuelve|regresa|llega|viene|me acompana|nos acompana|(?:si )?esta (?:aqui|conmigo)|sigue (?:aqui|conmigo)|comes|arrives|joins|returns|is (?:here|with me))', 'u').test(c));
+      || !spoken && each.some(c => !UNSURE.test(c) && new RegExp('(?<!\\p{L})(?:busco a|a buscar a|llamo a|mando (?:a )?llamar a|recojo a|despierto a|abrazo a|beso a|me (?:reuno|encuentro) con|(?:vuelvo|regreso) (?:con|a donde esta|junto a)|(?:voy|vamos|salgo|salimos|camino|viajo|parto)(?: \\p{L}+){0,5} con|visito a|voy (?:a ver )?a(?: donde)?|fetch|pick up|wake|call for|send for|meet|visit|go (?:back )?to|return to|(?:go|walk|leave|travel)(?: \\p{L}+){0,5} with) ' + N + '|' + N + ' (?:vuelve|regresa|llega|viene|me acompana|nos acompana|(?:si )?esta (?:aqui|conmigo)|sigue (?:aqui|conmigo)|comes|arrives|joins|returns|is (?:here|with me))', 'u').test(c));
   });
 }
 // Somebody who takes their leave in the DM's own prose, and does nothing more afterwards.
@@ -82,8 +112,10 @@ export function partsInProse(narration, people) {
 // Away: a companion keeps their place in the party and is simply not here. Hired people return at their hour; the
 // others when they are called, spoken to, or found where they stayed.
 export function sendAway(state, people, spot = null) {
+  // Hired or not, whoever leaves with others comes back with them, not on a shift of their own.
+  const together = people.length > 1;
   for (const n of people) {
-    if (n.status === 'companion') state.npcs[n.id].offDuty = { until: returnAt('', state.time.elapsedMinutes), placeId: state.location.placeId, ...(n.service ? {} : { stays: true }), ...(spot ? { spot } : {}) };
+    if (n.status === 'companion') state.npcs[n.id].offDuty = { until: returnAt('', state.time.elapsedMinutes), placeId: state.location.placeId, ...(n.service && !together ? {} : { stays: true }), ...(spot ? { spot } : {}) };
     else state.history.sceneApart = [...new Set([...(state.history.sceneApart || []), n.id])];
     if (state.history.focus === n.id) { state.history.focus = null; state.history.lastExchange = null; }
   }

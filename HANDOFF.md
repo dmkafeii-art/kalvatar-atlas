@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 27 Dec 2026: Flare, several people part ways (`flare/solo-part-ways`)
+
+- Two companions were meant to go shopping while the player walked home with a third. The GM kept them in the scene and, corrected in a note, could only apologise: "they still need to be separated from the group".
+- `presence.mjs` only read one person at a time. It now reads lists and groups: "Didi y Merit se fueron de compras", "me despido de Didi y Merit", "solo Nell y yo", "Nell y yo regresamos solos", and in a note also "¿no que tenían la tarde libre?", "separa a Didi y a Merit del grupo".
+- A note that only corrects who is here is settled at once by the server, free (`settleParting`). They stay in the party (`offDuty.stays`) and return when called, met, waited for, or found at the shared inn.
+- Fixed on the way: "se quedan conmigo" was read as "se queda".
+- Tests: `server-presence-check.mjs`. Server only.
+
 ## 27 Dec — Nova, pay several people in one action (`nova/solo-group-payment`)
 
 - The ordinary payment reader used to reject two coin amounts. A narrowly parsed leading action or standalone line now maps each explicitly named amount to a unique present known non-shop NPC. Exact coin values in both languages; all-or-nothing debit, individual debt settlement and receipt memories. The rest of a marked roleplay line remains dialogue; no implied relationship, purchase or ownership. The server prints the actual handover. Missing funds, absent or duplicate recipients change no coins.
