@@ -45,7 +45,7 @@ There are no new AI calls and nothing was added to the prompts.
 
 The GM told about 260 lies in each run. Neither column counts answers beside the story about prices or absent people: the GM may explain what things cost. The games part ways once the prose differs, which is why the calls are not identical; the gate itself makes none.
 
-`solo/tests/server-truth-soak-check.mjs` runs with the other checks: games of 100, 300 and 500 turns in both languages (1,800 turns) with conversations, partings, reunions, purchases and travel, plus the gate sentence by sentence, corrections still read a hundred turns later, and old saves with each contradiction planted.
+`solo/tests/server-truth-soak-check.mjs` runs with the other checks: games of 100, 300 and 500 turns in both languages (1,800 turns) with conversations, partings, reunions, purchases and travel, plus the gate sentence by sentence, corrections still read a hundred turns later, and old saves with five of the contradictions of `truth.mjs` planted (the other rules are only covered by the long games).
 
 ## Old saves
 
