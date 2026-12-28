@@ -2,6 +2,8 @@ import { addNote, takeNotes, dictatedNote, notesFor, oldRecaps, trimMemories, re
 import { npcNameCandidates, reservedNpcNames, conflictingIntroduction, canonIdentity, NAME_ROLES, foldNpcName } from './npc-names.mjs';
 import { keepReply, circlesBack, goesOnward, isQuestion, takeAside, withAside, SERVICES, agreementIntent, paymentIntent, groupPaymentIntent, coinAmounts, exactCoins, hiredName, isAcceptance, introducedPeople, withoutOthers, quoteNames, calledName, actsInProse, cleanReply, wrongVoice, staysOn, isImprovised, isContactName, knownAs, registerPerson, recordAgreement, returnToScene, settleSeen, reconcileHistory, sceneRanges, leavesInProse, endAgreement } from './continuity.mjs';
 import { wantedGarment, onlyDescribes, pickGarment, garmentPrices, isOutfitKey, spokenPrice } from './goods.mjs';
+import { conflicts, settleTruth } from './truth.mjs';
+import { plainTruth, readCorrection, withoutFalseClaims } from './gate.mjs';
 import { exchangeAsked, exchangeRepair, exchangePurse, exchangeText, readExchange } from './coin-change.mjs';
 import { practiceBonus } from './practice.mjs';
 import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView, drawDays } from './downtime.mjs';
@@ -65,7 +67,7 @@ import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , r
 import { clockAt, MINUTES_PER_DAY } from './calendar.mjs';
 import { PASSENGER_MODES } from './world.mjs';
 import { validateInterpretation, validateNarration } from './narrator/contract.mjs';
-import { reviewNarration, withoutStaleRoom } from './narrator/review.mjs';
+import { amountsIn, reviewNarration, withoutStaleRoom } from './narrator/review.mjs';
 import { splitPlayerInput, requestedNpcSpeaker } from './narrator/prompt.mjs';
 import { editPersonalPlace, activePersonalPlace, privateInterior, placeSites, clearPrivateGuest, restorePersonalPlaces, directPersonalPlace } from './personal-places.mjs';
 import { investigationTrail, krystaInquiry, activeKrystaInquiry, krystaLead, krystaAppraiserAction, meetKrystaAppraiser, KRYSTA_APPRAISER_ID } from './investigation.mjs';
@@ -3748,7 +3750,19 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
-  async function playTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [], luck = [], chance = [] }) {
+  // Every way a turn can end passes here: whatever the save says about places and people agrees with itself before the
+  // turn reads it (an old save is mended the first time it is played) and before the turn is kept.
+  async function playTurn(input) {
+    let state=input.state;
+    if(conflicts(state,npcsHere).length){state=structuredClone(state);settleTruth(state,npcsHere);validateState(state,world);}
+    const out=await resolveTurn({...input,state});
+    if(out?.state){
+      const mended=settleTruth(out.state,npcsHere);
+      if(mended.length){validateState(out.state,world);if(out.record)out.record.settled=mended;}
+    }
+    return out;
+  }
+  async function resolveTurn({ state, action, narrator, dice, checkpoint = null, deferChecks = false, resume = null, recallJournal = null, recallPerson = null, recallTable = null, catalog = [], fate = [], luck = [], chance = [] }) {
     if (!['active', 'defeated'].includes(state.status)) throw new TurnError('save_ended', 'This story has ended', 409);
     if(!resume&&isLocalClock(state,action))return settleClock(state,action);
     if(!resume&&isLocalBanking(state,action))return settleBanking(state,action);
@@ -5136,6 +5150,29 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     nv.value.narration=dropWrongHour(nv.value.narration,clockOf(next).time.hour);
+    // The gate: what the engine did not do is not told, not read for people or promises below, and not remembered.
+    let claimedPlace=null;const asWritten=nv.value.narration;let cut=false;
+    const corrected=!restoring&&(oocOnly||direction)?readCorrection(directorNote):null;
+    if(!restoring&&told.usage&&nv.value.narration!==narrateCtx.resolution.authored){
+      const talk=oocOnly,facts=claimFacts(state,next,{selected,talk,nv,said:action.type==='free'||direction?String(action.text||''):selected?textOf(selected.label,lang):'',moneyOpen:Boolean(agreement||nv.value.proposals.some(p=>p.type==='agreement')),sums:amountsIn([JSON.stringify(narrateCtx.resolution),action.text||'',selected?textOf(selected.label,lang):''].join(' ')).map(a=>a.bits).concat(selected?.price||[]),
+        changed:Boolean(nv.value.inventoryCorrection||corrected?.stands||coinSwap?.done||dictatedNote(ctx.input?.outOfCharacter))});
+      const clean=withoutFalseClaims(nv.value.narration,facts),at=textOf(world.siteOf(next.location.placeId,next.location.siteId)?.name||world.place(next.location.placeId).name,lang),t=clockOf(next).time,clock=String(t.hour).padStart(2,'0')+':'+String(t.minute||0).padStart(2,'0');
+      if(clean.removed.length){
+        record.rejected.push({stage:'narrate',why:'removed what the engine never did: '+[...new Set(clean.removed)].join(', ')});
+        claimedPlace=clean.place;cut=true;
+        const bare=clean.text.replace(/[\s.…!?*]+/gu,'').length<12,line=talk?(!clean.removed.includes('mended')?'':lang==='es'?'Desde esta charla no puedo cambiar la partida: nada se ha movido en ella. ':'I cannot change the game from this talk: nothing in it has moved. ')+(lang==='es'?`Estás en ${at}, son las ${clock} y tienes ${coinMoney(next.purse.bits,lang)}.`:`You are in ${at}, it is ${clock} and you have ${coinMoney(next.purse.bits,lang)}.`)
+          :plainTruth(clean.removed,facts,{place:at,clock,lang,empty:bare&&!narrateCtx.resolution.authored});
+        nv.value.narration=[bare&&!talk&&narrateCtx.resolution.authored||clean.text,line].filter(Boolean).join('\n\n').slice(0,2400);
+      }
+      // The one-line summary is what survives longest, and nobody ever saw it. The same rule, and never a line that was cut.
+      const brief=withoutFalseClaims(nv.value.summary||'',facts);
+      if(clean.removed.length||brief.removed.length)nv.value.summary=brief.text.length>=20&&!brief.removed.length&&!clean.removed.length?brief.text:conversationExcerpt(nv.value.narration,200);
+      nv.value.proposals=nv.value.proposals.filter(p=>{
+        const bad=['note','event','npc_memory'].includes(p.type)&&typeof p.text==='string'&&withoutFalseClaims(p.text,facts).removed.length;
+        if(bad)record.rejected.push({stage:'narrate',why:'a '+p.type+' that says what the engine never did'});
+        return !bad;
+      });
+    }
     if(nv.value.newNpc){
       const n=nv.value.newNpc, name={en:n.name,es:n.name},role=NAME_ROLES[n.role];
       next.npcs[n.id]={id:n.id,entry:null,saveLocal:true,name,role,placeId:next.location.placeId,siteId:next.location.siteId??null,status:'present',met:true,relationship:{trust:0,respect:0,affection:0,grievances:[]},memory:narrateCtx.resolution.awaited?[{turn,text:FOUND+' '+narrateCtx.resolution.awaited.who}]:[]};
@@ -5320,6 +5357,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(kept?.focus&&canFocus(kept.focus)&&!['part','dismiss'].includes(selected?.kind))next.history.focus=kept.focus;
     if(handoff)next.history.focus=canFocus(handoff.target.id)?handoff.target.id:null;
     else if(signal==='out')next.history.focus=null;
+    settleTruth(next,npcsHere);
     const finalSceneScope=sceneKey(next,next.history.focus??null);
     const replyStored=!restoring&&!oocOnly&&(!direction||signal)&&!selected?.dealStage&&String(nv.value.narration||'').replace(/\s+/gu,' ').trim().length>=40;
     if(restoring){delete next.history.replies;delete next.history.sceneFlow;delete next.history.requestStall;}
@@ -5362,6 +5400,13 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(!oocOnly&&noteRequests.length)record.rejected.push(...takeNotes(next,noteRequests,{day:clockOf(next).dayOfStory,soften:x=>suggestive(x,lang)||x}).map(r=>({stage:'notebook',...r})));
       const dictated=action.type==='free'?dictatedNote(ctx.input.outOfCharacter):null;
+      if(corrected){
+        // The turn being corrected stops saying what the player says is wrong: it would come back as fact in a few turns.
+        const last=next.history.recent.findLast(r=>!['ooc','direction'].includes(r.action)&&r.turn<turn);
+        if(last)last.summary=((lang==='es'?'Corregido por el jugador: ':'Corrected by the player: ')+(corrected.text||(lang==='es'?'eso no ocurrió así':'it did not happen that way'))).slice(0,200);
+        if(!corrected.text){delete next.history.replies;next.history.lastExchange=null;}
+        if(corrected.stands&&!dictated)try{addNote(next,{kind:'fact',text:corrected.text.slice(0,220),by:'player',day:clockOf(next).dayOfStory})}catch(e){record.rejected.push({stage:'notebook',why:e.code||'invalid_note'})}
+      }
       if(dictated)try{addNote(next,{kind:'fact',text:dictated,by:'player',day:clockOf(next).dayOfStory})}catch(e){record.rejected.push({stage:'notebook',why:e.code||'invalid_note'})}
     }
     if(next.history.bill&&(restoring||!openBill(next)))delete next.history.bill;
@@ -5411,13 +5456,14 @@ export function createEngine({ world, scenarios = [] }) {
     const marketChoices=(selected?.shopVerb==='enter'&&activeArmory(next)?[...(selected.marketChoices||[]),'talk:'+activeArmory(next).id,'shop:leave']:selected?.shopVerb==='enter'&&publicKeeper(next)?['talk:'+publicKeeper(next).id,'shop:leave',...(innArrival?['lodging:rent','rest:inn']:[])]:selected?.marketChoices||oocClothing?.marketChoices||[]).map(id=>({id}));
     // Somebody proposed a place in this reply: the way there is the first button.
     const proposed=!shoppingAsk&&next.status==='active'&&!publicKeeper(next)?.shopKind?.startsWith('clothing')?proposedPlace(nv.value.narration,siteNames(next)):null;
-    const placeLead=proposed?wayTo(next,open,proposed.name)?.offer?.id||null:null;
+    const wanted=proposed?.name||claimedPlace?.name&&textOf(claimedPlace.name,lang),placeLead=wanted?wayTo(next,open,wanted)?.offer?.id||null:claimedPlace?open.find(a=>a.id===claimedPlace.id)?.id||null:null;
     const quoteLead=next.history.bill?.turn===turn?'bill:pay':next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
     const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||placeLead||open.find(a=>a.id==='go:story')?.id||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
-    // Mark, never mend: a private note of prose that disagrees with what the engine committed.
+    // A private note of prose that disagreed with what the engine committed, as the GM wrote it. What the gate already
+    // cut is noted too; whatever else is marked here was shown.
     if (!restoring && !oocOnly) {
-      const review = reviewNarration(nv.value.narration, narrationFacts({ before: state, after: next, ctx: narrateCtx,
+      const review = reviewNarration(cut?asWritten:nv.value.narration, narrationFacts({ before: state, after: next, ctx: narrateCtx,
         offered: [...offered, ...after], selected, here: npcsHere(next), clockBefore: clockOf(state), clockAfter: clockOf(next) }));
       if (review.length) record.review = review;
     }
@@ -5444,6 +5490,19 @@ export function createEngine({ world, scenarios = [] }) {
       ...(restoring ? { restored: { turn: state.checkpoint.turn, reason: state.checkpoint.reason, placeId: state.checkpoint.placeId } } : {}),
     };
     return { state: next, response, record, checkpoint: takeCheckpoint ? next.checkpoint : null };
+  }
+
+  // What this turn really did, for the gate that reads the prose against it.
+  function claimFacts(before,next,{selected,talk,nv,said,moneyOpen,changed,sums}){
+    const both=v=>[...new Set([textOf(v,'en'),textOf(v,'es')].filter(Boolean))],at=next.location,place=world.place(at.placeId),site=world.siteOf(at.placeId,at.siteId),story=storyHere(next),keeper=publicKeeper(next);
+    const later=nv.value.proposals.reduce((n,p)=>p.type==='time'&&Number.isInteger(p.minutes)?n+Math.max(0,Math.min(DRIFT_MINUTES,p.minutes)):n,0),end={...next,time:{...next.time,elapsedMinutes:next.time.elapsedMinutes+later}},a=clockOf(before),b=clockOf(end);
+    return {language:next.language,talk,said,moneyOpen,sums,changed:changed||before.purse.bits!==next.purse.bits||JSON.stringify([before.location,before.inventory,before.party,before.time])!==JSON.stringify([next.location,next.inventory,next.party,next.time]),
+      here:[site?.name,place?.name,story?.name,keeper?.venueName,keeper?.name].filter(Boolean).flatMap(both),
+      elsewhere:(place?.sites||[]).filter(x=>x.id!==at.siteId).map(x=>({id:x.id,name:x.name,names:both(x.name)})),
+      outdoors:!privateScene(next)&&!keeper&&!story,placesOpen:selected?.kind==='travel'||Boolean(selected?.routinePlan),
+      hours:[a.time.hour,b.time.hour],minutes:end.time.elapsedMinutes-before.time.elapsedMinutes,dayChanged:a.dayOfStory!==b.dayOfStory,
+      spent:Math.max(0,before.purse.bits-next.purse.bits),gained:Math.max(0,next.purse.bits-before.purse.bits),
+      owned:[...before.inventory,...next.inventory].flatMap(i=>both(i.name))};
   }
 
   // The model's reply could not be used and nothing had been decided: the moment waits for the player. The turn
@@ -5593,7 +5652,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   const agreementScenes = rows => sceneRanges(rows.map(inCharacterTurn),{judge:notAnAct});
 
-  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isMealReview, isLocalClock, isLocalBanking, isLocalDowntime, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf };
+  return { world, dayOf: state => clockOf(state).dayOfStory, startable, reconcile, continuityBehind, agreementScenes, createState, affordances, isLocalAppraisal, isLocalBroker, isMealReview, isLocalClock, isLocalBanking, isLocalDowntime, isLocalMarket, isLocalDeal, playTurn, playerView, repairRoomGuest, repairInventory, contextFor, scenarioOf, truthConflicts: s => conflicts(s, npcsHere), whoIsHere: s => npcsHere(s).map(n => n.id) };
 }
 
 

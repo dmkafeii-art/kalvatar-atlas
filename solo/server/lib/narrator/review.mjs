@@ -249,6 +249,8 @@ function timeOfDay(text, facts, lang) {
   return out;
 }
 
+// One sentence that is plainly at another hour of the day. Used by gate.mjs before anything is kept.
+export const wrongHours = (text, facts, lang) => timeOfDay(String(text || ''), facts, lang).length > 0;
 // The first check on its own, for the engine's guard.
 export const absentActs = (text, facts, lang) => [...absentSpeaks(String(text || ''), facts, lang === 'es' ? 'es' : 'en'), ...absentPresence(String(text || ''), facts, lang === 'es' ? 'es' : 'en')];
 export function reviewNarration(narration, facts = {}) {

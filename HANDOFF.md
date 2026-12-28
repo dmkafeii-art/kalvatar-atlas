@@ -1,5 +1,15 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026: Flare, one truth per save (`flare/solo-truth-audit`)
+
+- Architecture audit asked by Kafeii. Read `solo/TRUTH.md` before touching continuity: causes, what decides each matter, numbers and limits.
+- `truth.mjs`: one order of authority between place, interior, party, absences and conversation. `playTurn` is now a door around `resolveTurn`: it settles the save before reading it and before keeping it. No migration.
+- `gate.mjs`: the final prose, its summary and the GM's notes are checked against what the engine committed before being shown or remembered. It runs after Nova's scene guard, which stays as it was. A cut the player was waiting for is explained in one line.
+- Story corrections in an aside become the player's notes and strike the line they correct. Loops are counted by act, not wording.
+- `server-truth-soak-check.mjs`: 1,800 turns with a lying GM. No new AI calls, no prompt changes. Intimacy and the narrative director are untouched.
+- **For Nova:** a new false claim goes in `gate.mjs`, a new presence or place field gets a rule in `truth.mjs`. `server-narration-review-check.mjs` changed on purpose: a false payment or hour is now cut, not only marked.
+- Not tried with the real model yet. Also removed leftover conflict markers from this file and `ROADMAP.md`.
+
 ## 28 Dec — Nova, scene continuity before narrator effects (`nova/solo-continuity-guard`)
 
 - Live cast and named venue override old staging. Absent group assertions and explicit stale rented-room prose are removed before narrator-generated bills/wages; rejected prose cannot introduce a new NPC or proposals, and its summary is replaced. Both languages have regressions for the evening rendezvous, valid future references, and room staging. No save migration or additional AI calls.
@@ -53,7 +63,6 @@
 - Both sides must be worth the same and the coins must be in the purse. Otherwise, or elsewhere, nothing moves and the GM is told so (`resolution.coinExchange`).
 - Tests: `server-coin-change-check.mjs`. Server only.
 
-||||||| b610998
 ## 27 Dec — Nova, personal promises that survive the scene (`nova/solo-personal-promises`)
 
 - Reuse `history.notebook` rather than add another ledger: an explicit, ordinary-life personal promise can carry `personal:{npc,from}` and an optional `dueDay` (only explicit tomorrow). Captured from the committed turn and present addressee; NPC pledges require an attributed quote in a one-on-one encounter. No inferred consent, payment, service, travel, trust effects or private-scene changes.
@@ -1269,7 +1278,6 @@ Branch `flare/solo-backend` from `nova/solo-rpg` at `1716d8c`; PR against `nova/
 - Flare: review the public-lore allowlist and authenticated turn protocol, then validate Castia coastal settlement IDs, rules/economy data contracts and EN/ES parity before wiring any model. Never use raw entry JSON or DM material in the narrator. Kafeii to approve title, world date, rules and scope; coordinate before merge.
 
 
-||||||| 8b4de7b
 ## 2026-12-26, Flare: the captain, the gentleman and the room
 
 - Kafeii approved as canon the captain's offer, the gentleman of the silk, the room over the sail-loft and Didi's fee, and asked for more of all four.
