@@ -3349,9 +3349,11 @@ export function createEngine({ world, scenarios = [] }) {
   }
   // Already outside, and she was the one they were waiting for.
   function storyJoin(state,text){
-    const back=privateScene(state)?null:waitsFor(text,resting(state))[0];
-    if(back){const near=(back.siteId??null)===(state.location.siteId??null);
-      return {id:'go:story:join',kind:'look',minutes:near?NEAR_MINUTES:20,along:[back.id],label:{en:'Meet '+back.name.en,es:'Reúnete con '+back.name.es},outcome:{text:{en:back.name.en+' comes to join you, and you are together.',es:back.name.es+' llega a reunirse contigo, y ya están juntos.'},effects:[]}};}
+    const waiting=/\b(?:esper\p{L}*|aguard\p{L}*|wait\p{L}*)\b/u.test(folded(text));
+    const back=privateScene(state)||eveningMeeting(text,state.time.elapsedMinutes)!==null&&!waiting?null:waitsFor(text,resting(state))[0];
+    if(back){const near=(back.siteId??null)===(state.location.siteId??null),scheduled=back.offDuty.appointment&&waiting;
+      if(scheduled&&back.offDuty.spot!==spotOf(state))return null;
+      return {id:'go:story:join',kind:'look',minutes:Math.max(near?NEAR_MINUTES:20,scheduled?back.offDuty.until-state.time.elapsedMinutes:0),along:[back.id],label:{en:'Meet '+back.name.en,es:'Reúnete con '+back.name.es},outcome:{text:{en:back.name.en+' comes to join you, and you are together.',es:back.name.es+' llega a reunirse contigo, y ya están juntos.'},effects:[]}};}
     if(storyHere(state)||privateScene(state)||publicKeeper(state)||/[?¿]/u.test(text))return null;
     const near=Object.values(state.npcs).filter(n=>ofTheHouse(state,n)&&n.status==='present'&&(state.history.sceneApart||[]).includes(n.id)&&n.placeId===state.location.placeId&&(n.siteId??null)===(state.location.siteId??null));
     const n=near.length?comesAlong(text,near)[0]:null;if(!n)return null;
