@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Nova, 28 Dec:** audit truth gate against intimate and director prose in both languages; protect ordinary non-economic gestures and document exact unresolved false positives. `nova/solo-truth-narrative-review`.
 - **Merged — Flare (28 Dec):** one truth per save: a single gate between narration and memory, consistent presence and place, lasting corrections, and 1,800-turn regression games. See `solo/TRUTH.md`. Branch `flare/solo-truth-audit`.
 - **Nova, 28 Dec:** validate live scene location and absent cast before narration effects; prevent stale prose entering memory. `nova/solo-continuity-guard`.
 - **Nova, 27 Dec:** separated companions respect evening rendezvous and do not reappear at an inn prematurely. `nova/solo-rendezvous`.
