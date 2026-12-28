@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (28 Dec):** one truth per save: a single gate between narration and memory, consistent presence and place, lasting corrections, and 1,800-turn regression games. See `solo/TRUTH.md`. Branch `flare/solo-truth-audit`.
 - **Nova, 28 Dec:** validate live scene location and absent cast before narration effects; prevent stale prose entering memory. `nova/solo-continuity-guard`.
 - **Nova, 27 Dec:** separated companions respect evening rendezvous and do not reappear at an inn prematurely. `nova/solo-rendezvous`.
 - **Nova, 27 Dec:** keep story arrivals and private-room occupancy mutually exclusive. `nova/solo-scene-position`.
@@ -9,7 +10,6 @@
 - **Merged — Flare (27 Dec):** a private note puts right an exchange the story told and the purse never saw. Branch `flare/solo-coin-fix`.
 - **Nova, 27 Dec:** decisive arrivals, pending walks, and ambient scene pacing. `nova/solo-living-scene-v2`.
 - **Merged — Flare (27 Dec):** coins changed in words at the Reckoners'. Branch `flare/solo-coin-change`.
-||||||| b610998
 - **Nova, 27 Dec:** Keep explicit personal promises in the existing notebook, with speaker, witness and optional next-day deadline. `nova/solo-personal-promises`.
 - **Merged — Flare (27 Dec):** bonds grow with shared life; free days with practice, company, rumors and carousing. Branch `flare/solo-bonds`.
 - **Merged — Flare (27 Dec):** days let go by in one stroke (rest, work, until Coinsday or a feast). Branch `flare/solo-downtime`.

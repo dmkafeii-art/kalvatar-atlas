@@ -109,7 +109,9 @@ for (const lang of ['en', 'es']) {
   const plainTurn = await play(before, choice('look'), saying(es ? 'Miras el muelle.' : 'You look over the docks.'));
   const got = codes(marked.record.review || []);
   ok(['absent_speaks', 'item_not_carried', 'payment_not_committed', 'time_mismatch'].every(c => got.includes(c)), lang + ': the engine records every slip: ' + got);
-  ok(marked.response.narration === bad, lang + ': the narration is shown exactly as written (mark, never mend)');
+  // Since the gate (gate.mjs) a payment that never happened and an hour that is not are cut, not only marked.
+  const shown = marked.response.narration;
+  ok(!/Pagas 7|You pay 7|luna|moonlight/.test(shown) && shown.includes('Oswin Tarrow'), lang + ': what the engine never did is not shown, the rest is: ' + shown);
   ok(JSON.stringify({p: marked.state.purse, i: marked.state.inventory, l: marked.state.location, n: marked.state.party}) === JSON.stringify({p: plainTurn.state.purse, i: plainTurn.state.inventory, l: plainTurn.state.location, n: plainTurn.state.party}), lang + ': marks never change state');
   ok(!('review' in marked.response), lang + ': the player view carries no marks');
   ok(!plainTurn.record.review, lang + ': clean prose leaves no mark');

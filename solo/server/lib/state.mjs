@@ -217,7 +217,7 @@ export function validateState(state, world) {
   if(!validSceneFlow(hist.sceneFlow,hist.turns))fail('scene flow');
   if(hist.requestStall!=null){
     const r=hist.requestStall;
-    if(!r||typeof r.signature!=='string'||!/^([0-9a-f]{8}):[0-9]{1,3}$/.test(r.signature)||!isInt(r.count,1,9)||(r.scope!=null&&!isText(r.scope,512))||!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId)))fail('request stall');
+    if(!r||typeof r.signature!=='string'||!/^([0-9a-f]{8}):[0-9]{1,3}$/.test(r.signature)||!isInt(r.count,1,9)||(r.scope!=null&&!isText(r.scope,512))||!world.isPlace(r.placeId)||(r.siteId!=null&&!world.siteOf(r.placeId,r.siteId))||r.ask!=null&&(!isText(r.ask.act,10)||!Array.isArray(r.ask.about)||r.ask.about.length>6||r.ask.about.some(w=>!isText(w,40))))fail('request stall');
   }
   if(hist.bookmarks!=null&&(!Array.isArray(hist.bookmarks)||hist.bookmarks.length>200||new Set(hist.bookmarks).size!==hist.bookmarks.length||hist.bookmarks.some(n=>!isInt(n,1,hist.turns))))fail('journal bookmarks');
   validateWages(state,fail);
