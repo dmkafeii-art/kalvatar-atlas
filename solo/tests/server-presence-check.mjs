@@ -164,4 +164,25 @@ for (const lang of ['en', 'es']) {
   ok(mates.every(n => after.npcs[n.id].offDuty?.stays && after.party.companions.includes(n.id)) && !after.npcs[NELL].offDuty && after.history.focus !== mates[0].id && r.response.delta.minutes === 0 && /Nell/.test(r.response.narration), lang + ' corrected for free: ' + r.response.narration);
   const back = await run(after, t(lang, 'I meet Valen and Orrin', 'Me reúno con Valen y Orrin')); ok(mates.every(n => !back.state.npcs[n.id].offDuty), lang + ' and together again');
 }
+// An evening appointment at the shared inn is not an immediate reunion.
+for(const lang of ['es','en']){
+  const s=base(lang), mates=['Valen','Orrin'].map(name=>{const n=registerPerson(s,{name,...s.location,turn:1,limit:120,status:'companion'});n.met=true;s.party.companions.push(n.id);return n;});
+  const host=Object.assign(registerPerson(s,{name:'Tovan Ember',...s.location,turn:1,limit:120}),{met:true,shopKind:'inn',role:{en:'Innkeeper',es:'Posadero'},venueName:{en:'Brass Anchor',es:'Ancla de Latón'}});
+  s.lodging={...s.location,paidBits:12,startAt:0,expiresAt:1440,inside:false,innId:host.id};
+  s.time.elapsedMinutes=240;
+  const note=t(lang,'(Valen and Orrin are not here. They return tonight at the inn.)','(Valen y Orrin no están aquí. Vienen esta noche a la posada.)');
+  const part=await run(s,note), away=validateState(JSON.parse(JSON.stringify(part.state)),E.world);
+  ok(mates.every(n=>away.npcs[n.id].offDuty?.appointment&&away.npcs[n.id].offDuty.until===600),lang+' evening appointment persisted');
+  away.lodging.inside=true;away.lodging.guestId=NELL;
+  const early=await run(away,t(lang,'I leave my room','Salgo de mi cuarto'));
+  ok(mates.every(n=>early.state.npcs[n.id].offDuty)&&!seen.npcs.some(n=>mates.some(m=>m.id===n.id)),lang+' inn visit before evening does not summon companions');
+  ok(early.state.party.companions.length===3 && early.state.purse.bits===s.purse.bits,lang+' party and purse intact');
+  const late=structuredClone(early.state);late.time.elapsedMinutes=600;
+  const joined=await run(late,t(lang,'I look around.','Miro alrededor.'));
+  ok(mates.every(n=>!joined.state.npcs[n.id].offDuty&&seen.npcs.some(x=>x.id===n.id)),lang+' meeting happens when due at the inn');
+  const waited=await run(early.state,t(lang,'I wait until the girls arrive','Espero hasta que lleguen las chicas'));
+  ok(waited.state.time.elapsedMinutes>=600&&mates.every(n=>!waited.state.npcs[n.id].offDuty),lang+' explicitly waiting advances to the appointment');
+  const mentioned=await run(early.state,t(lang,'Valen and Orrin return tonight.','Valen y Orrin vuelven esta noche.'));
+  ok(mates.every(n=>mentioned.state.npcs[n.id].offDuty),lang+' future meeting mentioned is not a recall');
+}
 console.log(counter.count + ' presence assertions passed');
