@@ -55,6 +55,7 @@ import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-rout
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { doing, walkOf, groupOf, toldPlace, oneOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
+import { relationshipSetting } from './scene-boundaries.mjs';
 import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
 import { rememberNight, nightRule, metAfter } from './night.mjs';
@@ -2688,7 +2689,7 @@ export function createEngine({ world, scenarios = [] }) {
       playerHistory: Object.values(state.npcs).filter(n=>!npcsHere(state).includes(n)&&n.memory.some(m=>m.text.startsWith(HISTORY))&&namesIn(folded((action.text||'')+' '+(state.history.lastExchange?.reply||'')),n)).slice(0,3).map(n=>({name:textOf(n.name,lang),tie:textOf(n.role,lang),said:n.memory.filter(m=>m.text.startsWith(HISTORY)).slice(-2).map(m=>m.text.slice(HISTORY.length)),here:false})),
       personalPlaces: (state.personalPlaces||[]).filter(p=>p.placeId===loc.placeId||folded(input.inCharacter).includes(folded(p.name))).map(p=>({id:p.id,name:p.name,district:textOf(world.siteOf(p.placeId,p.siteId)?.name||world.siteOf(p.placeId,p.siteId)?.label,lang),town:textOf(world.entry(p.placeId)?.title,lang),inside:p.inside,guestsAllowed:p.guestsAllowed,guest:p.guestId,invited:p.invitedId,...(p.inside||action.choiceId?.includes(p.id)||folded(input.inCharacter).includes(folded(p.name))||(state.personalPlaces||[]).filter(x=>x.placeId===loc.placeId).length===1&&p.placeId===loc.placeId?{terms:p.terms}:{})})),
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
-      localScene: roomScene(state),
+      localScene: {...roomScene(state),relationshipSetting:relationshipSetting(state,npcsHere(state),privateScene(state))},
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
       ...(activeArmory(state)?{armory:{keeper:activeArmory(state).id,name:textOf(activeArmory(state).name,lang),sells:armsRows(state).map(a=>textOf(a.name,lang)+' '+spokenPrice(a.price,lang)).slice(0,12)}}:{}),
       ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang),prices:innPrices(state,lang)}}:{}),
