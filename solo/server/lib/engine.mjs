@@ -27,6 +27,7 @@ import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
 import { meets } from './meeting.mjs';
 import { statedFacts } from './stated.mjs';
+import { keeperBalance, paidHere, payFromTab, readDeposit, readTabNote, setTab, tabText, tabWith } from './tabs.mjs';
 import { knownAsNote, mendPronouns, readKnownAs, recallKnownAs } from './known-as.mjs';
 import { isRefusal } from './continuity.mjs';
 import { keepMemento, paperWords, readMemento, writePaper } from './mementos.mjs';
@@ -90,7 +91,7 @@ import { contactsHere, advanceContact, contactContext, contactPortrayal, restore
 
 export const MODES = Object.freeze(['normal', 'advantage', 'disadvantage']);
 export const STAKES = Object.freeze(['harm', 'time', 'trust', 'opportunity', 'none']);
-const TRUSTED_EFFECTS = new Set(['time', 'downtime', 'wage', 'earned', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
+const TRUSTED_EFFECTS = new Set(['time', 'credit_back', 'downtime', 'wage', 'earned', 'bits', 'winnings', 'item_add', 'item_remove', 'move', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'recruit', 'dismiss', 'flag', 'discover', 'event', 'faction', 'equip', 'sale', 'npc_item']);
 const SCENARIO_EFFECTS = new Set(['time', 'item_add', 'item_remove', 'health', 'condition_add', 'condition_remove', 'quest', 'reward', 'relationship', 'npc_memory', 'meet', 'flag', 'event', 'faction']);
 export const SOFT_EFFECTS = Object.freeze(['npc_memory', 'relationship', 'discover', 'event', 'time', 'harm', 'room_guest', 'companion_join', 'npc_tie']);
 const SOFT_LIMITS = Object.freeze({ relationship: 2, npc_memory: 3, discover: 4, event: 1, time: 1, harm: 1, maxMinutes: 60, maxHarm: 2 });
@@ -2037,8 +2038,8 @@ export function createEngine({ world, scenarios = [] }) {
     label:{en:'Pay '+d.name.en+' what you owe ('+checkoutMoney(d.bits,'en')+')',es:'Págale a '+d.name.es+' lo que le debes ('+checkoutMoney(d.bits,'es')+')'},
     outcome:{text:{en:'You hand '+d.name.en+' '+checkoutMoney(d.bits,'en')+'. The debt is settled.',es:'Le entregas '+checkoutMoney(d.bits,'es')+' a '+d.name.es+'. La deuda queda saldada.'},effects:[{type:'bits',delta:-d.bits,why:'payment'}]}});
   const tableText=(c,lang)=>{const what=tableNames(c.items),cost=checkoutMoney(tableTotal(c.items),lang),es=lang==='es';
-    return {ordered:es?'Pedido: '+what+'. Son '+cost+'; se paga cuando llegue a la mesa.':'Ordered: '+what+'. That is '+cost+', paid when it reaches the table.',
-      served:es?'Llega a la mesa: '+what+'. Pagas '+cost+'.':'Brought to the table: '+what+'. You pay '+cost+'.',
+    return {ordered:c.credit?es?'Pedido: '+what+'. Son '+cost+'; salen de tu crédito cuando llegue a la mesa.':'Ordered: '+what+'. That is '+cost+', out of your credit when it reaches the table.':es?'Pedido: '+what+'. Son '+cost+'; se paga cuando llegue a la mesa.':'Ordered: '+what+'. That is '+cost+', paid when it reaches the table.',
+      served:(es?'Llega a la mesa: '+what+'. ':'Brought to the table: '+what+'. ')+(c.tab?tabText(c.tab,coinMoney,lang):es?'Pagas '+cost+'.':'You pay '+cost+'.'),
       cancelled:es?'Pedido cancelado. No se cobra nada.':'Order cancelled. Nothing is charged.',
       left:es?'Te vas antes de que llegue el resto del pedido. No se cobra.':'You leave before the rest of the order comes. It is not charged.',
       short:es?'No te alcanza para '+what+' ('+cost+'). No se cobra nada.':'You cannot afford '+what+' ('+cost+'). Nothing is charged.'}[c.event];};
@@ -2517,12 +2518,13 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     ownSailings(state,add,graveday);
+    tabActions(state,add);
     masterActions(state,add,graveday);
     searchFollowup(state,list);
     packActions(state,add);
     healerActions(state,add);
     for(const a of directorActions(world,state,list,npcsHere(state).map(n=>n.id)))add(a);
-    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:|deal:)/u.test(a.id)||isPackChoice(a.id)||/^(?:buy:|talk:|social:|change:|consume:|move:|travel:|dismiss:|part:|approach:)/u.test(a.id));
+    if(shop||inn)return list.filter(a=>a.shopVerb||a.id==='look'||a.id==='wait'||inn&&/^(?:lodging:|rest:|meal:|deal:)/u.test(a.id)||isPackChoice(a.id)||/^(?:buy:|talk:|social:|change:|consume:|move:|travel:|dismiss:|part:|approach:|tab:)/u.test(a.id));
     return list;
   }
 
@@ -2537,6 +2539,8 @@ export function createEngine({ world, scenarios = [] }) {
         return e.day===day && Number.isInteger(e.minutes) && e.minutes>0 && w.minutes+e.minutes<=480 && Number.isInteger(e.base) && e.base>=0 && w.base+e.base<=5 && Number.isInteger(e.bonus) && e.bonus>=0 && w.bonus+e.bonus<=2 && state.purse.bits+e.base+e.bonus<=LIMITS.bits;
       }
       case 'earned': return Number.isInteger(e.bits) && e.bits >= 1 && e.bits <= WAGE.most && paidToday(state, clockOf(state).dayOfStory) + e.bits <= WAGE.day && state.purse.bits + e.bits <= LIMITS.bits;
+      // Only what is written down as the player's, and all of it.
+      case 'credit_back': return tabWith(state,e.npc)?.bits===e.bits && state.purse.bits+e.bits<=LIMITS.bits;
       case 'winnings': return Number.isInteger(e.bits) && e.bits >= 1 && state.purse.bits + e.bits <= LIMITS.bits;
       case 'bits': return Number.isInteger(e.delta) && (e.delta < 0 ? state.purse.bits + e.delta >= 0 : false);
       case 'item_add': return Number.isInteger(e.qty) && e.qty > 0 && e.qty <= 100 && Boolean(itemName(state, e.item));
@@ -2569,6 +2573,7 @@ export function createEngine({ world, scenarios = [] }) {
         case 'time': s.time.elapsedMinutes = Math.min(LIMITS.elapsedMinutes, s.time.elapsedMinutes + e.minutes); break;
         case 'downtime': applyDowntime(s,e.plan,LIMITS,{turn,day:clockOf(s).dayOfStory,closeness:closenessOf(s)}); break;
         case 'wage': { const w=workLedger(s,e.day); s.purse.bits+=e.base+e.bonus; s.workDay={day:e.day,minutes:w.minutes+e.minutes,base:w.base+e.base,bonus:w.bonus+e.bonus}; s.lastWorkDay=e.day; break; }
+        case 'credit_back': s.purse.bits += e.bits; setTab(s,s.npcs[e.npc],0,turn,LIMITS); break;
         case 'winnings': s.purse.bits += e.bits; break;
         case 'earned': s.purse.bits += e.bits; break;
         case 'bits': s.purse.bits += e.delta; break;
@@ -2818,6 +2823,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...((about=>{const notes=notesFor(state,about).map(n=>({...n,text:suggestive(n.text,lang)||n.text})),old=oldRecaps(state.history.summary,about);return {notebook:notes,...(old.length?{earlier:old}:{})};})([input.inCharacter,...input.outOfCharacter,...npcsHere(state).filter(n=>n.met).slice(0,6).map(n=>textOf(n.name,lang)),focus?textOf(focus.name,lang):''].join(' '))),
       ...(fightContext(state,lang)?{fight:fightContext(state,lang)}:{}),
       ...(lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)?{law:lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)}:{}),
+      ...((state.tabs||[]).length?{credit:{accounts:state.tabs.map(t=>({with:textOf(t.name,lang),bits:t.bits})),rule:'Money of the player already left with these people. The engine takes what is bought from them out of it and prints it: nobody asks the player to pay again while it lasts, and nobody states another figure.'}}:{}),
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
       ...(state.table&&(state.table.items.length||state.table.served.length)?{table:{...(state.table.items.length?{onTheWay:tableNames(state.table.items)}:{}),...(state.table.served.length?{servedAndPaid:tableNames(state.table.served)}:{})}}:{}),
       confirmedOutcomes: recallOutcomes(state.history.outcomes,input.inCharacter,lang,loc.placeId,loc.siteId),
@@ -3689,6 +3695,42 @@ export function createEngine({ world, scenarios = [] }) {
     const next=structuredClone(state),people=group.map(n=>next.npcs[n.id]),many=people.length>1;joinHere(next,people);next.history.turns++;
     return localReceipt(state,next,'party:meet',{label:textOf({en:'Correct who is here',es:'Corrige quién está aquí'},state.language),fact:{en:joinedNames(people,'en')+(many?' are':' is')+' here with you now.',es:joinedNames(people,'es')+(many?' ya están':' ya está')+' aquí contigo.'}},'look','local-meeting');
   }
+  const keeperNow=state=>activeInn(state)||publicKeeper(state);
+  function settleTab(state,note,{set,cover}){
+    const next=structuredClone(state),turn=++next.history.turns,here=keeperNow(next),named=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&namesIn(folded(note),n)),who=named.find(n=>n.shopKind)||named[0]||here,out={en:[],es:[]},say=(en,es)=>{out.en.push(en);out.es.push(es);};
+    const M=(n,l)=>coinMoney(n,l),label={en:'Account with a keeper',es:'Cuenta a tu favor'};
+    if(set&&!who)say('With whom is that credit? Write, for example: (I have 70 Bits of credit with the innkeeper’s name).','¿Con quién es ese crédito? Escribe, por ejemplo: (tengo 70 Olas de crédito con el nombre de quien atiende).');
+    else if(set&&setTab(next,who,set,turn,LIMITS))say('Written down: '+M(set,'en')+' in your favor with '+who.name.en+'. What you order from them comes out of it first.','Queda anotado: '+M(set,'es')+' a tu favor con '+who.name.es+'. Lo que le pidas sale primero de ahí.');
+    if(cover){
+      const holder=who&&tabWith(next,who.id)?who:here&&tabWith(next,here.id)?here:null,t=next.table&&holder&&next.table.venue===holder.id?next.table:null;
+      if(holder){
+        const served=(t?.served||[]).filter(d=>!d.tab),spent=tableTotal(served),before={purse:{...next.purse}},x=payFromTab(next,holder.id,spent,{limits:LIMITS});
+        if(x){reconcilePurseCoins(before,next);for(const d of served)d.tab=true;say('Put right: '+M(x.used,'en')+' back in your purse. '+tabText({...x,rest:0},coinMoney,'en'),'Corregido: vuelven '+M(x.used,'es')+' a tu bolsa. '+tabText({...x,rest:0},coinMoney,'es'));}
+        else if(t?.items.length)say('What is on order goes to that account when it reaches the table: nothing leaves your purse.','Lo que está pedido sale de esa cuenta cuando llegue a la mesa: no se toca tu bolsa.');
+        else if(!set)say('It will be so: what you order from '+holder.name.en+' comes out of your '+M(tabWith(next,holder.id).bits,'en')+' in credit.','Así será: lo que le pidas a '+holder.name.es+' sale de tus '+M(tabWith(next,holder.id).bits,'es')+' de crédito.');
+      }else if(!set)say('The game has no credit of yours on record'+(here?' with '+here.name.en:'')+', so it would charge your purse. Write how much there is and it is kept: (I have 70 Bits of credit with '+(here?here.name.en.split(' ')[0]:'their name')+').','El juego no tiene anotado ningún crédito tuyo'+(here?' con '+here.name.es:'')+', así que cobraría de tu bolsa. Escribe cuánto te queda y lo guarda: (tengo 70 Olas de crédito con '+(here?here.name.es.split(' ')[0]:'su nombre')+').');
+    }
+    return localReceipt(state,next,'tab:note',{label:textOf(label,state.language),fact:{en:out.en.join(' '),es:out.es.join(' ')}},'pay','local-tab');
+  }
+  // Something was paid to a keeper who holds money of the player's: it comes out of that first.
+  // Only what that person sells: food, a room, a service. A wager, a tip, a gift, a passage or a debt is the purse's.
+  function coverByTab(before,next,selected){
+    if(!before.tabs?.length&&!next.tabs?.length||!selected||selected.tab||/^(?:buy:goods|travel|voyage|bank|holding|debt|ship):/u.test(selected.id))return null;
+    const sold=(selected.outcome?.effects||[]).filter(e=>e.type==='bits'&&e.delta<0&&['purchase','service','lodging','private-room-rental'].includes(e.why)).reduce((n,e)=>n-e.delta,0),spent=Math.min(sold,before.purse.bits-next.purse.bits);
+    const host=activeInn(before)||activeInn(next)||publicKeeper(before),seller=selected.npc&&!selected.id.startsWith('meal:')&&next.npcs[selected.npc]?.shopKind?selected.npc:host?.id;
+    if(!seller||spent<=0||!tabWith(next,seller))return null;
+    const was={purse:{...next.purse}},x=payFromTab(next,seller,spent,{limits:LIMITS});if(x)reconcilePurseCoins(was,next);return x;
+  }
+  function tabActions(state,add){
+    for(const t of state.tabs||[]){const n=state.npcs[t.npc];if(!n||!npcsHere(state).some(x=>x.id===n.id)&&keeperNow(state)?.id!==n.id)continue;
+      add({id:'tab:take:'+n.id,kind:'pay',npc:n.id,quiet:true,tab:{take:t.bits},minutes:2,available:true,reason:null,label:{en:'Ask '+n.name.en+' for your credit back ('+checkoutMoney(t.bits,'en')+')',es:'Pide a '+n.name.es+' tu crédito de vuelta ('+checkoutMoney(t.bits,'es')+')'},outcome:{text:{en:n.name.en+' counts out '+checkoutMoney(t.bits,'en')+' and closes your account.',es:n.name.es+' te cuenta '+checkoutMoney(t.bits,'es')+' y cierra tu cuenta.'},effects:[{type:'credit_back',npc:n.id,bits:t.bits}]}});}
+  }
+  // "Le dejo 1 Ancla a cuenta para las próximas comidas"
+  function depositSaid(state,text){
+    const bits=readDeposit(text),n=bits&&(npcsHere(state).find(x=>x.met&&x.shopKind&&namesIn(folded(text),x))||keeperNow(state));if(!n||![null,undefined,false,'speech'].includes(notAnAct(text)))return null;
+    const ok=bits<=state.purse.bits;return {id:'tab:add:'+n.id+':'+bits,kind:'pay',npc:n.id,minutes:2,price:bits,tab:{add:bits},available:true,reason:null,label:{en:'Leave '+checkoutMoney(bits,'en')+' on account with '+n.name.en,es:'Deja '+checkoutMoney(bits,'es')+' a cuenta con '+n.name.es},
+      outcome:ok?{text:{en:'You leave '+checkoutMoney(bits,'en')+' with '+n.name.en+', on account for what is to come.',es:'Le dejas '+checkoutMoney(bits,'es')+' a '+n.name.es+', a cuenta de lo que venga.'},effects:[{type:'bits',delta:-bits,why:'payment'}]}:{text:{en:'Your purse does not hold that much. Nothing changes hands.',es:'Tu bolsa no tiene tanto. No se entrega nada.'},effects:[]}};
+  }
   function settleKnownAs(state,about){
     const next=structuredClone(state);next.history.turns++;for(const [id,g] of about)next.npcs[id].knownAs=g;
     const say=l=>[...about].map(([id,g])=>textOf(next.npcs[id].name,l)+(l==='es'?g==='f'?' es mujer':' es hombre':g==='f'?' is a woman':' is a man')).join('; ');
@@ -3943,7 +3985,7 @@ export function createEngine({ world, scenarios = [] }) {
       const note=action.type==='direction'?action.text:input.oocOnly?input.outOfCharacter.join(' '):'';
       const review=isMealReview(state,action);
       const inn=activeInn(state),here=state.table&&inn?.id===state.table.venue;
-      if(review||here&&note&&mealCorrection(note,state.table.items)&&!requestedNpcSpeaker(note)){
+      if(review||here&&note&&mealCorrection(note,state.table.items)&&!requestedNpcSpeaker(note)&&!readTabNote(note)){
         const rows=review&&inn&&recallTable?await recallTable():null;
         const correction=settleMealCorrection(state,review,here,rows?mealDebits(state,inn,rows):null);
         if(correction)return correction;
@@ -4066,6 +4108,15 @@ export function createEngine({ world, scenarios = [] }) {
         const words=partingWords(state,partNote,parted);sendAway(state,parted.filter(n=>!state.npcs[n.id].offDuty),partingSpot(state,parted,words),words);
       }
     }
+    let creditAside=null;
+    // "(tengo 70 Olas de crédito con Relvin)", "(la cena ya está paga con mi crédito)": settled by the engine, at once and
+    // for free. The GM can only be sorry, and used to promise what the table then charged.
+    if(partNote&&state.status==='active'&&!inFight(state)&&!lawStop(state)&&(action.type==='direction'||privateInput?.oocOnly)){
+      const x=readTabNote(partNote);if(x)return settleTab(state,partNote,x);
+    }else if(partNote&&action.type==='free'&&state.status==='active'){
+      // The same said beside what the player does: written down before anything is charged, or answered plainly.
+      const x=readTabNote(partNote),r=x&&settleTab(state,partNote,x);if(r){creditAside=r.record.fact||r.state.history.outcomes.at(-1).text;for(const k of ['tabs','purse','table'])if(r.state[k]===undefined)delete state[k];else state[k]=structuredClone(r.state[k]);}
+    }
     // "Nos encontramos con ellos": said as a fact, in the story or in a note, it is one.
     let justJoined=[],cannotJoin=[];
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)&&!privateScene(state)){
@@ -4137,7 +4188,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const spokenDeal=payThere||rentPay||wagePay||treat||(!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(masterSaid(state,offered,inputParts.inCharacter)||sailSaid(state,offered,inputParts.inCharacter)||keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
+    const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(depositSaid(state,inputParts.inCharacter)||masterSaid(state,offered,inputParts.inCharacter)||sailSaid(state,offered,inputParts.inCharacter)||keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -4590,6 +4641,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const loaded=!restoring&&!oocOnly&&selected?.sail?.load?selected.sail.load.filter(c=>!applyBanking(world,next,'holding:ship:load:'+selected.sail.holding+':'+c.good+':'+c.lots+':'+selected.sail.from,turn,LIMITS).error):[];
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    let tabUsed=null;
+    if(!restoring&&!oocOnly&&selected){
+      if(selected.tab?.add&&next.purse.bits<state.purse.bits)setTab(next,next.npcs[selected.npc],(tabWith(next,selected.npc)?.bits||0)+selected.tab.add,turn,LIMITS);
+      else tabUsed=coverByTab(state,next,selected);
+    }
     // An order about the ship given in the story is the same order as the button's.
     const shipOrdered=selected?.kind==='ship'&&!restoring&&!oocOnly?orderShip(next,selected.id,turn):null;
     if(shipOrdered?.error)record.rejected.push({stage:'interpret',why:'ship order refused: '+shipOrdered.error});
@@ -4750,9 +4806,13 @@ export function createEngine({ world, scenarios = [] }) {
     if(restoring)delete next.table;
     const correction=action.type==='free'&&next.table&&activeInn(next)?.id===next.table.venue&&
       mealCorrection([ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' '),next.table.items)&&dropMeal(next);
-    const tableChange=correction?{event:'cancelled',items:[]}:restoring||oocOnly||next.status!=='active'?null:tableTurn(next,{raw:action.type==='free'&&!direction&&tableTalk&&!agreement?ctx.input.inCharacter:'',turn,market:world.marketAt(next.location.placeId),venue:activeInn(next)?.id||null,toServer:Boolean(activeInn(next)&&(ctx.conversation.addressed?.id||state.history.focus)===activeInn(next).id),quiet:direction||!tableTalk||Boolean(check)});
+    const tableChange=correction?{event:'cancelled',items:[]}:restoring||oocOnly||next.status!=='active'?null:tableTurn(next,{raw:action.type==='free'&&!direction&&tableTalk&&!agreement?ctx.input.inCharacter:'',turn,market:world.marketAt(next.location.placeId),venue:activeInn(next)?.id||null,toServer:Boolean(activeInn(next)&&(ctx.conversation.addressed?.id||state.history.focus)===activeInn(next).id),quiet:direction||!tableTalk||Boolean(check),credit:tabWith(next,activeInn(next)?.id)?.bits||0});
+    if(tableChange?.event==='ordered'&&(tabWith(next,activeInn(next)?.id)?.bits||0)>=tableTotal(tableChange.items))tableChange.credit=true;
     if(tableChange?.event==='served'){
       const before={purse:{...next.purse}};
+      // With an account at this house, the purse is not touched while it lasts.
+      const onTab=tabWith(next,activeInn(next)?.id)?payFromTab(next,activeInn(next).id,tableChange.bits,{limits:LIMITS}):null;
+      if(onTab){tableChange.tab=onTab;if(!onTab.rest)for(const d of next.table.served.slice(-tableChange.items.length))d.tab=true;}
       applyEffects(next,[{type:'bits',delta:-tableChange.bits,why:'purchase'}],turn,scenario,notes);
       reconcilePurseCoins(before,next);
     }
@@ -5423,6 +5483,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(!restoring&&!oocOnly&&!direction&&!billNotice&&!cannotJoin.length&&!justJoined.length&&ctx.repeatedRequest?.attempt===2&&narrateBase.repeatedRequest&&!selected?.outcome?.effects?.length&&!selected?.minutes&&!nv.value.proposals.some(p=>['bill','agreement','item','move'].includes(p.type))&&!next.history.bill&&!next.history.purchaseOffer&&!next.history.deal&&!['question','inquiry','negation','hypothetical'].includes(notAnAct(ctx.input.inCharacter)))
       billNotice={en:'You have asked for this twice and the game has not managed to do it here. Use one of the suggested actions, or write it as a private note in parentheses and it will be put right.',es:'Lo has pedido dos veces y el juego no ha sabido hacerlo aquí. Usa una de las acciones sugeridas, o escríbelo como nota privada entre paréntesis y se corrige.'};
     if(cannotJoin.length&&!restoring){const say=l=>cannotJoin.map(id=>next.npcs[id]).map(n=>{const ship=(next.holdings?.list||[]).find(h=>h.ship?.run&&h.ship.captain===n.id),at=textOf(world.entry(n.offDuty?.placeId||n.placeId)?.title,l);return textOf(n.name,l)+(ship?l==='es'?' navega ahora con '+ship.ship.name+' y no puede venir':' is at sea with the '+ship.ship.name+' and cannot come':l==='es'?' está en '+at+' y no puede llegar hasta aquí':' is in '+at+' and cannot get here');}).join('; ')+'.',x={en:say('en'),es:say('es')};billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(creditAside&&!restoring){const x=creditAside;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(tabUsed){const x={en:tabText(tabUsed,coinMoney,'en'),es:tabText(tabUsed,coinMoney,'es')};billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(selected?.id==='ship:wait'){const x=selected.outcome.text;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(shipOrdered&&!shipOrdered.error){const x=shipOrdered.fact;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(voyage){const v=voyageText(voyage,coinMoney),x=traded?{en:v.en+' '+traded.en,es:v.es+' '+traded.es}:v;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
@@ -5440,6 +5502,11 @@ export function createEngine({ world, scenarios = [] }) {
     if(mineHere.length===1){
       const done=applyBanking(world,next,'holding:ship:name:'+mineHere[0].id+':'+christened,turn,LIMITS);
       if(!done.error)nv.value.narration=nv.value.narration.slice(0,2200)+'\n\n'+textOf(done.fact,lang);
+    }
+    // The keeper says what stands in the player's favor, and that much was really paid to the house just now: it is an account.
+    if(!restoring&&!oocOnly&&!direction&&next.status==='active'){
+      const k=keeperNow(next),lines=k&&!tabWith(next,k.id)?[...nv.value.narration.matchAll(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu)].map(m=>m[0]):[],said=(nv.value.speech||[]).filter(q=>q.npc===k?.id).map(q=>lines[q.index]).filter(Boolean),bits=(said.length?said:nv.value.speaker===k?.id?lines:[]).map(keeperBalance).find(Boolean);
+      if(bits&&bits<=paidHere(next)+Math.max(0,state.purse.bits-next.purse.bits)&&setTab(next,k,bits,turn,LIMITS)){const x=lang==='es'?'Cuenta a tu favor con '+k.name.es+': '+coinMoney(bits,'es')+'.':'In your favor with '+k.name.en+': '+coinMoney(bits,'en')+'.';nv.value.narration=nv.value.narration.slice(0,2400-x.length-2)+'\n\n'+x;}
     }
     if(memento){
       const notice=lang==='es'?'Entre tus cosas: '+memento.name.es+'.':'Among your things: '+memento.name.en+'.';
@@ -5886,6 +5953,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...publicState,
       banking:bankView(world,state),
       properties:holdingsView(world,state),
+      credit:(state.tabs||[]).map(t=>({name:t.name,bits:t.bits})),
       downtime:downtimeView(world,state,daysPeople(state)),
       wornOutfit:state.inventory.find(i=>itemKey(i)===outfitState(state).worn)?.name||null,
       questGivers:Object.fromEntries(Object.values(state.quests).flatMap(q=>{const giver=state.npcs[scenarioOf(state)?.quests?.[q.id]?.giver];return giver?.met?[[q.id,{id:giver.id,name:giver.name}]]:[]})),

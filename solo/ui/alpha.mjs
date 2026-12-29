@@ -325,6 +325,7 @@ function renderPurse(){
  for(const n of document.querySelectorAll('.purse-unit-label'))n.textContent=real?tr('Ver a cuánto equivale en','Show what it is worth in'):t('purseDisplay');
  $('physicalCoins').hidden=!real;
  if(real)set('physicalCoins',tr('Equivale a ','Worth ')+worth);
+ const kept=(view.credit||[]).map(t=>loc(t.name)+': '+formatCoins(t.bits)).join(' · ');if(kept){$('physicalCoins').hidden=false;set('physicalCoins',(real?tr('Equivale a ','Worth ')+worth+'. ':'')+tr('A tu favor con ','In your favor with ')+kept)}
 }
 
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n};
