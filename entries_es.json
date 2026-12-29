@@ -28523,6 +28523,15 @@
   "title": "La Cuarentena del Sur"
  },
  "albion-tempest": {
+  "illustration": {
+   "src": "assets/folk/albion-tempest-portrait-approved-v3-960.webp",
+   "thumb": "assets/folk/albion-tempest-portrait-approved-v3-480.webp",
+   "full": "assets/folk/albion-tempest-portrait-approved-v3-1536.webp",
+   "width": 1536,
+   "height": 1024,
+   "alt": "Albion Tempestad, un alto Elfo de la Escarcha de cabello negro en capas, mirada ámbar intensa y parche izquierdo, lleva armadura de mitril grabado a bordo de la Marea Carmesí, con su Sello de Oro de hoja y pluma prendido a la bufanda negra.",
+   "caption": "Otro camino. El mismo mar helado."
+  },
   "subtitle": "Una espada cortesana, una pluma, otro camino",
   "summary": "Cazador de Oro y primer oficial de la Marea Carmesí, Albion Tempestad lleva a la misma cubierta la destreza de un guerrero, las manos de un inventor y una esperanza deliberada para su pueblo.",
   "sections": [

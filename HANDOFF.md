@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Nova: Albion Tempest — official art and gallery
+
+- Kafeii approved the revised shipboard portrait plus four individual gallery illustrations: formal crimson attire, full-body first mate, courtblade combat in a storm (final shortened windblown lock), and quiet workshop inventor. All feature the same approved hairstyle, eye patch, amber eye and proportionate imposing Frost Elf physique. Earlier portrait remains archived; the three story covers and all prose are unchanged.
+- Fifteen WebP variants at 480, 960 and full native width, bilingual captions, and EN/ES share previews. `entries.json` v191, `pack2` v195 / v203, `app.js` v341. CI and deployed page verification pending.
+
 ## 2026-12-29, Nova: Approved Library covers
 
 - Kafeii approved seven new Library covers: The Invitation (final braid, corrected seated legs, refined Reinhardt face and hairstyle), Where the Magic Happens, Echoes, Name, Rank, and What You Broke, Report 698, The Seating Plan (final slightly narrowed shoulders), and A Beautiful Day! Albion has the same owner-approved facial direction, large Frost Elf build, left patch and amber eye across the three stories. Existing portraits and six earlier Library covers are untouched.
