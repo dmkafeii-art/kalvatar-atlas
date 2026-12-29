@@ -9,13 +9,13 @@ import { CYCLE_LENGTH, MONTH_LENGTH } from './calendar.mjs';
 import { today } from './working-account.mjs';
 import { registerPerson } from './continuity.mjs';
 import { editPersonalPlace } from './personal-places.mjs';
-import { callBack, npcKey, npcOf, runView, seafarers, sendOff, validRun, wantedChest } from './ship-master.mjs';
+import { callBack, npcKey, npcOf, runView, seafarers, sendOff, validRun, outlook, yearOf } from './ship-master.mjs';
 
 const p = (en, es) => ({ en, es }), T = 10, A = 100;
 const int = (n, a, b) => Number.isSafeInteger(n) && n >= a && n <= b;
 // hold: spaces. crew and captain: Bits a month. leg: the longest crossing the hull can make, in days.
 export const RIGS = Object.freeze({
-  sloop: { hold: 12, hands: 2, crew: 2.5 * A, captain: 4 * A, leg: 10 },
+  sloop: { hold: 12, hands: 2, crew: 2.5 * A, captain: 3 * A, leg: 10 },
   coaster: { hold: 60, hands: 12, crew: 16.5 * A, captain: 15 * A },
   merchantman: { hold: 300, hands: 60, crew: 110 * A, captain: 30 * A },
   'storm-hull': { hold: 300, hands: 60, crew: 110 * A, captain: 30 * A },
@@ -139,25 +139,24 @@ export function shipOrder(world, s, h, kind, id, turn, { limits, money, spendPur
   }
   if (ship.run) return bad('ship_away');
   if (op === 'crew' && x === undefined) {
-    if (ship.crew) return bad('holding_invalid'); settleDays(kind.id, h, s, limits); ship.crew = true;
-    return { label: p('Sign a crew: ' + name, 'Contrata tripulación: ' + name), fact: p(r.hands + ' hands put their mark on the articles of the ' + name + '. They draw ' + money(r.crew, 'en') + ' a month between them, paid each Coinsday out of your savings.', r.hands + ' marineros ponen su marca en el contrato de ' + name + '. Entre todos cobran ' + money(r.crew, 'es') + ' al mes, que sale de tus ahorros cada Monedía.') };
+    if (ship.crew) return bad('holding_invalid'); ship.crew = true;
+    return { label: p('Sign a crew: ' + name, 'Contrata tripulación: ' + name), fact: p(r.hands + ' hands put their mark on the articles of the ' + name + '. They draw ' + money(r.crew, 'en') + ' a month between them, only for the days of each voyage; it comes out of your savings on Coinsday.', r.hands + ' marineros ponen su marca en el contrato de ' + name + '. Entre todos cobran ' + money(r.crew, 'es') + ' al mes, solo por los días de cada viaje; sale de tus ahorros en Monedía.') };
   }
   // Somebody the player already knows, who knows the sea.
   if (op === 'captain' && x !== undefined) {
     const n = seafarers(s, h).find(q => q.id === npcOf(x)); if (ship.captain || y !== undefined) return bad('holding_invalid'); if (!n) return bad('ship_not_sailor');
-    settleDays(kind.id, h, s, limits); ship.captain = n.id; n.memory.push({ turn, text: 'Agreed to captain the player’s own ship, the ' + name + ', on wages.' }); if (n.memory.length > 20) n.memory.shift();
-    return { label: p('Captain of the ' + name + ': ' + n.name.en, 'Al mando de ' + name + ': ' + n.name.es), fact: p(n.name.en + ' says yes and takes the helm of the ' + name + ' for ' + money(r.captain, 'en') + ' a month, paid each Coinsday out of your savings.', n.name.es + ' dice que sí y toma el timón de ' + name + ' por ' + money(r.captain, 'es') + ' al mes, que sale de tus ahorros cada Monedía.') };
+    ship.captain = n.id; n.memory.push({ turn, text: 'Agreed to captain the player’s own ship, the ' + name + ', on wages.' }); if (n.memory.length > 20) n.memory.shift();
+    return { label: p('Captain of the ' + name + ': ' + n.name.en, 'Al mando de ' + name + ': ' + n.name.es), fact: p(n.name.en + ' says yes and takes the helm of the ' + name + ' for ' + money(r.captain, 'en') + ' a month, only for the days of each voyage; it comes out of your savings on Coinsday.', n.name.es + ' dice que sí y toma el timón de ' + name + ' por ' + money(r.captain, 'es') + ' al mes, solo por los días de cada viaje; sale de tus ahorros en Monedía.') };
   }
   if (op === 'captain') {
     if (ship.captain) return bad('holding_invalid');
     const taken = new Set(Object.values(s.npcs).map(n => n.name.en)), who = CAPTAINS.map((_, i) => CAPTAINS[(i + turn) % CAPTAINS.length]).find(n => !taken.has(n)); if (!who) return bad('holding_unavailable');
-    settleDays(kind.id, h, s, limits);
     const n = registerPerson(s, { name: who, role: p('Captain of your ship', 'Al mando de tu barco'), placeId: h.placeId, siteId: berth(world, h.placeId), turn, limit: npcLimit }); if (!n) return bad('holding_unavailable');
     n.memory.push({ turn, text: 'Signed on as captain of the player’s own ship, the ' + name + '.' }); ship.captain = n.id;
-    return { label: p('Hire a captain: ' + who, 'Contrata capitán: ' + who), fact: p(who + ' takes the helm of the ' + name + ' for ' + money(r.captain, 'en') + ' a month, paid each Coinsday out of your savings. A sailor who knows these waters meets fewer storms.', who + ' toma el timón de ' + name + ' por ' + money(r.captain, 'es') + ' al mes, que sale de tus ahorros cada Monedía. Quien conoce estas aguas se topa con menos tormentas.') };
+    return { label: p('Hire a captain: ' + who, 'Contrata capitán: ' + who), fact: p(who + ' takes the helm of the ' + name + ' for ' + money(r.captain, 'en') + ' a month, only for the days of each voyage. A sailor who knows these waters meets fewer storms.', who + ' toma el timón de ' + name + ' por ' + money(r.captain, 'es') + ' al mes, solo por los días de cada viaje. Quien conoce estas aguas se topa con menos tormentas.') };
   }
   if (op === 'dismiss' && ['crew', 'captain'].includes(x) && y === undefined) {
-    if (!ship[x]) return bad('holding_invalid'); settleDays(kind.id, h, s, limits); if (ship.wages) return bad('ship_wages');
+    if (!ship[x]) return bad('holding_invalid'); if (ship.wages) return bad('ship_wages');
     const who = x === 'captain' ? s.npcs[ship.captain] : null; if (who) { who.memory.push({ turn, text: 'The player paid them off and let them go from the ' + name + '.' }); if (who.memory.length > 20) who.memory.shift(); delete ship.captain; } else ship.crew = false;
     return { label: p(who ? 'Let the captain go' : 'Pay off the crew', who ? 'Despide a quien capitanea' : 'Despide a la tripulación'), fact: p((who ? who.name.en : 'The crew') + ' leaves the ' + name + ', paid up.', (who ? who.name.es : 'La tripulación') + ' deja ' + name + ', con todo pagado.') };
   }
@@ -165,7 +164,7 @@ export function shipOrder(world, s, h, kind, id, turn, { limits, money, spendPur
   const pay = (v, bits) => { if (v === 'savings') { s.reckonersAccount.balanceBits -= bits; s.reckonersAccount.lastTurn = turn; } else spendPurse(bits); };
   const out = v => v === 'savings' ? p('your savings', 'tus ahorros') : p('your purse', 'tu bolsa');
   if ((op === 'wages' || op === 'repair') && ['purse', 'savings'].includes(x) && y === undefined) {
-    if (op === 'wages') settleDays(kind.id, h, s, limits);
+    
     const bits = op === 'wages' ? ship.wages || 0 : h.owed || 0; if (!bits) return bad('holding_invalid'); if (from(x) < bits) return bad('bank_insufficient_funds');
     pay(x, bits); if (op === 'wages') delete ship.wages; else delete h.owed;
     return op === 'wages' ? { label: p('Pay the crew of the ' + name, 'Paga a la gente de ' + name), fact: p('The crew of the ' + name + ' is paid: ' + money(bits, 'en') + ' from ' + out(x).en + '.', 'Cobra la gente de ' + name + ': ' + money(bits, 'es') + ', de ' + out(x).es + '.') }
@@ -175,8 +174,10 @@ export function shipOrder(world, s, h, kind, id, turn, { limits, money, spendPur
   if (op === 'trade') {
     const fund = Number(y); if (!['near', 'far'].includes(x) || !/^\d{1,9}$/u.test(y || '') || !int(fund, 1, limits.bits) || !['purse', 'savings'].includes(z)) return bad('holding_invalid');
     if (!ship.captain) return bad('ship_no_captain'); if (!ship.crew) return bad('ship_no_crew'); if (h.owed) return bad('ship_hurt'); if (cabinOf(s, h)?.inside) return bad('holding_occupied'); if (from(z) < fund) return bad('bank_insufficient_funds');
+    // Never sent out to lose: with this chest and this reach, a whole year has to end in clean profit.
+    const month = yearOf(world, s, h, x, fund); if (month <= 0) return bad('ship_no_trade');
     pay(z, fund); sendOff(world, s, h, { fund, reach: x, turn }); const n = s.npcs[ship.captain];
-    return { label: p('Let ' + n.name.en + ' trade with the ' + name, 'Que ' + n.name.es + ' comercie con ' + name), fact: p(n.name.en + ' takes the ' + name + ' and chooses the ports. In the chest: ' + money(fund, 'en') + ' from ' + out(z).en + '. Crew and repairs are paid out of it; what it earns above that goes to your savings at every port, less the captain’s tenth. Call the ship back whenever you like.', n.name.es + ' se lleva ' + name + ' y elige los puertos. En la caja: ' + money(fund, 'es') + ', de ' + out(z).es + '. De ahí salen sueldos y reparaciones; lo que gane por encima va a tus ahorros en cada puerto, menos el décimo de quien capitanea. Puedes hacer volver el barco cuando quieras.') };
+    return { label: p('Let ' + n.name.en + ' trade with the ' + name, 'Que ' + n.name.es + ' comercie con ' + name), fact: p(n.name.en + ' takes the ' + name + ' and chooses the ports. In the chest: ' + money(fund, 'en') + ' from ' + out(z).en + '. The wages of each voyage and the bond are paid out of it; what it earns above that goes to your savings at every port, less the captain’s tenth. With this chest, about ' + money(month, 'en') + ' clean a month over a year; a long voyage takes months to show its first profit. Call the ship back whenever you like.', n.name.es + ' se lleva ' + name + ' y elige los puertos. En la caja: ' + money(fund, 'es') + ', de ' + out(z).es + '. De ahí salen los sueldos de cada viaje y el seguro; lo que gane por encima va a tus ahorros en cada puerto, menos el décimo de quien capitanea. Con esta caja, unas ' + money(month, 'es') + ' limpias al mes a lo largo de un año; un viaje largo tarda meses en dar su primera ganancia. Puedes hacer volver el barco cuando quieras.') };
   }
   const g = goodOf(x), lots = Number(y); if (!g || !/^\d{1,3}$/u.test(y || '') || !int(lots, 1, LOTS)) return bad('holding_invalid');
   const row = ship.cargo.find(c => c.good === g.id);
@@ -200,20 +201,22 @@ export function shipOrder(world, s, h, kind, id, turn, { limits, money, spendPur
 export const shipBusy = (s, h) => !h.ship ? null : h.ship.run ? 'ship_away' : h.ship.cargo.length ? 'ship_loaded' : dueNow(s, h) ? 'ship_wages' : null;
 export function leaveShip(s, h, turn) { const n = h.ship?.captain && s.npcs[h.ship.captain]; if (n) { n.memory.push({ turn, text: 'The player gave up the ' + h.ship.name + ' and paid them off.' }); if (n.memory.length > 20) n.memory.shift(); } delete h.ship; }
 
-// ---- Wages: by the day, settled each Coinsday out of the savings. What the savings do not cover stays owed, and is
-// never taken from the purse.
-export function settleDays(kind, h, s, limits, until = today(s)) {
-  const days = until - h.ship.paid; if (days <= 0) return 0;
-  const bits = Math.floor(monthlyWages(kind, h.ship) * days / MONTH_LENGTH); h.ship.paid = until;
-  if (bits) h.ship.wages = Math.min(limits.bits, (h.ship.wages || 0) + bits);
-  return bits;
+// ---- Wages: crews sign on for a voyage (`work-at-sea`), so they are paid for its days and the days of port that go with it.
+// A ship at her moorings costs nothing. Each Coinsday what is due comes out of the savings, never out of the purse.
+export const PORT_DAYS = 2;
+export const voyageWages = (h, days) => Math.ceil(monthlyWages(h.kind, h.ship) * (days + PORT_DAYS) / MONTH_LENGTH);
+export const oweWages = (h, days, limits) => { const bits = voyageWages(h, days); if (bits) h.ship.wages = Math.min(limits.bits, (h.ship.wages || 0) + bits); };
+// The Reckoners' bond: what a storm would cost on this crossing, on average, and a quarter more for the Hall.
+export function premium(world, h, kind, from, to, days, cost) {
+  const icy = [from, to].some(x => world.regionOf(x) === I), storm = [0, 0, 1, 3, 6][2 + (h.ship.captain ? 0 : 1) + (icy ? 1 : 0)] / 36, legs = Math.min(7, Math.ceil(days / LEG));
+  return Math.ceil(1.25 * (1 - (1 - storm) ** legs) * (kind.sound ? cost * .1 : kind.price / 10 + cost * .25));
 }
-const dueNow = (s, h) => (h.ship.wages || 0) + Math.floor(monthlyWages(h.kind, h.ship) * Math.max(0, today(s) - h.ship.paid) / MONTH_LENGTH);
+const dueNow = (s, h) => h.ship.wages || 0;
 const coinsday = day => (day % CYCLE_LENGTH + CYCLE_LENGTH) % CYCLE_LENGTH === 8;
 export function runWages(s, h, kind, until, turn, { limits, money }) {
   let last = null; for (let day = h.ship.paid + 1; day <= until; day++) if (coinsday(day)) last = day;
   if (last === null) return null;
-  settleDays(kind, h, s, limits, last); const due = h.ship.wages || 0; if (!due) return null;
+  h.ship.paid = last; const due = h.ship.wages || 0; if (!due) return null;
   const acc = s.reckonersAccount, paid = Math.min(due, acc?.balanceBits || 0), left = due - paid;
   if (paid) { acc.balanceBits -= paid; acc.lastTurn = turn; } if (left) h.ship.wages = left; else delete h.ship.wages;
   const n = h.ship.name;
@@ -233,9 +236,11 @@ export function sailings(world, s, kindOf) {
 // One crossing: the ship, its cabin, its captain and its hold arrive, whatever the sea did. `dice` is the server's own d20s,
 // read from the far end so that they are not the ones the Coinsday accounts use.
 // What the sea does to one crossing: by the length of it, the ice, and whether somebody who knows the sea has the helm.
-export function crossing(world, h, kind, to, days, d6, captain, limits) {
+export function crossing(world, h, kind, to, days, d6, captain, limits, insured = false) {
   const icy = [h.placeId, to].some(x => world.regionOf(x) === I), risk = 2 + (captain ? 0 : 1) + (icy ? 1 : 0); let worst = 0;
   for (let i = 0; i < Math.min(7, Math.ceil(days / LEG)); i++) { const n = d6() + d6(); worst = Math.max(worst, n <= risk ? 2 : n === risk + 1 ? 1 : 0); }
+  // Under the Hall's bond the yard and the lost cargo are paid for: the weather is a story, not a debt.
+  if (insured) return { weather: ['fair', 'rough', 'storm'][worst], hurt: 0, lost: [], insured };
   const lost = [], hurt = worst === 2 && !kind.sound ? kind.price / 10 : 0;
   if (worst) for (const c of [...h.ship.cargo]) { const n = Math.min(c.lots, Math.ceil(c.lots * (worst === 2 && !kind.sound ? .25 : .1))); c.cost -= Math.round(c.cost * n / c.lots); c.lots -= n; lost.push({ good: c.good, lots: n }); if (!c.lots) h.ship.cargo = drop(h.ship.cargo, c); }
   if (hurt) h.owed = Math.min(limits.bits, (h.owed || 0) + hurt);
@@ -244,25 +249,27 @@ export function crossing(world, h, kind, to, days, d6, captain, limits) {
 export function sail(world, s, order, turn, dice, kindOf, { limits }) {
   const h = s.holdings?.list.find(q => q.id === order.holding); if (!h?.ship) return null;
   const pool = [...dice].reverse(), d6 = () => { while (pool.length) { const n = pool.shift(); if (n <= 18) return (n - 1) % 6 + 1; } return 4; };
-  const sea = crossing(world, h, kindOf(h.kind), order.to, order.days, d6, Boolean(h.ship.captain), limits);
+  const sea = crossing(world, h, kindOf(h.kind), order.to, order.days, d6, Boolean(h.ship.captain), limits, Boolean(order.insured));
+  oweWages(h, order.days, limits);
   const cabin = cabinOf(s, h); h.placeId = order.to; if (cabin) { Object.assign(cabin, { placeId: order.to, siteId: berth(world, order.to), inside: false, guestId: null, invitedId: null }); delete cabin.secondGuestId; }
   const n = h.ship.captain && s.npcs[h.ship.captain]; if (n && n.status !== 'companion') Object.assign(n, { status: 'present', placeId: order.to, siteId: berth(world, order.to), seenTurn: turn });
   return { ship: h.ship.name, days: order.days, ...sea, captain: n?.name || null };
 }
 export function voyageText(v, money) {
   const list = l => v.lost.map(x => x.lots + ' × ' + goodOf(x.good).name[l]).join('; ');
-  const say = l => l === 'es' ? (v.weather === 'fair' ? `${v.ship} llega entero tras ${v.days} ${v.days === 1 ? 'día' : 'días'} de mar.` : v.weather === 'rough' ? `Mala mar en el camino de ${v.ship}.` : `Una tormenta alcanzó a ${v.ship}.`) + (v.hurt ? ` El casco necesita reparación: ${money(v.hurt, l)}.` : '') + (v.lost.length ? ` Se perdió carga: ${list(l)}.` : '')
-    : (v.weather === 'fair' ? `The ${v.ship} comes in whole after ${v.days} ${v.days === 1 ? 'day' : 'days'} at sea.` : v.weather === 'rough' ? `Heavy seas on the way for the ${v.ship}.` : `A storm caught the ${v.ship}.`) + (v.hurt ? ` The hull needs repairs: ${money(v.hurt, l)}.` : '') + (v.lost.length ? ` Cargo lost: ${list(l)}.` : '');
+  const say = l => l === 'es' ? (v.weather === 'fair' ? `${v.ship} llega entero tras ${v.days} ${v.days === 1 ? 'día' : 'días'} de mar.` : v.weather === 'rough' ? `Mala mar en el camino de ${v.ship}.` : `Una tormenta alcanzó a ${v.ship}.`) + (v.insured && v.weather === 'storm' ? ' El seguro del Salón de los Tesoreros cubre los daños.' : '') + (v.hurt ? ` El casco necesita reparación: ${money(v.hurt, l)}.` : '') + (v.lost.length ? ` Se perdió carga: ${list(l)}.` : '')
+    : (v.weather === 'fair' ? `The ${v.ship} comes in whole after ${v.days} ${v.days === 1 ? 'day' : 'days'} at sea.` : v.weather === 'rough' ? `Heavy seas on the way for the ${v.ship}.` : `A storm caught the ${v.ship}.`) + (v.insured && v.weather === 'storm' ? ' The Reckoners’ bond covers the damage.' : '') + (v.hurt ? ` The hull needs repairs: ${money(v.hurt, l)}.` : '') + (v.lost.length ? ` Cargo lost: ${list(l)}.` : '');
   return p(say('en'), say('es'));
 }
 
 // ---- What the player and the GM see.
-export function shipView(world, s, h, free) {
+const funds = s => Math.max(s.purse.bits, s.reckonersAccount?.balanceBits || 0);
+export function shipView(world, s, h, free, kind) {
   const ship = h.ship, r = RIGS[h.kind], here = free && !ship?.run && h.placeId === s.location.placeId; if (!r) return null;
   if (!ship) return { command: false, hold: r.hold, crewBits: r.crew, captainBits: r.captain };
   const used = holdUsed(ship);
   return { command: true, name: ship.name, crew: ship.crew, captain: ship.captain ? s.npcs[ship.captain]?.name || null : null, crewBits: r.crew, captainBits: r.captain, hands: r.hands, wagesBits: dueNow(s, h), hold: r.hold, used, coastal: Boolean(r.leg), run: runView(world, s, h),
-    seafarers: here && !ship.captain ? seafarers(s, h).map(n => ({ key: npcKey(n.id), name: n.name })) : [], chest: here && ship.captain && ship.crew ? { near: wantedChest(world, s, h, 'near', Math.max(s.purse.bits, s.reckonersAccount?.balanceBits || 0)), far: wantedChest(world, s, h, 'far', Math.max(s.purse.bits, s.reckonersAccount?.balanceBits || 0)) } : null,
+    seafarers: here && !ship.captain ? seafarers(s, h).map(n => ({ key: npcKey(n.id), name: n.name })) : [], chest: here && ship.captain && ship.crew ? { near: outlook(world, s, h, 'near', funds(s)), far: outlook(world, s, h, 'far', funds(s)), let: kind.month } : null,
     cargo: ship.cargo.map(c => { const g = goodOf(c.good); return { id: g.id, name: g.name, lots: c.lots, space: g.space, costBits: c.cost, saleBits: here ? saleOf(world, s, ship, g, c.lots) : 0, oneBits: here ? saleOf(world, s, ship, g, 1) : 0 }; }),
     market: here ? GOODS.flatMap(g => { const each = buyPrice(world, g, h.placeId); return each ? [{ id: g.id, name: g.name, space: g.space, priceBits: each, most: Math.max(0, Math.floor((r.hold - used) / g.space)) }] : []; }) : [] };
 }

@@ -7,7 +7,7 @@ import { validateState } from '../server/lib/state.mjs';
 import { registerPerson } from '../server/lib/continuity.mjs';
 import { kindOf } from '../server/lib/holdings.mjs';
 import { RIGS } from '../server/lib/ship.mjs';
-import { asksMaster, knowsSea, masterOrder, npcKey, plans, runMasters, sendOff, voyages, wantedChest } from '../server/lib/ship-master.mjs';
+import { asksMaster, knowsSea, outlook, masterOrder, npcKey, plans, runMasters, sendOff, voyages, wantedChest } from '../server/lib/ship-master.mjs';
 import { today } from '../server/lib/working-account.mjs';
 import { coinMoney } from '../server/lib/banking.mjs';
 
@@ -51,7 +51,7 @@ for (const lang of ['es', 'en']) {
   // Trading alone.
   await no(base, 'holding:ship:trade:h1:near:500:purse', 'ship_no_captain'); await no(s, 'holding:ship:trade:h1:near:500:savings', 'bank_insufficient_funds'); await no(s, 'holding:ship:trade:h1:moon:500:purse', 'holding_invalid'); await no(s, 'holding:ship:trade:h1:near:0:purse', 'holding_invalid');
   const inside = structuredClone(s); inside.personalPlaces[0].inside = true; await no(inside, 'holding:ship:trade:h1:near:500:purse', 'holding_occupied');
-  const chest = view(s).chest.near; ok(chest > 0, lang + ' a chest is suggested: ' + chest);
+  const chest = view(s).chest.near.chest; ok(chest > 0 && view(s).chest.near.month > view(s).chest.let, lang + ' a chest is suggested: ' + chest); await no(s, 'holding:ship:trade:h1:near:50:purse', 'ship_no_trade');
   const off = await play(s, L(lang, first + ', take charge of the ship', first + ', encárgate del barco')); let t = off.state; ok(t.purse.bits === s.purse.bits - chest && ship(t).ship.run && t.npcs[cap.id].status === 'away' && /(?:First port|Primer puerto)/.test(off.response.narration), lang + ' off it goes: ' + off.response.narration);
   ok(!acts(t).some(a => a.sail || a.id === 'home:enter:' + t.personalPlaces[0].id) && view(t).run.to, lang + ' neither the ship nor its cabin is here');
   for (const id of ['holding:sell:h1', 'holding:use:h1:let', 'holding:ship:crew:h1', 'holding:ship:load:h1:books:1:purse']) await no(t, id, 'ship_away');
@@ -59,22 +59,26 @@ for (const lang of ['es', 'en']) {
   ok(later.purse.bits === purse && later.reckonersAccount?.balanceBits === ship(later).ship.run.made && ship(later).ship.run.made > 0 && /Golondrina/.test(text[lang]) && runMasters(W, later, 3, [], kindOf, X) === null, lang + ' two months: ' + text[lang]); validateState(later, W);
   // Calling it back, from anywhere; the chest comes home.
   const call = await play(later, { type: 'choice', choiceId: 'holding:ship:recall:h1' }); await no(call.state, 'holding:ship:recall:h1', 'holding_invalid'); const home = structuredClone(call.state); home.time.elapsedMinutes += 60 * 1440; const had = home.reckonersAccount.balanceBits, end = runMasters(W, home, 4, FAIR, kindOf, X); validateState(home, W);
-  ok(!ship(home).ship.run && ship(home).placeId === 'goldwind' && home.npcs[cap.id].status === 'present' && home.npcs[cap.id].siteId === 'sentinel-docks' && home.personalPlaces[0].placeId === 'goldwind' && home.reckonersAccount.balanceBits >= had + chest * .8, lang + ' home again: ' + end[lang]); ok(voy(home).length, lang + ' and yours to sail');
+  ok(!ship(home).ship.run && ship(home).placeId === 'goldwind' && home.npcs[cap.id].status === 'present' && home.npcs[cap.id].siteId === 'sentinel-docks' && home.personalPlaces[0].placeId === 'goldwind' && home.reckonersAccount.balanceBits >= had + chest, lang + ' home again: ' + end[lang]); ok(voy(home).length, lang + ' and yours to sail');
   // A companion who knows the sea leaves the party with the ship, and nobody is in two places.
-  const pal = structuredClone(crowd), m = pal.npcs[mate.id]; m.status = 'companion'; pal.party.companions = [mate.id]; let q = await act(validateState(pal, W), 'holding:ship:captain:h1:' + npcKey(mate.id)); ok(q.party.companions.includes(mate.id), lang + ' still travels with you'); q = await act(q, 'holding:ship:trade:h1:near:500:purse'); ok(!q.party.companions.length && q.npcs[mate.id].status === 'away', lang + ' until the ship leaves without you');
+  const pal = structuredClone(crowd), m = pal.npcs[mate.id]; m.status = 'companion'; pal.party.companions = [mate.id]; let q = await act(validateState(pal, W), 'holding:ship:captain:h1:' + npcKey(mate.id)); ok(q.party.companions.includes(mate.id), lang + ' still travels with you'); q = await act(q, 'holding:ship:trade:h1:near:3000:purse'); ok(!q.party.companions.length && q.npcs[mate.id].status === 'away', lang + ' until the ship leaves without you');
   for (const hurt of [x => { x.fund = -1; }, x => { x.reach = 'sky'; }, x => { x.gold = 1; }, x => { x.home = 'nowhere'; }]) { const bad = structuredClone(t); hurt(ship(bad).ship.run); let threw = false; try { validateState(bad, W); } catch { threw = true; } ok(threw, lang + ' refused'); }
   // Downtime counts too, and the news come with it.
   const days = await play(t, L(lang, '(let twenty days go by)', '(deja pasar veinte días)')); ok(today(days.state) - today(t) < 5 || /Golondrina/.test(days.response.narration), lang + ' the days let go by bring news');
 }
 // Years at sea: money only from trade, never broken, better than letting the hull and never absurd.
 for (const [kind, chest, reach] of [['sloop', 3000, 'near'], ['coaster', 20000, 'far'], ["merchantman", 150000, 'far']]) {
-  let sum = 0; const runs = 6, months = 60; for (let i = 0; i < runs; i++) {
+  let sum = 0, fund = 0, said = 0; const runs = 6, months = 60; for (let i = 0; i < runs; i++) {
     const s = make('en'), c = person(s, 'Maren Quoll', { en: 'Captain', es: 'Al mando' }); s.holdings = { n: 1, list: [{ id: 'h1', kind, placeId: 'goldwind', use: 'own', paid: today(s), boughtTurn: 1, ship: { name: 'Sol', crew: true, captain: c.id, paid: today(s), cargo: [] } }] };
-    sendOff(W, s, ship(s), { fund: chest, reach, turn: 3 }); let seed = 91 * i + 7; const t0 = Date.now();
-    for (let k = 0; k < months; k++) { s.time.elapsedMinutes += 36 * 1440; runMasters(W, s, 3, Array.from({ length: 240 }, () => (seed = seed * 48271 % 2147483647) % 20 + 1), kindOf, X); if (!ship(s).ship.run) break; validateState(s, W); }
-    if (Date.now() - t0 > 20000) ok(false, 'slow'); sum += (s.reckonersAccount?.balanceBits || 0) - (ship(s).ship.run ? 0 : chest);
+    const see = outlook(W, s, ship(s), reach, 1e7); fund = see.chest; said = see.month; sendOff(W, s, ship(s), { fund, reach, turn: 3 }); let last = 0; let seed = 91 * i + 7; const t0 = Date.now();
+    for (let k = 0; k < months; k++) { s.time.elapsedMinutes += 36 * 1440; runMasters(W, s, 3, Array.from({ length: 240 }, () => (seed = seed * 48271 % 2147483647) % 20 + 1), kindOf, X); const r = ship(s).ship.run, bank = s.reckonersAccount?.balanceBits || 0; if (!r || bank + r.fund + ship(s).ship.cargo.reduce((n, c) => n + c.cost, 0) < fund * .35 || ship(s).owed || bank < last) ok(false, kind + ' month ' + k + ' went wrong'); last = bank; validateState(s, W); }
+    if (Date.now() - t0 > 20000) ok(false, 'slow'); sum += (s.reckonersAccount?.balanceBits || 0) - 0;
   }
-  const month = sum / runs / months, share = month / kindOf(kind).price; console.log(kind, Math.round(month), 'Bits a month,', (share * 100).toFixed(1) + '% of the hull; let: ' + kindOf(kind).month); ok(month > kindOf(kind).month && share < .3, kind + ' ' + share);
+  const month = sum / runs / months, share = month / kindOf(kind).price; console.log(kind, Math.round(month), 'Bits a month,', (share * 100).toFixed(1) + '% of the hull; let: ' + kindOf(kind).month); ok(month > kindOf(kind).month && share < .3, kind + ' ' + share); ok(month > said * .85 && month < said * 1.6, kind + ' brings what was promised: ' + said + ', ' + Math.round(month));
 }
 { const s = make('en'); s.holdings = { n: 1, list: [{ id: 'h1', kind: 'merchantman', placeId: 'goldwind', use: 'own', paid: 0, boughtTurn: 1, ship: { name: 'Sol', crew: true, paid: 0, cargo: [] } }] }; plans(W, s, ship(s), { money: 1e6 }); const t = Date.now(); for (let i = 0; i < 20; i++) plans(W, s, ship(s), { money: 1e6 }); ok(Date.now() - t < 1500, 'plans are quick: ' + (Date.now() - t) / 20 + ' ms'); console.log('plan ms', (Date.now() - t) / 20); }
+// Close to home a big hull cannot pay its people: it is never offered, and the order is refused.
+for (const kind of ['merchantman', 'storm-hull']) { const s = make('en'), c = person(s, 'Maren Quoll', { en: 'Captain', es: 'Al mando' }); s.holdings = { n: 1, list: [{ id: 'h1', kind, placeId: 'goldwind', use: 'own', paid: today(s), boughtTurn: 1, ship: { name: 'Sol', crew: true, captain: c.id, paid: today(s), cargo: [] } }] }; ok(!outlook(W, s, ship(s), 'near', 1e7) && outlook(W, s, ship(s), 'far', 1e7), kind + ' far or not at all'); await no(s, 'holding:ship:trade:h1:near:50000:purse', 'ship_no_trade'); }
+// Nothing proposed ever ends in a loss: neither the crossing, nor, when it goes out empty, the round it belongs to.
+{ let s = await act(await owned('en'), 'holding:ship:captain:h1'); const start = s.purse.bits; for (let i = 0; i < 12; i++) { const v = E.affordances(s).filter(a => a.shipPlan)[0]; if (!v) { s.time.elapsedMinutes += 1440; continue; } const was = s.purse.bits, r = await play(s, { type: 'choice', choiceId: v.id }, Array(240).fill(1)); if (/clean profit: about/.test(v.label.en.split(' and the next')[0])) ok(r.state.purse.bits >= was && /covers the damage/.test(r.response.narration), 'worst weather, still a profit: ' + r.response.narration); s = r.state; } ok(s.purse.bits > start, 'twelve voyages in the worst weather: ' + (s.purse.bits - start)); }
 console.log(counter.count + ' ship master assertions passed');

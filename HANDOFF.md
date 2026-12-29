@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, distinct voices and life between companions (`nova/solo-npc-social-life`)
+
+- `dialogue-voice.mjs` retains canonical portrayals and serious registers; improvised speakers with the same temperament gain a stable cadence based on identity, not a new backstory or catchphrase.
+- `social-continuity.mjs` supplies a short, optional exchange between two **present, met** NPCs: a pair with witnessed exchanges/shared travel, or two current companions who can start with first impressions. Tone comes from the witnessed tie; pair rotation gives other companions room. No automatic friendship or romance, no invented shared incident or retroactive memory, no secret-tie disclosure. Existing social initiative no longer claims an old joke already exists.
+- The existing quiet public scene pulse (every fifth beat, no recent progress) selects the pair in place of its ambient text/roll, never when a different initiative already owns the slot. Deliberately narrow EN/ES passive-action cues, not questions, requests or mixed actions. Existing scene, private/romantic, check, commerce, law and travel exclusions remain authoritative. Not a separate filter or model call. No prompt templates or budgets changed; no state schema changes.
+- `server-npc-social-life-check.mjs`: 42 assertions, including actual engine-to-prompt delivery in both languages, distinct same-temperament cues, pair rotation, secret ties, blocked requests and no extra model calls. All 157 non-browser check scripts passed, including 1,800-turn truth soak (181 assertions); 827 rule and 476 character assertions, catalog and client/staging preparation passed. The cue is optional; it does not guarantee the real model produces the desired lines. Live model samples and local browser/deployment remain untested. No private save or diary material.
+- Identity work stays separate in #337. Integrated Flare #340; test-merge clean.
+
+
 
 ## 29 Dec 2026 — Nova, NPC identity and household speech (`nova/solo-npc-identity`)
 
@@ -8,6 +17,19 @@
 - `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
+
+## 29 Dec 2026: Flare, a ship must not be a losing bargain (`flare/solo-ship-fair`)
+
+Kafeii: prices and charges must be fair, make sense, and an investment must not turn out a loss. Measured, #339 failed that: "close to home" **always lost money** with a coaster or an ocean merchantman (only the sloop had been measured), and the figures shown were gross.
+
+- **Wages by voyage**, as `work-at-sea` says crews sign on: days at sea plus two in port. A moored ship costs nothing. The sloop's master draws 3 Anchors a month (was 4).
+- **The Hall's bond** (`reckoners-hall`, `house-blackstrand`): proposed voyages, ships trading alone and let hulls sail insured. The premium is what a storm costs on average there, plus a quarter. A storm under bond never costs hull, cargo or purse. Sailing on one's own account from the travel list is still uninsured, and says so.
+- **Everything shown is clean:** after wages, bond and rations; an empty crossing says what it costs and what the next one leaves. The crew is paid on the quay out of the sale.
+- **The monthly figure is played out, not estimated:** `yearOf` runs the same captain for a year on a light copy (about 10 to 30 ms, cached). Nothing is offered that does not beat letting the hull, and an order whose year would end in a loss is refused with the coins untouched.
+- **Let hulls** advertised a fortieth a month, but storms took nearly half of it. Insured now: a storm costs that Cycle's earnings only, so the figure is true within 6%.
+- Measured, 150 saves per hull over two years: no loss at 6, 12 or 24 months. At 3 months a big hull is still on its first long voyage, with the money in the hold; the player is told.
+- Clean a month, from Goldwind with enough chest: sloop about 4½ Anchors (let: 1), coaster 13 Orsals (let: 5), merchantman 35 (let: 25).
+- **For Kafeii to confirm:** the premium's quarter for the Hall, two paid days in port, the sloop master's 3 Anchors.
 
 ## 29 Dec 2026: Flare, the captain decides (`flare/solo-ship-master`)
 

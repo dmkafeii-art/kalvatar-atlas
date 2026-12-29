@@ -1,3 +1,5 @@
+import {speakerCue} from './dialogue-voice.mjs';
+
 // Private, save-local social continuity. Never retcon the Atlas or infer off-screen friendships.
 // Only committed engine changes and attributed, present NPC dialogue create observations.
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
@@ -206,7 +208,7 @@ export function personalDetail(line) {
 
 // Specialize an existing initiative slot. No effects, no new speaker from
 // outside the final cast and no inferred events while the player was away.
-const WITH_FRIENDS={bold:'tell them something frankly that others would keep back',teasing:'start an old joke between the two',shy:'side with them in a low voice',tender:'notice how they are before they say it',reserved:'do something for them without a word',proud:'defend them as if it were a matter of honor',intense:'take their problem as their own',playful:'drag them into something silly'};
+const WITH_FRIENDS={bold:'tell them something frankly that others would keep back',teasing:'make a new lighthearted observation about what is happening',shy:'side with them in a low voice',tender:'notice how they are before they say it',reserved:'acknowledge a visible detail without assuming a need',proud:'defend them as if it were a matter of honor',intense:'take their problem as their own',playful:'drag them into something silly'};
 export function socialBeat(s,id,visible,day,turn,nature=null) {
  const n=s.npcs[id], b=s.socialContinuity?.bonds?.[id];
  if(!n?.met||!visible.includes(id)||!b?.interactions||n.said?.refusal?.paused)return null;
@@ -234,4 +236,32 @@ export function socialBeat(s,id,visible,day,turn,nature=null) {
  if(intent==='plans'&&b.journeys>=2)choices.push('suggest a small shared activity suited to this hour and place, leaving the choice open');
  if(intent==='celebrate')choices.push('suggest a little celebration of the recent success');
  return choices.length?choices[Math.floor(turn/3)%choices.length]:null;
+}
+
+// The existing public scene pulse owns timing and all mechanical exclusions. A
+// narrow positive list deliberately leaves requests, dialogue, mixed actions
+// and ambiguous turns alone. This supplies a narration cue, not an effect.
+export function calmSocialInput(text){
+ const raw=String(text||'').trim();
+ if(/[?¿«»“”"]/u.test(raw))return false;
+ const line=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/^[*\s]+|[.*!\s]+$/gu,'').replace(/\s+/gu,' ');
+ return /^(?:i (?:listen|smile|look around|look at the sea|watch the sea|enjoy the view)|we enjoy the view|miro (?:alrededor|el mar|el paisaje)|observo el mar|sonrio|escucho|los escucho|las escucho|disfruto de la vista)$/u.test(line);
+}
+export function npcPairBeat(s,ctx,{turn,nature=()=>null}={}){
+ if(!calmSocialInput(ctx.input?.inCharacter)||ctx.resolution?.unasked||ctx.resolution?.scene_director||ctx.romanceRule||ctx.conversation?.addressed||ctx.conversation?.absentAddressee)return null;
+ const ids=(ctx.npcs||[]).map(n=>n.id).filter(id=>known(s,id)&&!s.npcs[id].said?.refusal?.paused);
+ const ties=s.socialContinuity?.ties||[],party=new Set(s.party?.companions||[]),pairs=[];
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  const [a,b]=[ids[i],ids[j]].sort();
+  if(a===b||(s.secretTies||[]).some(t=>pairKey(t.a,t.b)===pairKey(a,b)))continue;
+  const t=ties.find(t=>t.a===a&&t.b===b);
+  if(!t&&!(party.has(a)&&party.has(b)))continue;
+  pairs.push({a,b,t});
+ }
+ pairs.sort((x,y)=>pairKey(x.a,x.b).localeCompare(pairKey(y.a,y.b)));
+ if(!pairs.length)return null;
+ const {a,b,t}=pairs[Math.floor(turn/5)%pairs.length];
+ const move=t?.rapport<0?'disagree gently about something visible':t?.rapport>0?'share a new joke or small observation':t?.journeys?'comment on travelling together, no invented incident':'exchange first impressions of the surroundings';
+ const cue=id=>speakerCue(ctx,id,nature(s.npcs[id]));
+ return 'Answer player first. One short optional exchange: '+a+' ('+cue(a)+') and '+b+' ('+cue(b)+') '+move+'. Attribute both lines. No romance, invented past, agreement, transaction, travel or time skip.';
 }
