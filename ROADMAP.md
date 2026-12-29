@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Done (source) — Nova (29 Dec):** all seven owner-approved missing Library story covers, including the final Hyacinth/Reinhardt and Albion revisions; six prior covers retained.
+
 - **Done — Nova (27 Dec)** Realistic portraits and gallery scenes for Didi, Merit and Nell.
 
 - **Done — Nova (27 Dec)** Three photorealistic tavern portraits.
