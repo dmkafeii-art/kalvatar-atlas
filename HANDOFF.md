@@ -5,7 +5,7 @@
 - New Library tale `the-invitation` (EN and ES, seven chapters), between `vanris-masquerade` and `echoes`. Completed from an unfinished Discord scene on Kafeii's outline.
 - Dates: the gala is Idel 21st, the tale is Veriden 1st, and the party is Veriden 12th, at the half after the fifth bell. Hyacinth's birthday stays Liora 24th; her mother moved the celebration.
 - The party is a story still to be written. Do not settle in public text whether Reinhardt comes, or how Hyacinth goes south, until Kafeii does.
-- By Flare, not yet read by Kafeii: the staged quarrel, the man with the oranges, the house in Reinhardt's mind, how he met Kiel, and Pell the bosun.
+- By Flare, not yet read by Kafeii: the staged quarrel, the man with the oranges, the house in Reinhardt's mind, how he met Kiel, and Dunnet the bosun.
 - No cover yet (Nova leads art).
 
 ## 2026-12-29, Flare: Echoes, and Crystalmaw
