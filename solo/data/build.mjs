@@ -23,7 +23,7 @@ const readJSON = file => JSON.parse(readText(file));
 // Every source file the projection reads. Nothing else is opened.
 export const SOURCES = Object.freeze([
   'entries.json', 'entries_es.json', 'rumors.json', 'rumors_es.json', 'calendar.json', 'calendar_es.json',
-  'adventurers.json', 'data/places.json', 'data/economy.json', 'data/bestiary.json', 'data/houses.json',
+  'adventurers.json', 'statblocks.json', 'data/places.json', 'data/economy.json', 'data/bestiary.json', 'data/houses.json',
   'data/adventure-tables.json', 'audits/visual-art-inventory.json', 'frontier-map.js',
 ]);
 
@@ -32,7 +32,7 @@ export const CATALOG_SCHEMA = 'kalvatar-solo-catalog/1';
 
 // Allowlists. A field that is not named here never reaches the projection.
 export const ALLOW = Object.freeze({
-  entry: ['id', 'category', 'region', 'title', 'subtitle', 'summary', 'aliases', 'related', 'facts', 'sections', 'illustration', 'gallery'],
+  entry: ['id', 'category', 'region', 'title', 'subtitle', 'summary', 'aliases', 'related', 'facts', 'socialStats', 'sections', 'illustration', 'gallery'],
   section: ['title', 'paragraphs', 'list', 'table'],
   table: ['caption', 'headers', 'rows'],
   image: ['src', 'thumb', 'full', 'width', 'height', 'alt', 'caption'],
@@ -135,7 +135,22 @@ export function buildProjection() {
   const districtOf = new Map(Object.values(charts).flatMap(c => (c.sites || []).filter(x => Array.isArray(x.district)).map(x => [x.id, pair(x.district[0], x.district[1])])));
   const ids = new Set(entriesEn.map(e => e.id));
 
-  const entries = entriesEn.map(e => projectEntry(e, entriesEs[e.id], reviewOf[e.id]));
+  // Only two public ability scores from an exact named folk/outlaw statblock.
+  // Never expose the block's notes, combat abilities or a ship/creature's scores as a person's.
+  const statblocks = J('statblocks.json');
+  const entries = entriesEn.map(e => {
+    const entry = projectEntry(e, entriesEs[e.id], reviewOf[e.id]);
+    if (!['folk','outlaws'].includes(e.category)) return entry;
+    const blocks = (statblocks[e.id] || []).filter(b => b.name === e.title && Array.isArray(b.abilities));
+    if (blocks.length !== 1) return entry;
+    const socialStats = {};
+    for (const [ability,key] of [['CHA','charisma'],['STR','strength']]) {
+      const row = blocks[0].abilities.find(a => a[0] === ability);
+      const score = Number(row?.[1]);
+      if (Number.isInteger(score) && score >= 1 && score <= 30) socialStats[key] = score;
+    }
+    return Object.keys(socialStats).length ? {...entry,socialStats} : entry;
+  });
   const byId = Object.fromEntries(entries.map(e => [e.id, e]));
   const byCategory = c => entries.filter(e => e.category === c);
   const brief = e => ({ id: e.id, region: e.region, name: e.title, summary: e.summary, image: e.images[0] || null });
@@ -314,7 +329,7 @@ export function buildRuntime(lore) {
     schema: INDEX_SCHEMA, worldVersion: lore.worldVersion, regions: lore.regions,
     entries: lore.entries.map(e => ({
       id: e.id, category: e.category, region: e.region, title: e.title, subtitle: e.subtitle, summary: e.summary,
-      aliases: e.aliases, related: e.related, facts: e.facts, sections: e.sections.map(s => ({ ref: s.ref, title: s.title })),
+      aliases: e.aliases, related: e.related, facts: e.facts, ...(e.socialStats?{socialStats:e.socialStats}:{}), sections: e.sections.map(s => ({ ref: s.ref, title: s.title })),
     })),
     rumors: lore.rumors, places: lore.places, travel: lore.travel, economy: { priceList: lore.economy.priceList },
     peoples: lore.peoples.map(p => ({ id: p.id, name: p.name, playable: p.playable, region: p.region })),

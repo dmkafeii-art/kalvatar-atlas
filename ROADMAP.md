@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova, 28 Dec:** character-specific ordinary gestures and adult relationship responses; visible stature, exceptional presence and strength in first impressions. `nova/solo-character-presence`.
+- **In review — Nova, 28 Dec:** character-specific ordinary gestures and adult relationship responses; visible stature, exceptional presence and strength in first impressions. `nova/solo-character-presence`.
 - **Merged — Flare (28 Dec):** the gate tells fiction from state (pictures, songs, memories, metaphors, prices of other things). Branch `flare/solo-gate-fiction`.
 - **Merged — Flare (28 Dec):** ordinary things, small services and places no list has are offered or reached within two tries. Branch `flare/solo-no-dead-ends`.
 - **Merged — Flare (28 Dec):** small everyday treats are sold by the engine; trips to a bakery or to a relative's house. Branch `flare/solo-small-buys`.

@@ -1,6 +1,6 @@
 {
  "schema": "kalvatar-solo-catalog/1",
- "worldVersion": "w-23809741c460",
+ "worldVersion": "w-9835eaf207ef",
  "about": "Public options for character creation and starts, built by solo/data/build.mjs. Not canon; statuses are build metadata.",
  "starts": [
   {

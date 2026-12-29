@@ -1,0 +1,42 @@
+// Offline: grounded social presence and responsive non-graphic dialogue, EN/ES.
+import { engine, world, lore, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { buildRuntime } from '../data/build.mjs';
+import { createWorld } from '../server/lib/world.mjs';
+import { firstImpression, visibleNpc } from '../server/lib/living-world.mjs';
+import { dialogueDirection } from '../server/lib/narrative-director.mjs';
+import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
+import { epochAt } from '../server/lib/calendar.mjs';
+const E=engine(), W=world(), idx=createWorld(buildRuntime(lore()).index,{passages:async()=>null}), counter=makeCounter(), ok=counter.assert;
+const npc={id:'local:test',role:{en:'Baker',es:'Panadera'}};
+for(const lang of ['en','es']){
+ const base={presence:0,might:0,familiarity:'common'};
+ const charm=firstImpression({...base,presence:4},npc,lang);
+ const strong=firstImpression({...base,might:4},npc,lang);
+ ok(charm?.firstSight?.includes(lang==='en'?'heartbeat':'latido'),lang+' CHA18 noticeable');
+ ok(strong?.firstSight?.includes(lang==='en'?'strength with their eyes':'fuerza con la mirada'),lang+' STR18 noticeable when apparent');
+ ok(!firstImpression({...base,presence:3,might:3},npc,lang),lang+' below exceptional threshold');
+ ok(firstImpression({...base,presence:4},{...npc, memory:[{text:'We met'}]},lang).knowsPlayer,lang+' known person does not repeat first impression');
+ ok(visibleNpc(W,{entry:'azhani'},lang).charisma===18,lang+' published CHA18');
+ ok(visibleNpc(idx,{entry:'hellion-veyr'},lang).charisma===20&&visibleNpc(idx,{entry:'hellion-veyr'},lang).strength===20,lang+' worker index includes exact stats');
+ ok(!visibleNpc(W,{entry:'titania-and-the-iron-swan'},lang)?.charisma,lang+' ship stats are not person stats');
+ ok(!visibleNpc(W,{entry:null},lang),lang+' local NPC without facts not assigned numbers');
+ ok(visibleNpc(W,{entry:'emma-lindholm'},lang).looks&&!visibleNpc(W,{entry:'emma-lindholm'},lang).charisma,lang+' canon looks without invented score');
+ const s=E.createState({characterInput:{...CHARACTER,appearance:lang==='en'?'Height: 190 cm. Handsome, broad shoulders.':'Altura: 190 cm. Guapo, hombros anchos.',adventure:{class:'fighter',level:6,capabilities:'Test'},advanced:{scores:{might:18,finesse:10,endurance:10,intellect:10,insight:10,presence:18},maxHp:50,trained:['athletics'],subclass:''}},startId:'goldwind',language:lang,origin:{},epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
+ const n=s.npcs['local:nell'];s.location={placeId:n.placeId,siteId:n.siteId};n.met=true;s.history.focus=n.id;
+ const action={type:'free',text:lang==='en'?'*I offer Nell my hand for the dance.*':'*Le ofrezco la mano a Nell para bailar.*'};
+ let ctx=E.contextFor(s,action,E.affordances(s),[]);
+ const d=dialogueDirection({...ctx,resolution:{}},{relationship:true});
+ ok(d?.npc===n.id&&d.rule.includes('actual gestures')&&d.rule.includes('bond, mood and setting'),lang+' dance receives concrete, character-specific response direction');
+ ok(!JSON.stringify(d).includes(action.text)&&d.rule.includes('no assumed consent'),lang+' no fabricated action or consent');
+ ctx={...ctx,resolution:{dialogue_director:d}};
+ const p=buildPrompt('narrate',ctx),packed=JSON.parse(p.turn).state;
+ ok(packed.character.appearance.includes('190 cm')&&packed.character.socialContext.presence===4,lang+' saved looks and charisma retained');
+ ok(p.system.includes('new eyes')&&p.system.includes('PC or NPC'),lang+' no one-sided charisma rule');
+ ok(p.system.length<=BUDGET.narrate.system&&p.scene.length<=BUDGET.narrate.scene&&p.turn.length<=BUDGET.narrate.turn,lang+' bounded prompt');
+ const n2={...n,entry:'azhani',id:'local:scene:999',status:'present',met:true,name:{en:'Azhani',es:'Azhani'}};
+ s.npcs[n2.id]=n2;
+ const cast=E.contextFor(s,action,E.affordances(s),[]);
+ ok(cast.npcs.find(x=>x.id===n2.id)?.identity?.visible?.charisma===18,lang+' NPC score reaches actual scene context');
+ ok(JSON.parse(buildPrompt('narrate',{...cast,resolution:{}}).scene).scene.npcs.find(x=>x.id===n2.id)?.identity?.visible?.charisma===18,lang+' NPC score reaches model');
+}
+console.log(counter.count+' character presence assertions passed');

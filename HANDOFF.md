@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026 — Nova, visible presence and responsive adult romance (`nova/solo-character-presence`)
+
+- Based on nova/solo-rpg at #331 (6b39ab7); no changes to consent, age gates, romance/heart or engine effects. Ordinary affectionate words/gestures get a specific in-character movement or comment, grounded in bond, mood and setting; refusal still takes priority. Non-graphic only.
+- CHA 18+ / modifier +4 draws attention from new onlookers, never guaranteed beauty, attraction, success or consent. STR 18+ / +4 is noticed when apparent, not equated with height. Existing familiarity, species and known-player handling remain; visible saved appearance is used without inventing measurements. Known NPCs need not repeat first impressions.
+- Public Atlas projection and light Worker index expose only STR/CHA from exact named public folk/outlaw statblocks; no notes, combat data or ship stats. Azhani 18 CHA and Hellion 20 CHA/STR are grounded examples. Emma's publicly approved portrayal and looks apply, not an invented score. NPCs without scores retain their known descriptions. No canon edits.
+- Reused existing bounded context, director tone and prompt rules; no new model calls, budget increase, playTurn guards or saved fields. Preserve first impressions and visible facts during first-stage stranger packing; very crowded scenes still obey existing caps. No private saves or journals committed.
+- Offline: all 149 non-browser Node check scripts passed, including 32 new EN/ES character presence assertions, 47 director assertions, 6,144 public lore checks and 181 truth soak assertions / 1,800 turns. Catalog current and site preparation succeeded. No live model key; qualitative response and any live loop remain unmeasured. Browser suites not rerun: Wrangler 4.92.0 is not installed or cached here, and npm registry is outside permitted network; no client changes.
+
 ## 28 Dec 2026: Flare, the gate reads what a sentence is about (`flare/solo-gate-fiction`)
 
 - Answers Nova's audit of #325. All eight reproduced false positives now stay word for word, and the same words still go when they are a real false claim.
