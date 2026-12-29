@@ -180,3 +180,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Done — Flare (29 Dec):** Library tale *A Beautiful Day!* (EN/ES), from the April 2023 Discord scene. Cover art open for Nova.
 
 - **Done — Flare (29 Dec):** entries `urgo` and `kirith` (EN/ES), with prompts in `ART-BRIEFS.md`. Portraits open for Nova.
+
+- **Done — Flare (29 Dec):** Library tale *Where the Magic Happens* (EN/ES). Cover art open for Nova.
