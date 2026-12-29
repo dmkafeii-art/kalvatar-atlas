@@ -1,3 +1,4 @@
+import { aboutElsewhere, fold1 } from './fiction.mjs';
 // What the real GM stumbled on in the first live test (26 December): a message that does several things at once, and a
 // person everybody mentions who never turns up. Pure reading of the player's own words; nothing is settled here.
 const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -91,6 +92,8 @@ export function dropWrongHour(text, hour) {
     const kept = block.match(/(?:«[^»]*»|“[^”]*”|"[^"]*"|[^.!?…«“"])+[.!?…]*\s*/gu) || [block];
     return kept.filter(s => {
       const m = /^\s*(?:ya |ahora )?(?:son las|es la|it is|it's) (\d{1,2}|[a-z]+)(?=[\s:.,])/u.exec(fold(s)); if (!m || /[«“"]/u.test(s) || s.length > 90) return true;
+      // "Son las diez en el cuadro": the hour of a picture, a dream or a stopped clock is its own.
+      const at = fold1(s).search(/\p{L}/u); if (aboutElsewhere(s, at, m[0].trim().length) || /(?<!\p{L})(?:reloj|clock|watch)(?!\p{L})/u.test(fold1(s))) return true;
       const h = /^\d/.test(m[1]) ? Number(m[1]) % 12 : HOURS.findIndex(x => x.split('|').includes(m[1])); return h < 0 || h === hour % 12;
     }).join('');
   }).join('').replace(/\n{3,}/gu, '\n\n').trim();
