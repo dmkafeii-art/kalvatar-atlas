@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
 - **Merged — Flare (29 Dec):** one market for all of a player's ships; captains spread out, four more goods near Goldwind, and the figure shown is what each ship adds. Branch `flare/solo-ship-market`.
+- **In review — Nova, 28 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
+
 - **Merged — Flare (29 Dec):** fair ships: wages by voyage, insured crossings, clean figures played out for a year, and nothing offered that would lose money. Branch `flare/solo-ship-fair`.
 - **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.
 - **Merged — Flare (28 Dec):** a ship of one's own: name, cabin, captain and crew on wages, cargo between islands at the Atlas's prices, storms; the truth gate now checks which island the player is on. Branch `flare/solo-ship`.

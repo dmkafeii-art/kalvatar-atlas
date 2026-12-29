@@ -19,7 +19,7 @@ import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
-import { isHouse, kinTold } from './household.mjs';
+import { isHouse, kinTold, familyQuoteOwners, nameHouseholdMember } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
 import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
@@ -3413,13 +3413,15 @@ export function createEngine({ world, scenarios = [] }) {
     return [...[...rows].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(x=>folded(x).includes(first)),...(state.history.replies||[]),state.history.lastExchange?.reply||''].map(theirs).concat(said);
   }
   // They come in: those already saved keep being themselves, the rest are saved with their tie, named or not yet.
-  function fillHouse(next,host,texts,turn){
+  function fillHouse(next,host,texts,turn,publicNames){
     const others=Object.values(next.npcs).filter(n=>n.met&&!n.unnamed&&n.id!==host.id).map(n=>folded(n.name.en).split(' ')[0]),first=host.name.en.split(' ')[0],ids=[];
     for(const {kin,name} of kinTold(texts,host.name.en,others.filter(o=>!texts.some(x=>new RegExp('(?:herman[oa]|sister|brother|madre|mother|t[ií]a|aunt),? '+o,'iu').test(folded(x)))))){
       const role={en:first+"'s "+kin.en,es:kin.es+' de '+first};
       let n=(name?knownAs(next,name)[0]:null)||Object.values(next.npcs).find(x=>x.role?.en===role.en);
       if(n){if(!isImprovised(next,n)||n.status!=='present'&&n.status!=='gone')continue;Object.assign(n,{status:'present',placeId:next.location.placeId,siteId:next.location.siteId??null,met:true});if(!n.service)n.role=role;}
       else{n=registerPerson(next,{name,role,placeId:next.location.placeId,siteId:next.location.siteId,turn,limit:LIMITS.npcs});if(!n)break;n.memory.push({turn,text:'Lives with '+first+'. At home when the player came.'});}
+      if(name&&n.unnamed&&!canonIdentity(world,name)&&!knownAs(next,name).some(x=>x.id!==n.id)){n.name={en:name,es:name};delete n.unnamed;}
+      nameHouseholdMember(next,world,n,LIMITS.npcs,publicNames);
       ids.push(n.id);
     }
     next.history.sceneApart=(next.history.sceneApart||[]).filter(id=>!ids.includes(id));
@@ -4656,9 +4658,10 @@ export function createEngine({ world, scenarios = [] }) {
       if(host&&storyHere(next)){
         // Whoever stayed at home is found there.
         if(trip&&next.npcs[host.id].offDuty?.stays){bringBack(next,[next.npcs[host.id]]);placeNpc(next,host.id,next.location.placeId,next.location.siteId);}
-        const folk=fillHouse(next,host,family,turn);
+        const folk=fillHouse(next,host,family,turn,publicNames);
         if(folk.length)next.history.storyPlace={...next.history.storyPlace,folk,host:host.id};
       }
+      for(const id of next.history.storyPlace?.folk||[]){const n=next.npcs[id];if(n)nameHouseholdMember(next,world,n,LIMITS.npcs,publicNames);}
     }
     if(!selected?.routinePlan&&!oocOnly&&!restoring){
       if(['part','dismiss'].includes(selected?.kind)){
@@ -5262,6 +5265,14 @@ export function createEngine({ world, scenarios = [] }) {
         mine.npc=who;
       }
     }
+    if(!oocOnly&&!restoring&&nv.value.speech?.length){
+      const prior=nv.value.speech;
+      nv.value.speech=familyQuoteOwners(nv.value,npcsHere(next));
+      if(nv.value.speech.some(q=>prior.some(p=>p.index===q.index&&p.npc!==q.npc))){
+        record.rejected.push({stage:'narrate',why:'family quote attribution corrected'});
+        if(prior[0]?.npc===nv.value.speaker)nv.value.speaker=nv.value.speech[0]?.npc||nv.value.speaker;
+      }
+    }
     // The person the player spoke to is here: nobody else's answer takes its place.
     // Never twice in a row: if it happens again the scene goes on as told, still facing the person addressed.
     const misvoiced=!oocOnly&&!direction&&!directedNpc&&wrongVoice(nv.value,narrateCtx);
@@ -5808,6 +5819,7 @@ export function createEngine({ world, scenarios = [] }) {
   function playerView(state,catalog=[]) {
     state=syncLiving(world,structuredClone(state),clockOf(state));
     expireRoom(state);
+    settleTruth(state,npcsHere);
     const lang = state.language;
     const offered = affordances(state,catalog);
     const {pendingCheck,...publicState}=state;
