@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, preferences that survive the conversation (`nova/solo-npc-preferences`)
+
+- Integrated #344 and Flare's #342 shared ship market; client cache key advanced to 115, preserving Flare's changes.
+- `npc-preferences.mjs` accepts short, explicit first-person EN/ES statements about ordinary foods, drinks, desserts, hobbies, simple recurring habits and likes/dislikes. The final quoted line must have unique validated attribution to a known, named NPC present both before and after; no summary, private moment, absent cast, cut or misvoiced narration, or mixed OOC turn establishes a preference.
+- `socialContinuity.bonds[id].preferences` is optional and capped by seven fixed categories. Keep the first explicitly witnessed taste, allow a clear temporal update (now/ahora), and remove a directly reversed like/dislike only with an explicit update. The exact words are not Atlas canon, a commitment or a schedule. Old saves require no migration; the existing identity quarantine also removes ghost bonds.
+- A relevant preference competes for an existing NPC memory slot. The per-person four-memory maximum, system prompt, context budgets and model calls are unchanged; the existing packer can omit it under pressure. Relationship cards show the original quote in a collapsed Tastes & habits section (ES/EN).
+- `npc-wishes.mjs` now also considers a present familiar noncompanion with at least five recorded interactions and trust of at least two, not currently hired. Existing pulse, daily cooldown, quiet-scene exclusions, truth gate and request priority remain. No money, items, travel, consent or obligation created.
+- The grammar is deliberately restricted to everyday vocabulary; novel regional foods, implicit tastes, and many natural phrasings may not be captured. Only one memory per category, not a complete personality biography. No real model tests or private saves/journals. All 160 non-browser check scripts passed on the integrated tree (the search latency benchmark failed under parallel load only, then passed on an isolated rerun at 5.5 ms EN / 3.8 ms ES). This includes 84 new preference assertions, 160 no-dead-end assertions (58 requests in 70 tries), and the 1,800-turn truth soak (181 assertions); 827 rules and 476 character assertions plus catalog, client and staging preparation passed. Local connected Chromium/Worker test not run (Wrangler unavailable); GitHub CI must pass before merging.
+
 ## 29 Dec 2026 — Nova, ordinary personal wishes (`nova/solo-npc-wishes`)
 
 - #343 passed GitHub Atlas checks and merged; this work includes its exact merged tree.
@@ -33,6 +42,17 @@
 - `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
+
+## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
+
+Kafeii plans to run three sloops. Until now each ship sold as if the others did not exist. He chose a shared market, on condition that three still pay.
+
+- **One ledger**, `holdings.sold`, read by every ship and by the player's own sales. Each sale is forgotten on its own after two months (before, a steady trade never recovered). The old `ship.sold` is still read until it runs out.
+- **Captains of one owner tell each other** where they are going and what they mean to load next, and spread out. Voyages are settled in calendar order, so a day at a time or two years at once give the same result. With nothing worth making, a captain waits in port (free) up to two months before handing the ship back.
+- **More to trade near Goldwind:** great-year wine, Silverport scent, Pearl Groove bells and Aurelion tool-rolls, at the Atlas's own prices, eight lots before the price falls. Everyday brightleaf sells three times as many.
+- **The figure shown is what this ship adds**, with its sisters playing the same year. It goes down for each new ship, and none is offered below what letting it brings.
+- Measured, sloops together from Goldwind, clean a month: one 11 Anchors, two 18, three 24½, four 30. The sums told beforehand were 11, 18½, 24 and 29.
+- **For Kafeii to confirm:** how many lots a port takes before prices fall. No prompt, model or budget change.
 
 ## 29 Dec 2026: Flare, a ship must not be a losing bargain (`flare/solo-ship-fair`)
 

@@ -1,6 +1,7 @@
 import {speakerCue} from './dialogue-voice.mjs';
 import {witnessedExchanges} from './npc-exchange.mjs';
 import {calmSocialInput} from './scene-flow.mjs';
+import {heardPreferences,rememberPreference,validPreferences} from './npc-preferences.mjs';
 import {heardWish,validWish} from './npc-wishes.mjs';
 export {calmSocialInput} from './scene-flow.mjs';
 
@@ -132,6 +133,14 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
  }
  const wish=allowTone&&arrived.has(wishCue?.id)?heardWish(wishCue,{narration,spoken,present,turn,day}):null;
  if(wish&&known(next,wishCue.id)){const b=bond(next,wishCue.id,turn,day);if(b.wish?.day!==day){b.wish=wish;b.lastTurn=turn;}}
+ // Only final witnessed dialogue can establish a personal taste. Keep it separate
+ // from the rolling NPC memories so it does not expire when new events arrive.
+ if(allowTone){
+  for(const p of heardPreferences({narration,spoken,present:present.filter(id=>arrived.has(id)&&departed.has(id)),turn})){
+   if(!known(before,p.id)||!known(next,p.id)||next.npcs[p.id].unnamed)continue;
+   const b=bond(next,p.id,turn,day);if(rememberPreference(b,p))b.lastTurn=turn;
+  }
+ }
  // Joint travel and alternating validated spoken lines are observed togetherness, not automatic friendship.
  for(let i=0;i<travellers.length;i++)for(let j=i+1;j<travellers.length;j++) {
   const t=addTie(next,travellers[i],travellers[j],turn);t.journeys=inc(t.journeys);
@@ -171,7 +180,7 @@ export function validateSocialContinuity(s){
  const v=s.socialContinuity,fail=()=>{throw new TypeError('Invalid social continuity');},turn=s.history?.turns;
  if(!keys(v,['bonds','ties'])||!keys(v.bonds,Object.keys(s.npcs||{}))||Object.keys(v.bonds).length>MAX_BONDS||!Array.isArray(v.ties)||v.ties.length>MAX_TIES)fail();
  for(const [id,b] of Object.entries(v.bonds)){
-  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events','grown','wish'])||b.wish!==undefined&&(!validWish(b.wish,b.firstTurn,b.lastTurn)||b.wish.day>b.lastDay)||b.grown!=null&&(!keys(b.grown,dims)||!Object.values(b.grown).every(n=>integer(n,1,10)))||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
+  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events','grown','wish','preferences'])||b.preferences!==undefined&&!validPreferences(b.preferences,b.firstTurn,b.lastTurn)||b.wish!==undefined&&(!validWish(b.wish,b.firstTurn,b.lastTurn)||b.wish.day>b.lastDay)||b.grown!=null&&(!keys(b.grown,dims)||!Object.values(b.grown).every(n=>integer(n,1,10)))||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
   let last=b.firstTurn;
   for(const e of b.events){
    if(!keys(e,['turn','kind','delta'])||!integer(e.turn,last,b.lastTurn)||!kinds.includes(e.kind))fail();
