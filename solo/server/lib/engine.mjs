@@ -50,7 +50,7 @@ import { applyInventoryCorrection, customInventoryContext, correctionRequest, dr
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
-import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, isScheduledRosterNpc } from './living-world.mjs';
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, withVisibleNpc, isScheduledRosterNpc } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
@@ -2634,7 +2634,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   function contextFor(state, action, offered, lore) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
-    const c = state.character;
+    const c = state.character, socialProfile = playerSocialContext(world,state);
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.type==='direction'?'':action.text || '');
     const invitation=shoppingInvitation(state,action);
@@ -2698,7 +2698,7 @@ export function createEngine({ world, scenarios = [] }) {
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
-        name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: socialProfile, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         ...(bearing(c)?{bearing:bearing(c),bearingRule:BEARING_RULE}:{}),
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: effectiveAttributes(c), trained: effectiveTraining(c),...(c.advanced?{advanced:{scores:c.advanced.scores,proficiency:proficiencyBonus(c),subclass:c.advanced.subclass,maxHp:c.advanced.maxHp}}:{}),
         ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
@@ -2709,8 +2709,8 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang)), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withVisibleNpc(world,n,lang,withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang))), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:withVisibleNpc(world,n,lang,npcIdentity(n,lang)),...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
       ...(h=>h?{holdings:h}:{})(holdingsContext(state,lang,[input.inCharacter,...input.outOfCharacter].join(' '))),

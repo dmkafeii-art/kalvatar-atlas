@@ -23,7 +23,8 @@ ok(L.sources.map(s => s.file).join() === SOURCES.join(), 'projection lists its s
 const ENTRY_KEYS = ['id', 'category', 'region', 'title', 'subtitle', 'summary', 'aliases', 'related', 'facts', 'sections', 'images'].sort().join();
 ok(L.entries.length === raw.length, 'every public entry projected');
 for (const e of L.entries) {
-  ok(Object.keys(e).sort().join() === ENTRY_KEYS, `entry keys ${e.id}`);
+  ok(Object.keys(e).filter(k=>k!=='socialStats').sort().join() === ENTRY_KEYS, `entry keys ${e.id}`);
+  if(e.socialStats) ok(['folk','outlaws'].includes(e.category)&&Object.keys(e.socialStats).every(k=>['charisma','strength'].includes(k))&&Object.values(e.socialStats).every(v=>Number.isInteger(v)&&v>=1&&v<=30), 'only public social abilities '+e.id);
   for (const s of e.sections) ok(Object.keys(s).every(k => ['ref', 'title', 'text', 'table'].includes(k)), `section keys ${e.id}`);
   for (const img of e.images) ok(Object.keys(img).every(k => [...ALLOW.image, 'review'].includes(k)) && existsSync(new URL(img.src, root)), `image ${e.id} ${img.src}`);
 }
