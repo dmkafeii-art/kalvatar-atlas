@@ -70,6 +70,7 @@ import { eligible, intimateWith as momentWith, momentStep, momentIds, groupEligi
 import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
+import { preferenceRecall } from './npc-preferences.mjs';
 import { wishOpportunity } from './npc-wishes.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
 import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection, walkingContinuation, inTransit, scenePulseDue, SCENE_PULSE } from './scene-flow.mjs';
@@ -183,16 +184,17 @@ const labelWordCache = new Map();
 const labelWords = text => { let w=labelWordCache.get(text);if(!w){if(labelWordCache.size>=2000)labelWordCache.clear();labelWordCache.set(text,w=memoryWords(text))}return w; };
 // Prioritize fresh knowledge and older memories matching the actual in-character words.
 // Memory is still private to the NPC who originally learned it; no new world facts are inferred.
-export function recallNpcMemory(memories, inCharacter='') {
+export function recallNpcMemory(memories, inCharacter='', preferences=null) {
   const unique=[],seen=new Set();
   for(const m of [...(memories||[])].reverse()){
     const k=memoryKey(m.text);if(!k||seen.has(k))continue;seen.add(k);unique.push(m.text);
   }
-  if(!unique.length)return [];
+  const taste=preferenceRecall(preferences,inCharacter);
+  if(!unique.length)return taste?[taste]:[];
   const query=memoryWords(inCharacter);
   const relevant=unique.slice(1).map((text,i)=>({text,i,score:[...memoryWords(text)].filter(w=>query.has(w)).length}))
     .filter(m=>m.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2).map(m=>m.text);
-  return [...new Set([unique[0],...relevant,...unique])].slice(0,4);
+  return [...new Set([unique[0],...(taste?[taste]:[]),...relevant,...unique])].slice(0,4);
 }
 // The GM's ledger is separate from model-written recaps and private NPC memories.
 export function recallOutcomes(outcomes, inCharacter='', lang='en', placeId=null, siteId=null){
@@ -2796,7 +2798,7 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withVisibleNpc(world,n,lang,withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang))), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withVisibleNpc(world,n,lang,withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang))), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter,state.socialContinuity?.bonds?.[n.id]?.preferences) })),
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:withVisibleNpc(world,n,lang,npcIdentity(n,lang)),...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,

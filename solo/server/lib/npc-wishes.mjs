@@ -32,7 +32,12 @@ function friendlyGift(s,id,present){
 export function wishOpportunity(s,ctx,{turn,day,nature=()=>null}={}){
  if(!Number.isInteger(turn)||!Number.isInteger(day)||!calmSocialInput(ctx.input?.inCharacter)||ctx.resolution?.unasked||ctx.resolution?.scene_director||ctx.romanceRule||ctx.conversation?.addressed||ctx.conversation?.absentAddressee)return null;
  const present=(ctx.npcs||[]).map(n=>n.id);
- const candidates=(s.party?.companions||[]).filter(id=>present.includes(id)&&alive(s.npcs[id])&&!s.npcs[id].said?.refusal?.paused&&s.socialContinuity?.bonds?.[id]?.wish?.day!==day).sort();
+ const companions=new Set(s.party?.companions||[]);
+ const candidates=present.filter(id=>{
+  const n=s.npcs[id],b=s.socialContinuity?.bonds?.[id];
+  return alive(n)&&!n.said?.refusal?.paused&&b?.wish?.day!==day&&
+   (companions.has(id)||n.status==='present'&&!n.service&&b?.interactions>=5&&(n.relationship?.trust||0)>=2);
+ }).sort();
  if(!candidates.length)return null;
  const id=candidates[Math.floor(turn/5)%candidates.length],n=s.npcs[id],b=s.socialContinuity?.bonds?.[id],special=[];
  const relative=familyOf(s,n);if(relative&&!present.includes(relative.id))special.push({kind:'family',detail:householdRole(relative).kin});

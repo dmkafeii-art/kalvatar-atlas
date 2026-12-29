@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, preferences that survive the conversation (`nova/solo-npc-preferences`)
+
+- Integrated #344 and Flare's #342 shared ship market; client cache key advanced to 115, preserving Flare's changes.
+- `npc-preferences.mjs` accepts short, explicit first-person EN/ES statements about ordinary foods, drinks, desserts, hobbies, simple recurring habits and likes/dislikes. The final quoted line must have unique validated attribution to a known, named NPC present both before and after; no summary, private moment, absent cast, cut or misvoiced narration, or mixed OOC turn establishes a preference.
+- `socialContinuity.bonds[id].preferences` is optional and capped by seven fixed categories. Keep the first explicitly witnessed taste, allow a clear temporal update (now/ahora), and remove a directly reversed like/dislike only with an explicit update. The exact words are not Atlas canon, a commitment or a schedule. Old saves require no migration; the existing identity quarantine also removes ghost bonds.
+- A relevant preference competes for an existing NPC memory slot. The per-person four-memory maximum, system prompt, context budgets and model calls are unchanged; the existing packer can omit it under pressure. Relationship cards show the original quote in a collapsed Tastes & habits section (ES/EN).
+- `npc-wishes.mjs` now also considers a present familiar noncompanion with at least five recorded interactions and trust of at least two, not currently hired. Existing pulse, daily cooldown, quiet-scene exclusions, truth gate and request priority remain. No money, items, travel, consent or obligation created.
+- The grammar is deliberately restricted to everyday vocabulary; novel regional foods, implicit tastes, and many natural phrasings may not be captured. Only one memory per category, not a complete personality biography. No real model tests or private saves/journals. All 160 non-browser check scripts passed on the integrated tree (the search latency benchmark failed under parallel load only, then passed on an isolated rerun at 5.5 ms EN / 3.8 ms ES). This includes 84 new preference assertions, 160 no-dead-end assertions (58 requests in 70 tries), and the 1,800-turn truth soak (181 assertions); 827 rules and 476 character assertions plus catalog, client and staging preparation passed. Local connected Chromium/Worker test not run (Wrangler unavailable); GitHub CI must pass before merging.
+
 ## 29 Dec 2026 — Nova, ordinary personal wishes (`nova/solo-npc-wishes`)
 
 - #343 passed GitHub Atlas checks and merged; this work includes its exact merged tree.
