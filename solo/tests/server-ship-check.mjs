@@ -49,7 +49,7 @@ for (const lang of ['es', 'en']) {
   const enter = E.affordances(t).find(a => a.id === 'home:enter:' + cabin.id); ok(enter?.available, lang + ' the cabin is here'); tells = 'x y z.'; const inside = await play(t, { type: 'choice', choiceId: enter.id }); ok(inside.state.personalPlaces[0].inside, lang + ' and it is private');
   ok(!E.affordances({ ...structuredClone(t), location: { placeId: 'goldwind', siteId: 'sentinel-docks' }, personalPlaces: undefined, holdings: t.holdings, npcs: t.npcs }).some(a => a.sail), lang + ' a ship elsewhere does not sail from here');
   // Selling: into the purse, with the profit told; then brightleaf home.
-  const before = t.purse.bits; t = await act(t, 'holding:ship:unload:h1:books:1'); ok(t.purse.bits - before === sellPrice(W, G('books'), 'sunhold') && ship(t).ship.sold[0].lots === 1 && ship(t).ship.cargo[0].cost === 500, lang + ' one crate sold');
+  const before = t.purse.bits; t = await act(t, 'holding:ship:unload:h1:books:1'); ok(t.purse.bits - before === sellPrice(W, G('books'), 'sunhold') && t.holdings.sold[0].lots === 1 && ship(t).ship.cargo[0].cost === 500, lang + ' one crate sold');
   t = await act(t, 'holding:ship:load:h1:brightleaf:4:purse'); tells = 'The gulls circle.';
   const home = await play(t, L(lang, 'I sail my ship to Goldwind', 'Navego en mi barco a Ventoro'), STORM); ok(home.state.location.placeId === 'goldwind' && home.state.location.siteId === 'sentinel-docks' && home.state.personalPlaces[0].siteId === 'sentinel-docks', lang + ' back at the docks');
   ok(ship(home.state).owed === 400 && ship(home.state).ship.cargo.find(c => c.good === 'brightleaf').lots === 3 && /storm|tormenta/i.test(home.response.narration), lang + ' a storm: a tenth of the hull and some cargo');

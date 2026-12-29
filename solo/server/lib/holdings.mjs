@@ -8,7 +8,7 @@ import { CYCLE_LENGTH, MONTH_LENGTH } from './calendar.mjs';
 import { today, isNoonPast } from './working-account.mjs';
 import { editPersonalPlace } from './personal-places.mjs';
 import { outlook } from './ship-master.mjs';
-import { leaveShip, runWages, shipBusy, shipNote, shipOrder, shipView, validShip } from './ship.mjs';
+import { leaveShip, runWages, shipBusy, shipNote, shipOrder, shipView, validMarket, validShip } from './ship.mjs';
 
 const p = (en, es) => ({ en, es }), O = 1000, A = 100, T = 10;
 export const HOLDING_LIMIT = 12, HOLDING_DICE = 240;
@@ -46,7 +46,7 @@ const label = (h, l) => (h.ship ? h.ship.name + ', ' : '') + kindOf(h.kind).name
 
 export function validateHoldings(s, world, limits, fail) {
   const x = s.holdings; if (x == null) return;
-  const ids = new Set(), good = typeof x === 'object' && !Array.isArray(x) && Object.keys(x).every(k => ['n', 'list', 'last'].includes(k)) && int(x.n, 1, 1e6) && Array.isArray(x.list) && x.list.length <= HOLDING_LIMIT && x.list.every(h => {
+  const ids = new Set(), good = typeof x === 'object' && !Array.isArray(x) && Object.keys(x).every(k => ['n', 'list', 'last', 'sold'].includes(k)) && validMarket(world, x.sold) && int(x.n, 1, 1e6) && Array.isArray(x.list) && x.list.length <= HOLDING_LIMIT && x.list.every(h => {
     const k = kindOf(h?.kind); if (!k || !/^h\d{1,7}$/u.test(h.id) || Number(h.id.slice(1)) > x.n || ids.has(h.id)) return false; ids.add(h.id);
     return Object.keys(h).every(q => ['id', 'kind', 'placeId', 'use', 'trade', 'paid', 'boughtTurn', 'owed', 'home', 'ship'].includes(q)) && world.isPlace(h.placeId) && USES.includes(h.use) && (k.type === 'house' ? h.ship === undefined : h.use === 'let' ? h.ship === undefined : h.use === 'own' && validShip(s, world, h, limits)) && (h.use === 'run' ? Boolean(k.workshop) && TRADES.some(t => t.id === h.trade) : h.trade === undefined)
       && int(h.paid, -1e6, 1e9) && int(h.boughtTurn, 1, s.history.turns) && (h.owed === undefined || int(h.owed, 1, limits.bits)) && (h.home === undefined || h.use === 'own' && /^local:place:[1-6]$/u.test(h.home));
