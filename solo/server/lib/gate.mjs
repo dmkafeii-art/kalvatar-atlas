@@ -10,6 +10,7 @@
 // amount, and a moon is the sky's only when it is not in a painting. fiction.mjs decides both, for every kind of claim.
 import { amountsIn, wrongHours } from './narrator/review.mjs';
 import { aboutElsewhere, carriable, fold1, nfc, takesAmount } from './fiction.mjs';
+import {partsInProse} from './presence.mjs';
 
 const fold = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -125,13 +126,14 @@ function judge(segment, f, lang) {
 }
 
 export function withoutFalseClaims(narration, facts) {
-  const lang = facts.language === 'es' ? 'es' : 'en', codes = []; let place = null, afterQuote = false;
+  const lang = facts.language === 'es' ? 'es' : 'en', codes = []; let place = null, afterQuote = false, kept = '';
   const text = String(narration || '').replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»|[^.!?…\n"“«]+[.!?…]*|[.!?…]+/gu, part => {
-    if (/^["“«]/u.test(part)) { afterQuote = true; return part; }
+    if (/^["“«]/u.test(part)) { afterQuote = true; kept+=part+'\n'; return part; }
     // ", dice Nell, y te mira": the tail of a line of dialogue belongs to it.
     const tail = afterQuote && /^\s*[,—–-]?\s*\p{Ll}/u.test(part); afterQuote = false;
-    const bad = tail ? null : judge(part, facts, lang);
-    if (!bad) return part;
+    const departure=facts.wishCast?.length&&partsInProse(kept+part,facts.wishCast).length;
+    const bad = departure?{code:'departure'}:tail ? null : judge(part, facts, lang);
+    if (!bad) {kept+=part+'\n';return part;}
     codes.push(bad.code); place ||= bad.place || null;
     return /^\s+/u.exec(part)?.[0] || '';
   }).replace(/ {2,}/gu, ' ').replace(/ +\n/gu, '\n').replace(/\n{3,}/gu, '\n\n').trim();

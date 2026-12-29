@@ -70,6 +70,7 @@ import { eligible, intimateWith as momentWith, momentStep, momentIds, groupEligi
 import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
+import { wishOpportunity } from './npc-wishes.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
 import { sceneKey, sceneFlowFor, sceneReplies, recordSceneFlow, unqualifiedForward, ONWARD_DIRECTION, sceneProgressDirection, walkingContinuation, inTransit, scenePulseDue, SCENE_PULSE } from './scene-flow.mjs';
 import { DRAFT, LIMITS, ID, newState, validateState, migrateState, refExists , rebaseProfileHealth } from './state.mjs';
@@ -4830,7 +4831,7 @@ export function createEngine({ world, scenarios = [] }) {
       const who={id:partner,name:textOf(next.npcs[partner].name,lang)};
       narrateCtx.conversation={...narrateCtx.conversation,addressed:who,focus:who};
     }
-    let initiativeOwner=null,opportunity=null;
+    let initiativeOwner=null,opportunity=null,wishCue=null;
     let metNight=null,resumeFor=null,sceneOver=false,tie=null,dialogueRelationship=null,dialogueLeaving=false;
     // Everybody the player knows who is not in this scene. Never sent to the model as a list to use.
     const leavingNow=new Set([...leftBehind,...wentHome].map(n=>n.id).concat(['part','dismiss'].includes(selected?.kind)?[selected.npc]:[]));
@@ -5001,8 +5002,9 @@ export function createEngine({ world, scenarios = [] }) {
        !narrateCtx.resolution.scene_director&&!narrateCtx.resolution.onward&&
        ctx.sceneScope===narrateBase.sceneScope&&scenePulseDue(pulseFlow)){
       const pair=!tableMark&&npcPairBeat(next,narrateCtx,{turn,nature:n=>natureOf(next,n)});
-      narrateCtx.resolution.scene_pulse=pair||SCENE_PULSE;
-      if(!pair&&!tableMark&&!narrateCtx.resolution.unasked){
+      wishCue=!tableMark&&(!pair||Math.floor(turn/5)%2===0)?wishOpportunity(next,narrateCtx,{turn,day:clockOf(next).dayOfStory,nature:n=>natureOf(next,n)}):null;
+      narrateCtx.resolution.scene_pulse=wishCue?.rule||pair||SCENE_PULSE;
+      if(!wishCue&&!pair&&!tableMark&&!narrateCtx.resolution.unasked){
         const rolled=rollTable(world,next,{reason:'idle',turn,inn:Boolean(activeInn(next))});
         if(rolled?.row){tableMark=rolled.mark;narrateCtx.tableRoll=rollNote(rolled.row,lang);record.tableRoll={reason:'idle',id:rolled.row.id};}
       }
@@ -5331,7 +5333,7 @@ export function createEngine({ world, scenarios = [] }) {
     let claimedPlace=null;const asWritten=nv.value.narration;let cut=false;
     const corrected=!restoring&&(oocOnly||direction)?readCorrection(directorNote):null;
     if(!restoring&&told.usage&&nv.value.narration!==narrateCtx.resolution.authored){
-      const talk=oocOnly,facts=claimFacts(state,next,{selected,talk,nv,said:action.type==='free'||direction?String(action.text||''):selected?textOf(selected.label,lang):'',moneyOpen:Boolean(agreement||nv.value.proposals.some(p=>p.type==='agreement')),sums:amountsIn([JSON.stringify(narrateCtx.resolution),action.text||'',selected?textOf(selected.label,lang):''].join(' ')).map(a=>a.bits).concat(selected?.price||[]),
+      const talk=oocOnly,facts=claimFacts(state,next,{selected,talk,nv,said:action.type==='free'||direction?String(action.text||''):selected?textOf(selected.label,lang):'',moneyOpen:Boolean(agreement||nv.value.proposals.some(p=>p.type==='agreement')),wishCast:wishCue?npcsHere(next).filter(n=>n.status==='companion'):null,sums:amountsIn([JSON.stringify(narrateCtx.resolution),action.text||'',selected?textOf(selected.label,lang):''].join(' ')).map(a=>a.bits).concat(selected?.price||[]),
         changed:Boolean(nv.value.inventoryCorrection||corrected?.stands||coinSwap?.done||dictatedNote(ctx.input?.outOfCharacter))});
       const clean=withoutFalseClaims(nv.value.narration,facts),at=textOf(world.siteOf(next.location.placeId,next.location.siteId)?.name||world.place(next.location.placeId).name,lang),t=clockOf(next).time,clock=String(t.hour).padStart(2,'0')+':'+String(t.minute||0).padStart(2,'0');
       if(clean.removed.length){
@@ -5634,7 +5636,7 @@ export function createEngine({ world, scenarios = [] }) {
           applyEffects(next,[{type:'npc_memory',npc:listener,text:detail.text}],turn,scenario,notes);
         }
       }
-      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude&&!state.history.intimate&&!next.history.intimate&&!privateScene(state)&&!privateScene(next)&&!cut&&!misvoiced,narration:nv.value.narration,rejected:record.rejected,closeness:closenessOf(next)});
+      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude&&!state.history.intimate&&!next.history.intimate&&!privateScene(state)&&!privateScene(next)&&!cut&&!misvoiced,narration:nv.value.narration,wishCue,rejected:record.rejected,closeness:closenessOf(next)});
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
       let outcome=confirmedOutcome(state,next,selected,check,turn,restoring);
@@ -5713,10 +5715,10 @@ export function createEngine({ world, scenarios = [] }) {
   }
   // Every town and port a ship can reach.
   const ISLANDS=(()=>{const seen=new Set(['goldwind']),q=['goldwind'];while(q.length)for(const r of world.routesFrom(q.shift()))if(!seen.has(r.to)){seen.add(r.to);q.push(r.to);}return [...seen].map(id=>({id,name:world.entry(id).title}));})();
-  function claimFacts(before,next,{selected,talk,nv,said,moneyOpen,changed,sums}){
+  function claimFacts(before,next,{selected,talk,nv,said,moneyOpen,changed,sums,wishCast}){
     const both=v=>[...new Set([textOf(v,'en'),textOf(v,'es')].filter(Boolean))],at=next.location,place=world.place(at.placeId),site=world.siteOf(at.placeId,at.siteId),story=storyHere(next),keeper=publicKeeper(next);
     const later=nv.value.proposals.reduce((n,p)=>p.type==='time'&&Number.isInteger(p.minutes)?n+Math.max(0,Math.min(DRIFT_MINUTES,p.minutes)):n,0),end={...next,time:{...next.time,elapsedMinutes:next.time.elapsedMinutes+later}},a=clockOf(before),b=clockOf(end);
-    return {language:next.language,talk,said,moneyOpen,sums,changed:changed||before.purse.bits!==next.purse.bits||JSON.stringify([before.location,before.inventory,before.party,before.time])!==JSON.stringify([next.location,next.inventory,next.party,next.time]),
+    return {language:next.language,talk,said,moneyOpen,sums,wishCast,changed:changed||before.purse.bits!==next.purse.bits||JSON.stringify([before.location,before.inventory,before.party,before.time])!==JSON.stringify([next.location,next.inventory,next.party,next.time]),
       here:[site?.name,place?.name,story?.name,keeper?.venueName,keeper?.name].filter(Boolean).flatMap(both),
       elsewhere:selected?.routinePlan?[]:[...(selected?.kind==='travel'?[]:(place?.sites||[]).filter(x=>x.id!==at.siteId).map(x=>({id:x.id,name:x.name,names:both(x.name)}))),
         // Another island is days away: on land you are not there, and a crossing ends where the ship went.
