@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Flare: A Beautiful Day!
+
+- New Library tale `a-beautiful-day` (EN and ES, seven chapters), retold at Kafeii's request from the Goldwind scene played on Discord in April 2023. Events, people and order are the table's.
+- The Discord "Silver" is `silver-stingray`. Erulisse's honorary badge is her crew-token, as in the Atlas, worked as a sprig of jasmine. The restaurant "Quito's" is now Quillo's.
+- Added by Flare, not yet read by Kafeii: Kirith's prescription, the apple in the sleeve, the poster's return, Quillo's address and the closing scene.
+- Urgo and Kirith have no entry. None was created. No cover yet (Nova leads art); the shelf shows the plain one.
+- Versions: `library.json` v26, `library.js` v34.
+
 ## 2026-12-27, Nova — Realistic dockside art
 
 Ten approved v2 images for didi, marit and nell-brackwater, including the shared shortcut, the three covers and the hazel close-up. The shared tavern scene remains v1. App v336. Regenerated all six affected share pages.
