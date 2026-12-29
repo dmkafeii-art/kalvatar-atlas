@@ -53,6 +53,16 @@ Kafeii: make sure it does not happen again. The cause was wider than one name: o
 - Nova: please do not answer an aside with a promise to remember; the server's line already says what is kept. No prompt text, model or budget change.
 - Tests: `server-kept-word-check.mjs`, with a GM that always says "understood" and never helps. Not measured with the real model.
 
+## 29 Dec 2026: Flare, real accounts with keepers (`flare/solo-tabs`)
+
+- Credit left with an innkeeper lived only in the prose: the GM honoured it in words and the table charged the purse again. `server/lib/tabs.mjs` makes it state: `state.tabs [{npc,name,placeId,bits,turn}]`, optional, at most 12. Older saves are unchanged.
+- Opened by leaving coins on account, by the keeper stating a balance after at least that much was really paid to the house in the last turns, or by the player's aside. No model decides an amount.
+- It pays before the purse for what that keeper sells: food at the table, meals, a room, a service (`coverByTab`, an allow-list of effect reasons). Wagers, tips, gifts, market clothes, passages and debts stay on the purse.
+- An aside about credit is a free local receipt: it sets the balance, returns coins already charged at the current table once, or says plainly that no credit is on record.
+- New effect `credit_back` pays out only the exact recorded balance; `bits` still refuses any positive amount.
+- The GM sees `credit.accounts`; the purse panel shows it. Known limit: a button's "purse too small" check does not count credit.
+- Check: `node solo/tests/server-tabs-check.mjs`.
+
 ## 29 Dec 2026: Flare, asked three times, and forgotten corrections (`flare/solo-meet-fix`)
 
 Kafeii wrote "nos encontramos con X y Y en el salón" three times and somebody present kept proposing to wait; and a correction about whether a person is a woman was answered "understood" and lost.

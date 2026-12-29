@@ -184,7 +184,9 @@ export const tableTotal = items => items.reduce((n, d) => n + d.price * d.qty, 0
 export const tableNames = items => items.map(d => d.qty + ' × ' + d.name).join(', ');
 
 // One turn at the table. Changes state.table only and returns what happened; the caller moves the coins.
-export function tableTurn(state, { raw, turn, market, venue, toServer, quiet }) {
+export function tableTurn(state, { raw, turn, market, venue, toServer, quiet, credit = 0 }) {
+  // What stands in the player's favor with this house pays too.
+  const funds = state.purse.bits + credit;
   const t = state.table, here = Boolean(t && venue === t.venue);
   if (t && !here) { delete state.table; return t.items.length ? { event: 'left', items: t.items } : null; }
   const open = t?.items || [], menu = t?.menu && turn - t.menuTurn <= TABLE_LIMITS.menuTurns ? t.menu : [];
@@ -194,7 +196,7 @@ export function tableTurn(state, { raw, turn, market, venue, toServer, quiet }) 
   if (read?.type === 'cancel') { state.table.items = []; return { event: 'cancelled', items: open }; }
   if (read?.type === 'menu') { Object.assign(table(), { menu: read.items, menuTurn: turn }); return null; }
   if (read?.type === 'none') return { event: 'none', items: [] };
-  if (read?.type === 'count' && open.length) { const last = open.at(-1); if (last.qty !== read.qty) { if (tableTotal(open) + (read.qty - last.qty) * last.price > state.purse.bits) return null; last.qty = read.qty; t.turn = turn; return { event: 'ordered', items: open }; } }
+  if (read?.type === 'count' && open.length) { const last = open.at(-1); if (last.qty !== read.qty) { if (tableTotal(open) + (read.qty - last.qty) * last.price > funds) return null; last.qty = read.qty; t.turn = turn; return { event: 'ordered', items: open }; } }
   if (read?.type === 'order') {
     // "Bring the meal" after a separate payment asks for delivery. A fresh
     // order ("another lunch", "two meals") still goes through normally.
@@ -206,7 +208,7 @@ export function tableTurn(state, { raw, turn, market, venue, toServer, quiet }) 
       const items = open.map(d => ({ ...d }));
       // Saying the same dish again settles its number; it does not double it.
       for (const d of add) { const same = items.find(x => x.kind === d.kind && (flat(x.name) === flat(d.name) || flat(x.name).startsWith(flat(d.name)) || flat(d.name).startsWith(flat(x.name)))); if (same) same.qty = d.qty; else items.push(d); }
-      if (items.length > TABLE_LIMITS.items || tableTotal(items) > state.purse.bits) return { event: 'short', items };
+      if (items.length > TABLE_LIMITS.items || tableTotal(items) > funds) return { event: 'short', items };
       const now = table(); now.items = items; now.turn = turn; delete now.menu; delete now.menuTurn;
       return { event: 'ordered', items };
     }
@@ -215,7 +217,7 @@ export function tableTurn(state, { raw, turn, market, venue, toServer, quiet }) 
   const first = open.filter(d => courseOf(d.kind) !== 'sweet'), course = first.length ? first : open;
   if (read?.type !== 'deliver' && turn - t.turn < (first.length || !t.served.length ? TABLE_LIMITS.wait : TABLE_LIMITS.dessertWait)) return null;
   const bits = tableTotal(course);
-  if (bits > state.purse.bits) { state.table.items = []; return { event: 'short', items: course }; }
+  if (bits > funds) { state.table.items = []; return { event: 'short', items: course }; }
   t.items = open.filter(d => !course.includes(d)); t.served = [...t.served, ...course].slice(-TABLE_LIMITS.items); t.turn = turn;
   return { event: 'served', items: course, bits };
 }
@@ -223,6 +225,6 @@ export function validateTable(state, world, LIMITS, fail) {
   const t = state.table;
   if (t == null) return;
   const dish = d => d && KINDS.some(k => k[0] === d.kind) && typeof d.name === 'string' && d.name.length > 0 && d.name.length <= TABLE_LIMITS.name + 8;
-  const line = d => dish(d) && isInt(d.qty, 1, TABLE_LIMITS.qty) && isInt(d.price, 0, LIMITS.bits) && Boolean(world.item(d.item));
+  const line = d => dish(d) && (d.tab === undefined || d.tab === true) && isInt(d.qty, 1, TABLE_LIMITS.qty) && isInt(d.price, 0, LIMITS.bits) && Boolean(world.item(d.item));
   if (typeof t.venue !== 'string' || t.venue.length > 120 || !isInt(t.turn, 0, 1e7) || ![t.items, t.served].every(l => Array.isArray(l) && l.length <= TABLE_LIMITS.items && l.every(line)) || t.menu != null && (!Array.isArray(t.menu) || t.menu.length > 4 || !t.menu.every(dish) || !isInt(t.menuTurn, 0, 1e7))) fail('table');
 }
