@@ -784,6 +784,8 @@ function filterInventory(){
 }
 function renderWorkspaceHud(v,c,focus){
  set('hudHero',c.name);set('hudArea',[$('place').textContent,$('district').textContent].filter(Boolean).join(' · '));set('hudTime',$('clock').textContent);
+ // The day of the adventure, and the whole days behind it.
+ const day=view.clock?.dayOfStory,gone=day-1;set('hudDays',!(day>0)?'':tr('Día ','Day ')+day+tr(' de tu aventura',' of your adventure')+(gone?' · '+(gone===1?tr('ha pasado 1 día','1 day has passed'):tr('han pasado '+gone+' días',gone+' days have passed')):''));
  set('hudHp',v.health.current+' / '+v.health.max);$('hudHpBar').max=v.health.max;$('hudHpBar').value=v.health.current;
  $('hudHealth').classList.toggle('low',v.health.current/v.health.max<=.3);set('hudPartyCount',(v.party?.companions||[]).length);
  set('actionLocation',$('hudArea').textContent);set('worldLocation',$('hudArea').textContent);

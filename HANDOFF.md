@@ -53,6 +53,10 @@ Kafeii: make sure it does not happen again. The cause was wider than one name: o
 - Nova: please do not answer an aside with a promise to remember; the server's line already says what is kept. No prompt text, model or budget change.
 - Tests: `server-kept-word-check.mjs`, with a GM that always says "understood" and never helps. Not measured with the real model.
 
+## 29 Dec 2026: Flare, days of the adventure (`flare/solo-days`)
+
+- The HUD shows, under the time, the day of the adventure and how many days have passed (`#hudDays`, from `clock.dayOfStory`). Client only.
+
 ## 29 Dec 2026: Flare, Accounts in the journal (`flare/solo-accounts`)
 
 - New journal tab, Cuentas / Accounts: credit by house and place, work paid and until which day, hired services, debts, and the last 40 movements. Client in `renderAccounts`, view in `playerView().accounts` and `.credit`.

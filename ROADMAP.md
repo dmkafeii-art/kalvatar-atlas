@@ -7,6 +7,7 @@
 - **Merged — #337 — Nova, 29 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 
 - **Merged — Flare (29 Dec):** whatever the player states about their people in an aside is kept, and a request that fails twice is said plainly. Branch `flare/solo-kept-word`.
+- **Merged — Flare (29 Dec):** days of the adventure under the time in the HUD. Branch `flare/solo-days`.
 - **Merged — Flare (29 Dec):** Accounts tab in the journal: credit by place, work paid and until when, debts and movements. Branch `flare/solo-accounts`.
 - **Merged — Flare (29 Dec):** money left with a keeper is a real account that pays before the purse, and an aside about it is settled by the engine. Branch `flare/solo-tabs`.
 - **Merged — Flare (29 Dec):** whoever the player says is joining joins, the first time; and what they correct about a person is kept. Branch `flare/solo-meet-fix`.
