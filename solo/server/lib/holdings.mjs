@@ -7,6 +7,7 @@
 import { CYCLE_LENGTH, MONTH_LENGTH } from './calendar.mjs';
 import { today, isNoonPast } from './working-account.mjs';
 import { editPersonalPlace } from './personal-places.mjs';
+import { outlook } from './ship-master.mjs';
 import { leaveShip, runWages, shipBusy, shipNote, shipOrder, shipView, validShip } from './ship.mjs';
 
 const p = (en, es) => ({ en, es }), O = 1000, A = 100, T = 10;
@@ -69,7 +70,7 @@ export function applyHolding(world, s, id, turn, { limits, money, spendPurse, ga
     const from = y === 'savings' ? p('your savings', 'tus ahorros') : p('your purse', 'tu bolsa');
     return { label: p('Buy: ' + k.name.en, 'Compra: ' + k.name.es), fact: k.type === 'house'
       ? p('The deed is signed and sealed: ' + k.name.en + ' is yours. ' + money(k.price, 'en') + ' left ' + from.en + '. It is let at ' + money(k.month, 'en') + ' a month; a collector takes it to your savings each Coinsday.', 'La escritura queda firmada y sellada: ' + k.name.es + ', a tu nombre. Salieron ' + money(k.price, 'es') + ' de ' + from.es + '. Se alquila por ' + money(k.month, 'es') + ' al mes; un cobrador lo lleva a tus ahorros cada Monedía.')
-      : p('The papers are signed: ' + k.name.en + ', built and rigged, is yours. ' + money(k.price, 'en') + ' left ' + from.en + '. A captain and crew work it for you. After wages, an ordinary month leaves ' + money(k.month, 'en') + '; it goes to your savings each Coinsday, and a storm can cost you repairs.', 'Los papeles quedan firmados: ' + k.name.es + ', con todo su aparejo, a tu nombre. Salieron ' + money(k.price, 'es') + ' de ' + from.es + '. Lo trabajan un capitán y su tripulación. Pagados los sueldos, un mes corriente deja ' + money(k.month, 'es') + '; va a tus ahorros cada Monedía, y una tormenta te puede costar reparaciones.') };
+      : p('The papers are signed: ' + k.name.en + ', built and rigged, is yours. ' + money(k.price, 'en') + ' left ' + from.en + '. A captain and crew work it for you. After wages, an ordinary month leaves ' + money(k.month, 'en') + '; it goes to your savings each Coinsday. She sails insured: a storm can cost some days of earnings, never your money.', 'Los papeles quedan firmados: ' + k.name.es + ', con todo su aparejo, a tu nombre. Salieron ' + money(k.price, 'es') + ' de ' + from.es + '. Lo trabajan un capitán y su tripulación. Pagados los sueldos, un mes corriente deja ' + money(k.month, 'es') + '; va a tus ahorros cada Monedía. Navega asegurado: una tormenta puede quitarte unos días de ganancia, nunca tu dinero.') };
   }
   // holding:ship:<order>:<id>[:…], in ship.mjs.
   if (op === 'ship') {
@@ -117,7 +118,8 @@ export function earns(h, roll, days = CYCLE_LENGTH) {
   const good = roll <= 6 ? 1 : roll <= 9 ? 2 : k.type === 'hull' ? 4 : 3;
   if (h.use === 'run') { const m = shop(k); return part(m.takings * good / 2 - m.wage); }
   if (k.type === 'house') return part(k.month);
-  return roll === 2 && !k.sound ? -k.price / 10 : part(k.month * good / 2);
+  // A let hull sails under the Hall's bond: a storm costs the Cycle's earnings, never the owner's money.
+  return roll === 2 && !k.sound ? 0 : part(k.month * good / 2);
 }
 // Every Coinsday whose noon bell has rung since each holding was last paid. `dice` is a list of d20, the server's own.
 export function runHoldings(s, turn, dice, { limits, money }) {
@@ -129,7 +131,7 @@ export function runHoldings(s, turn, dice, { limits, money }) {
     let net = 0, any = false;
     for (let day = h.paid + 1; day <= until; day++) if ((day % CYCLE_LENGTH + CYCLE_LENGTH) % CYCLE_LENGTH === 8) {
       const got = earns(h, h.use === 'let' && kindOf(h.kind).type === 'house' || h.use === 'own' ? 7 : two(), Math.min(CYCLE_LENGTH, day - h.paid));
-      h.paid = day; any = true; if (got < 0) storms.push(h); net += got;
+      h.paid = day; any = true; if (!got && kindOf(h.kind).type === 'hull' && h.use === 'let') storms.push(h); net += got;
     }
     if (!any || h.use === 'own') continue;
     // Repairs are paid out of what the hull earns next. They never reach into the player's purse.
@@ -145,7 +147,7 @@ export function runHoldings(s, turn, dice, { limits, money }) {
   if (!rows.length) return wages.length ? p(crews('en'), crews('es')) : null;
   const line = l => rows.filter(r => r.bits).map(r => label(r.h, l) + ', ' + money(r.bits, l)).join('; '), hurt = [...new Set(storms)];
   const say = l => (l === 'es' ? 'Cuentas del Monedía. ' : 'The Coinsday accounts. ') + (total ? line(l) + '. ' + (l === 'es' ? 'A tus ahorros: ' : 'To your savings: ') + money(total, l) + '.' : l === 'es' ? 'Esta vez no quedó nada para tus ahorros.' : 'Nothing was left for your savings this time.')
-    + hurt.map(h => l === 'es' ? ' Una tormenta dañó: ' + label(h, l) + '.' + (h.owed ? ' Reparaciones pendientes: ' + money(h.owed, l) + ', que saldrán de lo que gane.' : ' Ya quedó reparado.') : ' A storm damaged: ' + label(h, l) + '.' + (h.owed ? ' Repairs still owed: ' + money(h.owed, l) + ', out of what it earns.' : ' It is repaired.')).join('');
+    + hurt.map(h => l === 'es' ? ' Una tormenta dañó: ' + label(h, l) + '. El seguro pagó el astillero y esos días no ganó nada.' + (h.owed ? ' Reparaciones pendientes: ' + money(h.owed, l) + ', que saldrán de lo que gane.' : '') : ' A storm damaged: ' + label(h, l) + '. The bond paid the yard, and those days earned nothing.' + (h.owed ? ' Repairs still owed: ' + money(h.owed, l) + ', out of what it earns.' : '')).join('');
   return p([say('en'), crews('en')].filter(Boolean).join(' '), [say('es'), crews('es')].filter(Boolean).join(' '));
 }
 
@@ -161,8 +163,8 @@ export function storySale(s) {
 }
 export function holdingsView(world, s) {
   const at = s.location.placeId, x = s.holdings, free = quiet(s);
-  return { full: (x?.list.length || 0) >= HOLDING_LIMIT, sale: storySale(s), trades: TRADES, list: (x?.list || []).map(h => { const k = kindOf(h.kind); return { id: h.id, name: k.name, type: k.type, use: h.use, workshop: Boolean(k.workshop), trade: h.trade ? TRADES.find(t => t.id === h.trade) : null, here: free && h.placeId === at && !h.ship?.run, place: world.place(h.placeId)?.name || null, monthBits: typical(h), sellBits: resale(h), owedBits: h.owed || 0, lastBits: x.last?.rows.find(r => r.id === h.id)?.bits ?? null, ...(k.type === 'hull' ? { ship: shipView(world, s, h, free) } : {}) }; }),
-    offers: free ? KINDS.filter(k => soldHere(s, k)).map(k => ({ id: k.id, type: k.type, name: k.name, price: k.price, monthBits: k.month, workshop: Boolean(k.workshop) })) : [], docks: at === 'goldwind' && s.location.siteId !== 'sentinel-docks' };
+  return { full: (x?.list.length || 0) >= HOLDING_LIMIT, sale: storySale(s), trades: TRADES, list: (x?.list || []).map(h => { const k = kindOf(h.kind); return { id: h.id, name: k.name, type: k.type, use: h.use, workshop: Boolean(k.workshop), trade: h.trade ? TRADES.find(t => t.id === h.trade) : null, here: free && h.placeId === at && !h.ship?.run, place: world.place(h.placeId)?.name || null, monthBits: typical(h), sellBits: resale(h), owedBits: h.owed || 0, lastBits: x.last?.rows.find(r => r.id === h.id)?.bits ?? null, ...(k.type === 'hull' ? { ship: shipView(world, s, h, free, k) } : {}) }; }),
+    offers: free ? KINDS.filter(k => soldHere(s, k)).map(k => ({ id: k.id, type: k.type, name: k.name, price: k.price, monthBits: k.month, workshop: Boolean(k.workshop), ...(k.type === 'hull' ? { tradeBits: outlook(world, s, { kind: k.id, placeId: at, ship: { crew: true, captain: 'nobody', cargo: [] } }, 'far', Math.max(s.purse.bits, s.reckonersAccount?.balanceBits || 0) - k.price)?.month || 0 } : {}) })) : [], docks: at === 'goldwind' && s.location.siteId !== 'sentinel-docks' };
 }
 const coinWords = (bits, l) => [[O, 'Orsal', 'Orsals', 'Orsal', 'Orsales'], [A, 'Anchor', 'Anchors', 'Ancla', 'Anclas'], [T, 'Tide', 'Tides', 'Marea', 'Mareas'], [1, 'Bit', 'Bits', 'Ola', 'Olas']].reduce((r, [v, a, b, c, d]) => { const n = Math.floor(r.left / v); return n ? { left: r.left % v, out: [...r.out, n + ' ' + (l === 'es' ? n === 1 ? c : d : n === 1 ? a : b)] } : r; }, { left: bits, out: [] }).out.join(', ');
 const TOPIC = /(?<!\p{L})(?:compr\p{L}*|vend\p{L}*|alquil\p{L}*|invert\p{L}*|buy\p{L}*|sell\p{L}*|purchas\p{L}*|rent\p{L}*|invest\p{L}*|own)(?!\p{L}).{0,80}(?<!\p{L})(?:casas?|casitas?|taller|negocio|barcos?|balandros?|mercantes?|propiedad\p{L}*|houses?|cottages?|workshop|business|ships?|boats?|sloops?|merchantman|propert\p{L}*)(?!\p{L})/iu;

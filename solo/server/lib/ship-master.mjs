@@ -4,14 +4,15 @@
 // Nothing here is guessed by the GM: the plans come from ship.mjs's prices, the routes from the Atlas, the weather from the
 // server's dice. A captain trading alone uses only the money put in the ship's chest, pays the crew and the yard out of it,
 // keeps a tenth of the profit (the Atlas's "privilege"; the tenth is Flare's, 29 December) and sends the rest to the savings.
-import { CYCLE_LENGTH } from './calendar.mjs';
+import { CYCLE_LENGTH, MONTH_LENGTH } from './calendar.mjs';
 import { today } from './working-account.mjs';
 import { isYoung } from './romance.mjs';
+import { kindOf } from './holdings.mjs';
 import { clearPrivateGuest } from './personal-places.mjs';
-import { GOODS, RIGS, berth, buyPrice, crossing, followCabins, goodOf, holdUsed, monthlyWages, recordSale, saleOf, sellPrice, settleDays, share, soldAt } from './ship.mjs';
+import { GOODS, RIGS, berth, buyPrice, crossing, followCabins, goodOf, holdUsed, recordSale, saleOf, sellPrice, share, soldAt, PORT_DAYS, oweWages, premium, voyageWages } from './ship.mjs';
 
 const p = (en, es) => ({ en, es }), int = (n, a, b) => Number.isSafeInteger(n) && n >= a && n <= b;
-export const NEAR_DAYS = 12, PORT_DAYS = 2, PLANS = 3, FAR_DAYS = 80;
+export const NEAR_DAYS = 12, PLANS = 3, FAR_DAYS = 80;
 const GRAVEDAY = 6;
 // The save as it was that day, for prices that remember when a port last bought.
 const on = (s, day) => ({ ...s, time: { ...s.time, elapsedMinutes: s.time.elapsedMinutes - (today(s) - day) * 1440 } });
@@ -44,12 +45,17 @@ function fill(world, s, ship, at, to, room, money) {
 }
 const carried = (world, s, ship, to) => ship.cargo.reduce((n, c) => { const v = saleOf(world, s, ship, goodOf(c.good), c.lots, to); return v ? n + v - c.cost : n; }, 0);
 // What is worth doing from this port, the next voyage included: a poor cargo towards a rich port may be the best start.
-export function plans(world, s, h, { at = h.placeId, money, reach = 'far', only = null }) {
+// Everything is counted clean: after the crew, the captain, the Hall's bond and, with the player aboard, the rations.
+export function plans(world, s, h, { at = h.placeId, money, reach = 'far', only = null, heads = 0 }) {
+  const kind = kindOf(h.kind), costs = (from, to, days, cost) => voyageWages(h, days) + premium(world, h, kind, from, to, days, cost) + 2 * days * heads;
+  // Wages and bond are set aside before a single sack is bought.
+  const stock = (from, to, days, space, coins) => { const first = fill(world, s, ship, from, to, space, Math.max(0, coins - costs(from, to, days, 0))); return fill(world, s, ship, from, to, space, Math.max(0, coins - costs(from, to, days, first.cost))); };
   const rig = RIGS[h.kind], ship = h.ship, room = rig.hold - holdUsed(ship), far = reach === 'near' ? NEAR_DAYS : FAR_DAYS, out = [];
   for (const [to, days] of voyages(world, at, rig.leg)) {
     if (only ? to !== only : days > far || !world.place(to)?.port) continue;
-    const x = fill(world, s, ship, at, to, room, money), sale = carried(world, s, ship, to), next = only ? null : [...voyages(world, to, rig.leg)].filter(([e, d]) => d <= far && world.place(e)?.port).map(([e, d]) => ({ ...fill(world, s, ship, to, e, rig.hold, money + x.gain), to: e, d })).sort((a, b) => b.gain / (days + b.d) - a.gain / (days + a.d))[0];
-    out.push({ to, days, ...x, sale, gain: x.gain + sale, next: next?.gain ? { to: next.to, load: next.load, cost: next.cost } : null, score: (x.gain + sale + (next?.gain || 0)) / (days + (next?.d || 0) + 2 * PORT_DAYS) });
+    const x = stock(at, to, days, room, money), sale = carried(world, s, ship, to), next = only ? null : [...voyages(world, to, rig.leg)].filter(([e, d]) => d <= far && world.place(e)?.port).map(([e, d]) => ({ ...stock(to, e, d, rig.hold, money + x.gain - costs(at, to, days, x.cost)), to: e, d })).map(e => ({ ...e, net: e.gain - costs(to, e.to, e.d, e.cost) })).sort((a, b) => b.net / (days + b.d) - a.net / (days + a.d))[0];
+    const gain = x.gain + sale, bond = premium(world, h, kind, at, to, days, x.cost + ship.cargo.reduce((n, c) => n + c.cost, 0)), wages = voyageWages(h, days), net = gain - wages - bond - 2 * days * heads, then = Math.max(0, next?.net || 0);
+    out.push({ to, days, ...x, sale, gain, wages, bond, net, next: then ? { to: next.to, load: next.load, cost: next.cost, costs: next.gain - next.net, net: next.net, days: next.d } : null, score: (net + then) / (days + (then ? next.d : 0) + 2 * PORT_DAYS) });
   }
   return out.filter(x => only || x.score > 0).sort((a, b) => b.score - a.score || a.days - b.days);
 }
@@ -71,7 +77,26 @@ export function validRun(world, x, limits) {
     && (x.leg === undefined || x.leg && Object.keys(x.leg).every(k => ['to', 'days', 'due'].includes(k)) && world.isPlace(x.leg.to) && int(x.leg.days, 1, 1000) && int(x.leg.due, -1e6, 1e9));
 }
 // What a chest needs: the dearest hold of the next two voyages, and a month of wages.
-export function wantedChest(world, s, h, reach, most) { const x = plans(world, s, h, { money: most, reach })[0]; return x ? Math.max(1, Math.min(most, Math.ceil((Math.max(x.cost, x.next?.cost || 0) + monthlyWages(h.kind, h.ship)) / 10) * 10)) : 0; }
+export function wantedChest(world, s, h, reach, most) {
+  const x = plans(world, s, h, { money: most, reach })[0]; if (!x) return 0;
+  return Math.max(1, Math.min(most, Math.ceil((x.wages + x.bond + 1.2 * Math.max(x.cost, x.next ? x.next.cost + x.next.costs : 0)) / 10) * 10));
+}
+// What leaving it to the captain brings home in a month. Not an estimate from one good voyage: the same captain, the same
+// prices and the same year are played out first, empty crossings and tired markets included, and that is the figure shown.
+// Nothing is offered that does not beat letting the hull, which asks for no chest and no trouble.
+const YEAR = 365, seen = new Map();
+export function yearOf(world, s, h, reach, fund) {
+  const x = h.ship, key = [h.kind, h.placeId, today(s), reach, fund, Boolean(x.captain), JSON.stringify([x.cargo, x.sold || [], x.wages || 0, h.owed || 0])].join('|'); if (seen.has(key)) return seen.get(key);
+  const hull = { id: h.id || 'h1', kind: h.kind, placeId: h.placeId, use: 'own', ...(h.owed ? { owed: h.owed } : {}), ship: { ...structuredClone(x), name: x.name || 'x', crew: true, captain: 'c' } }, had = x.cargo.reduce((n, c) => n + c.cost, 0);
+  const t = { time: { ...s.time }, language: 'en', location: { ...s.location }, party: { companions: [] }, history: { turns: 1 }, personalPlaces: [], npcs: { c: { id: 'c', name: { en: 'c', es: 'c' }, memory: [], status: 'present' } }, holdings: { list: [hull] } };
+  sendOff(world, t, hull, { fund, reach, turn: 1 }); t.time.elapsedMinutes += YEAR * 1440; runMasters(world, t, 1, [], kindOf, { limits: { bits: 1e12 }, money: String });
+  const run = hull.ship.run, worth = (t.reckonersAccount?.balanceBits || 0) + (run ? run.fund + hull.ship.cargo.reduce((n, c) => n + c.cost, 0) : hull.ship.cargo.reduce((n, c) => n + c.cost, 0)) - (hull.ship.wages || 0) - fund - had, month = run ? Math.floor(worth * MONTH_LENGTH / YEAR) : 0;
+  if (seen.size > 200) seen.clear(); seen.set(key, month); return month;
+}
+export function outlook(world, s, h, reach, most) {
+  const chest = most > 0 ? wantedChest(world, s, h, reach, most) : 0, month = chest ? yearOf(world, s, h, reach, chest) : 0;
+  return month > kindOf(h.kind).month ? { chest, month } : null;
+}
 export function sendOff(world, s, h, { fund, reach, turn }) {
   const n = s.npcs[h.ship.captain]; s.party.companions = s.party.companions.filter(id => id !== n.id); clearPrivateGuest(s, n.id); delete n.service; delete n.companionSeparated;
   n.status = 'away'; if (s.history.focus === n.id) s.history.focus = null;
@@ -96,11 +121,11 @@ export function runMasters(world, s, turn, dice, kindOf, { limits, money }) {
     for (let guard = 0; guard < 500 && ship.run; guard++) {
       if (run.leg) {
         if (run.leg.due > now) break;
-        const day = run.leg.due, then = on(s, day), v = crossing(world, h, kindOf(h.kind), run.leg.to, run.leg.days, d6, true, limits); if (v.hurt) news.storms++;
+        const leg = run.leg, day = leg.due, then = on(s, day), v = crossing(world, h, kindOf(h.kind), run.leg.to, run.leg.days, d6, true, limits, true); if (v.weather === 'storm') news.storms++;
         h.placeId = run.leg.to; delete run.leg; run.ready = day + PORT_DAYS; news.ports.push(h.placeId);
         for (const c of [...ship.cargo]) { const g = goodOf(c.good), bits = saleOf(world, then, ship, g, c.lots, h.placeId); if (!bits || bits < c.cost / 2 && !run.back) continue; run.fund = Math.min(limits.bits, run.fund + bits); recordSale(then, ship, g, c.lots, h.placeId); ship.cargo = ship.cargo.filter(q => q !== c); }
-        settleDays(h.kind, h, s, limits, day);
-        // Repairs may be paid little by little, never with the money that buys the next cargo.
+        oweWages(h, leg.days, limits);
+        // Old repairs are paid little by little, never with the money that buys the next cargo.
         for (const [o, k, keep] of [[ship, 'wages', 0], [h, 'owed', Math.ceil(run.base * .7)]]) { const due = Math.min(o[k] || 0, Math.max(0, run.fund - keep)); run.fund -= due; if (o[k] === due) delete o[k]; else if (due) o[k] -= due; }
         const over = run.fund - run.base; if (over > 0) { const kept = over - Math.floor(over / 10); run.fund = run.base; run.made = Math.min(limits.bits, run.made + kept); news.sent += kept; savings(s, kept, turn, limits); }
         if (run.back === h.placeId) close('home');
@@ -112,7 +137,7 @@ export function runMasters(world, s, turn, dice, kindOf, { limits, money }) {
       if (((run.ready % CYCLE_LENGTH) + CYCLE_LENGTH) % CYCLE_LENGTH === GRAVEDAY) { run.ready++; continue; }
       const then = on(s, run.ready), x = plans(world, then, h, { money: run.fund, reach: run.reach, only: run.back || null })[0]; if (!x) { close('idle'); break; }
       for (const c of x.load) { const bits = buyPrice(world, goodOf(c.good), h.placeId) * c.lots, had = ship.cargo.find(q => q.good === c.good); run.fund -= bits; if (had) { had.lots += c.lots; had.cost += bits; } else ship.cargo.push({ good: c.good, lots: c.lots, cost: bits }); }
-      run.leg = { to: x.to, days: x.days, due: run.ready + x.days };
+      run.fund -= Math.min(run.fund, x.bond); run.leg = { to: x.to, days: x.days, due: run.ready + x.days };
     }
     if (ship.run) lieIn(s, world, h, now, false);
     if (news.ports.length || news.end) told.push(p(tell(world, h, news, now, money, 'en'), tell(world, h, news, now, money, 'es')));
@@ -123,8 +148,8 @@ const title = (world, id, l) => world.entry(id).title[l];
 function tell(world, h, x, now, money, l) {
   const es = l === 'es', n = h.ship.name, at = title(world, h.placeId, l), leg = h.ship.run?.leg, days = d => d + (es ? d === 1 ? ' día' : ' días' : d === 1 ? ' day' : ' days');
   return [es ? 'Noticias de ' + n + ': ' : 'News of the ' + n + ': ', x.ports.length > 1 ? es ? x.ports.length + ' travesías; la última, a ' + at + '.' : x.ports.length + ' voyages; the last, to ' + at + '.' : x.ports.length ? es ? 'llegó a ' + at + '.' : 'it reached ' + at + '.' : es ? 'está en ' + at + '.' : 'it lies at ' + at + '.',
-    x.storms ? es ? ' Le alcanzó una tormenta.' : ' A storm caught it.' : '', x.sent ? (es ? ' A tus ahorros: ' : ' To your savings: ') + money(x.sent, l) + '.' : x.ports.length ? es ? ' Esta vez no dejó ganancia.' : ' No profit this time.' : '',
-    x.end ? (x.end.why === 'home' ? es ? ' Vuelve a estar a tus órdenes.' : ' It is yours to command again.' : x.end.why === 'broke' ? es ? ' La caja no alcanza para seguir y espera allí tus órdenes.' : ' The chest cannot carry it further; it waits there for you.' : es ? ' No encuentra buen negocio y espera allí tus órdenes.' : ' It finds no good trade and waits there for you.') + (x.end.bits ? (es ? ' La caja vuelve a tus ahorros: ' : ' The chest returns to your savings: ') + money(x.end.bits, l) + '.' : '') : leg ? es ? ' Ahora va a ' + title(world, leg.to, l) + ' y llega en ' + days(Math.max(0, leg.due - now)) + '.' : ' Now bound for ' + title(world, leg.to, l) + ', due in ' + days(Math.max(0, leg.due - now)) + '.' : ''].join('');
+    x.storms ? es ? ' Le alcanzó una tormenta; el seguro cubrió los daños.' : ' A storm caught it; the bond covered the damage.' : '', x.sent ? (es ? ' A tus ahorros: ' : ' To your savings: ') + money(x.sent, l) + '.' : x.ports.length ? es ? ' Esta vez no dejó ganancia.' : ' No profit this time.' : '',
+    x.end ? (x.end.why === 'home' ? es ? ' Vuelve a estar a tus órdenes.' : ' It is yours to command again.' : x.end.why === 'broke' ? es ? ' La caja no alcanza para seguir y espera allí tus órdenes.' : ' The chest cannot carry it further; it waits there for you.' : es ? ' No encuentra un negocio que deje ganancia y prefiere esperar allí tus órdenes.' : ' It finds no trade that leaves a profit and would rather wait there for you.') + (x.end.bits ? (es ? ' La caja vuelve a tus ahorros: ' : ' The chest returns to your savings: ') + money(x.end.bits, l) + '.' : '') : leg ? es ? ' Ahora va a ' + title(world, leg.to, l) + ' y llega en ' + days(Math.max(0, leg.due - now)) + '.' : ' Now bound for ' + title(world, leg.to, l) + ', due in ' + days(Math.max(0, leg.due - now)) + '.' : ''].join('');
 }
 export const runView = (world, s, h) => { const r = h.ship.run; return r && { fundBits: r.fund, baseBits: r.base, madeBits: r.made, reach: r.reach, back: r.back ? world.entry(r.back).title : null, at: world.entry(h.placeId).title, to: r.leg ? world.entry(r.leg.to).title : null, days: r.leg ? Math.max(0, r.leg.due - today(s)) : 0 }; };
 export const cargoLine = (load, l) => load.map(c => c.lots + ' × ' + goodOf(c.good).name[l]).join('; ');
