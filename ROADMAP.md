@@ -1,6 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova (29 Dec):** owner-approved Albion Tempest portrait replacement and four new gallery illustrations. Preserve the existing Library covers; art-only change.
+- **Done (source) — Nova (29 Dec):** owner-approved Albion Tempest portrait replacement and four new gallery illustrations, including the final hair correction. Prior portrait archived; existing Library covers preserved.
 
 - **Done (source) — Nova (29 Dec):** all seven owner-approved missing Library story covers, including the final Hyacinth/Reinhardt and Albion revisions; six prior covers retained.
 
