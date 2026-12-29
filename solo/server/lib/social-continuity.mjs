@@ -1,5 +1,8 @@
 import {speakerCue} from './dialogue-voice.mjs';
 import {witnessedExchanges} from './npc-exchange.mjs';
+import {calmSocialInput} from './scene-flow.mjs';
+import {heardWish,validWish} from './npc-wishes.mjs';
+export {calmSocialInput} from './scene-flow.mjs';
 
 // Private, save-local social continuity. Never retcon the Atlas or infer off-screen friendships.
 // Only committed engine changes and attributed, present NPC dialogue create observations.
@@ -97,7 +100,7 @@ export function adjacentExchanges(s,speech,present){
  }
  return out;
 }
-export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,narration='',rejected=[],closeness=()=>({})}){
+export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,narration='',wishCue=null,rejected=[],closeness=()=>({})}){
  const visible=new Set(present),arrived=new Set(afterPresent),departed=new Set(beforePresent);
  const interacted=new Set(spoken.filter(q=>visible.has(q.npc)).map(q=>q.npc));
  if(selected?.npc&&['talk','social','quest','approach','recruit','dismiss','part'].includes(selected.kind)&&(visible.has(selected.npc)||departed.has(selected.npc)||arrived.has(selected.npc)))interacted.add(selected.npc);
@@ -127,6 +130,8 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
   if(contact||travel){growBond(n,b,closeness(n));delta=Object.fromEntries(dims.map(k=>[k,(n.relationship?.[k]||0)-(old?.relationship?.[k]||0)]).filter(([,v])=>v!==0));}
   if(Object.keys(delta).length)event(b,turn,'standing',delta);
  }
+ const wish=allowTone&&arrived.has(wishCue?.id)?heardWish(wishCue,{narration,spoken,present,turn,day}):null;
+ if(wish&&known(next,wishCue.id)){const b=bond(next,wishCue.id,turn,day);if(b.wish?.day!==day){b.wish=wish;b.lastTurn=turn;}}
  // Joint travel and alternating validated spoken lines are observed togetherness, not automatic friendship.
  for(let i=0;i<travellers.length;i++)for(let j=i+1;j<travellers.length;j++) {
   const t=addTie(next,travellers[i],travellers[j],turn);t.journeys=inc(t.journeys);
@@ -166,7 +171,7 @@ export function validateSocialContinuity(s){
  const v=s.socialContinuity,fail=()=>{throw new TypeError('Invalid social continuity');},turn=s.history?.turns;
  if(!keys(v,['bonds','ties'])||!keys(v.bonds,Object.keys(s.npcs||{}))||Object.keys(v.bonds).length>MAX_BONDS||!Array.isArray(v.ties)||v.ties.length>MAX_TIES)fail();
  for(const [id,b] of Object.entries(v.bonds)){
-  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events','grown'])||b.grown!=null&&(!keys(b.grown,dims)||!Object.values(b.grown).every(n=>integer(n,1,10)))||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
+  if(!known(s,id)||!keys(b,['firstTurn','lastTurn','lastDay','interactions','journeys','events','grown','wish'])||b.wish!==undefined&&(!validWish(b.wish,b.firstTurn,b.lastTurn)||b.wish.day>b.lastDay)||b.grown!=null&&(!keys(b.grown,dims)||!Object.values(b.grown).every(n=>integer(n,1,10)))||!integer(b.firstTurn,1,turn)||!integer(b.lastTurn,b.firstTurn,turn)||!integer(b.lastDay,1,1e7)||!integer(b.interactions,0,MAX_COUNT)||!integer(b.journeys,0,MAX_COUNT)||!Array.isArray(b.events)||b.events.length>MAX_EVENTS)fail();
   let last=b.firstTurn;
   for(const e of b.events){
    if(!keys(e,['turn','kind','delta'])||!integer(e.turn,last,b.lastTurn)||!kinds.includes(e.kind))fail();
@@ -252,12 +257,6 @@ export function socialBeat(s,id,visible,day,turn,nature=null) {
 // The existing public scene pulse owns timing and all mechanical exclusions. A
 // narrow positive list deliberately leaves requests, dialogue, mixed actions
 // and ambiguous turns alone. This supplies a narration cue, not an effect.
-export function calmSocialInput(text){
- const raw=String(text||'').trim();
- if(/[?¿«»“”"]/u.test(raw))return false;
- const line=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/^[*\s]+|[.*!\s]+$/gu,'').replace(/\s+/gu,' ');
- return /^(?:i (?:listen|smile|look around|look at the sea|watch the sea|enjoy the view)|we enjoy the view|miro (?:alrededor|el mar|el paisaje)|observo el mar|sonrio|escucho|los escucho|las escucho|disfruto de la vista)$/u.test(line);
-}
 export function npcPairBeat(s,ctx,{turn,nature=()=>null}={}){
  if(!calmSocialInput(ctx.input?.inCharacter)||ctx.resolution?.unasked||ctx.resolution?.scene_director||ctx.romanceRule||ctx.conversation?.addressed||ctx.conversation?.absentAddressee)return null;
  const ids=(ctx.npcs||[]).map(n=>n.id).filter(id=>known(s,id)&&!s.npcs[id].said?.refusal?.paused);

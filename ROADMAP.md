@@ -1,7 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova, 29 Dec:** personal everyday wishes voiced by present companions, remembered only when actually spoken. `nova/solo-npc-wishes`.
-- **In review — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
+- **In review — Nova, 29 Dec:** personal everyday wishes voiced by present companions, remembered only when actually spoken. `nova/solo-npc-wishes`.
+- **Merged — #343 — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
 - **Merged — #341 — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
 - **Merged — #337 — Nova, 29 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 

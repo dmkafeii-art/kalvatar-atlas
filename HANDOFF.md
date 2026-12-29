@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, ordinary personal wishes (`nova/solo-npc-wishes`)
+
+- #343 passed GitHub Atlas checks and merged; this work includes its exact merged tree.
+- `npc-wishes.mjs` chooses one present, known companion's optional personal wish (a walk, friendly game, rest, existing trade practice, known-family visit, celebration of a recent completed quest, or choosing a gift for a known cordial NPC). Temperament affects ordinary choices; family and gift require save-local evidence, no secret-tie disclosure or invented relatives. Rotation shares opportunities; once a wish was actually voiced, no other wish that day from that person.
+- The existing quiet public scene pulse alternates with the existing pair exchange, never adds a second beat, and yields to specific requests, private/romantic scenes, business, law, fighting, checks, pending offers, already-scheduled initiatives and absent cast. No new calls, prompt templates or budget. Only a short first-person attributed line matching the intended activity can be remembered; no unused cue becomes a fact.
+- `socialContinuity.bonds[id].wish` is an optional bounded last **expressed** wish (kind, exact line, day, turn), not a pending quest or commitment; displayed on the relationship card in the story language. Old saves need no migration. A wish never selects an action; it cannot authorize money, travel, purchases or a promise. The existing truth gate also rejects a companion departure recognized by the existing presence parser in a wish-only pulse, before the prose is used for presence; if anything is cut the wish is not persisted. Ordinary actual departures outside that pulse are unchanged.
+- Tests: `server-npc-wishes-check.mjs` (70 assertions including EN/ES actual engine-to-prompt delivery, rotation, family evidence, ambiguous attribution, same-day cooldown, absent/private/commerce exclusions and a fabricated departure). All 159 non-browser checks passed, including the 1,800-turn truth soak (181 assertions), plus 827 rule and 476 character assertions, catalog, client and staging preparation. The grammar is intentionally conservative; implicit or unusually phrased wishes may not be remembered. Live model, production deployment and local browser not verified. No private saves or journals.
+
 ## 29 Dec 2026 — Nova, emotional autonomy between NPCs (`nova/solo-npc-emotional-life`)
 
 - #337 (identity) and #341 (voices and public NPC exchanges) both passed GitHub Atlas checks and were merged. This branch includes their exact merged tree. Production deployment not independently verified.

@@ -1089,6 +1089,7 @@ function relationshipCard(n,locked,compact=false){
   card.append(el('p',count,'relationship-meta'));
   if(b.lastDay)card.append(el('p',days===0?tr('Último contacto: hoy','Last contact: today'):tr('Último contacto: hace ','Last contact: ')+days+tr(' días',' days ago'),'muted relationship-meta'));
  }
+ if(b.wish)card.append(el('p',tr('Último deseo expresado: ','Last expressed wish: ')+b.wish.text,'relationship-meta'));
  if(b.next){const by={interactions:[tr(' encuentro',' interaction'),tr(' encuentros',' interactions')],journeys:[tr(' viaje juntos',' shared trip'),tr(' viajes juntos',' shared trips')]};card.append(el('p',tr('Próximo punto por lo vivido: ','Next point from shared life: ')+Object.entries(b.next).map(([k,x])=>loc(dimensionLabels[k])+tr(' en ',' in ')+x.left+by[x.by][x.left===1?0:1]).join(' · '),'muted relationship-meta'))}
  if(!compact&&n.bond&&n.keepsakes?.length){const own=el('div',null,'relationship-keepsakes');own.append(el('strong',tr('Solo de ustedes','Only yours')));for(const k of n.keepsakes.slice().reverse()){const row=el('p',k.text);row.append(el('small',tr('Día ','Day ')+k.day,'muted'));own.append(row)}card.append(own)}
  if(n.belongings?.length)card.append(el('p',tr('Tiene: ','Has: ')+n.belongings.map(b=>(b.qty>1?b.qty+' × ':'')+loc(b.name)).join(', '),'relationship-meta'));
