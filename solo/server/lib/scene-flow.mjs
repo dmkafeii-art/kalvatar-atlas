@@ -44,7 +44,7 @@ export const ONWARD_DIRECTION='If the previous proposal is clear and the player 
 export function sceneProgressDirection(ctx,{echo=false}={}){
   const r=ctx.resolution||{},input=ctx.input||{};
   if(ctx.action?.type!=='free'||input.oocOnly||input.outOfCharacter?.length||r.direction||r.oocOnly||r.check||r.signal)return null;
-  if(ctx.repeatedRequest?.attempt>=2)return {mode:'pending-request',attempt:Math.min(9,ctx.repeatedRequest.attempt),rule:'Resolve the current request if authorized and supported by the engine; otherwise name the actual missing requirement or one real offered next step. Do not restart the negotiation, send the player back to the same person, make an unsupported promise or claim a mechanical outcome. A clear answer or blocker is progress.'};
+  if(ctx.repeatedRequest?.attempt>=2)return {mode:'pending-request',attempt:Math.min(9,ctx.repeatedRequest.attempt),rule:'Resolve the request if authorized by the engine; otherwise give the real offer or clear blocker. Never restart negotiation, send them to another stall or person, or ask them to wait. No unsupported promises or mechanical outcomes.'};
   if(echo)return {mode:'repeated-reply',rule:'Do not reuse the previous question, promise or description. Answer the new message with a distinct, relevant response, or give one actual available next step if requested. Quiet conversation is allowed; never force movement, elapsed time, agreement or a scene ending.'};
   return null;
 }

@@ -13,7 +13,7 @@ import { bankAccess, coinsForBits, coinMoney, bankChoice, bankView, applyBanking
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
 import { nextGrowth, shareDays, personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
-import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
+import { repeatedRequest, updateRequestStall, requestPriority } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
@@ -21,7 +21,7 @@ import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
 import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
-import { wantOf } from './wants.mjs';
+import { wantOf, offerFitsScene, offerVoice } from './wants.mjs';
 import { readTreat } from './treats.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
@@ -4621,12 +4621,13 @@ export function createEngine({ world, scenarios = [] }) {
       recordObjective(world,state,next,{selected,delta:summarizeDelta(state,next),engaged:relevant,turn,check});
       restIdleObjective(next,turn);
     }
-    // Narrate the decided result.
+    // Narrate the decided result. Requests take precedence over optional beats.
+    const priority=requestPriority(ctx.input,action), offerFits=offerFitsScene(state,npcsHere(state),ctx.input.inCharacter);
     let newOpportunity=null;
     if(!restoring&&!oocOnly&&!direction){
       resolveDirector(next,selected);
       const current=affordances(next);
-      newOpportunity=advanceDirector(world,next,{clock:clockOf(next),turn,present:npcsHere(next).map(n=>n.id),offered:current,privateScene:privateScene(next),pursuing:pursuing&&activeObjective(next)?.kind!=='work',advanced:next.time.elapsedMinutes>state.time.elapsedMinutes});
+      newOpportunity=advanceDirector(world,next,{clock:clockOf(next),turn,present:npcsHere(next).map(n=>n.id),offered:current,privateScene:privateScene(next),pursuing:priority||pursuing&&activeObjective(next)?.kind!=='work',advanced:next.time.elapsedMinutes>state.time.elapsedMinutes});
     }
     const after = affordances(next);
     const lore = await loreFor(next,{ placeId: here(next).placeId, siteId: here(next).siteId, text:lookupText, language: lang, priorityIds: [...topicIds,...sceneLoreIds(world,next,clockOf(next),selected)], entryIds: selected?.kind === 'travel' ? [selected.to] : [contactContext(next,direction?{}:action,next.history.focus,world)?.atlasId].filter(Boolean) });
@@ -4641,7 +4642,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(goalCommand)narrateBase.input=ctx.input;
     const billText=action.type==='free'?[ctx.input.inCharacter,...ctx.input.outOfCharacter].join(' . '):'';
     const billTurn=!groupPayment&&!shoppingAsk&&!restoring&&!direction&&!goalCommand&&next.status==='active'&&action.type==='free'&&!blockedCheck&&(!selected||['talk','look','social'].includes(selected.kind)&&!selected.marketResult&&!selected.dealStage||selected.kind==='pay')&&!tableChange&&!agreement;
-    if(billTurn&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
+    if(billTurn&&offerFits&&!activeShop(next)&&(unlisted||mayBill(billText))&&(!privateScene(next)||npcsHere(next).some(n=>n.status!=='companion')))narrateBase.billRule=billRule(dealRates(world,next.location.placeId),lang);
     // Work that was agreed in the story can be paid by whoever agreed to it.
     const heardLately=[...(state.history.replies||[]).slice(-6),state.history.lastExchange?.reply||''].filter(Boolean);
     if(billTurn&&!wagePay&&selected?.kind!=='pay'&&next.purse.bits===state.purse.bits&&(state.history.wages?.at(-1)?.turn??-9)<turn-1&&npcsHere(next).length&&(mayWage(billText)||claimsPay(billText))){
@@ -4650,7 +4651,7 @@ export function createEngine({ world, scenarios = [] }) {
     const arrived=restoring||oocOnly?null:arrivalFact(state,next,selected);
     let tableMark=null;
     // A row of the Adventurers tables, as background. Not over anything that already has the scene.
-    if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
+    if(!restoring&&!direction&&!oocOnly&&!goalCommand&&!check&&!agreement&&!payment&&!tableChange&&!newOpportunity&&!pursuing&&!priority&&!narrateBase.billRule&&!openBill(next)&&!openDeal(next)&&!selected?.dealStage&&!selected?.marketResult&&next.status==='active'&&!privateScene(next)&&!activeShop(next)){
       const reason=rollReason({inn:Boolean(activeInn(next)),text:ctx.input.inCharacter,selected,moved:Boolean(arrived)||JSON.stringify(state.location)!==JSON.stringify(next.location)});
       const rolled=rollTable(world,next,{reason,turn,inn:Boolean(activeInn(next))}),row=rolled?.row;
       if(row){tableMark=rolled.mark;narrateBase.tableRoll=rollNote(row,lang);record.tableRoll={reason,id:row.id};}
@@ -4743,7 +4744,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // What the line holds is answered first; a first step of their own waits for another reply.
       const holds=loved&&action.type==='free'&&!nearYoungNow&&(going||bondOf(next,loved)||speaksOfCloseness(said))?lineHolds(said,{going}):[],concrete=holds.some(k=>k!=='question'&&k!=='request')||holds.length>0&&(going||speaksOfCloseness(said));
-      const nearYoung=nearYoungNow,step=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
+      const nearYoung=nearYoungNow,step=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy:busy||priority,text:action.type==='free'?ctx.input.inCharacter:''}):null;
       if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
       const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
@@ -4781,11 +4782,11 @@ export function createEngine({ world, scenarios = [] }) {
       // Everybody else has a life too.
       const talker=near&&here.find(n=>n.id===near.id);
       // One initiative a reply: the first meeting after a night is already theirs.
-      const own=!shoppingAsk&&talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
+      const own=!priority&&!shoppingAsk&&talker&&!metNight&&!lineHolds(said,{going}).length&&!step&&!going&&!over&&!busy&&!signal&&!away&&!refused&&action.type==='free'&&!selected&&!agreement&&!payment&&!narrateCtx.resolution.onward?ownMove(next,talker):null;
       if(own)initiativeOwner=talker.id;
       if(own)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(talker.name,lang)+', unasked, '+own+'. By their own portrayal and motives; no payment, gift, deal or departure.';
       // Something between two others, when one of them is here. One small thing at a time, never over business or a private scene.
-      if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!metNight&&!refused&&!holds.length&&!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
+      if(!unwilling){tie=tieRule(next,here,{lang,day,calm:!priority&&!metNight&&!refused&&!holds.length&&!busy&&!going&&!step&&!own&&!was&&!signal&&!away&&!special&&!direction&&!narrateCtx.resolution.onward,text:said});if(tie)narrateCtx.tieRule=tie.text;}
       const brawl=fightRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',last:last?.reply||'',failed:Boolean(check&&!check.success&&check.stakes==='harm')});
       if(brawl&&!fightEnd)narrateCtx.fightRule=brawl;
       const law=inFight(next)||fightEnd?null:lawRule(next,{text:action.type==='free'?ctx.input.inCharacter:'',priv:privateScene(next),day:clockOf(next).dayOfStory,region:world.regionOf(next.location.placeId)});
@@ -4856,7 +4857,7 @@ export function createEngine({ world, scenarios = [] }) {
     // private moments and existing initiatives; never select an action here.
     const pulseFlow=sceneFlowFor(state,ctx.sceneScope);
     if(!restoring&&!oocOnly&&!direction&&!signal&&!goalCommand&&!check&&!blockedCheck&&
-       !arrived&&!coinSwap&&!agreement&&!payment&&!tableChange&&!pursuing&&!newOpportunity&&!shoppingAsk&&
+       !arrived&&!coinSwap&&!agreement&&!payment&&!tableChange&&!pursuing&&!priority&&!newOpportunity&&!shoppingAsk&&
        !narrateCtx.billRule&&!narrateCtx.wageRule&&!openBill(state)&&!openBill(next)&&!openDeal(state)&&!openDeal(next)&&
        !state.history.purchaseOffer&&!next.history.purchaseOffer&&!activeShop(next)&&
        !state.history.intimate&&!next.history.intimate&&!privateScene(state)&&!privateScene(next)&&
@@ -5071,11 +5072,11 @@ export function createEngine({ world, scenarios = [] }) {
     }
     // Nobody priced something ordinary: the engine does, instead of sending the player to the next stall. At once for a
     // purchase the price list does not know; for anything else, the second time it is asked for. A button, never a charge.
-    if(!restoring&&action.type==='free'&&!oocOnly&&!direction&&!billNotice&&!agreement&&!payment&&!check&&!openBill(next)&&!openDeal(next)&&(!selected||selected.marketResult&&!selected.quote)&&next.purse.bits===state.purse.bits&&next.status==='active'&&!privateScene(next)&&!activeShop(next)&&!activeArmory(next)){
+    if(offerFits&&!restoring&&action.type==='free'&&!oocOnly&&!direction&&!billNotice&&!agreement&&!payment&&!check&&!openBill(next)&&!openDeal(next)&&(!selected||selected.marketResult&&!selected.quote)&&next.purse.bits===state.purse.bits&&next.status==='active'&&!privateScene(next)&&!activeShop(next)&&!activeArmory(next)){
       const again=repeatedRequest(state,ctx.input,action),want=unlisted||again?.count>=2?wantOf(ctx.input.inCharacter):null;
       if(want&&!world.marketAt(next.location.placeId).some(r=>[r.name.en,r.name.es].some(n=>productName(n)===productName(want.name)))){
         next.history.bill={turn,placeId:next.location.placeId,siteId:next.location.siteId??null,...want,npc:null};
-        const M=dealMoney(want.bits,lang),line=lang==='es'?`${want.kind==='service'?'Encuentras quien lo haga cerca de allí':'Un puesto cercano lo tiene'}. ${want.name}: ${M}. Todavía no se ha cobrado nada.`:`${want.kind==='service'?'You find somebody nearby who does it':'A stall nearby has it'}. ${want.name}: ${M}. Nothing has been charged yet.`;
+        const line=offerVoice(want,dealMoney(want.bits,lang),lang,turn);
         billNotice={en:'',es:''};unlisted=null;Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});
       }
     }
