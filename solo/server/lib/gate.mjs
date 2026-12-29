@@ -91,7 +91,9 @@ function judge(segment, f, lang) {
     for (const p of f.elsewhere) for (const n of p.names.map(bare)) {
       if (n.length < 4 || here.some(h => h.includes(n) || n.includes(h))) continue;
       const re = new RegExp((lang === 'es' ? '(?:^|[,;] )' : '(?:^|[,;] |\\b)') + ARRIVE[lang] + esc(n) + '(?![\\p{L}])', 'u');
-      if (real(re.exec(s))) return { code: 'place', place: p };
+      const m = re.exec(s);
+      // "El bastión de la muralla" is a wall; Bastión is a town.
+      if (real(m) && (!p.proper || /^\p{Lu}/u.test(line.slice(m.index + m[0].length - n.length)))) return { code: 'place', place: p };
     }
   }
   // One night is "the next morning"; it is not three days.
