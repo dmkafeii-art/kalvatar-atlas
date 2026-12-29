@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Flare: The Invitation
+
+- New Library tale `the-invitation` (EN and ES, seven chapters), between `vanris-masquerade` and `echoes`. Completed from an unfinished Discord scene on Kafeii's outline.
+- Dates: the gala is Idel 21st, the tale is Veriden 1st, and the party is Veriden 12th, at the half after the fifth bell. Hyacinth's birthday stays Liora 24th; her mother moved the celebration.
+- The party is a story still to be written. Do not settle in public text whether Reinhardt comes, or how Hyacinth goes south, until Kafeii does.
+- By Flare, not yet read by Kafeii: the staged quarrel, the man with the oranges, the house in Reinhardt's mind, how he met Kiel, and Pell the bosun.
+- No cover yet (Nova leads art).
+
 ## 2026-12-29, Flare: Echoes, and Crystalmaw
 
 - New Library tale `echoes` (EN and ES, eight chapters) from the Crystalmaw scene of June 2023, on the ending Kafeii chose: the party watches a ship take Ninthalarion. New entry `crystalmaw` / Fauces de Cristal, on the coast of the Icy Expanse (Kafeii, 29 Dec). No coordinates given, so none on the map.
