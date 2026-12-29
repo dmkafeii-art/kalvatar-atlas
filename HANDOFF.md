@@ -1,5 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Nova: Library cover drafts — awaiting Kafeii
+
+- Audited the 13 Library titles on main: 6 already illustrated (2 explicit cover records and 4 existing runtime fallback covers), 7 without a cover. The six existing illustrations remain untouched. All seven landscape 1536 × 1024 draft covers are generated and shown in chat for visual approval; no new covers published yet.
+- the-invitation — Hyacinth and Reinhardt in the harbor office, plain envelope on chart desk
+- where-the-magic-happens — Elizabeth dusting as the pale-blue magical hand holds her novel, ladder on cabinet
+- echoes — Crystalmaw's crystal cliffs and lantern-lit cold port, spoiler-free
+- name-rank-and-what-you-broke — Emma at the Hunters' Desk with Bell under it
+- accident-in-the-bay — Albion and Seraphine beneath the quay as Rosewater burns
+- the-seating-plan — Albion between Emma in blue and Seraphine in green with her red rose
+- a-beautiful-day — Albion gathering spilled apples, Elizabeth helping and Giliel on his shoulders
+- Used approved character references and current Library scenes; checked full-size and 3:2 thumbnail composition. The detailed Lodge banners / Hunter sigils in the drafts should be confirmed as decorative rather than new canon before final publication. No narrative edits. Awaiting owner approval of images and placement; then export WebP widths, register bilingual cover metadata, bump cache versions and test Library. The `echoes` artwork may also suit `crystalmaw`, but additional placement requires approval.
+
+
 ## 2026-12-29, Flare: The Invitation
 
 - New Library tale `the-invitation` (EN and ES, seven chapters), between `vanris-masquerade` and `echoes`. Completed from an unfinished Discord scene on Kafeii's outline.
