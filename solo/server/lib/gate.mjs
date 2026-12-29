@@ -5,7 +5,11 @@
 //
 // It only judges plain statements about the player, in the present, outside quotes. People may lie, boast, plan or
 // remember; questions and conditions are nobody's facts. When unsure it lets the line stand.
+//
+// Finding the words is not enough: a verb and an amount in one sentence are a payment only when the verb takes that
+// amount, and a moon is the sky's only when it is not in a painting. fiction.mjs decides both, for every kind of claim.
 import { amountsIn, wrongHours } from './narrator/review.mjs';
+import { aboutElsewhere, carriable, fold1, nfc, takesAmount } from './fiction.mjs';
 
 const fold = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
@@ -17,11 +21,37 @@ const ARRIVE = {
   es: '(?:(?:por fin|al fin|finalmente|ya|y|entonces|ahora)[, ]+)*(?:llegas|has llegado|estas|te encuentras|entras|llegan|han llegado|estan|entran)(?: ya| por fin| al fin| finalmente| ahora| todos| juntos| todas| juntas)* (?:al?|en|hasta)(?: el| la| los| las)? ',
   en: '(?:(?:at last|finally|and|then|now)[, ]+)*you(?: finally| all| both| now| already| have)* (?:arrive|arrived|reach|reached|enter|are|stand|step)(?: finally| now| already| all)*(?: at| in| into| on)?(?: the)? ',
 };
-const PAID = { es: /^(?:.{0,60}?\b)?(?:le |les |se lo |se la )?(?:pagas|entregas|cuentas y entregas|das|deslizas|gastas|desembolsas)\b/u, en: /\byou (?:pay|hand(?: over)?|count out|slide|spend|part with|give)\b/u };
-const GAINED = { es: /\b(?:guardas|recibes|cobras|ganas|te embolsas|embolsas|te guardas|recoges)\b|\bte (?:paga|pagan|entrega|entregan|da|dan|devuelve|devuelven)\b/u, en: /\byou (?:receive|earn|pocket|collect|gain|win|put|are paid|are handed)\b|\b(?:pays|hands|gives|pay|hand|give) you\b/u };
+// Verbs that only move coins, and verbs that move anything: the second kind has to have the coins as its object.
+const MOVES = {
+  paid: {
+    es: [[/(?<!\p{L})(?:pagas|gastas|desembolsas|abonas)(?!\p{L})/gu, true], [/(?<!\p{L})(?:entregas|das|deslizas|cuentas|pones|dejas|sueltas|lanzas)(?!\p{L})/gu, false]],
+    en: [[/(?<!\p{L})you (?:\p{L}+ly |then |now |and )?(?:pay|spend)(?!\p{L})/gu, true], [/(?<!\p{L})you (?:\p{L}+ly |then |now )?(?:hand|count out|count|slide|part with|give|leave|press|push|drop|toss|place)(?!\p{L})/gu, false]],
+  },
+  gained: {
+    es: [[/(?<!\p{L})(?:cobras|embolsas)(?!\p{L})/gu, true], [/(?<!\p{L})(?:guardas|recibes|ganas|recoges|tomas|coges|te (?:paga|pagan|entrega|entregan|da|dan|devuelve|devuelven))(?!\p{L})/gu, false], [/(?<!\p{L})te (?:pone|ponen|deja|dejan|desliza|deslizan|cuenta|cuentan|mete|meten)(?!\p{L})/gu, false, /^ (?:en|dentro de) (?:la|las|tu|tus|el)? ?(?:manos?|palmas?|bolsa|bolsillo)/u]],
+    en: [[/(?<!\p{L})you (?:\p{L}+ly |then |now )?(?:pocket|earn|are paid)(?!\p{L})/gu, false], [/(?<!\p{L})you (?:\p{L}+ly |then |now )?(?:receive|collect|gain|win|put|take|pick up|are handed)(?!\p{L})|(?<!\p{L})(?:pays?|hands?|gives?) you(?!\p{L})/gu, false], [/(?<!\p{L})(?:press(?:es)?|puts?|drops?|places?|slides?|slips?|counts?|leaves?)(?!\p{L})/gu, false, /^ (?:in|into|onto) your (?:\p{L}+ )?(?:hands?|palms?|purse|pocket)/u]],
+  },
+};
+// The coins this sentence says moved: a verb, an amount it takes, and both in the world of the story.
+function coinsMoved(kind, line, lang) {
+  const s = fold1(line), out = [];
+  for (const [verb, money, ends] of MOVES[kind][lang]) for (const m of s.matchAll(verb)) {
+    const end = m.index + m[0].length;
+    // Coins of one payment are told together: "4 Mareas y 7 Olas".
+    let last = null;
+    for (const a of amountsIn(line)) {
+      if (a.index < end) continue;
+      const fits = last !== null ? /^,? ?(?:y|e|and|con|with)? ?$/u.test(s.slice(last, a.index)) : takesAmount(line, end, a.index, a.length, { money }) && (!ends || ends.test(s.slice(a.index + a.length)));
+      if (!fits) { if (last !== null) break; continue; }
+      if (last === null && aboutElsewhere(line, m.index, a.index + a.length - m.index)) break;
+      out.push(a); last = a.index + a.length;
+    }
+  }
+  return out.filter((a, i) => out.findIndex(b => b.index === a.index) === i);
+}
 const PACKED = {
-  es: /\b(?:guardas|metes|te guardas|echas|colocas|pones) (?:(?:con cuidado|bien|de nuevo|tambien) )?(?:el|la|los|las|un|una|unos|unas|tu|tus|ese|esa|este|esta) ([^.,;]{3,60}?) (?:en|dentro de) (?:tu|la|el) (?:mochila|bolsa|zurron|morral|equipaje|inventario|alforja|bolsillo)\b/u,
-  en: /\byou (?:put|stow|tuck|pack|slip|place|drop) (?:the|a|an|your|some|that|this) ([^.,;]{3,60}?) (?:in|into|inside) (?:your|the) (?:pack|backpack|bag|satchel|pocket|inventory|purse|pouch)\b/u,
+  es: /\b(?:guardas|metes|te guardas|echas|colocas|pones) (?:(?:con cuidado|bien|de nuevo|tambien) )?(el|la|los|las|un|una|unos|unas|tu|tus|ese|esa|este|esta) ([^.,;]{3,60}?) (?:en|dentro de) (?:tu|la|el) (?:mochila|bolsa|zurron|morral|equipaje|inventario|alforja|bolsillo)\b/u,
+  en: /\byou (?:put|stow|tuck|pack|slip|place|drop) (the|a|an|your|some|that|this) ([^.,;]{3,60}?) (?:in|into|inside) (?:your|the) (?:pack|backpack|bag|satchel|pocket|inventory|purse|pouch)\b/u,
 };
 const DAYS = {
   es: /\b(?:pasan|transcurren|pasa|transcurre) (?:un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|varios|varias|unos|unas|\d+) (?:dias?|semanas?|mes(?:es)?)\b|^(?:y )?(?:al dia siguiente|a la manana siguiente|(?:dos|tres|cuatro|cinco|unos|varios) dias (?:despues|mas tarde)|una semana (?:despues|mas tarde))\b/u,
@@ -49,7 +79,7 @@ const stemOf = w => w.replace(/(?:es|s)$/u, '');
 // facts: { language, here:[names], elsewhere:[{id,names}], hours, minutes (this turn), dayChanged, spent, gained,
 //          outdoors (no interior at all), sums (every amount the engine itself named this turn), moneyOpen (a deal is still being settled), owned:[names], placesOpen (a journey told in stages), said (player's words), changed, talk }
 function judge(segment, f, lang) {
-  const s = fold(segment).replace(/^[\s*_—–-]+/u, '').trim();
+  const line = nfc(segment).replace(/^[\s*_—–-]+/u, '').trim(), s = fold1(line), real = m => Boolean(m) && !aboutElsewhere(line, m.index, m[0].length);
   if (!s || /[?¿]/u.test(segment) || NOT_NOW[lang].test(s)) {
     // "At the next morning" style openings hold their own words; everything else that is hedged stands.
     if (!s || /[?¿]/u.test(segment) || !DAYS[lang].test(s) || /\b(?:si|if|cuando|when|no|not|nunca|never|cada|every)\b/u.test(s)) return null;
@@ -61,30 +91,32 @@ function judge(segment, f, lang) {
     for (const p of f.elsewhere) for (const n of p.names.map(bare)) {
       if (n.length < 4 || here.some(h => h.includes(n) || n.includes(h))) continue;
       const re = new RegExp((lang === 'es' ? '(?:^|[,;] )' : '(?:^|[,;] |\\b)') + ARRIVE[lang] + esc(n) + '(?![\\p{L}])', 'u');
-      if (re.test(s)) return { code: 'place', place: p };
+      if (real(re.exec(s))) return { code: 'place', place: p };
     }
   }
   // One night is "the next morning"; it is not three days.
   // Through a door the engine never opened. Only from the street: inside, "you enter the common room" is a step.
   if (!f.placesOpen && f.outdoors) {
-    const d = DOORS.find(x => new RegExp((lang === 'es' ? '(?:^|[,;] )' : '(?:^|[,;] |\\b)') + ARRIVE[lang] + '(?:' + x[lang] + ')(?![\\p{L}])', 'u').test(s));
+    const d = DOORS.find(x => real(new RegExp((lang === 'es' ? '(?:^|[,;] )' : '(?:^|[,;] |\\b)') + ARRIVE[lang] + '(?:' + x[lang] + ')(?![\\p{L}])', 'u').exec(s)));
     if (d) return { code: 'place', place: { id: d.id } };
   }
-  const count = DAYS[lang].test(s) && daysIn(s);
+  const count = real(DAYS[lang].exec(s)) && daysIn(s);
   if (count && (count > 1 ? f.minutes < count * 1440 - 720 : f.minutes < 720 && !f.dayChanged)) return { code: 'days' };
   if (!f.moneyOpen && !f.talk) {
-    const sums = amountsIn(segment);
     // What was paid may be told whole, by the piece, or coin by coin.
-    const total = sums.reduce((n, a) => n + a.bits, 0), fits = n => Boolean(n) && (total === n || sums.some(a => n % a.bits === 0 && n / a.bits <= 12 || (f.sums || []).includes(a.bits)));
-    if (sums.length && !fits(f.spent) && PAID[lang].test(s) && !/\b(?:te (?:da|paga|entrega)|pays you|gives you|hands you)/u.test(s)) return { code: 'paid' };
-    if (sums.length && !fits(f.gained) && GAINED[lang].test(s)) return { code: 'gained' };
+    const wrong = (kind, moved) => {
+      const sums = coinsMoved(kind, line, lang), total = sums.reduce((n, a) => n + a.bits, 0);
+      return sums.length > 0 && !(moved && (total === moved || sums.some(a => moved % a.bits === 0 && moved / a.bits <= 12 || (f.sums || []).includes(a.bits))));
+    };
+    if (wrong('paid', f.spent)) return { code: 'paid' };
+    if (wrong('gained', f.gained)) return { code: 'gained' };
   }
   const packed = PACKED[lang].exec(s);
-  if (packed && !amountsIn(segment).length && !/\b(?:guardo|meto|echo|pongo|guardar|meter|put|stow|tuck|pack)\b/u.test(fold(f.said))) {
+  if (packed && carriable(packed[2], /^(?:tus?|your)$/u.test(packed[1]), lang) && real(packed) && !amountsIn(segment).length && !/\b(?:guardo|meto|echo|pongo|guardar|meter|put|stow|tuck|pack)\b/u.test(fold(f.said))) {
     const have = new Set(f.owned.flatMap(n => fold(n).match(/\p{L}{4,}/gu) || []).map(stemOf));
-    const words = (packed[1].match(/\p{L}{4,}/gu) || []).map(stemOf);
-    // Coins and hands are not items: "you put the coins in your purse".
-    if (words.length && !words.some(w => have.has(w)) && !/\b(?:monedas?|olas?|mareas?|anclas?|orsal(?:es)?|manos?|coins?|bits?|tides?|anchors?|orsals?|hands?|change|cambio|dinero|money)\b/u.test(packed[1])) return { code: 'item' };
+    const words = (packed[2].match(/\p{L}{4,}/gu) || []).map(stemOf);
+    // Coins are the purse's business, not a thing in the pack.
+    if (words.length && !words.some(w => have.has(w)) && !/\b(?:monedas?|olas?|mareas?|anclas?|orsal(?:es)?|coins?|bits?|tides?|anchors?|orsals?|change|cambio|dinero|money)\b/u.test(packed[2])) return { code: 'item' };
   }
   if (f.hours && wrongHours(segment.trim(), f, lang)) return { code: 'time' };
   return null;

@@ -11,6 +11,7 @@
 // facts = { language, hours:[before, after] | null, absent:[{id, names:[...]}], present:[names],
 //           amounts:[bits], amountTexts:[strings with prices], spent: bits that left the purse (>= 0),
 //           paidAmounts:[bits the player may name as paid: the action's price, each step's], carried:[names, both languages], sheet: text }
+import { aboutElsewhere } from '../fiction.mjs';
 
 export const REVIEW_LIMIT = 6;
 const L = '\\p{L}\\p{N}';
@@ -238,13 +239,17 @@ function timeOfDay(text, facts, lang) {
   const near = new Set(span.flatMap(h => [(h + 23) % 24, h, (h + 1) % 24]));
   const plain = unquoted(text), out = [];
   for (const [band, re] of CUES[lang] || CUES.en) {
-    const m = re.exec(plain);
-    if (!m) continue;
-    // "the Swamp of Dusk", "Refugio del Ocaso": a capitalized cue inside a sentence is a name, not the hour.
-    if (/^\p{Lu}/u.test(m[0]) && !/(^|[.!?\n]\s*|[—–"“«]\s*)$/u.test(plain.slice(Math.max(0, m.index - 3), m.index))) continue;
-    if ((ELSEWHEN[lang] || ELSEWHEN.en).test(plain.slice(Math.max(0, m.index - 24), m.index))) continue;
     if ([...near].some(h => inBand(h, BANDS[band]))) continue;
-    out.push({ code: 'time_mismatch', band, excerpt: excerpt(text, m.index, m[0].length) });
+    for (const m of plain.matchAll(new RegExp(re.source, 'giu'))) {
+      // "the Swamp of Dusk", "Refugio del Ocaso": a capitalized cue inside a sentence is a name, not the hour.
+      if (/^\p{Lu}/u.test(m[0]) && !/(^|[.!?\n]\s*|[—–"“«]\s*)$/u.test(plain.slice(Math.max(0, m.index - 3), m.index))) continue;
+      if ((ELSEWHEN[lang] || ELSEWHEN.en).test(plain.slice(Math.max(0, m.index - 24), m.index))) continue;
+      // The moons of a painting, a song or a comparison say nothing about the sky.
+      const from = Math.max(...['.', '!', '?', '…', '\n'].map(c => plain.lastIndexOf(c, m.index - 1))) + 1, to = plain.slice(m.index).search(/[.!?…\n]/u);
+      if (aboutElsewhere(plain.slice(from, to < 0 ? undefined : m.index + to), m.index - from, m[0].length)) continue;
+      out.push({ code: 'time_mismatch', band, excerpt: excerpt(text, m.index, m[0].length) });
+      break;
+    }
   }
   return out;
 }

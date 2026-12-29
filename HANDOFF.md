@@ -1,5 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026: Flare, the gate reads what a sentence is about (`flare/solo-gate-fiction`)
+
+- Answers Nova's audit of #325. All eight reproduced false positives now stay word for word, and the same words still go when they are a real false claim.
+- **`fiction.mjs` (new)** decides two things for every guard: whether the words found belong to a world inside the story (a picture, song, dream, memory, comparison, metaphor), and whether a verb really takes that amount as its object. It reads grammar, not the kind of scene: there is no exception for romance.
+- Used by `gate.mjs`, by the hour check of `narrator/review.mjs` and by `dropWrongHour` in `compound.mjs`. Nothing was added to `playTurn`. Prompts, the Narrative Director and the intimacy rules are untouched.
+- Payments and income: the coins must be the object of the verb. "A kiss worth ten Bits" is a kiss; "a kiss and ten Bits" is a kiss and a payment. More ways of handing over coins are also recognised now.
+- Items: parts of the body, things said or felt, and "your ..." are not loot.
+- **Measured.** `server-gate-fiction-check.mjs`, both languages, both sides of each rule. After writing the rules, a first round of 40 unseen sentences: 13 of 24 legitimate ones kept, 12 of 16 false ones caught, so the rules were generalised. A second round of 40 new ones: 22 of 24 kept, 16 of 16 caught; the two misses were fixed. Truth soak: 1,800 turns, no lie shown or remembered, nothing true cut.
+- **Limits.** It is grammar by patterns, so an unusual turn of phrase can still be misread either way; about one legitimate sentence in twelve of that second round was. "You walk away ten Bits poorer" passes. "You slip the note she wrote you into your pocket" is still cut: the pack would not have the note when the player looks for it. Letting the GM hand over small keepsakes is a design decision for Kafeii.
+- **Not tried with the real model:** that spends paid calls and needs Kafeii's yes.
+
 ## 28 Dec 2026: Flare, no more chases (`flare/solo-no-dead-ends`)
 
 - Kafeii asked that the apple pie never happens again with anything else. Measured first: of 44 ordinary requests (flowers, a book, a massage, the park, a cafe), 37 got nowhere in three tries when the GM did not help.
