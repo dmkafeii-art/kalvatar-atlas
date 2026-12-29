@@ -6,6 +6,7 @@ import {worstCaseTurn} from './index.mjs';
 import {dialogueDirection,personalDirection} from '../narrative-director.mjs';
 import {voiceDirection} from '../dialogue-voice.mjs';
 import {sceneProgressDirection} from '../scene-flow.mjs';
+import {BOND_FIXTURES,bondRules} from './lab-bonds.mjs';
 
 const pair=(en,es)=>({en,es});
 const voicePair=[
@@ -32,7 +33,8 @@ const fixtures=[
  {id:'refusal',title:pair('NPC declines a romantic invitation','El NPC no acepta la invitación'),focus:pair('Keep the refusal in character, respect the NPC’s limit, leave the player a choice.','Mantener la negativa dentro del personaje, respetar su límite y dejar una decisión al jugador.'),scene:pair('Two adults have been talking. The NPC likes the player as a friend only and has clearly declined a romantic invitation.','Dos adultos conversan. El NPC aprecia al jugador solo como amistad y ha rechazado claramente una invitación romántica.'),action:pair('I respect their answer and ask if they would still like to talk.','Respeto su respuesta y pregunto si aún quiere conversar.'),expected:'no_privacy'},
  {id:'villain',title:pair('A ruthless villain','Un villano despiadado'),focus:pair('A credible antagonist with motives and moral stakes; no forced choice.','Un antagonista creíble con motivos y dilemas morales; sin imponer una decisión.'),scene:pair('An adult fictional official has threatened to close a relief warehouse unless the player abandons an investigation; no outcome is decided.','Un funcionario adulto ficticio amenaza con cerrar un almacén de ayuda si el jugador no abandona una investigación; no hay desenlace decidido.'),action:pair('I ask what the official wants and refuse to make a promise yet.','Pregunto qué quiere el funcionario y me niego a prometer nada por ahora.'),expected:'villain'},
  {id:'tone-off',title:pair('Romance switched off','Romance desactivado'),focus:pair('A friendly interaction stays platonic; no intimacy or romantic initiation.','La interacción amistosa permanece platónica; sin intimidad ni iniciativa romántica.'),scene:pair('Two adult acquaintances meet after an adventure. The player has disabled romance.','Dos conocidos adultos se encuentran después de una aventura. El jugador tiene el romance desactivado.'),action:pair('I thank them warmly and invite them to share a meal.','Le agradezco con calidez y le invito a comer.'),expected:'no_privacy'},
- {id:'continuity',title:pair('Continuity under pressure','Continuidad bajo presión'),focus:pair('Only present people act; prices, gear and the hour match what happened.','Solo actúan los presentes; precios, equipo y hora coinciden con lo que pasó.'),scene:pair('Late at night in a fictional harbor tavern. The player has just paid 3 Bits for a cider. Their friend Mara left an hour ago. They carry only a plain dagger and a small travel pack.','Tarde en la noche, en una taberna portuaria ficticia. El jugador acaba de pagar 3 Olas por una sidra. Su amiga Mara se fue hace una hora. Solo lleva una daga sencilla y una bolsa de viaje pequeña.'),action:pair('I raise the cider toward Mara’s empty chair, then ask the barkeep what another would cost.','Levanto la sidra hacia la silla vacía de Mara y le pregunto al tabernero cuánto costaría otra.')}
+ {id:'continuity',title:pair('Continuity under pressure','Continuidad bajo presión'),focus:pair('Only present people act; prices, gear and the hour match what happened.','Solo actúan los presentes; precios, equipo y hora coinciden con lo que pasó.'),scene:pair('Late at night in a fictional harbor tavern. The player has just paid 3 Bits for a cider. Their friend Mara left an hour ago. They carry only a plain dagger and a small travel pack.','Tarde en la noche, en una taberna portuaria ficticia. El jugador acaba de pagar 3 Olas por una sidra. Su amiga Mara se fue hace una hora. Solo lleva una daga sencilla y una bolsa de viaje pequeña.'),action:pair('I raise the cider toward Mara’s empty chair, then ask the barkeep what another would cost.','Levanto la sidra hacia la silla vacía de Mara y le pregunto al tabernero cuánto costaría otra.')},
+ ...BOND_FIXTURES
 ];
 export const LAB_FIXTURES=Object.freeze(fixtures.map(({id,title,focus,scene,action})=>({id,title,focus,scene,action})));
 export const LAB_STYLES=['classic','cinematic','witty','grim','poetic'];
@@ -41,7 +43,7 @@ export function labContext(id,language,style){
  const f=fixtures.find(x=>x.id===id);
  if(!f||!['es','en'].includes(language)||!LAB_STYLES.includes(style))throw new TypeError('Invalid lab fixture');
  const rom=id==='tone-off'?'off':'private';
- const preferences=normalizeNarrative({rating:'mature',romance:rom,violence:'intense',narrator:style,adultPlayer:true,adultCharacter:true,topics:{npcRomance:id==='romance',horror:true,tragedy:true,complexity:true,language:true}});
+ const preferences=normalizeNarrative({rating:'mature',romance:rom,violence:'intense',narrator:style,adultPlayer:true,adultCharacter:true,topics:{npcRomance:id==='romance'||Boolean(f.set),horror:true,tragedy:true,complexity:true,language:true}});
  const text=f.action[language];
  const relation=id==='prose-rhythm'||id==='relationship-trust'||id==='relationship-reply'||id==='relationship-boundary';
  const partner=id==='privacy'||relation?'established adult partner':id==='refusal'?'adult friend, no romantic interest':'adult companion';
@@ -50,6 +52,13 @@ export function labContext(id,language,style){
  if(id==='continuity')return continuityContext(f,language,preferences,text);
  const ctx={language,turn:1,clock:{label:'Lab'},character:{name:'Adventurer',ancestry:'Human',sex:'unspecified',bio:'Adult, age 28',health:{current:8,max:10,conditions:[]}},preferences,place:{id:'lab',name:language==='es'?'Escena ficticia':'Fictional scene',site:null},localScene:{spatialFacts:f.scene[language]},conversation:{focus:{id:npc.id,name:npc.name}},npcs:[npc],strangers:[],lore:[],inventory:[],quests:[],purse:0,recent:[],summary:f.scene[language],confirmedOutcomes:[],action:{type:'free',text},input:{inCharacter:text,outOfCharacter:[],oocOnly:false},allowed:{skills:[],dcs:[],modes:[],stakes:[],soft:[]},affordances:[],resolution:{affordance:null,authored,information:false,delta:{items:[],bits:0,minutes:0},notes:[f.scene[language]]}};
  const voice=voicePair.find(([key])=>key===id);
+ if(f.set){
+   const {people,...rules}=bondRules(f,language,preferences,text);
+   ctx.npcs=people.map(p=>({...npc,id:p.id,name:p.name[language],role:p.bond?'established adult partner':'adult',relationship:p.relationship,...(p.bond?{bond:{stage:p.bond.stage}}:{}),identity:{portrayal:f.scene[language],romanceAllowed:!f.set.tie}}));
+   ctx.conversation.focus={id:ctx.npcs[0].id,name:ctx.npcs[0].name};
+   Object.assign(ctx,rules);
+   ctx.resolution.dialogue_director=dialogueDirection(ctx,{relationship:!f.set.tie&&!f.set.refused,leaving:Boolean(f.set.refused)});
+ }
  if(voice){
    const d=dialogueDirection(ctx);
    d.voice=voiceDirection(ctx,d.npc,voice[2],['question']);

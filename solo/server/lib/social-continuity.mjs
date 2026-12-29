@@ -206,7 +206,8 @@ export function personalDetail(line) {
 
 // Specialize an existing initiative slot. No effects, no new speaker from
 // outside the final cast and no inferred events while the player was away.
-export function socialBeat(s,id,visible,day,turn) {
+const WITH_FRIENDS={bold:'tell them something frankly that others would keep back',teasing:'start an old joke between the two',shy:'side with them in a low voice',tender:'notice how they are before they say it',reserved:'do something for them without a word',proud:'defend them as if it were a matter of honor',intense:'take their problem as their own',playful:'drag them into something silly'};
+export function socialBeat(s,id,visible,day,turn,nature=null) {
  const n=s.npcs[id], b=s.socialContinuity?.bonds?.[id];
  if(!n?.met||!visible.includes(id)||!b?.interactions||n.said?.refusal?.paused)return null;
  const intent=initiativeFor(s,id,day);
@@ -225,7 +226,7 @@ export function socialBeat(s,id,visible,day,turn) {
  if(pair){
   const other=pair.a===id?pair.b:pair.a;
   const move=pair.rapport<0?'voice one specific difference of opinion without starting a fight':
-   pair.rapport>=2?'anticipate a familiar need or invite them to a shared plan':
+   pair.rapport>=2?WITH_FRIENDS[nature]||'anticipate a familiar need or invite them to a shared plan':
    pair.rapport?'ask their opinion on the matter at hand':'fall into a familiar travelling routine together';
   choices.push('turn briefly to NPC '+other+' and '+move+'. No romance, invented history, departure or assumed agreement');
  }

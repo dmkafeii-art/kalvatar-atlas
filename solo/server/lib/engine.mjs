@@ -61,6 +61,7 @@ import { rememberNight, nightRule, metAfter } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
@@ -3765,6 +3766,8 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   // Every way a turn can end passes here: whatever the save says about places and people agrees with itself before the
   // turn reads it (an old save is mended the first time it is played) and before the turn is kept.
+  // Adults here who are, or could become, something to the player.
+  const romancePartners=(state,here)=>here.filter(n=>romancePossible(state,n)&&bondOf(state,n)?.stage!=='ended'&&(bondOf(state,n)||(n.relationship?.affection||0)>=2));
   async function playTurn(input) {
     let state=input.state;
     if(conflicts(state,npcsHere).length){state=structuredClone(state);settleTruth(state,npcsHere);validateState(state,world);}
@@ -4743,9 +4746,15 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // What the line holds is answered first; a first step of their own waits for another reply.
       const holds=loved&&action.type==='free'&&!nearYoungNow&&(going||bondOf(next,loved)||speaksOfCloseness(said))?lineHolds(said,{going}):[],concrete=holds.some(k=>k!=='question'&&k!=='request')||holds.length>0&&(going||speaksOfCloseness(said));
-      const nearYoung=nearYoungNow,step=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
-      if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
-      const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going}):null;
+      // What the line does to them, before they answer: a hurt, an apology heard, a partner who watches.
+      const partners=romancePartners(next,here);
+      if(!nearYoungNow&&!ctx.input.outOfCharacter.length&&said){
+        hearLine(next,{text:said,person:partners.find(n=>n.id===loved?.id)||null,witnesses:near?partners.filter(n=>n.id!==near.id&&isCouple(bondOf(next,n))):[],held:lineHolds(said),day,nature:n=>natureOf(next,n),willing:!unwilling});
+        if(loved)takeSpace(loved,day,natureOf(next,loved),speaksOfCloseness(said)&&!lineHolds(said).includes('sorry'));
+      }
+      const nearYoung=nearYoungNow,act=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null,step=act?.text||null;
+      if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn,{key:act.key});
+      const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going,alone:here.length===1}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
       const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
       if(away){
@@ -4833,7 +4842,7 @@ export function createEngine({ world, scenarios = [] }) {
        !isCouple(bondOf(next,next.npcs[initiativeOwner]))&&Math.floor(turn/3)%2===0){
       const visible=narrateCtx.npcs.map(n=>n.id);
       if(visible.length>1||npcsHere(next).length===1){
-        const move=socialBeat(state,initiativeOwner,visible,clockOf(next).dayOfStory,turn);
+        const move=socialBeat(state,initiativeOwner,visible,clockOf(next).dayOfStory,turn,natureOf(state,state.npcs[initiativeOwner]));
         if(move)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(next.npcs[initiativeOwner].name,lang)+
           ' may '+move+'. One short beat in character. No transaction or change of scene.';
       }
@@ -5290,7 +5299,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     if(nv.value.interlude){
-      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
+      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id],clockOf(next).dayOfStory);
       const drifted=action.type==='free'&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
       if(partner&&!fading&&(sceneOver||partner.said?.refusal?.paused&&resumeFor!==partner.id||drifted&&resumeFor!==partner.id)){
         if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,{calm:6});
@@ -5318,6 +5327,11 @@ export function createEngine({ world, scenarios = [] }) {
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
+    // What two people shared in this reply, and what it did to them. Read from the final prose, never from a summary.
+    if(!restoring&&!oocOnly&&!direction&&!misvoiced&&!youngHere(next,npcsHere(next))){
+      const partners=romancePartners(next,npcsHere(next)),who=[ctx.conversation.addressed?.id,nv.value.speaker,next.history.focus].find(Boolean);
+      settleFeelings(state,next,{person:partners.find(n=>n.id===who)||null,partners,text:action.type==='free'?ctx.input.inCharacter:'',narration:nv.value.narration,lang,day:clockOf(next).dayOfStory,turn,quietly:unwilling||sceneOver&&!speaksOfCloseness(action.text||'')});
+    }
     // The DM may report what the player did; the engine keeps the record, and only the engine brings the law.
     const lawDay=clockOf(next).dayOfStory,lawRegion=world.regionOf(next.location.placeId),lawNotes=[];
     // What was won, lost or suffered is always on the page, whatever the DM chose to tell.

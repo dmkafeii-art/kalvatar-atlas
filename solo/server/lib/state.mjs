@@ -6,6 +6,7 @@ import { validateFight } from './fight.mjs';
 import { validateLaw } from './crime.mjs';
 import { validateBond, validateKeepsakes } from './romance.mjs';
 import { validateHeart } from './heart.mjs';
+import { validateFeelings } from './feelings.mjs';
 import { validateSecretTies } from './secret-ties.mjs';
 import { validateBill } from './receipts.mjs';
 import { validateRolls } from './table-rolls.mjs';
@@ -183,7 +184,7 @@ export function validateState(state, world) {
     if(n.softCount!=null&&!isInt(n.softCount,1,3)||n.softTurn!=null&&!isInt(n.softTurn,0,1e7))fail('npc nudges');
     if(n.voiceTurn!=null&&!isInt(n.voiceTurn,0,1e9))fail('npc voice');
     if(n.service!=null&&(typeof n.service!=='object'||!Object.hasOwn(SERVICES,n.service.kind)||!isInt(n.service.since,0,1e7)||!isInt(n.service.bits,0,LIMITS.bits)||typeof n.service.paid!=='boolean'))fail('npc agreement');
-    validateBond(n,fail);validateKeepsakes(n,fail);validateSaid(n,fail);validateNight(n,fail);
+    validateBond(n,fail);validateKeepsakes(n,fail);validateSaid(n,fail);validateNight(n,fail);validateFeelings(n,fail);
     if(n.lastExchange!=null&&(!isText(n.lastExchange.player,180)||!isText(n.lastExchange.reply,280)))fail('npc exchange');
   }
   validateDeals(state,world,LIMITS,fail);

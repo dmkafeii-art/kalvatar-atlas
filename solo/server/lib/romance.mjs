@@ -1,6 +1,7 @@
 // Romance between adults: who it is possible with, what the save remembers of it, and how the GM is asked
 // to tell it. Never explicit, never decided by dice, never for anyone who is not clearly an adult.
 import { normalizeNarrative } from '../../character.mjs';
+import { needsRoom } from './feelings.mjs';
 import { tellsNow, quieter, plainMeaning, holdsRule, NO_RULE, saidContext } from './intimate-voice.mjs';
 
 export const BOND_STAGES = Object.freeze(['interest', 'together', 'engaged', 'married', 'ended']);
@@ -77,12 +78,13 @@ export function setBond(state, n, stage, day) {
   return true;
 }
 // The person a private moment is with: whoever answered or was being spoken to, never a guess among a crowd.
-export function privatePartner(state, present, ids) {
+export function privatePartner(state, present, ids, day = null) {
   const p = normalizeNarrative(state.preferences);
   if (p.romance !== 'private') return null;
   if (youngHere(state, present)) return null;
   const id = ids.find(Boolean), n = id && present.find(x => x.id === id);
-  return n && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' ? n : null;
+  // Hurt and unheard, or asking for room, is a no as good as the player's.
+  return n && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' && !(day != null && needsRoom(n, day)) ? n : null;
 }
 export function recordPrivate(state, n, day) {
   const b = bondOf(state, n) || { stage: 'interest', since: day, moments: 0 };
@@ -228,7 +230,6 @@ const BEATS = [
   'they ask what the player likes, and listen', 'the pace changes, slower', 'they notice a mark, a scar or a habit of the player’s and ask its story', 'the room joins in: the lamp, the rain, a board that creaks',
   'they say the player’s name as nobody else does', 'a flash of shyness, or of daring, unusual in them',
 ];
-const TENDER = ['a private joke in passing', 'a hand that finds the player’s for a second', 'they have saved something for the player', 'a look across the others', 'they worry about the player, and hide it badly'];
 const numberOf = id => [...String(id)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
 
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|intim(?:ar\p{L}*|idad|emos|amos|ado|ando|es?)|intimate|mejilla|cheek|labios|lips)(?!\p{L})/u;
@@ -246,12 +247,14 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   // Something concrete was said: it is answered before any mood, beat or initiative of their own.
   const concrete = holds.length > 0;
   // A person, not an echo: how they want, what kind of day they have, and what they do about it unasked.
-  const person = heart ? 'Who they are here: ' + heart.nature + '. ' + heart.detail + ' Longing: ' + heart.longing + '.' + (heart.heat && !concrete ? ' Shameless in their own way: ' + heart.heat + '.' : '') + (concrete ? ' How they answer: ' + heart.answers + '.' : '') + ' Their portrayal wins over any of this.' : '';
+  const person = heart?.sore ? 'Who they are here: ' + heart.nature + '. ' + heart.mood + ' Their portrayal wins over any of this.' : heart ? 'Who they are here: ' + heart.nature + '. ' + (heart.mood || heart.detail) + ' Longing: ' + heart.longing + '.' + (heart.heat && !concrete ? ' Shameless in their own way: ' + heart.heat + '.' : '') + (concrete ? ' How they answer: ' + heart.answers + '.' : '') + ' Their portrayal wins over any of this.' : '';
   const theyBegin = step ? 'They do not wait to be spoken to. Answer the player first, briefly; then this person, unasked, ' + step + '. It is their own act, with its own reason, and it can go wrong. End there: never write the player’s answer.' : '';
+  // What hurts is there in an ordinary talk too, without taking it over.
+  if (heart?.sore && !going && !concrete && !speaksOfMarriage(text)) return ['Answer the matter at hand first.', person, theyBegin, 'If the player reaches for closeness, this person answers from there, and may well say not now. No "interlude".'].filter(Boolean).join(' ');
   if (!bold && !going && !CUE.test(fold(text)) && !speaksOfMarriage(text) && !(b && b.stage !== 'ended' && (alone || recent))) {
     if (step) return [person, theyBegin, 'Suggestion only, never explicit. Mind who is watching.', theirs ? 'Only theirs, if it fits: ' + theirs + '.' : ''].filter(Boolean).join(' ');
     // An ordinary moment between two who are a couple: now and then it shows, without taking over the scene.
-    return isCouple(b) && at % 4 === 0 ? 'These two are a couple. Answer the matter at hand first; then let it show once, in passing and by who they are: ' + TENDER[Math.floor(at / 4) % TENDER.length] + '. Mind who is watching.' + (theirs ? ' Something of theirs, only if it fits: ' + theirs : '') : null;
+    return isCouple(b) && at % 4 === 0 ? 'These two are a couple. Answer the matter at hand first; then let it show once, in passing and by who they are: ' + (heart?.tender || 'a small gesture of their own') + '. Mind who is watching.' + (theirs ? ' Something of theirs, only if it fits: ' + theirs : '') : null;
   }
   return [
     ...(person ? [person] : []),
@@ -264,6 +267,7 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
     ...((going || bold) && !concrete ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
     // An echo now and then; in every reply it would be a tic.
     ...(theirs && at % 4 === 0 ? ['Only theirs, to echo in a word or a gesture, never recited: ' + theirs + '.'] : []),
+    ...(heart?.scene ? [heart.scene] : []),
     ...(going ? ['What the last replies already did, a gesture, a phrase, a question, is spent: do not use it again. If the player agreed to something, it happens now. Something must be different when this reply ends.'] : []),
     ...(said ? [said] : []),
     ...(b && b.stage !== 'ended' ? ['If something is born here that will be only theirs (a nickname, a joke, a confidence, a habit): {"type":"keepsake","npc":id,"text":"one short line in the save language"}. Rarely; never the act.'] : []),
