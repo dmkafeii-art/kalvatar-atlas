@@ -14,7 +14,7 @@ import { asksMaster, cargoLine, masterOrder, npcKey, plans, PLANS, outlook, runM
 import { bankAccess, coinsForBits, coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
-import { nextGrowth, shareDays, personalDetail, socialBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
+import { nextGrowth, shareDays, personalDetail, socialBeat, npcPairBeat, recordSocialTurn, socialContext, bondMood, tieMood } from './social-continuity.mjs';
 import { repeatedRequest, updateRequestStall } from './request-stall.mjs';
 import { krystaAppraisalLore, appraisalText, appraisalMoney, currentKrystaEstimate } from './krysta-appraisal.mjs';
 import { readDeferred, addDebt, payDebts } from './debts.mjs';
@@ -5000,8 +5000,9 @@ export function createEngine({ world, scenarios = [] }) {
        !lineHolds(ctx.input.inCharacter).some(k=>k!=='question')&&
        !narrateCtx.resolution.scene_director&&!narrateCtx.resolution.onward&&
        ctx.sceneScope===narrateBase.sceneScope&&scenePulseDue(pulseFlow)){
-      narrateCtx.resolution.scene_pulse=SCENE_PULSE;
-      if(!tableMark&&!narrateCtx.resolution.unasked){
+      const pair=!tableMark&&npcPairBeat(next,narrateCtx,{turn,nature:n=>natureOf(next,n)});
+      narrateCtx.resolution.scene_pulse=pair||SCENE_PULSE;
+      if(!pair&&!tableMark&&!narrateCtx.resolution.unasked){
         const rolled=rollTable(world,next,{reason:'idle',turn,inn:Boolean(activeInn(next))});
         if(rolled?.row){tableMark=rolled.mark;narrateCtx.tableRoll=rollNote(rolled.row,lang);record.tableRoll={reason:'idle',id:rolled.row.id};}
       }

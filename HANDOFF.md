@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, distinct voices and life between companions (`nova/solo-npc-social-life`)
+
+- `dialogue-voice.mjs` retains canonical portrayals and serious registers; improvised speakers with the same temperament gain a stable cadence based on identity, not a new backstory or catchphrase.
+- `social-continuity.mjs` supplies a short, optional exchange between two **present, met** NPCs: a pair with witnessed exchanges/shared travel, or two current companions who can start with first impressions. Tone comes from the witnessed tie; pair rotation gives other companions room. No automatic friendship or romance, no invented shared incident or retroactive memory, no secret-tie disclosure. Existing social initiative no longer claims an old joke already exists.
+- The existing quiet public scene pulse (every fifth beat, no recent progress) selects the pair in place of its ambient text/roll, never when a different initiative already owns the slot. Deliberately narrow EN/ES passive-action cues, not questions, requests or mixed actions. Existing scene, private/romantic, check, commerce, law and travel exclusions remain authoritative. Not a separate filter or model call. No prompt templates or budgets changed; no state schema changes.
+- `server-npc-social-life-check.mjs`: 42 assertions, including actual engine-to-prompt delivery in both languages, distinct same-temperament cues, pair rotation, secret ties, blocked requests and no extra model calls. All 157 non-browser check scripts passed, including 1,800-turn truth soak (181 assertions); 827 rule and 476 character assertions, catalog and client/staging preparation passed. The cue is optional; it does not guarantee the real model produces the desired lines. Live model samples and local browser/deployment remain untested. No private save or diary material.
+- Identity work stays separate in #337. Integrated Flare #340; test-merge clean.
+
+
 
 ## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
 
