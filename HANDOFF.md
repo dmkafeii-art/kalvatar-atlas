@@ -53,6 +53,17 @@ Kafeii: make sure it does not happen again. The cause was wider than one name: o
 - Nova: please do not answer an aside with a promise to remember; the server's line already says what is kept. No prompt text, model or budget change.
 - Tests: `server-kept-word-check.mjs`, with a GM that always says "understood" and never helps. Not measured with the real model.
 
+## 29 Dec 2026: Flare, Accounts in the journal (`flare/solo-accounts`)
+
+- New journal tab, Cuentas / Accounts: credit by house and place, work paid and until which day, hired services, debts, and the last 40 movements. Client in `renderAccounts`, view in `playerView().accounts` and `.credit`.
+- `server/lib/accounts.mjs`: optional `state.accounts {wages,log}`, validated; older saves open with an empty tab.
+- Wages are read in the story for one person or several ("1 Ancla a cada una … por un mes de trabajo") and paid all or nothing. Before, "each" charged one share to a single bill. An amount that could be shared either way moves nothing and asks.
+- "(hoy le pagué a X y a Y un mes de trabajo)" records without charging, and repeating it does not add time. A new real payment extends the time.
+- Wages promised ("te voy a pagar…") were charged on the spot as a month of rent; work is no longer read as rent or as goods from a stall (`readWork`, `wagesPromised`). Somebody already paid is not hired and charged by the day on top.
+- The GM sees `wages.paid` with the days left for whoever is present.
+- An NPC memory no longer says "Received undefined Bits".
+- Check: `node solo/tests/server-accounts-check.mjs`.
+
 ## 29 Dec 2026: Flare, real accounts with keepers (`flare/solo-tabs`)
 
 - Credit left with an innkeeper lived only in the prose: the GM honoured it in words and the table charged the purse again. `server/lib/tabs.mjs` makes it state: `state.tabs [{npc,name,placeId,bits,turn}]`, optional, at most 12. Older saves are unchanged.

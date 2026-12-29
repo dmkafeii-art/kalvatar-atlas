@@ -12,6 +12,7 @@ import { validateBill } from './receipts.mjs';
 import { validateMementos } from './mementos.mjs';
 import { validateKnownAs } from './known-as.mjs';
 import { validateTabs } from './tabs.mjs';
+import { validateAccounts } from './accounts.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateHoldings } from './holdings.mjs';
@@ -197,7 +198,7 @@ export function validateState(state, world) {
   validateRolls(state,fail);
   // Left by the first version of the table games, which counted bets. Nothing reads it.
   delete state.gaming;
-  validateDebts(state,LIMITS,fail);validateTabs(state,LIMITS,fail);
+  validateDebts(state,LIMITS,fail);validateTabs(state,LIMITS,fail);validateAccounts(state,LIMITS,fail);
   validateFight(state,fail);
   if(state.history?.intimate!=null){const h=state.history.intimate;if(typeof h!=='object'||!Object.hasOwn(state.npcs,h.npc)||(h.participants!==undefined&&(!Array.isArray(h.participants)||h.participants.length!==2||new Set(h.participants).size!==2||!h.participants.includes(h.npc)||h.participants.some(id=>!Object.hasOwn(state.npcs,id))))||!isInt(h.turn,0,1e7)||!world.isPlace(h.placeId)||h.siteId!=null&&typeof h.siteId!=='string')fail('intimate scene');}
   validateLaw(state,world,LIMITS,fail);
