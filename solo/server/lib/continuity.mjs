@@ -9,7 +9,7 @@
 // Hard limits, by construction: nothing here can add or remove coins, items, health, quests, rewards,
 // standing or time. A recovered agreement is recorded as already settled, so it can never be charged twice.
 import { saidBy } from './bound.mjs';
-import { foldNpcName, canonIdentity } from './npc-names.mjs';
+import { foldNpcName, canonIdentity, invalidParsedNpcName } from './npc-names.mjs';
 
 export const fold = v => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’]/g, "'").trim();
 const both = v => typeof v === 'string' ? [v] : [v?.en, v?.es].filter(Boolean);
@@ -189,6 +189,7 @@ const RE = {
 };
 const ASKS_NAME = /\b(?:your name|who are you|what (?:do|should) (?:i|we) call you|introduce yourself|como (?:te|se) llama[s]?|tu nombre|su nombre|quien eres|quien es usted|como (?:te|le) (?:digo|decimos|llamo)|presentate)\b/u;
 export function properName(raw) {
+  if(invalidParsedNpcName(raw))return null;
   let words = String(raw || '').replace(/[’']s$/u, '').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').split(/\s+/u).filter(Boolean);
   while (words.length > 1 && TITLES.has(fold(words[0]))) words = words.slice(1);
   // "Nadie dice", "Then Tavi": a sentence opener is not part of the name.
@@ -197,11 +198,11 @@ export function properName(raw) {
   if (words.length === 1 && (NOT_NAMES.has(fold(words[0])) || TITLES.has(fold(words[0])) || words[0].length < 2)) return null;
   // "Vale" alone is Spanish for okay; after a given name it is a surname (Nessa Vale).
   if (words.some((w, i) => NOT_NAMES.has(fold(w)) && !/^(?:de|del|of)$/u.test(w) && !(i && fold(w) === 'vale'))) return null;
-  return words.join(' ');
+  return invalidParsedNpcName(words.join(' '))?null:words.join(' ');
 }
 const first = name => foldNpcName(name).split(' ')[0];
 export const sameName = (npc, name) => { const f = foldNpcName(name); return both(npc?.name).some(n => { const full = foldNpcName(n); return full === f || first(n) === f || full === first(name) || first(n) === first(name) && (full.split(' ').length === 1 || f.split(' ').length === 1); }); };
-export const knownAs = (state, name) => Object.values(state.npcs || {}).filter(n => sameName(n, name));
+export const knownAs = (state, name) => invalidParsedNpcName(name)?[]:Object.values(state.npcs || {}).filter(n => sameName(n, name));
 
 const compiled = new Map();
 const named = (key, name, build) => { const k = key + '|' + name; let re = compiled.get(k); if (!re) { if (compiled.size > 300) compiled.clear(); compiled.set(k, re = build(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); } re.lastIndex = 0; return re; };
@@ -432,7 +433,7 @@ export const isContactName = (state, name) => (state.personalContacts || []).som
 export const isImprovised = (state, n) => Boolean(n && n.saveLocal && !n.entry && n.id.startsWith('local:scene:') && !(state.personalContacts || []).some(c => c.id === n.id));
 export const nextSceneId = (state, limit) => { for (let i = 1; i <= limit; i++) if (!state.npcs['local:scene:' + i]) return 'local:scene:' + i; return null; };
 export function registerPerson(state, { name = null, role = null, serviceKind = null, placeId, siteId, turn, limit, status = 'present' }) {
-  if (Object.keys(state.npcs).length >= limit) return null;
+  if (name&&invalidParsedNpcName(name)||Object.keys(state.npcs).length >= limit) return null;
   const id = nextSceneId(state, limit);
   if (!id) return null;
   const work = role || (serviceKind ? SERVICES[serviceKind].role : { en: 'Someone you met', es: 'Alguien que conociste' });

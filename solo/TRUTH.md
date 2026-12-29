@@ -55,6 +55,10 @@ The other half of the loops: the player asks for something ordinary that no list
 
 A paid room may have an optional `secondGuestId`, written only by the explicit two-companion return action. It describes who is physically inside, never permission for romance. Clear it when the room shuts or a guest goes away; keep the other guest if still present. An active shared moment keeps optional `history.intimate.participants` (the two NPC IDs). The truth pass closes the moment if the present cast differs or the place ceases to be private. `closeness.mjs` remains the authority for opening, continuing and closing a romantic moment; no new required fields on old saves.
 
+## Improvised identities (Nova)
+
+An exact invalid lexical name is never a new named actor. Legacy unestablished generic records with such names are quarantined by the truth pass, retaining IDs and memories while removing them from the present cast and derived social relationships. Unnamed real strangers, relatives, player-confirmed identities and people with commitments are protected. A view may apply the repair to a copy; the next normal turn persists it. This does not edit earlier journal text.
+
 ## Old saves
 
 No migration and no new required field. A save that disagrees with itself is settled the next time it is played; coins, things, party and journal are not touched. False lines that are already in an old save's memory are not hunted down: they age out, or the player corrects them.

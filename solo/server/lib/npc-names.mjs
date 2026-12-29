@@ -13,6 +13,10 @@ export const NAME_ROLES=Object.freeze({
  guard:{en:'Guard',es:'Guardia'},
 });
 export const foldNpcName = v => String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// These exact lexical fragments are not personal names. A role such as "man"
+ // remains legal for a genuinely unnamed actor; it is never a proper-name candidate.
+const FRAGMENTS = new Set('te se todavia aun hombre mujer man woman he she they you me him her them it still yet entonces luego despues ahora then now'.split(' '));
+export const invalidParsedNpcName = name => FRAGMENTS.has(foldNpcName(name));
 const variants=v=> typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(variants):v&&typeof v==='object'?[...variants(v.en),...variants(v.es)]:[];
 function add(set,v){for(const name of variants(v)){const f=foldNpcName(name);if(f){set.add(f);for(const part of f.split(' '))set.add(part);}}}
 const canonCache=new WeakMap();

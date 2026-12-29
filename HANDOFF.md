@@ -1,6 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
 
+## 29 Dec 2026 — Nova, NPC identity and household speech (`nova/solo-npc-identity`)
+
+- Kafeii observed a parent's line attributed to the daughter and lexical fragments in Relationships. No player save or transcript has been committed; tests use synthetic dialogue.
+- `npc-names.mjs` owns the narrow EN/ES invalid-name vocabulary; `continuity.mjs` rejects it both when parsing names and when registering a named improvised person, including journal recovery. An actual unnamed stranger can still be registered by role and later introduce themselves.
+- `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
+- `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
+- No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
+
 ## 28 Dec 2026 — Nova, three-adult shared romance (`nova/solo-group-relationships`)
 
 - Based on #334, Flare's unified closeness gate. `private-group` is a real private interior with exactly two established adult NPC partners and the adult player; it is not consent. `closeness.mjs` alone opens/continues/closes: explicit shared invitation, separately attributed affirmative words from both partners in that reply, no hesitation, no paused or hurt partner. Neither a bond, a model cue, nor entering a room is agreement. Non-graphic romance and player-chosen fade only. An extra person, absence or refusal stops the shared moment; no automatic conversion to a pair.
