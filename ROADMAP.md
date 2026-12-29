@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (28 Dec):** a ship of one's own: name, cabin, captain and crew on wages, cargo between islands at the Atlas's prices, storms; the truth gate now checks which island the player is on. Branch `flare/solo-ship`.
 - **Merged — Flare (28 Dec):** the note, flower or shell somebody gives you is really among your things, with who gave it and what it says. Branch `flare/solo-mementos`.
 - **In review — Nova, 28 Dec:** support three-adult shared non-graphic romantic moments in established private interiors, with independent agreement and continuity. `nova/solo-group-relationships`.
 - **Merged — Flare (28 Dec):** one authorization for private moments, eight ways of showing affection, love and anger at once, jealousy, making up and room; twelve DM Lab scenes. Includes Nova's #332 and #333. Branch `flare/solo-bonds`.

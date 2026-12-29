@@ -1,6 +1,19 @@
 # HANDOFF.md: who is doing what right now
 
 
+## 28 Dec 2026: Flare, a ship of one's own (`flare/solo-ship`)
+
+A hull bought under Property can now be the player's to command, not only an investment. `ship.mjs`, on top of `holdings.mjs`; older saves and hulls that "sail for you" are unchanged.
+
+- **Command:** name it (in the panel, or by christening it in the story), and its **cabin** becomes a personal place, private, that moves with the ship. The hull stops earning by itself. It can be given back or sold when the hold is empty and wages are paid.
+- **People:** a crew (required to sail) and a hired captain, a real person of the save who lies where the ship lies. Wages by the day, settled each Coinsday **from savings only**, never the purse; what is missing stays owed and is paid with a button. More than a month owed and the crew will not leave port.
+- **Sailing:** `travel:<to>:own` on every Atlas route, at the Atlas's rations (two Bits a head a day). Never on Graveday. "Zarpamos hacia Bastión del Sol" is an order resolved locally; if it cannot be done, the player is told why. A sloop only makes crossings of up to 10 days.
+- **Trade:** 25 goods, bought where the `trade-of-…` entries say they come from and sold at those entries' prices (Goldwind a third above a common port, a tenth to factor and harbor). A port that has had enough of one thing pays less for two months.
+- **Weather:** the server's dice. A storm costs a tenth of the hull (Atlas) and a quarter of the hold; a captain halves the odds or better; a Vanris storm-hull does not break. The GM receives the facts in `resolution.voyage` and may add no other damage.
+- **The gate now knows the islands:** arriving at another town or port that the engine did not sail to is cut, on land and at the end of a crossing (this closes the gap listed in TRUTH.md). Dialogue, maps, paintings and memories stand.
+- **Flare's inventions, for Kafeii to confirm:** lot and hold sizes, crew sizes of the smaller hulls, storm odds, glut, that furs, masts and tartan are sold at Greyhaven, Stormreach or Ironfort (Northreach is not a port in the route data), and the eight captains' names. They are save-local, not canon.
+- Tests: `server-ship-check.mjs`, both languages. A full hold from Southhaven to Goldwind leaves about 8% of a coaster's price a month after wages, 4.5% for a merchantman. No prompt, model or budget change. Not measured with the real model. Known limits: a crossing is still one turn (no scenes day by day at sea); no insurance yet.
+
 ## 28 Dec 2026: Flare, the small things people give you (`flare/solo-mementos`)
 
 A note, a flower, a ribbon or a shell somebody gives the player in the story is now really among their things. `mementos.mjs` reads it from the finished prose, just before the gate, so "you put the note in your pocket" is true and stays.
