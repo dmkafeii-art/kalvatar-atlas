@@ -10,7 +10,7 @@ import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText
 import { runShareOuts, investmentContext } from './working-account.mjs';
 import { runHoldings, holdingsContext, holdingsView, kindOf } from './holdings.mjs';
 import { christening, followCabins, sail, sailings, voyageText, RIGS } from './ship.mjs';
-import { asksMaster, cargoLine, masterOrder, npcKey, plans, PLANS, runMasters, seafarers, voyages, wantedChest } from './ship-master.mjs';
+import { asksMaster, cargoLine, masterOrder, npcKey, plans, PLANS, outlook, runMasters, seafarers } from './ship-master.mjs';
 import { bankAccess, coinsForBits, coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
@@ -486,13 +486,15 @@ export function createEngine({ world, scenarios = [] }) {
     for(const x of all){
       const to=world.entry(x.to).title,reason=x.reason||(graveday?'graveday':state.purse.bits<x.bits?'purse':null);
       add({id:'travel:'+x.to+':own'+(x.holding===ids[0]?'':':'+x.holding),kind:'travel',to:x.to,mode:'own',days:x.days,price:x.bits,sail:{holding:x.holding,to:x.to,days:x.days},
-        label:{en:'Sail the '+x.name+' to '+to.en+': '+x.days+(x.days===1?' day, ':' days, ')+checkoutMoney(x.bits,'en')+' in rations',es:'Navega en '+x.name+' a '+to.es+': '+x.days+(x.days===1?' día, ':' días, ')+checkoutMoney(x.bits,'es')+' de raciones'},
+        label:{en:'Sail the '+x.name+' to '+to.en+': '+x.days+(x.days===1?' day, ':' days, ')+checkoutMoney(x.bits,'en')+' in rations, uninsured',es:'Navega en '+x.name+' a '+to.es+': '+x.days+(x.days===1?' día, ':' días, ')+checkoutMoney(x.bits,'es')+' de raciones, sin seguro'},
         minutes:x.days*MINUTES_PER_DAY,keywords:['sail','my ship','navega','mi barco',x.name.toLowerCase(),to.en.toLowerCase(),to.es.toLowerCase()],available:!reason,reason,
         outcome:{text:null,effects:[{type:'bits',delta:-x.bits,why:'rations'},{type:'move',placeId:x.to,siteId:x.siteId}]},source:x.source});
     }
   }
   const shipsHere=state=>(state.holdings?.list||[]).filter(h=>h.ship&&!h.ship.run&&h.placeId===state.location.placeId);
   const firstName=n=>({en:n.name.en.split(' ')[0],es:n.name.es.split(' ')[0]});
+  // Clean: after wages, bond and rations. A crossing without cargo says what it costs and what waits at the other end.
+  const clean=(v,l)=>{const m=n=>checkoutMoney(n,l),es=l==='es';return (v.net>0?es?'; ganancia limpia: unas '+m(v.net):'; clean profit: about '+m(v.net):v.net<0?es?'; este tramo cuesta '+m(-v.net):'; this leg costs '+m(-v.net):'')+(v.net<=0&&v.next?es?' y el siguiente deja unas '+m(v.next.net)+' limpias':' and the next brings about '+m(v.next.net)+' clean':'');};
   // What the captain proposes from this port, and the orders that put people in charge of the ship. A plan is one tap:
   // the hold is filled, the ship sails and the cargo is sold on arrival.
   function masterActions(state,add,graveday){
@@ -505,17 +507,17 @@ export function createEngine({ world, scenarios = [] }) {
         order('captain','','Hire a captain for the '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'en')+' a month)','Contrata a alguien que capitanee '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'es')+' al mes)');
       }
       if(!x.crew)continue;
-      const stop=sailings(world,state).find(a=>a.holding===h.id)?.reason||(graveday?'graveday':null),best=plans(world,state,h,{money:Math.max(state.purse.bits,savings)}).slice(0,PLANS);
+      const stop=sailings(world,state).find(a=>a.holding===h.id)?.reason||(graveday?'graveday':null),best=plans(world,state,h,{money:Math.max(state.purse.bits,savings),heads}).slice(0,PLANS);
       for(const v of best){
-        const rations=world.fare('own',v.days,h.placeId,v.to).bits*heads,purse=state.purse.bits>=v.cost+rations,to=world.entry(v.to).title,hold=l=>v.load.length?cargoLine(v.load,l):l==='es'?'sin carga'+(v.next?', y de allí '+cargoLine(v.next.load.slice(0,1),l)+' a '+world.entry(v.next.to).title.es:''):'empty'+(v.next?', and from there '+cargoLine(v.next.load.slice(0,1),l)+' to '+world.entry(v.next.to).title.en:'');
-        add({id:'voyage:'+h.id+':'+v.to,kind:'travel',to:v.to,mode:'own',days:v.days,price:rations,sail:{holding:h.id,to:v.to,days:v.days,load:v.load,from:purse?'purse':'savings',sell:true},shipPlan:h.id,
-          label:{en:(who?who.en+' proposes '+to.en:'A trading voyage to '+to.en)+': '+hold('en')+'; '+v.days+(v.days===1?' day':' days')+(v.gain>0?'; about '+checkoutMoney(v.gain,'en')+' of profit':''),es:(who?who.es+' propone '+to.es:'Viaje de comercio a '+to.es)+': '+hold('es')+'; '+v.days+(v.days===1?' día':' días')+(v.gain>0?'; unas '+checkoutMoney(v.gain,'es')+' de ganancia':'')},
+        const rations=2*v.days*heads+v.bond,purse=state.purse.bits>=v.cost+rations,to=world.entry(v.to).title,hold=l=>v.load.length?cargoLine(v.load,l):l==='es'?'sin carga'+(v.next?', y de allí '+cargoLine(v.next.load.slice(0,1),l)+' a '+world.entry(v.next.to).title.es:''):'empty'+(v.next?', and from there '+cargoLine(v.next.load.slice(0,1),l)+' to '+world.entry(v.next.to).title.en:'');
+        add({id:'voyage:'+h.id+':'+v.to,kind:'travel',to:v.to,mode:'own',days:v.days,price:rations,sail:{holding:h.id,to:v.to,days:v.days,load:v.load,from:purse?'purse':'savings',sell:true,insured:true},shipPlan:h.id,
+          label:{en:(who?who.en+' proposes '+to.en:'A trading voyage to '+to.en)+': '+hold('en')+'; '+v.days+(v.days===1?' day':' days')+clean(v,'en'),es:(who?who.es+' propone '+to.es:'Viaje de comercio a '+to.es)+': '+hold('es')+'; '+v.days+(v.days===1?' día':' días')+clean(v,'es')},
           minutes:v.days*MINUTES_PER_DAY,keywords:['trade','voyage','comerciar','viaje',to.en.toLowerCase(),to.es.toLowerCase()],available:!stop&&state.purse.bits>=rations,reason:stop||(state.purse.bits>=rations?null:'purse'),
           outcome:{text:null,effects:[{type:'bits',delta:-rations,why:'rations'},{type:'move',placeId:v.to,siteId:v.to==='goldwind'?'sentinel-docks':null}]}});
       }
       if(cap)for(const reach of ['near','far']){
-        const from=savings>=state.purse.bits?'savings':'purse',most=Math.max(savings,state.purse.bits),chest=most?wantedChest(world,state,h,reach,most):0;if(!chest)continue;
-        order('trade',':'+reach+':'+chest+':'+from,'Let '+who.en+' trade alone with the '+x.name+(reach==='near'?', close to home':', wherever pays best')+' (chest: '+checkoutMoney(chest,'en')+' from your '+(from==='savings'?'savings':'purse')+')','Que '+who.es+' comercie por su cuenta con '+x.name+(reach==='near'?', cerca de casa':', donde más se gane')+' (caja: '+checkoutMoney(chest,'es')+' de '+(from==='savings'?'tus ahorros':'tu bolsa')+')',!h.owed,h.owed?'ship_hurt':null);
+        const from=savings>=state.purse.bits?'savings':'purse',see=outlook(world,state,h,reach,Math.max(savings,state.purse.bits));if(!see)continue;const chest=see.chest;
+        order('trade',':'+reach+':'+chest+':'+from,'Let '+who.en+' trade alone with the '+x.name+(reach==='near'?', close to home':', wherever pays best')+' (chest: '+checkoutMoney(chest,'en')+' from your '+(from==='savings'?'savings':'purse')+'; about '+checkoutMoney(see.month,'en')+' clean a month)','Que '+who.es+' comercie por su cuenta con '+x.name+(reach==='near'?', cerca de casa':', donde más se gane')+' (caja: '+checkoutMoney(chest,'es')+' de '+(from==='savings'?'tus ahorros':'tu bolsa')+'; deja unas '+checkoutMoney(see.month,'es')+' limpias al mes)',!h.owed,h.owed?'ship_hurt':null);
       }
     }
     for(const h of (state.holdings?.list||[]).filter(h=>h.ship?.run&&!h.ship.run.back))add({id:'holding:ship:recall:'+h.id,kind:'ship',minutes:0,quiet:true,available:true,reason:null,label:{en:'Call the '+h.ship.name+' back',es:'Haz volver '+h.ship.name},outcome:{text:null,effects:[]}});
@@ -3774,11 +3776,13 @@ export function createEngine({ world, scenarios = [] }) {
     return more?{...done,fact:{en:done.fact.en+' '+more.en,es:done.fact.es+' '+more.es}}:done;
   }
   // On arrival the captain sells whatever has a fair price here.
-  function sellHold(next,hid,loaded,turn){
+  function sellHold(next,hid,loaded,turn,turnCosts=0){
     const h=next.holdings.list.find(q=>q.id===hid),before=next.purse.bits;let spent=0;
     for(const c of holdingsView(world,next).list.find(q=>q.id===hid)?.ship?.cargo||[])if(c.saleBits>c.costBits/2&&!applyBanking(world,next,'holding:ship:unload:'+hid+':'+c.id+':'+c.lots,turn,LIMITS).error)spent+=c.costBits;
-    const got=next.purse.bits-before,net=got-spent,left=h.ship.cargo;
-    const say=l=>[loaded.length?(l==='es'?'Se cargó: ':'Loaded: ')+cargoLine(loaded,l)+'.':'',got?(l==='es'?'Vendido al llegar: ':'Sold on arrival: ')+coinMoney(got,l)+(l==='es'?', a tu bolsa. '+(net>=0?'Ganancia: ':'Pérdida: '):', to your purse. '+(net>=0?'Profit: ':'Loss: '))+coinMoney(Math.abs(net),l)+'.':'',left.length?(l==='es'?'Queda en la bodega: ':'Still in the hold: ')+cargoLine(left,l)+'.':''].filter(Boolean).join(' ');
+    // The crew is paid on the quay, out of what the cargo fetched.
+    const got=next.purse.bits-before,wages=Math.min(h.ship.wages||0,got),fed=turnCosts;if(wages){const bits=h.ship.wages;if(bits<=got)applyBanking(world,next,'holding:ship:wages:'+hid+':purse',turn,LIMITS);}
+    const crew=h.ship.wages?0:wages,net=got-spent-crew-fed,left=h.ship.cargo;
+    const say=l=>[loaded.length?(l==='es'?'Se cargó: ':'Loaded: ')+cargoLine(loaded,l)+'.':'',got?(l==='es'?'Vendido al llegar: ':'Sold on arrival: ')+coinMoney(got,l)+(l==='es'?', a tu bolsa. '+(crew?'Sueldos del viaje, ya pagados: '+coinMoney(crew,l)+'. ':'')+(net>=0?'Ganancia limpia: ':'Pérdida: '):', to your purse. '+(crew?'Wages of the voyage, already paid: '+coinMoney(crew,l)+'. ':'')+(net>=0?'Clean profit: ':'Loss: '))+coinMoney(Math.abs(net),l)+'.':'',left.length?(l==='es'?'Queda en la bodega: ':'Still in the hold: ')+cargoLine(left,l)+'.':''].filter(Boolean).join(' ');
     return {en:say('en'),es:say('es')};
   }
   function settleBanking(state,action){
@@ -4545,7 +4549,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(shipOrdered?.error)record.rejected.push({stage:'interpret',why:'ship order refused: '+shipOrdered.error});
     // The player's own ship crosses with them: hull, cabin, captain and hold, and whatever the sea did to it.
     const voyage=selected?.sail&&!restoring&&!oocOnly&&next.location.placeId===selected.sail.to?sail(world,next,selected.sail,turn,luck,kindOf,{limits:LIMITS}):null;
-    const traded=voyage&&selected.sail.sell?sellHold(next,selected.sail.holding,loaded,turn):null;
+    const traded=voyage&&selected.sail.sell?sellHold(next,selected.sail.holding,loaded,turn,selected.price||0):null;
     if(selected?.wed&&!restoring&&!oocOnly){
       const n=next.npcs[selected.npc],day=clockOf(next).dayOfStory;
       if(setBond(next,n,'married',day)){
