@@ -40,16 +40,29 @@ const serious = {
   'albion-tempest':'Acknowledge the difficult part in one quiet, courteous sentence.',
   'dante':'Drop the banter. Keep the easy cadence and say the difficult thing plainly.'
 };
+// A stable delivery habit, not a new personality, accent, backstory or catchphrase.
+const cadences=[
+  'short sentences, concrete nouns','measured sentences, exact verbs','one observation before the point',
+  'direct answer, then a reason','gentle hedging, then a clear answer','plain words, deliberate pauses',
+  'quick clauses, a crisp ending','specific details, little ornament','a quiet aside, then the point',
+  'complete sentences, restrained emphasis','answer in few words, then elaborate if needed','unhurried clauses, a definite finish'
+];
+const cadence=id=>cadences[[...id].reduce((h,c)=>(Math.imul(h,31)+c.codePointAt(0))>>>0,0)%cadences.length];
+export function speakerCue(ctx,id,nature) {
+  const speaker=ctx.npcs?.find(n=>n.id===id);
+  if(!speaker)return null;
+  const key=speaker.identity?.atlasRef||speaker.identity?.entry||id;
+  const canonical=voices.get(key);
+  return canonical?canonical.split('. ')[0].replace(/\.$/u,''):((nature&&delivery[nature]?nature+', ':'')+cadence(id));
+}
 export function voiceDirection(ctx,id,nature,kinds=[]) {
   const speaker=ctx.npcs?.find(n=>n.id===id);
   if(!speaker)return null;
-  const identity=speaker.identity||{};
-  const key=identity.atlasRef||identity.entry||id;
+  const key=speaker.identity?.atlasRef||speaker.identity?.entry||id;
   const sensitive=kinds.some(k=>['confidence','sorry','love','refusal'].includes(k));
   const cue=sensitive
-    ? Object.hasOwn(serious,key)?serious[key]:'Keep their usual register. Answer sincerely without teasing or a punchline.'
-    :voices.get(key)||delivery[nature];
-  if(!cue)return null;
+    ? Object.hasOwn(serious,key)?serious[key]:'Keep their register; answer sincerely, without teasing.'
+    :voices.get(key)||[delivery[nature],cadence(id)+'.'].filter(Boolean).join(' ');
   const framing=sensitive?'':prose[ctx.preferences?.narrator]||'';
-  return [cue,framing,'Follow their portrayal. Vary openings. Avoid stock gestures and catchphrases.'].filter(Boolean).join(' ');
+  return [cue,framing,'Follow portrayal; vary openings, no stock gestures.'].filter(Boolean).join(' ');
 }
