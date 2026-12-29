@@ -62,7 +62,7 @@ import { rememberNight, nightRule, metAfter, speaksOfNight } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
-import { eligible, intimateWith as momentWith, momentStep } from './closeness.mjs';
+import { eligible, intimateWith as momentWith, momentStep, momentIds, groupEligible, groupInvitation, groupMomentAction, groupSceneRule } from './closeness.mjs';
 import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
@@ -1417,7 +1417,7 @@ export function createEngine({ world, scenarios = [] }) {
   const withNote = (state, n, identity) => noteOf(state, n.id) ? { ...(identity || { saveLocal: true }), playerNotes: noteOf(state, n.id) } : identity;
   const privateScene = state => Boolean(privateInterior(state));
   const physicallyHere = state => Object.values(state.npcs).filter(n => privateScene(state)
-    ? [privateInterior(state).guestId,privateInterior(state).hostId].includes(n.id) && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
+    ? [privateInterior(state).guestId,privateInterior(state).secondGuestId,privateInterior(state).hostId].includes(n.id) && n.met && !isOff(n) && (n.status==='present'||(n.status==='companion'&&state.party.companions.includes(n.id)))
     : n.status === 'companion' && !isOff(n) || n.status !== 'companion' && (n.shopKind?publicKeeper(state)?.id===n.id:!publicKeeper(state)&&n.status === 'present' && n.placeId === here(state).placeId && (!n.siteId || n.siteId === here(state).siteId)));
   // The room, inn, shop or home somebody stayed in; a street or a district is not a place to find them again.
   const spotOf = state => { const inside=privateInterior(state),keeper=publicKeeper(state),id=inside?'in:'+(inside.id||'room'):keeper?'at:'+keeper.id:null; return id?[state.location.placeId,state.location.siteId||'',id].join('|').slice(0,240):null; };
@@ -1586,6 +1586,11 @@ export function createEngine({ world, scenarios = [] }) {
     for(const n of npcsHere(state).filter(n=>(eligibleRoomGuest(state,n)||mates.includes(n))&&!isYoung(state,n))){
       if(r.invitedId===n.id||mates.includes(n))row('return:'+n.id,{en:'Go to your room with '+n.name.en,es:'Ve a tu cuarto con '+n.name.es},r.guests?.includes(n.id)?{en:n.name.en+' comes with you to the room you paid for you both.',es:n.name.es+' va contigo al cuarto que pagaste para los dos.'}:n===friend?{en:n.name.en+' goes up to the room with you.',es:n.name.es+' sube contigo al cuarto.'}:{en:n.name.en+' agreed to talk in private and accompanies you to your paid room.',es:n.name.es+' aceptó conversar en privado y te acompaña a tu cuarto pagado.'},duration,move,{npc:n.id});
       else row('invite:'+n.id,{en:'Invite '+n.name.en+' to talk in your room',es:'Invita a '+n.name.es+' a conversar en tu cuarto'},null,2,[],{npc:n.id});
+    }
+    const together=npcsHere(state).filter(n=>n.status==='companion'&&n.met&&n.saveLocal&&!n.shopKind&&!n.service&&!isOff(n)&&!isYoung(state,n)&&isCouple(bondOf(state,n)));
+    if(together.length===2){
+      const [a,b]=together;
+      row('return:group',{en:'Go to your room with '+a.name.en+' and '+b.name.en,es:'Ve a tu cuarto con '+a.name.es+' y '+b.name.es},{en:'The three of you go to your already-paid room to spend time together.',es:'Los tres entran en tu cuarto ya pagado para pasar tiempo juntos.'},duration,move,{npc:a.id,secondGuest:b.id});
     }
     if(mates.length)alone();
   }
@@ -2126,7 +2131,8 @@ export function createEngine({ world, scenarios = [] }) {
     const social=open.filter(a=>a.kind==='social');
     const reserved=social.length?2:0, out=[];
     const add=(a,cap)=>{if(a&&out.length<cap&&!out.some(x=>x.id===a.id))out.push(a)};
-    add(open.find(a=>a.id==='romance:fade'),5-reserved);
+    add(open.find(a=>a.id==='romance:fade'||a.id==='romance:group'),5-reserved);
+    add(open.find(a=>a.id==='lodging:return:group'),5-reserved);
     if(search)add(search,5-reserved);
     if(lead)add(ordinary.find(a=>a.id===lead),5-reserved);
     for(const ch of preferred)add(ordinary.find(a=>a.id===ch.id),5-reserved);
@@ -2234,9 +2240,10 @@ export function createEngine({ world, scenarios = [] }) {
     const fight=inFight(state)?fightHere(state):[],law=lawHere(state),stopped=Boolean(lawStop(state))||fight.length>0;
     // Sending your partner away is possible, never a suggestion.
     const list=affordancesOpen(state,catalog).map(a=>a.kind==='dismiss'&&isCouple(bondOf(state,state.npcs[a.npc]))?{...a,quiet:true}:a);
-    const close=!stopped&&intimateWith(state,npcsHere(state));
+    const occupants=npcsHere(state),close=!stopped&&intimateWith(state,occupants);
+    const shared=!stopped&&!close&&state.status==='active'&&groupEligible(state,occupants,{inside:privateScene(state),day:clockOf(state).dayOfStory});
     const betrothed=!stopped&&state.status==='active'?npcsHere(state).filter(n=>bondOf(state,n)?.stage==='engaged').map(wedAction):[];
-    return [...(close?[fadeAction(close)]:[]),...betrothed,...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
+    return [...(close?[fadeAction(close)]:shared?[groupMomentAction(occupants)]:[]),...betrothed,...(stopped?list.map(a=>HELD.has(a.kind)||a.shopVerb||/^(?:lodging:|home:|game:)/u.test(a.id)?{...a,available:false,reason:fight.length?'fight':'law'}:a):list),...fight.map(a=>({...a,stop:true})),...law.map(a=>({...a,...(stopped?{stop:true}:{})}))];
   }
   function affordancesOpen(state,catalog=[]) {
     const b=openBill(state),games=activeInn(state)&&!privateScene(state)?gameChoices(world.regionOf(state.location.placeId)).map(id=>gameTable(state,id)).filter(Boolean):[];
@@ -2571,7 +2578,7 @@ export function createEngine({ world, scenarios = [] }) {
       const seen=open||npcsHere(next).some(x=>x.met&&x.id!==foe.npc&&x.status!=='companion');
       commit(next,'murder',{seen,turn,day,region,victim:foe.npc});
       if(seen)witnessed(before,next,'murder',null,turn,scenario,notes);
-      if(n){next.party.companions=next.party.companions.filter(id=>id!==n.id);n.status='gone';if(next.history.focus===n.id)next.history.focus=null;for(const p of [next.lodging,...(next.personalPlaces||[])].filter(Boolean)){if(p.guestId===n.id)p.guestId=null;if(p.invitedId===n.id)p.invitedId=null;}}
+      if(n){next.party.companions=next.party.companions.filter(id=>id!==n.id);n.status='gone';if(next.history.focus===n.id)next.history.focus=null;clearPrivateGuest(next,n.id);}
       return;
     }
     // Behind a closed door only the other one can tell, and they will.
@@ -2695,7 +2702,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(activeArmory(state)?{armory:{keeper:activeArmory(state).id,name:textOf(activeArmory(state).name,lang),sells:armsRows(state).map(a=>textOf(a.name,lang)+' '+spokenPrice(a.price,lang)).slice(0,12)}}:{}),
       ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang),prices:innPrices(state,lang)}}:{}),
       companions:partyPresence(state).map(n=>({...n,name:textOf(n.name,lang)})),
-      lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,nightsLeft:roomView(state).nightsLeft,...(roomView(state).board.length?{mealsIncluded:roomView(state).board.map(b=>({meal:textOf(b.name,lang),left:b.left,...(b.today?{hadToday:true}:{})}))}:{}),...(roomView(state).shares.length?{alsoPaidFor:roomView(state).shares.map(n=>textOf(n,lang))}:{}),guest:state.lodging.guestId,invited:state.lodging.invitedId}:null,
+      lodging: activeRoom(state)?{paid:true,town:textOf(roomView(state).town,lang),district:textOf(roomView(state).district,lang),inside:activeRoom(state).inside,minutesLeft:roomView(state).minutesLeft,nightsLeft:roomView(state).nightsLeft,...(roomView(state).board.length?{mealsIncluded:roomView(state).board.map(b=>({meal:textOf(b.name,lang),left:b.left,...(b.today?{hadToday:true}:{})}))}:{}),...(roomView(state).shares.length?{alsoPaidFor:roomView(state).shares.map(n=>textOf(n,lang))}:{}),guest:state.lodging.secondGuestId?[state.lodging.guestId,state.lodging.secondGuestId]:state.lodging.guestId,invited:state.lodging.invitedId}:null,
       ...(tradeContext(state)?{trade:tradeContext(state)}:{}),
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
@@ -2896,11 +2903,12 @@ export function createEngine({ world, scenarios = [] }) {
       if(selected?.id==='lodging:rent')next.lodging={placeId:next.location.placeId,siteId:next.location.siteId,paidBits:selected.roomReceipt?.bits??selected.price,startAt:next.time.elapsedMinutes,expiresAt:next.time.elapsedMinutes+1440,inside:true,guestId:selected.alone?null:roommate(before)?.id||null,invitedId:null,...(activeInn(before)?{innId:activeInn(before).id}:{})};
       if(selected?.id==='lodging:rent'&&next.lodging.guestId)placeNpc(next,next.lodging.guestId,next.location.placeId,next.location.siteId);
       const r=activeRoom(next);
-      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;r.invitedId=null;const keeper=!selected.toStreet&&r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
+      if(r&&selected?.id==='lodging:leave'){r.inside=false;r.guestId=null;delete r.secondGuestId;r.invitedId=null;const keeper=!selected.toStreet&&r.innId&&next.npcs[r.innId];if(keeper?.shopKind==='inn'&&keeper.placeId===next.location.placeId&&(keeper.siteId??null)===(next.location.siteId??null)){keeper.status='present';next.history.publicInn=keeper.id;}}
       else if(r&&selected?.id.startsWith('lodging:return')){
-        r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;
+        r.inside=true;r.guestId=selected.npc||null;r.invitedId=null;delete r.secondGuestId;
         if(r.guestId)placeNpc(next,r.guestId,r.placeId,r.siteId);
-      }else if(r&&(moved||selected?.storyTrip)){r.inside=false;r.guestId=null;r.invitedId=null;}
+        if(selected.secondGuest){r.secondGuestId=selected.secondGuest;placeNpc(next,r.secondGuestId,r.placeId,r.siteId);}
+      }else if(r&&(moved||selected?.storyTrip)){r.inside=false;r.guestId=null;delete r.secondGuestId;r.invitedId=null;}
       if(moved||selected?.storyTrip||privateScene(next)||selected?.shopVerb||selected?.kind==='work'||selected?.broker||selected?.id==='look:meal'||selected?.id==='look:krysta-appraiser'){clearPublicInterior(next);if(publicKeeper(before))delete next.history.purchaseOffer;}
     }
   }
@@ -3395,7 +3403,7 @@ export function createEngine({ world, scenarios = [] }) {
     const site=world.siteOf(state.location.placeId,a.id.slice(5)),label=site?.name||site?.label;
     return label?{...a,sceneRoute:true,outcome:{...a.outcome,text:{en:'You arrive at '+label.en+'.',es:'Llegas a '+label.es+'.'}}}:null;
   }
-  function stepOut(state){const r=activeRoom(state);if(r)Object.assign(r,{inside:false,guestId:null,invitedId:null});clearPublicInterior(state);}
+  function stepOut(state){const r=activeRoom(state);if(r){Object.assign(r,{inside:false,guestId:null,invitedId:null});delete r.secondGuestId;}clearPublicInterior(state);}
   const siteNames=state=>(world.place(state.location.placeId)?.sites||[]).flatMap(s=>[s.name?.[state.language]||s.label?.[state.language]]).filter(Boolean);
   // "(quiero llegar a la zapatería YA)", "sí, vamos" to whoever proposed it, or a destination said inside a longer
   // line: the player goes. The same act as writing "vamos a la zapatería", never a promise that it will be settled later.
@@ -4261,7 +4269,8 @@ export function createEngine({ world, scenarios = [] }) {
     // otherwise the invitation is asked, or the person answers here. No move, no charge, no assumed consent.
     if(!resume&&action.type==='free'&&!oocOnly&&state.status==='active'&&selected?.id==='lodging:return'){
       const company=companyIntent(state,ctx),along=!byMyself(ctx.input.inCharacter)&&(!company?.named.length||company.named.includes(roommate(state)?.id))?roommate(state):null;
-      const withThem=along&&offered.find(a=>a.available&&a.id==='lodging:return:'+along.id);
+      const group=offered.find(a=>a.available&&a.id==='lodging:return:group'),both=group&&!byMyself(ctx.input.inCharacter)&&(company?.named.includes(group.npc)&&company.named.includes(group.secondGuest)||/\b(?:with both|with the two of them|the three of us|con amb[oa]s|con l[oa]s dos|l[oa]s tres)\b/u.test(folded(ctx.input.inCharacter)));
+      const withThem=both?group:along&&offered.find(a=>a.available&&a.id==='lodging:return:'+along.id);
       if(withThem){selected=withThem;record.interpretation={affordance:selected.id,intent:ctx.input.inCharacter.slice(0,200),check:null,source:'room-company'};}
       else if(company){
         // "We go up" after paying for two means the two, not the keeper who took the coins.
@@ -4732,8 +4741,8 @@ export function createEngine({ world, scenarios = [] }) {
     if(noBed&&!restoring&&!oocOnly&&!direction)narrateCtx.resolution.no_bed=activeRoom(state)?'The player wants to sleep, but the room they have paid for is somewhere else: nobody has slept and it is still the same hour. Point them there, kindly.':'The player wants to sleep, but no room is paid for here: nobody has slept and it is still the same hour. Show it kindly, and the room that can be rented at the counter.';
     if(!restoring&&!oocOnly&&!direction&&!selected&&!check&&ctx.conversation.lastExchange?.reply&&ctx.sceneScope===narrateBase.sceneScope&&goesOnward(ctx.input.inCharacter)&&unqualifiedForward(ctx.input.inCharacter))narrateCtx.resolution.onward=ONWARD_DIRECTION;
     if(!restoring&&!oocOnly&&(!direction||signal)){
-      const near=(selected?.id==='romance:fade'||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
-      const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=signal==='out'&&(was||Boolean(today))||Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,special=selected?.id==='romance:fade'||selected?.wed;
+      const near=(['romance:fade','romance:group'].includes(selected?.id)||selected?.wed?{id:selected.npc}:null)||narrateCtx.conversation.addressed||narrateCtx.conversation.focus,last=narrateCtx.conversation.lastExchange;
+      const day=clockOf(next).dayOfStory,here=npcsHere(next),was=Boolean(intimateWith(state,npcsHere(state))),said=action.type==='free'?ctx.input.inCharacter:'',today=here.find(n=>n.id===near?.id&&isCouple(bondOf(next,n))&&bondOf(next,n).lastDay===day),over=signal==='out'&&(was||Boolean(today))||Boolean(today)&&movesOn(said)||was&&(movesOn(said)||['move','travel','rest','work','buy','wait'].includes(selected?.kind)),going=was&&!over,sharedAsk=groupEligible(next,here,{inside:privateScene(next),day})&&(selected?.id==='romance:group'||groupInvitation(said)),special=selected?.id==='romance:fade'||selected?.wed||sharedAsk;
       // Nobody in particular was spoken to: whoever shares the player's life may speak first.
       const loved=here.find(n=>n.id===near?.id)||(near?null:here.find(n=>n.id===state.history.intimate?.npc&&was)||here.find(n=>isCouple(bondOf(next,n))))||null;
       sceneOver=over;
@@ -4771,13 +4780,16 @@ export function createEngine({ world, scenarios = [] }) {
       const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],setting:relationshipSetting(next,here,privateScene(next)),bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
+      // A group request is answered by all actual participants, not the current focus.
+      const sharedRule=!unwilling&&!refused&&!over&&groupEligible(next,here,{inside:privateScene(next),day})&&groupSceneRule(here,{requested:sharedAsk,going:going&&momentIds(state.history.intimate).length>1,fading:selected?.id==='romance:fade'&&momentIds(state.history.intimate).length>1});
+      if(sharedRule)narrateCtx.romanceRule=sharedRule;
       // What was said once the scene had closed, and the first time they meet after it.
       if(loved&&!step&&!unwilling&&!nearYoung&&!refused&&!over&&!special&&!going&&!busy&&!signal&&romancePossible(next,loved)&&bondOf(next,loved)&&bondOf(next,loved).stage!=='ended'&&next.preferences.romance==='private'){
         const night=nightRule(next,loved,{day,hour:clockOf(next).time.hour,text:said,alone:here.length===1});
         if(night){narrateCtx.romanceRule=[narrateCtx.romanceRule,night.line].filter(Boolean).join(' ');if(night.morning)metNight=loved.id;}
       }
       // Only the recipient remembers what the player said.
-      const activePartner=was&&state.history.intimate?.npc===loved?.id;
+      const activePartner=was&&momentIds(state.history.intimate).includes(loved?.id);
       if(loved&&(near?.id===loved.id||activePartner)&&!nearYoung&&!signal&&romancePossible(next,loved)){
         const bond=bondOf(next,loved);
         // Even a first private moment can end before a formal bond exists.
@@ -5298,21 +5310,24 @@ export function createEngine({ world, scenarios = [] }) {
     if(tie&&!misvoiced)settleTie(next,tie,{day:clockOf(next).dayOfStory,turn,narration:nv.value.narration});
     if(metNight&&!misvoiced&&next.npcs[metNight])metAfter(next.npcs[metNight]);
     // Left without fading: there is still a day after.
-    if(sceneOver&&state.history.intimate&&!restoring&&next.npcs[state.history.intimate.npc]&&!next.npcs[state.history.intimate.npc].said?.refusal?.paused)rememberNight(next.npcs[state.history.intimate.npc],clockOf(next).dayOfStory,'');
+    if(sceneOver&&!restoring)for(const id of momentIds(state.history.intimate)){const n=next.npcs[id];if(n&&!n.said?.refusal?.paused)rememberNight(n,clockOf(next).dayOfStory,'');}
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
     // Whether a private moment opens, goes on or stops is read from the place, the people and both their words. The model's
     // cue alone opens nothing, and a "not yet" from the other person ends it with or without a cue.
     const seen=npcsHere(next),wasWith=intimateWith(state,npcsHere(state)),inside=privateScene(next),day=clockOf(next).dayOfStory;
-    const stepOf=n=>momentStep(next,n,seen,{inside,day,going:wasWith?.id===n.id,text:action.type==='free'?action.text||'':'',reply:nv.value,invited:resumeFor===n.id||bold!=null&&bold===n.id});
-    if(next.history.intimate&&!fading&&!restoring&&(!wasWith||stepOf(next.npcs[wasWith.id])==='stop')){
-      if(wasWith)noteStep(next,next.npcs[wasWith.id],turn,{calm:6});
+    const previousMoment=momentIds(state.history.intimate);
+    const groupAsked=selected?.id==='romance:group'||action.type==='free'&&groupInvitation(ctx.input.inCharacter);
+    const stepOf=n=>momentStep(next,n,seen,{inside,day,going:!!wasWith&&previousMoment.includes(n.id),text:action.type==='free'?action.text||'':'',reply:nv.value,invited:resumeFor===n.id||bold!=null&&bold===n.id,groupRequested:groupAsked});
+    if(next.history.intimate&&(!fading||previousMoment.length>1)&&!restoring&&(!wasWith||stepOf(next.npcs[wasWith.id])==='stop')){
+      if(wasWith)for(const id of previousMoment)if(next.npcs[id])noteStep(next,next.npcs[id],turn,{calm:6});
       delete next.history.intimate;delete nv.value.interlude;delete nv.value.aftermath;
     }
     if(nv.value.interlude){
       const with_=[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id].find(Boolean),candidate=seen.find(n=>n.id===with_);
-      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)||!candidate||!(fading?wasWith?.id===candidate.id&&eligible(next,candidate,seen,{inside,day}):['open','go'].includes(stepOf(candidate)))?null:candidate;
-      const drifted=action.type==='free'&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
+      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)||!candidate||!(fading?!!wasWith&&previousMoment.includes(candidate.id)&&eligible(next,candidate,seen,{inside,day})&&(previousMoment.length===1||stepOf(candidate)==='go'):['open','go'].includes(stepOf(candidate)))?null:candidate;
+      const drifted=action.type==='free'&&!groupAsked&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
+      const members=partner&&seen.length===2&&groupEligible(next,seen,{inside,day})?seen:partner?[partner]:[];
       if(partner&&!fading&&(sceneOver||partner.said?.refusal?.paused&&resumeFor!==partner.id||drifted&&resumeFor!==partner.id)){
         if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,{calm:6});
         // The player has left the moment, or has talked of other things for a while: it does not start again by itself.
@@ -5321,19 +5336,19 @@ export function createEngine({ world, scenarios = [] }) {
         const idle=action.type==='free'&&!speaksOfCloseness(action.text||'')?(next.history.intimate?.idle||0)+1:0;
         // Both agreed: the button appears, and the scene goes on.
         if(resumeFor===partner.id&&partner.said?.refusal){delete partner.said.refusal.paused;delete partner.said.refusal.asked;}
-        setIntimate(next,partner,turn,clockOf(next).dayOfStory);
+        setIntimate(next,partner,turn,clockOf(next).dayOfStory,members);
         if(idle)next.history.intimate.idle=idle;
         delete nv.value.interlude;delete nv.value.aftermath;
       }else if(partner){
         delete next.history.intimate;
-        rememberNight(partner,clockOf(next).dayOfStory,nv.value.aftermath);
-        nv.value.aftermath=modest(nv.value.aftermath)||(lang==='es'?'Más tarde, el silencio entre los dos es cómodo, y nadie tiene prisa por romperlo.':'Later, the silence between you is easy, and nobody is in a hurry to break it.');
-        recordPrivate(next,partner,clockOf(next).dayOfStory);
+        for(const member of members)rememberNight(member,clockOf(next).dayOfStory,nv.value.aftermath);
+        nv.value.aftermath=modest(nv.value.aftermath)||(members.length>1?(lang==='es'?'Más tarde, los tres vuelven a conversar con calma.':'Later, the three of you return to quiet conversation.'):(lang==='es'?'Más tarde, el silencio entre los dos es cómodo, y nadie tiene prisa por romperlo.':'Later, the silence between you is easy, and nobody is in a hurry to break it.'));
+        for(const member of members)if(members.length===1||bondOf(next,member)?.lastDay!==day)recordPrivate(next,member,day);
         for(let i=soft.length-1;i>=0;i--)if(soft[i].type==='time')soft.splice(i,1);
         soft.push({type:'time',minutes:PRIVATE_MINUTES});
       }else{
         delete nv.value.interlude;delete nv.value.aftermath;
-        record.rejected.push({stage:'narrate',why:'no private moment: it needs a private place for two and a yes from both, now'});
+        record.rejected.push({stage:'narrate',why:'no private moment: it needs a real private place and separate agreement from every participant'});
       }
     }
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });

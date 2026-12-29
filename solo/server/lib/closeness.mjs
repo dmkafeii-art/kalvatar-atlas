@@ -3,11 +3,11 @@
 //
 // A moment opens only when all of this is true at the same time, read from the save and from what was just said, never
 // from the model's cue, a bond, a roll, charm or how anybody looks:
-//   the place    relationshipSetting is private-two: a real interior, the two of them and nobody else
-//   the people   both adults, romance on and private, the bond not ended, nobody asking for room
+//   the place    relationshipSetting is private-two or private-group: a real interior and only the participants
+//   the people   all adults, romance on and private, eligible bonds, nobody asking for room
 //   the player   wants it in this very line: an act or an invitation, not a question about the evening
-//   the other    agrees in this very reply, in their own words or by their own act, and says no "not yet"
-// It goes on while the first two hold and neither says no. It closes on the player's own fade, or when either stops.
+//   the others   agree in this very reply (each independently for a group), and nobody says "not yet"
+// It goes on while the first two hold and nobody says no. It closes on the player's own fade, or when anyone stops.
 import { relationshipSetting } from './scene-boundaries.mjs';
 import { boldNow, bondOf, romancePossible, unwillingWords } from './romance.mjs';
 import { asksToResume, refusesCloseness, tellsNow } from './intimate-voice.mjs';
@@ -19,15 +19,21 @@ const word = body => new RegExp('(?<!\\p{L})(?:' + body + ')(?!\\p{L})', 'u');
 
 export const privateForTwo = (state, present, inside) => relationshipSetting(state, present, inside) === 'private-two';
 // Whether these two could have a private moment here, now. Being possible is not being agreed.
+export const momentIds = h => !h?[]:Array.isArray(h.participants)?h.participants:[h.npc];
+const sameGroup=(ids,present)=>ids.length===present.length&&ids.every(id=>present.some(n=>n.id===id));
+export function groupEligible(state,present,{inside,day}){
+ return relationshipSetting(state,present,inside)==='private-group'&&present.every(n=>!needsRoom(n,day)&&!n.said?.refusal?.paused);
+}
 export function eligible(state, n, present, { inside, day }) {
+  if(groupEligible(state,present,{inside,day}))return Boolean(n&&present.some(x=>x.id===n.id));
   return Boolean(n && present.some(x => x.id === n.id) && privateForTwo(state, present, inside) && normalizeNarrative(state.preferences).romance === 'private'
     && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' && !needsRoom(n, day));
 }
-// The moment already going on, if it still can: same place, still the two of them.
+// The moment already going on, if it still can: same place, exactly the same participants.
 export function intimateWith(state, present, { inside, day }) {
   const h = state.history?.intimate, n = h && present.find(x => x.id === h.npc);
   if (!n || h.turn < state.history.turns - 2 || h.placeId !== state.location.placeId || h.siteId !== (state.location.siteId ?? null)) return null;
-  return eligible(state, n, present, { inside, day }) ? n : null;
+  return sameGroup(momentIds(h),present)&&eligible(state, n, present, { inside, day }) ? n : null;
 }
 
 // ---- The player, in this line. A peck, a hug, a hand or "stay with me tonight" are affection, not this.
@@ -56,8 +62,36 @@ export function otherAgrees({ narration, speech, speaker, id }) {
   if (holdsBack(said) || DENIES.test(told)) return false;
   return AGREES.test(fold(said.normalize('NFC').replace(/(?<!\p{L})sí(?!\p{L})/giu, 'yes')).replace(/[¡!¿?.,"“”«»]/gu, ' ').replace(/\s+/gu, ' ')) || ACTS.test(told);
 }
+// Group invitation: an explicit, non-graphic request, not a reference to a party,
+// a kiss, an imagined situation, or consent inferred from a relationship.
+export function groupInvitation(text){
+ const t=fold(text).trim().replace(/^["“«]|["”»]$/gu,'').replace(/[.!?¿¡]+$/u,'').trim();
+ return /^(?:i(?: would like| want) (?:the three of us|us all) to share a private (?:romantic )?moment(?: together)?|let'?s share a private (?:romantic )?moment (?:together|the three of us)|(?:quiero|me gustaria) que (?:los tres|las tres) compartamos un momento privado(?: juntos| juntas)?|compartamos un momento privado (?:los|las) tres)$/u.test(t);
+}
+export const groupMomentAction=present=>({id:'romance:group',kind:'activity',npc:present[0].id,minutes:0,available:true,reason:null,label:{en:'Ask both partners to share a private romantic moment',es:'Invita a ambas parejas a compartir un momento romántico privado'},outcome:{text:null,effects:[]}});
+const groupQuotes=reply=>String(reply.narration||'').match(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu)||[];
+const groupStop=reply=>DENIES.test(prose(reply.narration))||groupQuotes(reply).some(q=>holdsBack(q)||/^(?:["“«]\s*)?(?:no|not sure|i'?m not sure|no estoy segur[oa]|no se)(?:[.!?,"”»]|\s|$)/iu.test(fold(q)));
+const groupYes=q=>/^(?:yes(?:,? (?:i agree|i would like that|i want that|i am comfortable with that))?|i agree|i would like that|i want that|si(?:,? (?:estoy de acuerdo|quiero|me gustaria))?|estoy de acuerdo|me gustaria)[.,!]*$/u.test(fold(q).replace(/["“”«»¡!]/gu,'').trim());
+export function groupAgrees(present,reply){
+ if(groupStop(reply))return false;
+ const quotes=groupQuotes(reply),speech=reply.speech||[];
+ return present.every(n=>speech.some(q=>q.npc===n.id&&groupYes(quotes[q.index]||'')&&speech.filter(a=>a.index===q.index).length===1));
+}
+// The group-specific narrative directive never invents agreement or a new action.
+export function groupSceneRule(present,{requested,going,fading}){
+ if(!requested&&!going&&!fading)return null;
+ if(fading)return 'Player chose the shared fade. Respect any withdrawal. Non-graphic aftermath with all three; do not describe or invent an act.';
+ if(going)return 'Shared adult romantic scene: answer each actual gesture without escalation. Any hesitation ends the shared moment; never decide the player’s response or imply a new act.';
+ return 'The player invites both adult partners to a shared private romantic moment. Each answers independently in their own attributed quote; consent must be clear, never assumed. No intimate act is described or committed. Only if both freely agree, return the privacy cue without aftermath.';
+}
 // What happens to the moment in this reply: 'open', 'go', 'stop' or null (nothing, and nothing is recorded).
-export function momentStep(state, n, present, { inside, day, going, text, reply, invited = false }) {
+export function momentStep(state, n, present, { inside, day, going, text, reply, invited = false, groupRequested = false }) {
+  if(present.length!==1||state.history.intimate?.participants){
+    if(!groupEligible(state,present,{inside,day})||!present.some(x=>x.id===n?.id))return going?'stop':null;
+    if(refusesCloseness(text,{going:true})||unwillingWords(text)||groupStop(reply))return going?'stop':null;
+    if(going)return sameGroup(momentIds(state.history.intimate),present)?'go':'stop';
+    return (groupRequested||groupInvitation(text))&&groupAgrees(present,reply)?'open':null;
+  }
   if (!eligible(state, n, present, { inside, day })) return going ? 'stop' : null;
   const said = wordsOf(reply.narration, reply.speech, reply.speaker, n.id);
   if (going) return refusesCloseness(text, { going: true }) || holdsBack(said) || DENIES.test(prose(reply.narration)) ? 'stop' : 'go';

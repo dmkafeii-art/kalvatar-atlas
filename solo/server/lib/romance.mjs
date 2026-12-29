@@ -89,11 +89,12 @@ const LEAVES = /(?<!\p{L})(?:me (?:visto|levanto|despido|voy|marcho|duermo)|nos 
 // "I open the door and pull her in" is not leaving.
 export const movesOn = text => { const t = fold(text); return LEAVES.test(t) && !bluntWords(text) && !/(?<!\p{L})(?:bes(?:o|arla|arlo|arte|ame)|kiss|no (?:me|te|nos|quiero que te) (?:voy|vayas|vamos|levantes)|don'?t (?:go|leave)|quedate|stay|cama|habitacion|cuarto|bed|bedroom|upstairs)(?!\p{L})/u.test(t); };
 export const speaksOfCloseness = text => CUE.test(fold(text)) || bluntWords(text);
-export function setIntimate(state, n, turn, day) {
-  const h = state.history.intimate, going = h?.npc === n.id && h.turn >= turn - 3;
-  state.history.intimate = { npc: n.id, turn, placeId: state.location.placeId, siteId: state.location.siteId ?? null };
-  // A scene that went on is remembered too, once a day, whether or not it ever fades.
-  if (going && bondOf(state, n)?.lastDay !== day) recordPrivate(state, n, day);
+export function setIntimate(state, n, turn, day, members=[n]) {
+  const h = state.history.intimate, ids=members.map(x=>x.id),before=h?.participants||[h?.npc];
+  const going = before.length===ids.length&&ids.every(id=>before.includes(id))&&h?.turn>=turn-3;
+  state.history.intimate = { npc: n.id, turn, placeId: state.location.placeId, siteId: state.location.siteId ?? null, ...(ids.length>1?{participants:ids}:{}) };
+  // A scene that went on is remembered once a day, for every actual participant.
+  if(going)for(const m of members)if(bondOf(state,m)?.lastDay!==day)recordPrivate(state,m,day);
 }
 export const fadeAction = n => ({ id: 'romance:fade', kind: 'activity', npc: n.id, minutes: 0, available: true, reason: null, label: pair('Fade to black', 'Fundido a negro'), outcome: { text: null, effects: [] } });
 export const asksToFade = raw => /^[\s*("“«]*(?:(?:hacemos |haz |hagamos |pasamos a |usa(?:mos)? )?(?:el |un )?(?:fundido a negro|fade to black)|(?:let'?s |please )?(?:fade to black|fade out))[\s*)."”»!]*$/u.test(fold(raw));

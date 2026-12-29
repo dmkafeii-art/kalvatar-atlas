@@ -51,6 +51,10 @@ The GM told about 260 lies in each run. Neither column counts answers beside the
 
 The other half of the loops: the player asks for something ordinary that no list has, the GM may not invent the sale, so it sends them to the next stall. `wants.mjs` and `namedAgain` answer instead of the GM within two tries: an offer with its price, an arrival, or a plain no. Check: `server-no-dead-ends-check.mjs`.
 
+## Shared private scenes (Nova, same day)
+
+A paid room may have an optional `secondGuestId`, written only by the explicit two-companion return action. It describes who is physically inside, never permission for romance. Clear it when the room shuts or a guest goes away; keep the other guest if still present. An active shared moment keeps optional `history.intimate.participants` (the two NPC IDs). The truth pass closes the moment if the present cast differs or the place ceases to be private. `closeness.mjs` remains the authority for opening, continuing and closing a romantic moment; no new required fields on old saves.
+
 ## Old saves
 
 No migration and no new required field. A save that disagrees with itself is settled the next time it is played; coins, things, party and journal are not touched. False lines that are already in an old save's memory are not hunted down: they age out, or the player corrects them.

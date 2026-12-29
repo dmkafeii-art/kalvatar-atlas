@@ -14,7 +14,7 @@ const narrator={id:'scene-boundary-test',live:false,async interpret(){return {pr
 for(const lang of ['en','es']){
  const s=E.createState({characterInput:CHARACTER,startId:'goldwind',language:lang,epoch:epochAt(new Date('2026-12-19T15:00:00Z'))});
  const n=s.npcs[NELL];n.met=true;s.location={placeId:n.placeId,siteId:n.siteId};s.history.focus=n.id;s.preferences=PRIVATE;n.bond={stage:'together',since:1,moments:0};
- const adult={...n,id:'local:test-adult',name:{en:'Maren',es:'Maren'},role:{en:'Adult sailor',es:'Marinera adulta'}};
+ const adult={...n,id:'local:test-adult',name:{en:'Maren',es:'Maren'},role:{en:'Adult sailor',es:'Marinera adulta'},bond:undefined};
  const young={...adult,id:'local:test-young',role:{en:'12-year-old relative',es:'Familiar de 12 años'}};
  const init=JSON.stringify(s);
  for(const [cast,inside,expected] of [[[n],false,'public'],[[n],true,'private-two'],[[],true,'private-company'],[[n,adult],true,'private-company'],[[n,young],false,'family'],[[n,young],true,'family']]){

@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+
+## 28 Dec 2026 — Nova, three-adult shared romance (`nova/solo-group-relationships`)
+
+- Based on #334, Flare's unified closeness gate. `private-group` is a real private interior with exactly two established adult NPC partners and the adult player; it is not consent. `closeness.mjs` alone opens/continues/closes: explicit shared invitation, separately attributed affirmative words from both partners in that reply, no hesitation, no paused or hurt partner. Neither a bond, a model cue, nor entering a room is agreement. Non-graphic romance and player-chosen fade only. An extra person, absence or refusal stops the shared moment; no automatic conversion to a pair.
+- `history.intimate.participants` optionally records both NPC IDs (legacy pair shape unchanged); `truth.mjs` requires the exact present cast. Fade/aftermath and same-day memory apply to both, once per day. No private act details stored by the new field.
+- Paid lodging now has an explicit "Go to your room with A and B" choice for two eligible established traveling partners, at the already-paid room's normal return cost (free). `lodging.secondGuestId` is physical occupancy, not consent; clears on leaving or absence, with the remaining guest preserved. Registered homes with resident host plus guest also support a group. Ordinary solo or pair return is unchanged; third-party guests are not auto-invited. Story-only homes remain public. A relationship between NPCs is still their separate tie; no forced commitment between them.
+- `romance:group` explicitly invites both; plain EN/ES shared requests also work. The narrator's existing rule is replaced for this situation; system text is shorter, budgets unchanged, no new AI calls. False, incomplete, ambiguous, duplicate or unattributed agreement is rejected. Conservative phrase recognition may require the explicit invitation button and a clearer answer. Does not expand to four or more people, or to unregistered interiors.
+- Tests: 80 new EN/ES synthetic assertions, including actual paid-room entry, private hosting, individual agreement, rejected cue, young/romance off, paused participant, either side stopping, fade memory, and leave cleanup. All 152 non-browser Node check scripts passed, including 1,800-turn truth soak; catalog current and site preparation succeeded. Existing pair and scene-boundary checks retained. No private saves or journals committed. Live model voice/quality and browser checks not measured here (no Wrangler available); no new live loop observed because no real calls were made.
+
 ## 28 Dec 2026: Flare, relationships and the private moment (`flare/solo-bonds`)
 
 Includes Nova's #332 and #333, merged into this branch and checked together with it.
