@@ -13,7 +13,7 @@ import { GOODS, RIGS, berth, buyPrice, crossing, followCabins, goodOf, holdUsed,
 
 const p = (en, es) => ({ en, es }), int = (n, a, b) => Number.isSafeInteger(n) && n >= a && n <= b;
 export const NEAR_DAYS = 12, PLANS = 3, FAR_DAYS = 80;
-const GRAVEDAY = 6;
+const GRAVEDAY = 6, WAIT_DAYS = 5, PATIENCE = 12;
 // The save as it was that day, for prices that remember when a port last bought.
 const on = (s, day) => ({ ...s, time: { ...s.time, elapsedMinutes: s.time.elapsedMinutes - (today(s) - day) * 1440 } });
 
@@ -28,11 +28,17 @@ export function voyages(world, from, leg = Infinity) {
   }
   best.delete(from); chart.set(key, best); return best;
 }
+// What the player's other ships are carrying there, or mean to carry there next: captains of one owner tell each other
+// where they are going, and do not flood each other's port.
+const onTheWay = (s, ship, g, to) => (s.holdings?.list || []).reduce((n, h) => {
+  const leg = h.ship !== ship && h.ship?.run?.leg, lots = list => list.find(c => c.good === g.id)?.lots || 0; if (!leg) return n;
+  return n + (leg.to === to ? lots(h.ship.cargo) : 0) + (leg.then?.to === to ? lots(leg.then.load) : 0);
+}, 0);
 // The best hold for one crossing: price steps as a port fills up, best use of the space first, or of the coins if they run short.
 function fill(world, s, ship, at, to, room, money) {
   const steps = GOODS.flatMap(g => {
     const buy = buyPrice(world, g, at), each = buy && sellPrice(world, g, to); if (!each) return [];
-    const had = soldAt(s, ship, g, to), out = []; let n = had;
+    const had = soldAt(s, ship, g, to) + onTheWay(s, ship, g, to), out = []; let n = had;
     for (const end of [g.deep, 2 * g.deep, 4 * g.deep, Infinity]) if (n < end) { const gain = Math.floor(each * share(g, n) / 4) - buy; if (gain > 0) out.push({ g, buy, gain, lots: Math.min(end - n, 300) }); n = end; }
     return out;
   });
@@ -73,25 +79,31 @@ export const npcKey = id => id.replaceAll(':', '~'), npcOf = key => String(key |
 
 // ---- Trading alone.
 export function validRun(world, x, limits) {
-  return x && typeof x === 'object' && Object.keys(x).every(k => ['fund', 'base', 'home', 'reach', 'ready', 'made', 'back', 'leg'].includes(k)) && int(x.fund, 0, limits.bits) && int(x.base, 1, limits.bits) && world.isPlace(x.home) && ['near', 'far'].includes(x.reach) && int(x.ready, -1e6, 1e9) && int(x.made, 0, limits.bits) && (x.back === undefined || world.isPlace(x.back))
-    && (x.leg === undefined || x.leg && Object.keys(x.leg).every(k => ['to', 'days', 'due'].includes(k)) && world.isPlace(x.leg.to) && int(x.leg.days, 1, 1000) && int(x.leg.due, -1e6, 1e9));
+  return x && typeof x === 'object' && Object.keys(x).every(k => ['fund', 'base', 'home', 'reach', 'ready', 'made', 'back', 'leg', 'idle'].includes(k)) && int(x.fund, 0, limits.bits) && int(x.base, 1, limits.bits) && world.isPlace(x.home) && ['near', 'far'].includes(x.reach) && int(x.ready, -1e6, 1e9) && int(x.made, 0, limits.bits) && (x.idle === undefined || int(x.idle, 1, PATIENCE)) && (x.back === undefined || world.isPlace(x.back))
+    && (x.leg === undefined || x.leg && Object.keys(x.leg).every(k => ['to', 'days', 'due', 'then'].includes(k)) && world.isPlace(x.leg.to) && (x.leg.then === undefined || x.leg.then && Object.keys(x.leg.then).every(k => ['to', 'load'].includes(k)) && world.isPlace(x.leg.then.to) && Array.isArray(x.leg.then.load) && x.leg.then.load.length <= GOODS.length && x.leg.then.load.every(c => c && Object.keys(c).every(k => ['good', 'lots'].includes(k)) && goodOf(c.good) && int(c.lots, 1, 300))) && int(x.leg.days, 1, 1000) && int(x.leg.due, -1e6, 1e9));
 }
 // What a chest needs: the dearest hold of the next two voyages, and a month of wages.
 export function wantedChest(world, s, h, reach, most) {
   const x = plans(world, s, h, { money: most, reach })[0]; if (!x) return 0;
   return Math.max(1, Math.min(most, Math.ceil((x.wages + x.bond + 1.2 * Math.max(x.cost, x.next ? x.next.cost + x.next.costs : 0)) / 10) * 10));
 }
-// What leaving it to the captain brings home in a month. Not an estimate from one good voyage: the same captain, the same
-// prices and the same year are played out first, empty crossings and tired markets included, and that is the figure shown.
+// What leaving it to the captain adds in a month. Not an estimate from one good voyage: the same captain, the same prices and
+// the same year are played out first, with the player's other trading ships in the same market, and once more without this
+// one. The difference is the figure shown: what this ship adds, not what it takes from its sisters.
 // Nothing is offered that does not beat letting the hull, which asks for no chest and no trouble.
 const YEAR = 365, seen = new Map();
 export function yearOf(world, s, h, reach, fund) {
-  const x = h.ship, key = [h.kind, h.placeId, today(s), reach, fund, Boolean(x.captain), JSON.stringify([x.cargo, x.sold || [], x.wages || 0, h.owed || 0])].join('|'); if (seen.has(key)) return seen.get(key);
-  const hull = { id: h.id || 'h1', kind: h.kind, placeId: h.placeId, use: 'own', ...(h.owed ? { owed: h.owed } : {}), ship: { ...structuredClone(x), name: x.name || 'x', crew: true, captain: 'c' } }, had = x.cargo.reduce((n, c) => n + c.cost, 0);
-  const t = { time: { ...s.time }, language: 'en', location: { ...s.location }, party: { companions: [] }, history: { turns: 1 }, personalPlaces: [], npcs: { c: { id: 'c', name: { en: 'c', es: 'c' }, memory: [], status: 'present' } }, holdings: { list: [hull] } };
-  sendOff(world, t, hull, { fund, reach, turn: 1 }); t.time.elapsedMinutes += YEAR * 1440; runMasters(world, t, 1, [], kindOf, { limits: { bits: 1e12 }, money: String });
-  const run = hull.ship.run, worth = (t.reckonersAccount?.balanceBits || 0) + (run ? run.fund + hull.ship.cargo.reduce((n, c) => n + c.cost, 0) : hull.ship.cargo.reduce((n, c) => n + c.cost, 0)) - (hull.ship.wages || 0) - fund - had, month = run ? Math.floor(worth * MONTH_LENGTH / YEAR) : 0;
-  if (seen.size > 200) seen.clear(); seen.set(key, month); return month;
+  const others = (s.holdings?.list || []).filter(q => q !== h && q.id !== h.id && q.ship?.run), sold = s.holdings?.sold || [], bare = q => [q.kind, q.placeId, q.ship.cargo, q.ship.sold || [], q.ship.wages || 0, q.owed || 0, q.ship.run || 0];
+  const key = JSON.stringify([today(s), sold, others.map(bare)]), full = key + JSON.stringify([bare(h), reach, fund]), kept = (k, make) => { if (!seen.has(k)) { if (seen.size > 200) seen.clear(); seen.set(k, make()); } return seen.get(k); };
+  const year = extra => {
+    const list = [...others, ...(extra ? [extra] : [])].map((q, i) => ({ id: 'h' + (i + 1), kind: q.kind, placeId: q.placeId, use: 'own', ...(q.owed ? { owed: q.owed } : {}), ship: { ...structuredClone(q.ship), name: 'x', crew: true, captain: 'c' + i } }));
+    const t = { time: { ...s.time }, language: 'en', location: { ...s.location }, party: { companions: [] }, history: { turns: 1 }, personalPlaces: [], npcs: Object.fromEntries(list.map((q, i) => ['c' + i, { id: 'c' + i, name: { en: 'c', es: 'c' }, memory: [], status: 'present' }])), holdings: { list, sold: structuredClone(sold) } };
+    const last = extra && list.at(-1); if (last) sendOff(world, t, last, { fund, reach, turn: 1 });
+    const worth = () => (t.reckonersAccount?.balanceBits || 0) + list.reduce((n, q) => n + (q.ship.run?.fund || 0) - (q.ship.wages || 0) - (q.owed || 0) + q.ship.cargo.reduce((m, c) => m + c.cost, 0), 0), was = worth();
+    t.time.elapsedMinutes += YEAR * 1440; runMasters(world, t, 1, [], kindOf, { limits: { bits: 1e12 }, money: String });
+    return last && !last.ship.run ? -Infinity : worth() - was;
+  };
+  return kept(full, () => { const all = year(h); return all === -Infinity ? 0 : Math.floor((all - (others.length ? kept(key, () => year(null)) : 0)) * MONTH_LENGTH / YEAR); });
 }
 export function outlook(world, s, h, reach, most) {
   const chest = most > 0 ? wantedChest(world, s, h, reach, most) : 0, month = chest ? yearOf(world, s, h, reach, chest) : 0;
@@ -115,34 +127,42 @@ function lieIn(s, world, h, day, ashore) {
 // Everything that happened since the last turn to the ships that trade alone. Dates decide, so it can be told only once.
 export function runMasters(world, s, turn, dice, kindOf, { limits, money }) {
   const now = today(s), pool = dice.slice(Math.floor(dice.length / 2)), d6 = () => { while (pool.length) { const n = pool.shift(); if (n <= 18) return (n - 1) % 6 + 1; } return 4; }, told = [];
-  for (const h of s.holdings?.list || []) {
-    const ship = h.ship, run = ship?.run; if (!run) continue;
-    const news = { ports: [], sent: 0, storms: 0, end: null }, close = why => { savings(s, run.fund, turn, limits); news.end = { why, bits: run.fund }; delete ship.run; lieIn(s, world, h, now, true); };
-    for (let guard = 0; guard < 500 && ship.run; guard++) {
-      if (run.leg) {
-        if (run.leg.due > now) break;
-        const leg = run.leg, day = leg.due, then = on(s, day), v = crossing(world, h, kindOf(h.kind), run.leg.to, run.leg.days, d6, true, limits, true); if (v.weather === 'storm') news.storms++;
-        h.placeId = run.leg.to; delete run.leg; run.ready = day + PORT_DAYS; news.ports.push(h.placeId);
-        for (const c of [...ship.cargo]) { const g = goodOf(c.good), bits = saleOf(world, then, ship, g, c.lots, h.placeId); if (!bits || bits < c.cost / 2 && !run.back) continue; run.fund = Math.min(limits.bits, run.fund + bits); recordSale(then, ship, g, c.lots, h.placeId); ship.cargo = ship.cargo.filter(q => q !== c); }
-        oweWages(h, leg.days, limits);
-        // Old repairs are paid little by little, never with the money that buys the next cargo.
-        for (const [o, k, keep] of [[ship, 'wages', 0], [h, 'owed', Math.ceil(run.base * .7)]]) { const due = Math.min(o[k] || 0, Math.max(0, run.fund - keep)); run.fund -= due; if (o[k] === due) delete o[k]; else if (due) o[k] -= due; }
-        const over = run.fund - run.base; if (over > 0) { const kept = over - Math.floor(over / 10); run.fund = run.base; run.made = Math.min(limits.bits, run.made + kept); news.sent += kept; savings(s, kept, turn, limits); }
-        if (run.back === h.placeId) close('home');
-        continue;
-      }
-      if (run.back === h.placeId) { close('home'); break; }
-      if (run.ready > now) break;
-      if (run.fund < 1 && !ship.cargo.length) { close('broke'); break; }
-      if (((run.ready % CYCLE_LENGTH) + CYCLE_LENGTH) % CYCLE_LENGTH === GRAVEDAY) { run.ready++; continue; }
-      const then = on(s, run.ready), x = plans(world, then, h, { money: run.fund, reach: run.reach, only: run.back || null })[0]; if (!x) { close('idle'); break; }
-      for (const c of x.load) { const bits = buyPrice(world, goodOf(c.good), h.placeId) * c.lots, had = ship.cargo.find(q => q.good === c.good); run.fund -= bits; if (had) { had.lots += c.lots; had.cost += bits; } else ship.cargo.push({ good: c.good, lots: c.lots, cost: bits }); }
-      run.fund -= Math.min(run.fund, x.bond); run.leg = { to: x.to, days: x.days, due: run.ready + x.days };
-    }
-    if (ship.run) lieIn(s, world, h, now, false);
+  const fleet = (s.holdings?.list || []).filter(h => h.ship?.run).map(h => ({ h, news: { ports: [], sent: 0, storms: 0, end: null } }));
+  // In the order of the calendar, not ship by ship: they all sell in the same market.
+  const due = h => h.ship.run.leg ? h.ship.run.leg.due : h.ship.run.back === h.placeId ? -Infinity : h.ship.run.ready;
+  for (let guard = 0; guard < 4000; guard++) {
+    const x = fleet.filter(q => q.h.ship.run && due(q.h) <= now).sort((a, b) => due(a.h) - due(b.h))[0]; if (!x) break;
+    step(world, s, x.h, x.news, now, turn, d6, limits);
+  }
+  for (const { h, news } of fleet) {
+    if (h.ship.run) lieIn(s, world, h, now, false);
     if (news.ports.length || news.end) told.push(p(tell(world, h, news, now, money, 'en'), tell(world, h, news, now, money, 'es')));
   }
   return told.length ? p(told.map(x => x.en).join(' '), told.map(x => x.es).join(' ')) : null;
+}
+// One thing that happens to one ship: it comes in, or it leaves, or it waits.
+function step(world, s, h, news, now, turn, d6, limits) {
+  const ship = h.ship, run = ship.run, close = why => { savings(s, run.fund, turn, limits); news.end = { why, bits: run.fund }; delete ship.run; lieIn(s, world, h, now, true); };
+  if (run.leg) {
+    const leg = run.leg, day = leg.due, then = on(s, day), v = crossing(world, h, kindOf(h.kind), leg.to, leg.days, d6, true, limits, true); if (v.weather === 'storm') news.storms++;
+    h.placeId = leg.to; delete run.leg; run.ready = day + PORT_DAYS; news.ports.push(h.placeId);
+    for (const c of [...ship.cargo]) { const g = goodOf(c.good), bits = saleOf(world, then, ship, g, c.lots, h.placeId); if (!bits || bits < c.cost / 2 && !run.back) continue; run.fund = Math.min(limits.bits, run.fund + bits); recordSale(then, ship, g, c.lots, h.placeId); ship.cargo = ship.cargo.filter(q => q !== c); }
+    oweWages(h, leg.days, limits);
+    // Old repairs are paid little by little, never with the money that buys the next cargo.
+    for (const [o, k, keep] of [[ship, 'wages', 0], [h, 'owed', Math.ceil(run.base * .7)]]) { const bits = Math.min(o[k] || 0, Math.max(0, run.fund - keep)); run.fund -= bits; if (o[k] === bits) delete o[k]; else if (bits) o[k] -= bits; }
+    const over = run.fund - run.base; if (over > 0) { const kept = over - Math.floor(over / 10); run.fund = run.base; run.made = Math.min(limits.bits, run.made + kept); news.sent += kept; savings(s, kept, turn, limits); }
+    if (run.back === h.placeId) close('home');
+    return;
+  }
+  if (run.back === h.placeId) return close('home');
+  if (run.fund < 1 && !ship.cargo.length) return close('broke');
+  if (((run.ready % CYCLE_LENGTH) + CYCLE_LENGTH) % CYCLE_LENGTH === GRAVEDAY) { run.ready++; return; }
+  const x = plans(world, on(s, run.ready), h, { money: run.fund, reach: run.reach, only: run.back || null })[0];
+  // No voyage worth making today: a moored ship costs nothing, so the captain waits for a better week before giving up.
+  if (!x) { run.idle = (run.idle || 0) + 1; if (run.idle >= PATIENCE) return close('idle'); run.ready += WAIT_DAYS; return; }
+  delete run.idle;
+  for (const c of x.load) { const bits = buyPrice(world, goodOf(c.good), h.placeId) * c.lots, had = ship.cargo.find(q => q.good === c.good); run.fund -= bits; if (had) { had.lots += c.lots; had.cost += bits; } else ship.cargo.push({ good: c.good, lots: c.lots, cost: bits }); }
+  run.fund -= Math.min(run.fund, x.bond); run.leg = { to: x.to, days: x.days, due: run.ready + x.days, ...(x.next ? { then: { to: x.next.to, load: x.next.load } } : {}) };
 }
 const title = (world, id, l) => world.entry(id).title[l];
 function tell(world, h, x, now, money, l) {

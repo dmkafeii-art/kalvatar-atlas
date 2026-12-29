@@ -26,10 +26,15 @@ const H = 'heartland', F = 'northern-frontier', S = 'southern-wilds', I = 'icy-e
 const good = (id, en, es, space, home, from, at, deep = 80) => Object.freeze({ id, name: p(en, es), space, home, from, at, deep });
 export const GOODS = Object.freeze([
   good('wine', 'Sunhold wine, a case of 12', 'Vino de Bastión del Sol, caja de 12', 1, H, ['sunhold'], { [H]: 36, [F]: 60, [S]: 72 }),
-  good('brightleaf', 'Brightleaf, a crate of 40 bricks', 'Hoja clara, caja de 40 ladrillos', 1, H, ['sunhold'], { [H]: 240, [F]: 600, [S]: 600, [I]: 800 }),
+  good('brightleaf', 'Brightleaf, a crate of 40 bricks', 'Hoja clara, caja de 40 ladrillos', 1, H, ['sunhold'], { [H]: 240, [F]: 600, [S]: 600, [I]: 800 }, 240),
   good('glass', 'Everfall glass, a crate of 20 panes', 'Vidrio de Caída Eterna, caja de 20 hojas', 1, H, ['everfall'], { [H]: 200, [F]: 400, [S]: 400 }),
   good('candles', 'White candles, a case of 100', 'Velas blancas, caja de 100', 1, H, ['silverport'], { [H]: 200 }),
   good('books', 'Books, a crate of 5', 'Libros, caja de 5', 1, H, ['goldwind'], { [H]: 500, [S]: 1000 }, 10),
+  // Four fine things of the Heartland at the price the Atlas gives for one (`silverport`, `price-list`, trade of the Heartland).
+  good('greatwine', 'Sunhold wine of a great year, 6 bottles', 'Vino de gran año de Bastión del Sol, 6 botellas', 1, H, ['sunhold'], { [H]: 600 }, 8),
+  good('scent', 'Silverport scent, a vial', 'Perfume de Puerto Plata, un frasco', 1, H, ['silverport'], { [H]: 500 }, 8),
+  good('bells', 'A ship’s bell from Pearl Groove', 'Una campana de barco del Surco de Perlas', 1, H, ['easthold-westwatch-and-pearl-groove'], { [H]: 500 }, 8),
+  good('tools', 'Aurelion tool-rolls, guild-made', 'Rollo de herramientas de Aurelion, obra de gremio', 1, H, ['aurelion'], { [H]: 500, [S]: 750 }, 8),
   good('grain', 'Grain, 10 sacks', 'Grano, 10 sacos', 2, H, ['easthold-westwatch-and-pearl-groove', 'sunhold'], { [H]: 30, [F]: 40, [I]: 100 }),
   good('salt', 'Saltreach salt, 10 sacks', 'Sal de Confín de Sal, 10 sacos', 2, F, ['saltreach'], { [F]: 20, [H]: 50 }),
   good('saltfish', 'Salt-fish, a barrel', 'Pescado salado, un barril', 1, F, ['greyhaven'], { [F]: 40, [H]: 80 }),
@@ -52,7 +57,7 @@ export const GOODS = Object.freeze([
   good('icefish', 'Frostcured fish, a barrel', 'Pescado curado al hielo, un barril', 1, I, ['frosthold'], { [I]: 30, [H]: 70 }),
 ]);
 export const goodOf = id => GOODS.find(g => g.id === id);
-export const GLUT_DAYS = 2 * MONTH_LENGTH, NAME_MAX = 30, LOTS = 300, GLUTS = 40, LEG = 10, OWED_MONTHS = 1;
+export const GLUT_DAYS = 2 * MONTH_LENGTH, NAME_MAX = 30, LOTS = 300, GLUTS = 40, SALES = 240, LEG = 10, OWED_MONTHS = 1;
 
 const isPort = (world, id) => Boolean(world.place(id)?.port);
 export const buyPrice = (world, g, placeId) => isPort(world, placeId) && g.from.includes(placeId) ? g.at[world.regionOf(placeId)] ?? null : null;
@@ -66,8 +71,10 @@ export function sellPrice(world, g, placeId) {
 }
 // A quay full of coffee pays less for more coffee: three quarters, then a half, then a quarter.
 export const share = (g, sold) => sold < g.deep ? 4 : sold < 2 * g.deep ? 3 : sold < 4 * g.deep ? 2 : 1;
-const fresh = (s, ship) => (ship.sold || []).filter(x => today(s) - x.day < GLUT_DAYS);
-export const soldAt = (s, ship, g, placeId) => fresh(s, ship).filter(x => x.good === g.id && x.placeId === placeId).reduce((n, x) => n + x.lots, 0);
+// One market for everybody: what any of the player's ships sold in a port counts for all of them, each sale for its own two
+// months. `ship.sold` is the older ledger, one to each ship; it is read until it runs out and never written again.
+const recent = (s, list) => (list || []).filter(x => today(s) - x.day < GLUT_DAYS);
+export const soldAt = (s, ship, g, placeId) => [...recent(s, s.holdings?.sold), ...recent(s, ship.sold)].filter(x => x.good === g.id && x.placeId === placeId).reduce((n, x) => n + x.lots, 0);
 export function saleOf(world, s, ship, g, lots, placeId = s.location.placeId) {
   const each = sellPrice(world, g, placeId); if (!each) return 0;
   const had = soldAt(s, ship, g, placeId); let total = 0;
@@ -75,8 +82,10 @@ export function saleOf(world, s, ship, g, lots, placeId = s.location.placeId) {
   return total;
 }
 export function recordSale(s, ship, g, lots, placeId) {
-  const kept = fresh(s, ship), same = kept.find(c => c.good === g.id && c.placeId === placeId); if (same) { same.lots = Math.min(LOTS * 10, same.lots + lots); same.day = today(s); } else kept.push({ good: g.id, placeId, day: today(s), lots }); ship.sold = kept.slice(-GLUTS);
+  const day = today(s), kept = recent(s, s.holdings.sold), same = kept.find(c => c.good === g.id && c.placeId === placeId && c.day === day); if (same) same.lots = Math.min(LOTS * 10, same.lots + lots); else kept.push({ good: g.id, placeId, day, lots }); s.holdings.sold = kept.slice(-SALES);
 }
+const validSales = (world, list, most) => Array.isArray(list) && list.length <= most && list.every(c => c && Object.keys(c).every(k => ['good', 'placeId', 'day', 'lots'].includes(k)) && goodOf(c.good) && world.isPlace(c.placeId) && int(c.day, -1e6, 1e9) && int(c.lots, 1, LOTS * 10));
+export const validMarket = (world, list) => list === undefined || validSales(world, list, SALES);
 export const holdUsed = ship => (ship.cargo || []).reduce((n, c) => n + goodOf(c.good).space * c.lots, 0);
 export const monthlyWages = (kind, ship) => (ship.crew ? RIGS[kind].crew : 0) + (ship.captain ? RIGS[kind].captain : 0);
 export const shipName = h => h.ship?.name || '';
@@ -88,7 +97,7 @@ export function validShip(s, world, h, limits) {
   return Boolean(r) && x && typeof x === 'object' && Object.keys(x).every(k => ['name', 'crew', 'captain', 'paid', 'wages', 'cargo', 'sold', 'run'].includes(k)) && (x.run === undefined || Boolean(x.captain) && x.crew && validRun(world, x.run, limits)) && clean(x.name) && typeof x.crew === 'boolean'
     && (x.captain === undefined || typeof x.captain === 'string' && Boolean(s.npcs[x.captain])) && int(x.paid, -1e6, 1e9) && (x.wages === undefined || int(x.wages, 1, limits.bits))
     && Array.isArray(x.cargo) && x.cargo.length <= GOODS.length && new Set(x.cargo.map(c => c?.good)).size === x.cargo.length && x.cargo.every(c => c && Object.keys(c).every(k => ['good', 'lots', 'cost'].includes(k)) && goodOf(c.good) && int(c.lots, 1, LOTS) && int(c.cost, 0, limits.bits)) && holdUsed(x) <= r.hold
-    && (x.sold === undefined || Array.isArray(x.sold) && x.sold.length <= GLUTS && x.sold.every(c => c && Object.keys(c).every(k => ['good', 'placeId', 'day', 'lots'].includes(k)) && goodOf(c.good) && world.isPlace(c.placeId) && int(c.day, -1e6, 1e9) && int(c.lots, 1, LOTS * 10)));
+    && (x.sold === undefined || validSales(world, x.sold, GLUTS));
 }
 
 // ---- The cabin: a private room that goes where the ship goes.

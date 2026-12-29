@@ -34,6 +34,17 @@
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
 
+## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
+
+Kafeii plans to run three sloops. Until now each ship sold as if the others did not exist. He chose a shared market, on condition that three still pay.
+
+- **One ledger**, `holdings.sold`, read by every ship and by the player's own sales. Each sale is forgotten on its own after two months (before, a steady trade never recovered). The old `ship.sold` is still read until it runs out.
+- **Captains of one owner tell each other** where they are going and what they mean to load next, and spread out. Voyages are settled in calendar order, so a day at a time or two years at once give the same result. With nothing worth making, a captain waits in port (free) up to two months before handing the ship back.
+- **More to trade near Goldwind:** great-year wine, Silverport scent, Pearl Groove bells and Aurelion tool-rolls, at the Atlas's own prices, eight lots before the price falls. Everyday brightleaf sells three times as many.
+- **The figure shown is what this ship adds**, with its sisters playing the same year. It goes down for each new ship, and none is offered below what letting it brings.
+- Measured, sloops together from Goldwind, clean a month: one 11 Anchors, two 18, three 24½, four 30. The sums told beforehand were 11, 18½, 24 and 29.
+- **For Kafeii to confirm:** how many lots a port takes before prices fall. No prompt, model or budget change.
+
 ## 29 Dec 2026: Flare, a ship must not be a losing bargain (`flare/solo-ship-fair`)
 
 Kafeii: prices and charges must be fair, make sense, and an investment must not turn out a loss. Measured, #339 failed that: "close to home" **always lost money** with a coaster or an ocean merchantman (only the sloop had been measured), and the figures shown were gross.
