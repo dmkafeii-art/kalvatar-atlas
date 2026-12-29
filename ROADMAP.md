@@ -6,6 +6,7 @@
 - **Merged — #341 — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
 - **Merged — #337 — Nova, 29 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 
+- **Merged — Flare (29 Dec):** whoever the player says is joining joins, the first time; and what they correct about a person is kept. Branch `flare/solo-meet-fix`.
 - **Merged — Flare (29 Dec):** one market for all of a player's ships; captains spread out, four more goods near Goldwind, and the figure shown is what each ship adds. Branch `flare/solo-ship-market`.
 - **Merged — Flare (29 Dec):** fair ships: wages by voyage, insured crossings, clean figures played out for a year, and nothing offered that would lose money. Branch `flare/solo-ship-fair`.
 - **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.

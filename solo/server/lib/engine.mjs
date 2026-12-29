@@ -25,6 +25,8 @@ import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, o
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
+import { meets } from './meeting.mjs';
+import { knownAsNote, mendPronouns, readKnownAs, recallKnownAs } from './known-as.mjs';
 import { isRefusal } from './continuity.mjs';
 import { keepMemento, paperWords, readMemento, writePaper } from './mementos.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
@@ -2769,7 +2771,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(investigation?{investigation}:{}),...(lead?{inquiryLead:lead}:{}),...(objective?{objective}:{}),
       sceneEvents:state.events.filter(e=>e.placeId===loc.placeId&&(e.siteId??null)===(loc.siteId??null)&&e.turn>state.history.turns-12).slice(-2).map(e=>e.text),
       cast:castOf(state,npcsHere(state).filter(n=>n.met||n.status==='companion'),{text:input.inCharacter||'',name:n=>textOf(n.name,lang),where:n=>textOf(world.entry(n.placeId)?.title,lang)||''}),
-      conversation: { apart, ...(other?{newAddressee:other,roleTarget}:{}),
+      conversation: { apart, ...(k=>k?{genders:k}:{})(knownAsNote(state,(action.text||'')+' '+(state.history.lastExchange?.reply||''),npcsHere(state).map(n=>n.id),lang)),...(other?{newAddressee:other,roleTarget}:{}),
         ...(state.history.held?.turn===state.history.turns&&HELD_NOTES[state.history.held.reason]?{retryNote:HELD_NOTES[state.history.held.reason]}:{}),
         ...(absent?{absentAddressee:{id:absent.id,name:textOf(absent.name,lang),note:'Known, but not in this scene. Nobody answers as them; someone present may say so in the story.'}}:{}),
         ...(unmet?{calledName:{name:unmet.name,note:isContactName(state,unmet.name)?'A personal contact who has not been found yet. They are not here; nobody answers as them.':'If this is a name, the player is calling that person. If the story so far puts them here, they answer for themselves; otherwise nobody answers to it. No one else answers as them.'}}:{}), focus: focus ? { id: focus.id, name: textOf(focus.name, lang) } : null, ...(addressed?{addressed}:{}), ...(visit?{visit}:{}), ...(focus?.lastExchange?{previousWithFocus:focus.lastExchange}:{}), lastExchange, notes: state.history.recent.filter(t => t.action === 'ooc').slice(-2).map(t => t.summary) },
@@ -3672,6 +3674,25 @@ export function createEngine({ world, scenarios = [] }) {
   const sharedInnSpot=state=>state.lodging?.innId&&state.lodging.placeId===state.location.placeId?[state.location.placeId,state.lodging.siteId||'','at:'+state.lodging.innId].join('|').slice(0,240):null;
   const partingWords=(state,text,group)=>{const last=state.history.lastExchange,previous=last&&sameSpot(state,last)?last.reply||'':'';return group.length>1&&eveningMeeting(text,state.time.elapsedMinutes)===null&&eveningMeeting(previous,state.time.elapsedMinutes)!==null?text+' '+previous:text;};
   const partingSpot=(state,group,text='')=>eveningMeeting(text,state.time.elapsedMinutes)!==null?sharedInnSpot(state)||spotOf(state):/\b(?:compras|shopping|tarde libre|afternoon off|por su cuenta|on their own)\b/u.test(folded(text))?null:spotOf(state);
+  // Who can simply turn up: companions away in this town, and people of this save who are about in it and tied to no post.
+  const comeBack=state=>Object.values(state.npcs).filter(n=>n.met&&!n.unnamed&&!n.shopKind&&n.status!=='gone'&&n.status!=='away'&&n.placeId===state.location.placeId&&!npcsHere(state).some(x=>x.id===n.id)&&(n.status==='companion'?!n.offDuty||n.offDuty.placeId===state.location.placeId:n.saveLocal&&!hasLocalRoutine(state,n)));
+  // One of a companion's family coming out alone has its own act (storyJoin). In a group, they come along the same way.
+  const family=(state,n)=>n.status==='present'&&ofTheHouse(state,n)&&(state.history.sceneApart||[]).includes(n.id);
+  function joinHere(state,people){
+    const kin=people.filter(n=>family(state,n));bringBack(state,people);
+    for(const n of people)placeNpc(state,n.id,state.location.placeId,state.location.siteId);
+    for(const n of kin)if(state.party.companions.length<LIMITS.companions)applyEffects(state,[{type:'recruit',npc:n.id},{type:'npc_memory',npc:n.id,text:'Went out with the player.'}],state.history.turns,scenarioOf(state),[]);
+  }
+  const joinedNames=(people,l)=>people.length>1?people.slice(0,-1).map(n=>textOf(n.name,l)).join(', ')+(l==='es'?' y ':' and ')+textOf(people.at(-1).name,l):textOf(people[0].name,l);
+  function settleMeeting(state,group){
+    const next=structuredClone(state),people=group.map(n=>next.npcs[n.id]),many=people.length>1;joinHere(next,people);next.history.turns++;
+    return localReceipt(state,next,'party:meet',{label:textOf({en:'Correct who is here',es:'Corrige quién está aquí'},state.language),fact:{en:joinedNames(people,'en')+(many?' are':' is')+' here with you now.',es:joinedNames(people,'es')+(many?' ya están':' ya está')+' aquí contigo.'}},'look','local-meeting');
+  }
+  function settleKnownAs(state,about){
+    const next=structuredClone(state);next.history.turns++;for(const [id,g] of about)next.npcs[id].knownAs=g;
+    const say=l=>[...about].map(([id,g])=>textOf(next.npcs[id].name,l)+(l==='es'?g==='f'?' es mujer':' es hombre':g==='f'?' is a woman':' is a man')).join('; ');
+    return localReceipt(state,next,'party:known-as',{label:textOf({en:'Correct somebody’s description',es:'Corrige la descripción de alguien'},state.language),fact:{en:'Noted for this whole save: '+say('en')+'. The GM will be told every time.',es:'Anotado para toda esta partida: '+say('es')+'. La DM lo tendrá delante cada vez.'}},'look','local-known-as');
+  }
   function settleParting(state,group,note=''){
     const next=structuredClone(state),people=group.map(n=>next.npcs[n.id]),many=people.length>1,join=(l,and)=>people.length>1?people.slice(0,-1).map(n=>textOf(n.name,l)).join(', ')+and+textOf(people.at(-1).name,l):textOf(people[0].name,l);
     const words=partingWords(state,note,people);sendAway(next,people,partingSpot(state,people,words),words);for(const n of people)if(n.status==='companion')next.npcs[n.id].offDuty.stays=true;
@@ -4024,6 +4045,14 @@ export function createEngine({ world, scenarios = [] }) {
       const line=splitPlayerInput(action.text).inCharacter;
       for(const name of new Set([calledName(line)?.name,hiredName(line)].filter(Boolean)))await bringCalled(state,name,recallPerson);
     }
+    if(!resume)recallKnownAs(state);
+    // What the player says of somebody, once, stays with that person.
+    const about=resume||state.status!=='active'||!['free','direction'].includes(action.type)?null:readKnownAs(action.type==='direction'?action.text:[privateInput?.outOfCharacter.join(' . '),splitPlayerInput(action.text).inCharacter.replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»/gu,' ')].filter(Boolean).join(' . '),Object.values(state.npcs).filter(n=>n.met&&!n.unnamed));
+    if(about?.size){
+      const only=(action.type==='direction'||privateInput?.oocOnly)&&!state.pendingCheck&&!inFight(state)&&(action.text||'').split(/\s+/u).length<=14&&!/[?¿]/u.test(action.text);
+      if(only)return settleKnownAs(state,about);
+      for(const [id,g] of about)state.npcs[id].knownAs=g;
+    }
     // "(Didi went home a while ago)": the player corrects who is here before anything is decided or told.
     const partNote=resume||state.status!=='active'||directedNpc||directionUnavailable?null:action.type==='direction'?action.text:privateInput?.outOfCharacter.length?privateInput.outOfCharacter.join(' . '):null;
     if(partNote){
@@ -4035,6 +4064,17 @@ export function createEngine({ world, scenarios = [] }) {
         // The same for a friend or a partner: "(Nell is not here, she stayed home)".
         const words=partingWords(state,partNote,parted);sendAway(state,parted.filter(n=>!state.npcs[n.id].offDuty),partingSpot(state,parted,words),words);
       }
+    }
+    // "Nos encontramos con ellos": said as a fact, in the story or in a note, it is one.
+    let justJoined=[],cannotJoin=[];
+    if(!resume&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)&&!privateScene(state)){
+      const joining=meets(action.text,comeBack(state),state.time.elapsedMinutes);
+      if(joining.length&&!(joining.length===1&&(family(state,joining[0])||action.type==='free'&&storyJoin(state,action.text)?.along.includes(joining[0].id)))){
+        if((action.type==='direction'||privateInput?.oocOnly)&&(action.text||'').split(/\s+/u).length<=16)return settleMeeting(state,joining);
+        joinHere(state,joining);justJoined=joining.map(n=>n.id);
+      }
+      // Somebody in another town or at sea cannot walk in: say where they are, instead of waiting for them again and again.
+      cannotJoin=meets(action.text,Object.values(state.npcs).filter(n=>n.met&&!n.unnamed&&!n.shopKind&&(n.status==='away'||['present','companion'].includes(n.status)&&(n.offDuty?.placeId||n.placeId)!==state.location.placeId)),state.time.elapsedMinutes).map(n=>n.id);
     }
     // Whoever the player calls, fetches or speaks to is here again.
     if(!resume&&action.type==='free'&&state.status==='active'){
@@ -4691,6 +4731,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     syncLiving(world,next,clockOf(next));
     const routineNotes=restoring||oocOnly?[]:routineTransitions(state,next,selected,lang);
+    if(justJoined.length&&!restoring){const all=justJoined.map(id=>next.npcs[id]).filter(n=>npcsHere(next).some(x=>x.id===n.id)),many=all.length>1;if(all.length)routineNotes.push(joinedNames(all,lang)+(lang==='es'?many?' llegan y se reúnen contigo.':' llega y se reúne contigo.':many?' arrive and join you.':' arrives and joins you.'));}
     // Hired people sent home leave now and keep the job; whoever is due comes back.
     const wentHome=!shoppingAsk&&!restoring&&!oocOnly&&!direction&&action.type==='free'&&!['part','dismiss'].includes(selected?.kind)?sentHome(ctx.input.inCharacter,physicallyHere(state),state.history.focus):[];
     if(selected?.kind==='approach'&&next.npcs[selected.npc]?.offDuty)delete next.npcs[selected.npc].offDuty;
@@ -5329,6 +5370,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     nv.value.narration=dropWrongHour(nv.value.narration,clockOf(next).time.hour);
+    if(!restoring&&Object.values(next.npcs).some(n=>n.knownAs))nv.value.narration=mendPronouns(nv.value.narration,Object.values(next.npcs).filter(n=>n.knownAs),Object.values(next.npcs).filter(n=>n.met||npcsHere(next).includes(n)));
     // A flower put in your hand is yours: kept first, so the gate below knows it is true.
     const memento=!restoring&&!oocOnly&&!misvoiced&&told.usage&&next.status==='active'?receiveMemento(state,next,{narration:nv.value.narration,speaker:nv.value.speaker,said:action.type==='free'?String(action.text||''):'',bought:Boolean(selected?.price||selected?.billPaid),turn}):null;
     // The gate: what the engine did not do is not told, not read for people or promises below, and not remembered.
@@ -5373,6 +5415,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(coinSwap?.done){const x=exchangeText(coinSwap.done);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(cannotJoin.length&&!restoring){const say=l=>cannotJoin.map(id=>next.npcs[id]).map(n=>{const ship=(next.holdings?.list||[]).find(h=>h.ship?.run&&h.ship.captain===n.id),at=textOf(world.entry(n.offDuty?.placeId||n.placeId)?.title,l);return textOf(n.name,l)+(ship?l==='es'?' navega ahora con '+ship.ship.name+' y no puede venir':' is at sea with the '+ship.ship.name+' and cannot come':l==='es'?' está en '+at+' y no puede llegar hasta aquí':' is in '+at+' and cannot get here');}).join('; ')+'.',x={en:say('en'),es:say('es')};billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(selected?.id==='ship:wait'){const x=selected.outcome.text;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(shipOrdered&&!shipOrdered.error){const x=shipOrdered.fact;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(voyage){const v=voyageText(voyage,coinMoney),x=traded?{en:v.en+' '+traded.en,es:v.es+' '+traded.es}:v;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
