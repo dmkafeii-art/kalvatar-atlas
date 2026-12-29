@@ -7,6 +7,7 @@
 - The silver coin is not in this tale. Kafeii (29 Dec) wants Hyacinth to receive it at the party.
 - Quarrel rewritten on Kafeii's notes (29 Dec): she is condescending, he calls her a spoiled child, she is hurt and says so, he apologizes, and once nobody is watching he kisses her.
 - `accident-in-the-bay` (Report 698) rewritten in both languages for readability, a third shorter. Same events; each chapter opens on one of the report's seven false lines.
+- Whole tale rewritten 29 Dec at Kafeii's request, closer to the Discord original (matching boots, the scent, the shadows' rule, the sigh of relief). Same events, sharper voice.
 - The party is a story still to be written. Do not settle in public text whether Reinhardt comes, or how Hyacinth goes south, until Kafeii does.
 - By Flare, not yet read by Kafeii: the staged quarrel, the man with the oranges, the house in Reinhardt's mind, how he met Kiel, and Dunnet the bosun.
 - No cover yet (Nova leads art).
