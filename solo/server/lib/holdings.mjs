@@ -74,7 +74,7 @@ export function applyHolding(world, s, id, turn, { limits, money, spendPurse, ga
   // holding:ship:<order>:<id>[:…], in ship.mjs.
   if (op === 'ship') {
     const h = own.list.find(q => q.id === y); if (!h || kindOf(h.kind).type !== 'hull') return { error: 'holding_invalid' };
-    if (h.placeId !== s.location.placeId) return { error: 'holding_far' };
+    if (h.placeId !== s.location.placeId && x !== 'recall') return { error: 'holding_far' };
     const kept = s.holdings; s.holdings = own; const done = shipOrder(world, s, h, kindOf(h.kind), id, turn, { limits, money, spendPurse, gainPurse, npcLimit: limits.npcs });
     if (done.error) s.holdings = kept; return done;
   }
@@ -140,7 +140,7 @@ export function runHoldings(s, turn, dice, { limits, money }) {
   if (rows.length) x.last = { turn, rows: rows.map(({ id, bits }) => ({ id, bits })) };
   if (total) { const acc = s.reckonersAccount ||= { institution: 'reckoners-hall', balanceBits: 0, openedTurn: turn, lastTurn: turn }; acc.balanceBits = Math.min(limits.bits, acc.balanceBits + total); acc.lastTurn = turn; }
   // One's own crew is paid after the rents of the day have come in.
-  for (const h of x.list) if (h.ship) { const w = runWages(s, h, h.kind, until, turn, { limits, money }); if (w) wages.push(w); }
+  for (const h of x.list) if (h.ship && !h.ship.run) { const w = runWages(s, h, h.kind, until, turn, { limits, money }); if (w) wages.push(w); }
   const crews = l => wages.map(w => w[l]).join(' ');
   if (!rows.length) return wages.length ? p(crews('en'), crews('es')) : null;
   const line = l => rows.filter(r => r.bits).map(r => label(r.h, l) + ', ' + money(r.bits, l)).join('; '), hurt = [...new Set(storms)];
@@ -161,14 +161,14 @@ export function storySale(s) {
 }
 export function holdingsView(world, s) {
   const at = s.location.placeId, x = s.holdings, free = quiet(s);
-  return { full: (x?.list.length || 0) >= HOLDING_LIMIT, sale: storySale(s), trades: TRADES, list: (x?.list || []).map(h => { const k = kindOf(h.kind); return { id: h.id, name: k.name, type: k.type, use: h.use, workshop: Boolean(k.workshop), trade: h.trade ? TRADES.find(t => t.id === h.trade) : null, here: free && h.placeId === at, place: world.place(h.placeId)?.name || null, monthBits: typical(h), sellBits: resale(h), owedBits: h.owed || 0, lastBits: x.last?.rows.find(r => r.id === h.id)?.bits ?? null, ...(k.type === 'hull' ? { ship: shipView(world, s, h, free) } : {}) }; }),
+  return { full: (x?.list.length || 0) >= HOLDING_LIMIT, sale: storySale(s), trades: TRADES, list: (x?.list || []).map(h => { const k = kindOf(h.kind); return { id: h.id, name: k.name, type: k.type, use: h.use, workshop: Boolean(k.workshop), trade: h.trade ? TRADES.find(t => t.id === h.trade) : null, here: free && h.placeId === at && !h.ship?.run, place: world.place(h.placeId)?.name || null, monthBits: typical(h), sellBits: resale(h), owedBits: h.owed || 0, lastBits: x.last?.rows.find(r => r.id === h.id)?.bits ?? null, ...(k.type === 'hull' ? { ship: shipView(world, s, h, free) } : {}) }; }),
     offers: free ? KINDS.filter(k => soldHere(s, k)).map(k => ({ id: k.id, type: k.type, name: k.name, price: k.price, monthBits: k.month, workshop: Boolean(k.workshop) })) : [], docks: at === 'goldwind' && s.location.siteId !== 'sentinel-docks' };
 }
 const coinWords = (bits, l) => [[O, 'Orsal', 'Orsals', 'Orsal', 'Orsales'], [A, 'Anchor', 'Anchors', 'Ancla', 'Anclas'], [T, 'Tide', 'Tides', 'Marea', 'Mareas'], [1, 'Bit', 'Bits', 'Ola', 'Olas']].reduce((r, [v, a, b, c, d]) => { const n = Math.floor(r.left / v); return n ? { left: r.left % v, out: [...r.out, n + ' ' + (l === 'es' ? n === 1 ? c : d : n === 1 ? a : b)] } : r; }, { left: bits, out: [] }).out.join(', ');
 const TOPIC = /(?<!\p{L})(?:compr\p{L}*|vend\p{L}*|alquil\p{L}*|invert\p{L}*|buy\p{L}*|sell\p{L}*|purchas\p{L}*|rent\p{L}*|invest\p{L}*|own)(?!\p{L}).{0,80}(?<!\p{L})(?:casas?|casitas?|taller|negocio|barcos?|balandros?|mercantes?|propiedad\p{L}*|houses?|cottages?|workshop|business|ships?|boats?|sloops?|merchantman|propert\p{L}*)(?!\p{L})/iu;
 // What the narrator may know: what is owned, and where a purchase is really made.
-export function holdingsContext(s, lang, text = '') {
-  const list = (s.holdings?.list || []).map(h => h.ship ? shipNote(s, h, lang) : ({ what: label(h, lang), at: h.placeId, use: h.use === 'own' ? 'the player’s own home' : h.use === 'run' ? 'run for the player by a hired journeyman' : kindOf(h.kind).type === 'hull' ? 'worked for the player by a captain and crew' : 'let to tenants', ...(h.owed ? { repairsOwed: coinWords(h.owed, lang) } : {}), ...(r => r ? { lastAccounts: r.bits ? coinWords(r.bits, lang) + (lang === 'es' ? ', ya en los ahorros' : ', already in savings') : lang === 'es' ? 'nada esta vez' : 'nothing this time' } : {})(s.holdings.last?.rows.find(r => r.id === h.id)) })), last = s.history.lastExchange, asks = TOPIC.test(text) || DEAL.test(text) && NAMED.some(([, r]) => r.test((last?.player || '') + ' ' + (last?.reply || '')));
+export function holdingsContext(world, s, lang, text = '') {
+  const list = (s.holdings?.list || []).map(h => h.ship ? shipNote(world, s, h, lang) : ({ what: label(h, lang), at: h.placeId, use: h.use === 'own' ? 'the player’s own home' : h.use === 'run' ? 'run for the player by a hired journeyman' : kindOf(h.kind).type === 'hull' ? 'worked for the player by a captain and crew' : 'let to tenants', ...(h.owed ? { repairsOwed: coinWords(h.owed, lang) } : {}), ...(r => r ? { lastAccounts: r.bits ? coinWords(r.bits, lang) + (lang === 'es' ? ', ya en los ahorros' : ', already in savings') : lang === 'es' ? 'nada esta vez' : 'nothing this time' } : {})(s.holdings.last?.rows.find(r => r.id === h.id)) })), last = s.history.lastExchange, asks = TOPIC.test(text) || DEAL.test(text) && NAMED.some(([, r]) => r.test((last?.player || '') + ' ' + (last?.reply || '')));
   if (!list.length && !asks) return null;
   return { owned: list, ...(asks ? { forSaleHere: KINDS.filter(k => soldHere(s, k) || k.type === 'hull' && !k.ports && s.location.placeId === 'goldwind').map(k => ({ what: k.name[lang], price: coinWords(k.price, lang), ...(k.type === 'hull' && s.location.placeId === 'goldwind' ? { at: lang === 'es' ? 'Los Muelles del Centinela' : 'The Sentinel Docks' } : {}) })) } : {}), rule: 'Buying, selling, letting and collecting are settled by the server, never in the story: no deed is signed and no coin changes hands in your text. People may show a house or a hull, name its price exactly as written here, and advise. When the player agrees to buy, the seller agrees too, lays the deed out ready to be signed and stops there: the player signs with a button under the story. Never add new conditions, errands or paperwork before it. Never invent income, tenants’ debts or losses.' };
 }

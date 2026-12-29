@@ -1,6 +1,18 @@
 # HANDOFF.md: who is doing what right now
 
 
+## 29 Dec 2026: Flare, the captain decides (`flare/solo-ship-master`)
+
+Kafeii should never have to work out a trade route. `ship-master.mjs`, on top of `ship.mjs`.
+
+- **Proposals:** from any port, up to three voyages worked out by the engine from the published prices, the hold, the money and the next voyage after it. One tap (`voyage:<hull>:<port>`) loads, sails with the player aboard and sells on arrival. They are in the ship card, in the action list, and lead the story buttons when the player asks about the ship, hires somebody or lands.
+- **Trading alone:** the captain takes the ship with a chest of the player's money and chooses ports, near home or wherever pays best, while the player lives elsewhere (days let go by included). Wages and repairs come out of the chest; profit reaches the savings at each port less the captain's tenth. "Que vuelva" brings it to where the player is, and the chest returns to the savings.
+- **Somebody you know:** any present or travelling person of the save whose role, notes or memories say they know the sea can be asked to captain. Not children, traders, Atlas people, or anybody with a grievance. A companion leaves the party while the ship trades alone.
+- **In words, with no extra GM call to decide:** "Oswin, elige tú el rumbo", "encárgate del barco", "contrato un capitán", "quiero que Nell sea la capitana". Somebody who does not know the sea is told so plainly.
+- **For the GM:** `resolution.shipAdvice` (the captain's options, to be said in their own voice) and `resolution.shipOrder` (what was just settled). No prompt text, model or budget change. If the story makes somebody a sailor (role or memory), the engine notices.
+- **Flare's inventions, for Kafeii to confirm:** the captain's tenth, two days in port, the sloop's hold is now 12 and the big ships' 300, ports take twice as much before prices drop. Measured over five years: a captain alone brings about 6% (sloop), 8% (coaster) and 5% (merchantman) of the hull's price a month, against 2.5% let.
+- Tests: `server-ship-master-check.mjs`. Not measured with the real model. Known limit: a crossing is still one turn.
+
 ## 28 Dec 2026: Flare, a ship of one's own (`flare/solo-ship`)
 
 A hull bought under Property can now be the player's to command, not only an investment. `ship.mjs`, on top of `holdings.mjs`; older saves and hulls that "sail for you" are unchanged.
