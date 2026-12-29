@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (28 Dec):** prioritize concrete normal requests over narrative initiative; public romance protection and bilingual offer voice, regression coverage. Branch `nova/solo-request-priority`.
 - **Merged — Flare (28 Dec):** ordinary things, small services and places no list has are offered or reached within two tries. Branch `flare/solo-no-dead-ends`.
 - **Merged — Flare (28 Dec):** small everyday treats are sold by the engine; trips to a bakery or to a relative's house. Branch `flare/solo-small-buys`.
 - **Nova, 28 Dec:** audit truth gate against intimate and director prose in both languages; protect ordinary non-economic gestures and document exact unresolved false positives. `nova/solo-truth-narrative-review`.
