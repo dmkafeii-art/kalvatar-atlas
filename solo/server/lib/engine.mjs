@@ -23,6 +23,8 @@ import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, o
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
+import { isRefusal } from './continuity.mjs';
+import { keepMemento, paperWords, readMemento, writePaper } from './mementos.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
@@ -5206,6 +5208,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     nv.value.narration=dropWrongHour(nv.value.narration,clockOf(next).time.hour);
+    // A flower put in your hand is yours: kept first, so the gate below knows it is true.
+    const memento=!restoring&&!oocOnly&&!misvoiced&&told.usage&&next.status==='active'?receiveMemento(state,next,{narration:nv.value.narration,speaker:nv.value.speaker,said:action.type==='free'?String(action.text||''):'',bought:Boolean(selected?.price||selected?.billPaid),turn}):null;
     // The gate: what the engine did not do is not told, not read for people or promises below, and not remembered.
     let claimedPlace=null;const asWritten=nv.value.narration;let cut=false;
     const corrected=!restoring&&(oocOnly||direction)?readCorrection(directorNote):null;
@@ -5256,6 +5260,10 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(billNotice){
       const notice=textOf(billNotice,lang);
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }
+    if(memento){
+      const notice=lang==='es'?'Entre tus cosas: '+memento.name.es+'.':'Among your things: '+memento.name.en+'.';
       nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
     }
     if(tableChange&&tableChange.event!=='none'){
@@ -5568,6 +5576,16 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // What this turn really did, for the gate that reads the prose against it.
+  // The small thing somebody gave the player in this reply, or the one held out before that they take now.
+  function receiveMemento(before,next,{narration,speaker,said,bought,turn}){
+    const lang=next.language,x=before.history.lastExchange,same=x&&x.placeId===next.location.placeId&&(x.siteId??null)===(next.location.siteId??null);
+    const people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang),trader:Boolean(n.shopKind)})),words=paperWords(narration);
+    const found=bought||isRefusal(said)?null:readMemento({narration,last:same?x.reply:'',said,people,speaker,lang});
+    const item=found&&keepMemento(next,found,{turn,day:clockOf(next).dayOfStory,lang,limits:LIMITS,giver:next.npcs[found.npc]?.name||null});
+    if(words)writePaper(next,words,item);
+    if(item&&found.npc)applyEffects(next,[{type:'npc_memory',npc:found.npc,text:('Gave the player: '+item.name.en+(item.details.description?' ('+item.details.description+')':'')).slice(0,150)+'.'}],turn,scenarioOf(next),[]);
+    return item;
+  }
   function claimFacts(before,next,{selected,talk,nv,said,moneyOpen,changed,sums}){
     const both=v=>[...new Set([textOf(v,'en'),textOf(v,'es')].filter(Boolean))],at=next.location,place=world.place(at.placeId),site=world.siteOf(at.placeId,at.siteId),story=storyHere(next),keeper=publicKeeper(next);
     const later=nv.value.proposals.reduce((n,p)=>p.type==='time'&&Number.isInteger(p.minutes)?n+Math.max(0,Math.min(DRIFT_MINUTES,p.minutes)):n,0),end={...next,time:{...next.time,elapsedMinutes:next.time.elapsedMinutes+later}},a=clockOf(before),b=clockOf(end);

@@ -1,6 +1,16 @@
 # HANDOFF.md: who is doing what right now
 
 
+## 28 Dec 2026: Flare, the small things people give you (`flare/solo-mementos`)
+
+A note, a flower, a ribbon or a shell somebody gives the player in the story is now really among their things. `mementos.mjs` reads it from the finished prose, just before the gate, so "you put the note in your pocket" is true and stays.
+
+- **What counts:** a closed list of small things (flowers, note, letter, poem, drawing, ribbon, bracelet, handkerchief, shell, pebble, feather, button, figurine...). Given outright, or held out and then taken by the player. A refusal, a condition, a quote, a painting, a trader, a price, a precious material or an errand ("a letter for the captain") keeps nothing.
+- **What it is:** a custom inventory item, "Note from Nell" / "Nota de Nell", with the phrase of the prose, who and which day. No price, no power. The words on a note are kept with it, when given or the first time it is read. Optional `item.memento {kind, npc, day}`, validated; older saves load unchanged.
+- **One in a scene** (four turns apart). The giver remembers it. The player sees one line: "Among your things: Note from Nell."
+- No prompt, model or budget change. Nova: no new proposal is needed; just let the giving happen in the prose, in the present ("Nell gives you...", "Nell te da...").
+- Tests: `server-mementos-check.mjs`. Not measured with the real model. Known limit: only the listed things; something the player picks up alone is not kept.
+
 ## 28 Dec 2026 — Nova, three-adult shared romance (`nova/solo-group-relationships`)
 
 - Based on #334, Flare's unified closeness gate. `private-group` is a real private interior with exactly two established adult NPC partners and the adult player; it is not consent. `closeness.mjs` alone opens/continues/closes: explicit shared invitation, separately attributed affirmative words from both partners in that reply, no hesitation, no paused or hurt partner. Neither a bond, a model cue, nor entering a room is agreement. Non-graphic romance and player-chosen fade only. An extra person, absence or refusal stops the shared moment; no automatic conversion to a pair.

@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (28 Dec):** the note, flower or shell somebody gives you is really among your things, with who gave it and what it says. Branch `flare/solo-mementos`.
 - **In review — Nova, 28 Dec:** support three-adult shared non-graphic romantic moments in established private interiors, with independent agreement and continuity. `nova/solo-group-relationships`.
 - **Merged — Flare (28 Dec):** one authorization for private moments, eight ways of showing affection, love and anger at once, jealousy, making up and room; twelve DM Lab scenes. Includes Nova's #332 and #333. Branch `flare/solo-bonds`.
 - **In review — Nova, 28 Dec:** character-specific ordinary gestures and adult relationship responses; visible stature, exceptional presence and strength in first impressions. `nova/solo-character-presence`.
