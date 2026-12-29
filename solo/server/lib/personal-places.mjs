@@ -40,7 +40,7 @@ export function editPersonalPlace(state,world,input){
  validatePersonalPlaces(state,world);
 }
 export function clearPrivateGuest(s,id){
- for(const p of [s.lodging,...(s.personalPlaces||[])].filter(Boolean)){if(p.guestId===id)p.guestId=null;if(p.invitedId===id)p.invitedId=null;}
+ for(const p of [s.lodging,...(s.personalPlaces||[])].filter(Boolean)){if(p.guestId===id){p.guestId=p.secondGuestId||null;delete p.secondGuestId;}if(p.secondGuestId===id)delete p.secondGuestId;if(p.invitedId===id)p.invitedId=null;}
 }
 // Owner registrations survive checkpoint restoration; occupancy rewinds, never teleports.
 export function restorePersonalPlaces(target,current){

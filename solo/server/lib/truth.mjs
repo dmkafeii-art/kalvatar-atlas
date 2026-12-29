@@ -44,11 +44,11 @@ const RULES = [
   // A companion who is away is away by `offDuty` alone; "set apart" is for people who do not travel along.
   ['a companion set apart and present at once', s => apart(s).some(id => s.npcs[id].status === 'companion'), s => { for (const id of apart(s)) { const n = s.npcs[id]; if (n.status === 'companion' && !n.offDuty) n.offDuty = { until: Math.min(s.time.elapsedMinutes + 720, 1e9), placeId: s.location.placeId, stays: true }; } keepApart(s, id => s.npcs[id].status !== 'companion'); }],
   ['a companion here but placed elsewhere', s => withMe(s).some(n => !same(n, s.location)), s => { for (const n of withMe(s)) { n.placeId = s.location.placeId; n.siteId = s.location.siteId ?? null; const c = (s.personalContacts || []).find(x => x.id === n.id); if (c) { c.placeId = n.placeId; c.siteId = n.siteId; } } }],
-  ['sharing a room with somebody who is away', s => rooms(s).some(p => p.guestId && gone(s, p.guestId)), s => { for (const p of rooms(s)) if (p.guestId && gone(s, p.guestId)) p.guestId = null; }],
+  ['sharing a room with somebody who is away', s => rooms(s).some(p => p.guestId && gone(s, p.guestId)||p.secondGuestId && gone(s, p.secondGuestId)), s => { for (const p of rooms(s)) { if(p.secondGuestId && gone(s,p.secondGuestId))delete p.secondGuestId; if(p.guestId && gone(s,p.guestId)){p.guestId=p.secondGuestId||null;delete p.secondGuestId;} } }],
   // ---- The conversation gives way to all of the above.
   ['talking to somebody who is not here', (s, h) => s.history.focus != null && !h.has(s.history.focus), s => { s.history.focus = null; }],
   ['a last exchange from another place', s => Boolean(s.history.lastExchange) && !same(s.history.lastExchange, s.location), s => { s.history.lastExchange = null; }],
-  ['a private moment with somebody who is not here', (s, h) => Boolean(s.history.intimate) && !h.has(s.history.intimate.npc), s => { delete s.history.intimate; }],
+  ['a private moment with somebody who is not here', (s, h) => Boolean(s.history.intimate) && ((s.history.intimate.participants||[s.history.intimate.npc]).some(id=>!h.has(id))||h.size!==(s.history.intimate.participants||[s.history.intimate.npc]).length), s => { delete s.history.intimate; }],
   ['a private moment outside a private place', s => Boolean(s.history.intimate) && !privateNow(s), s => { delete s.history.intimate; }],
   ['a deal with somebody who is not here', (s, h) => Boolean(s.history.deal?.npc) && (!same(s.history.deal, s.location) || gone(s, s.history.deal.npc)), s => { delete s.history.deal; }],
 ];
@@ -57,7 +57,7 @@ const privateNow = s => homesIn(s).length > 0 || Boolean(roomNow(s)?.inside);
 const withMe = s => s.party.companions.map(id => s.npcs[id]).filter(n => n && !n.offDuty);
 const stray = s => people(s).filter(n => n.status === 'companion' && !s.party.companions.includes(n.id));
 const gone = (s, id) => { const n = s.npcs[id]; return !n || n.status === 'gone' || Boolean(n.offDuty); };
-function shut(p) { p.inside = false; if ('guestId' in p) p.guestId = null; if ('invitedId' in p) p.invitedId = null; }
+function shut(p) { p.inside = false; if ('guestId' in p) p.guestId = null; delete p.secondGuestId; if ('invitedId' in p) p.invitedId = null; }
 function keepApart(s, keep) { const left = apart(s).filter(keep); if (left.length) s.history.sceneApart = left; else delete s.history.sceneApart; }
 
 // `here(state)` is the engine's own answer to "who is in the scene": there is only one.

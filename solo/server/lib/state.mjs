@@ -158,6 +158,7 @@ export function validateState(state, world) {
       r.expiresAt!==r.startAt+1440*(r.nights||1)||r.startAt>state.time.elapsedMinutes||typeof r.inside!=='boolean'||
       (r.inside&&(state.location.placeId!==r.placeId||state.location.siteId!==r.siteId||state.time.elapsedMinutes>=r.expiresAt))||
       (r.guestId!=null&&(!ID.test(r.guestId)||!state.npcs[r.guestId]?.met||!state.npcs[r.guestId]?.saveLocal||!r.inside))||
+      (r.secondGuestId!=null&&(!r.inside||!r.guestId||r.guestId===r.secondGuestId||!ID.test(r.secondGuestId)||!state.npcs[r.secondGuestId]?.met||!state.npcs[r.secondGuestId]?.saveLocal||state.npcs[r.secondGuestId]?.status!=='companion'||!state.party.companions.includes(r.secondGuestId)))||
       (r.invitedId!=null&&(!ID.test(r.invitedId)||!state.npcs[r.invitedId]?.met||!state.npcs[r.invitedId]?.saveLocal||r.inside))||
       (r.innId!=null&&(state.npcs[r.innId]?.shopKind!=='inn'||state.npcs[r.innId]?.placeId!==r.placeId||(state.npcs[r.innId]?.siteId??null)!==(r.siteId??null))))fail('lodging');
   }
@@ -194,7 +195,7 @@ export function validateState(state, world) {
   delete state.gaming;
   validateDebts(state,LIMITS,fail);
   validateFight(state,fail);
-  if(state.history?.intimate!=null){const h=state.history.intimate;if(typeof h!=='object'||!Object.hasOwn(state.npcs,h.npc)||!isInt(h.turn,0,1e7)||!world.isPlace(h.placeId)||h.siteId!=null&&typeof h.siteId!=='string')fail('intimate scene');}
+  if(state.history?.intimate!=null){const h=state.history.intimate;if(typeof h!=='object'||!Object.hasOwn(state.npcs,h.npc)||(h.participants!==undefined&&(!Array.isArray(h.participants)||h.participants.length!==2||new Set(h.participants).size!==2||!h.participants.includes(h.npc)||h.participants.some(id=>!Object.hasOwn(state.npcs,id))))||!isInt(h.turn,0,1e7)||!world.isPlace(h.placeId)||h.siteId!=null&&typeof h.siteId!=='string')fail('intimate scene');}
   validateLaw(state,world,LIMITS,fail);
   validateTable(state,world,LIMITS,fail);
   validateContacts(state,world);
