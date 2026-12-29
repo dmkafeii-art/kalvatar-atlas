@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **Merged — Flare (29 Dec):** fair ships: wages by voyage, insured crossings, clean figures played out for a year, and nothing offered that would lose money. Branch `flare/solo-ship-fair`.
 - **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.
 - **Merged — Flare (28 Dec):** a ship of one's own: name, cabin, captain and crew on wages, cargo between islands at the Atlas's prices, storms; the truth gate now checks which island the player is on. Branch `flare/solo-ship`.
 - **Merged — Flare (28 Dec):** the note, flower or shell somebody gives you is really among your things, with who gave it and what it says. Branch `flare/solo-mementos`.
