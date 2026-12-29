@@ -1,6 +1,10 @@
 # ROADMAP.md: what's next for the Living Atlas
 
 - **In review — Nova, 28 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
+
+- **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.
+- **Merged — Flare (28 Dec):** a ship of one's own: name, cabin, captain and crew on wages, cargo between islands at the Atlas's prices, storms; the truth gate now checks which island the player is on. Branch `flare/solo-ship`.
+- **Merged — Flare (28 Dec):** the note, flower or shell somebody gives you is really among your things, with who gave it and what it says. Branch `flare/solo-mementos`.
 - **In review — Nova, 28 Dec:** support three-adult shared non-graphic romantic moments in established private interiors, with independent agreement and continuity. `nova/solo-group-relationships`.
 - **Merged — Flare (28 Dec):** one authorization for private moments, eight ways of showing affection, love and anger at once, jealousy, making up and room; twelve DM Lab scenes. Includes Nova's #332 and #333. Branch `flare/solo-bonds`.
 - **In review — Nova, 28 Dec:** character-specific ordinary gestures and adult relationship responses; visible stature, exceptional presence and strength in first impressions. `nova/solo-character-presence`.

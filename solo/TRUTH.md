@@ -69,6 +69,6 @@ No migration and no new required field. A save that disagrees with itself is set
 - It reads plain statements in English and Spanish. A lie told in an unusual way can still get through; when unsure, the gate lets the line stand.
 - The numbers above come from a simulated GM, not from the real model.
 - It does not judge what people in the story say: they may lie, boast or be wrong.
-- Travel between islands and routines told in several stages are not checked for place.
+- Routines told in several stages are not checked for place. Travel between islands is, since 28 December: a crossing ends only where the engine sailed.
 
 **To add a rule:** a new kind of false claim goes in `gate.mjs` with a lie in `truth-soak.mjs`; a new field about people or places gets a rule in `truth.mjs`. Please do not add another guard inside `playTurn`.

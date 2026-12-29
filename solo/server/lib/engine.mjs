@@ -8,7 +8,9 @@ import { exchangeAsked, exchangeRepair, exchangePurse, exchangeText, readExchang
 import { practiceBonus } from './practice.mjs';
 import { downtimeChoice, readDowntime, planDowntime, applyDowntime, downtimeText, downtimeView, drawDays } from './downtime.mjs';
 import { runShareOuts, investmentContext } from './working-account.mjs';
-import { runHoldings, holdingsContext, holdingsView } from './holdings.mjs';
+import { runHoldings, holdingsContext, holdingsView, kindOf } from './holdings.mjs';
+import { christening, followCabins, sail, sailings, voyageText, RIGS } from './ship.mjs';
+import { asksMaster, cargoLine, masterOrder, npcKey, plans, PLANS, runMasters, seafarers, voyages, wantedChest } from './ship-master.mjs';
 import { bankAccess, coinsForBits, coinMoney, bankChoice, bankView, applyBanking, reconcilePurseCoins, settlePurseCoins } from './banking.mjs';
 import { parseMealOrder } from './meal-orders.mjs';
 import { MEALS, MEAL_NAMES, MEAL_HOURS, HIRE_NAMES, DAY, MAX_DAYS, DEAL_TURNS, SETTLED_TURNS, readDeal, authorizesWages, onlyBusiness, dealDays, dealMeals, dealServings, dealRates, boardText, extrasText, billKey, priceDeal, dealTotal, bargain, temperOf, pastTips, activeServices, nightsLeft, settleDeal, termsText, daysText, mealText, claimsPayment, withoutDunning, isHiredPerson, hireKindOf, namesIn } from './deals.mjs';
@@ -23,6 +25,8 @@ import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, o
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
+import { isRefusal } from './continuity.mjs';
+import { keepMemento, paperWords, readMemento, writePaper } from './mementos.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
 import { toldPayment, toldPrice, mealName, claimsRoom, goesToRoom, strangerCalled, strangerTold, strangerWord, ROOM, FOOD } from './told.mjs';
@@ -323,7 +327,7 @@ export function loadScenario(scenario, world) {
 
 // ---------------------------------------------------------------- engine
 
-const PRIORITY = { restore: 0, recover: 0, quest: 0, lodging: 1, contact: 1, talk: 1, approach: 2, part: 9, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
+const PRIORITY = { restore: 0, recover: 0, quest: 0, lodging: 1, contact: 1, ship: 8, talk: 1, approach: 2, part: 9, work: 2, activity: 2, recruit: 2, look: 3, move: 4, rest: 5, travel: 6, buy: 7, wait: 8, dismiss: 9 };
 // Up to n suggestions: story beats and people first, then a spread of kinds before more of the same kind.
 export function suggest(list, n) {
   const sorted = list.filter(a => !PACK_KINDS.includes(a.kind)).sort((x, y) => (PRIORITY[x.kind] ?? 9) - (PRIORITY[y.kind] ?? 9));
@@ -476,6 +480,75 @@ export function createEngine({ world, scenarios = [] }) {
     return world.tradesIn(here(state).placeId,row.section.en)?(good?Math.floor(good.price/2):resale(row)):0;
   }
   const questItem=(state,it)=>Boolean(scenarioOf(state)?.items?.[itemKey(it)]);
+  // Every route from here, aboard the player's own ship.
+  function ownSailings(state,add,graveday){
+    const all=sailings(world,state),ids=[...new Set(all.map(x=>x.holding))];
+    for(const x of all){
+      const to=world.entry(x.to).title,reason=x.reason||(graveday?'graveday':state.purse.bits<x.bits?'purse':null);
+      add({id:'travel:'+x.to+':own'+(x.holding===ids[0]?'':':'+x.holding),kind:'travel',to:x.to,mode:'own',days:x.days,price:x.bits,sail:{holding:x.holding,to:x.to,days:x.days},
+        label:{en:'Sail the '+x.name+' to '+to.en+': '+x.days+(x.days===1?' day, ':' days, ')+checkoutMoney(x.bits,'en')+' in rations',es:'Navega en '+x.name+' a '+to.es+': '+x.days+(x.days===1?' día, ':' días, ')+checkoutMoney(x.bits,'es')+' de raciones'},
+        minutes:x.days*MINUTES_PER_DAY,keywords:['sail','my ship','navega','mi barco',x.name.toLowerCase(),to.en.toLowerCase(),to.es.toLowerCase()],available:!reason,reason,
+        outcome:{text:null,effects:[{type:'bits',delta:-x.bits,why:'rations'},{type:'move',placeId:x.to,siteId:x.siteId}]},source:x.source});
+    }
+  }
+  const shipsHere=state=>(state.holdings?.list||[]).filter(h=>h.ship&&!h.ship.run&&h.placeId===state.location.placeId);
+  const firstName=n=>({en:n.name.en.split(' ')[0],es:n.name.es.split(' ')[0]});
+  // What the captain proposes from this port, and the orders that put people in charge of the ship. A plan is one tap:
+  // the hold is filled, the ship sails and the cargo is sold on arrival.
+  function masterActions(state,add,graveday){
+    const heads=1+state.party.companions.length,savings=state.reckonersAccount?.balanceBits||0;
+    for(const h of shipsHere(state)){
+      const x=h.ship,cap=x.captain?state.npcs[x.captain]:null,who=cap&&firstName(cap),order=(op,rest,en,es,available=true,reason=null)=>add({id:'holding:ship:'+op+':'+h.id+rest,kind:'ship',minutes:0,available,reason,label:{en,es},outcome:{text:null,effects:[]}});
+      if(!x.crew)order('crew','','Sign a crew for the '+x.name+' ('+checkoutMoney(RIGS[h.kind].crew,'en')+' a month)','Contrata tripulación para '+x.name+' ('+checkoutMoney(RIGS[h.kind].crew,'es')+' al mes)');
+      if(!cap){
+        for(const n of seafarers(state,h))order('captain',':'+npcKey(n.id),'Ask '+firstName(n).en+' to captain the '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'en')+' a month)','Pide a '+firstName(n).es+' que capitanee '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'es')+' al mes)');
+        order('captain','','Hire a captain for the '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'en')+' a month)','Contrata a alguien que capitanee '+x.name+' ('+checkoutMoney(RIGS[h.kind].captain,'es')+' al mes)');
+      }
+      if(!x.crew)continue;
+      const stop=sailings(world,state).find(a=>a.holding===h.id)?.reason||(graveday?'graveday':null),best=plans(world,state,h,{money:Math.max(state.purse.bits,savings)}).slice(0,PLANS);
+      for(const v of best){
+        const rations=world.fare('own',v.days,h.placeId,v.to).bits*heads,purse=state.purse.bits>=v.cost+rations,to=world.entry(v.to).title,hold=l=>v.load.length?cargoLine(v.load,l):l==='es'?'sin carga'+(v.next?', y de allí '+cargoLine(v.next.load.slice(0,1),l)+' a '+world.entry(v.next.to).title.es:''):'empty'+(v.next?', and from there '+cargoLine(v.next.load.slice(0,1),l)+' to '+world.entry(v.next.to).title.en:'');
+        add({id:'voyage:'+h.id+':'+v.to,kind:'travel',to:v.to,mode:'own',days:v.days,price:rations,sail:{holding:h.id,to:v.to,days:v.days,load:v.load,from:purse?'purse':'savings',sell:true},shipPlan:h.id,
+          label:{en:(who?who.en+' proposes '+to.en:'A trading voyage to '+to.en)+': '+hold('en')+'; '+v.days+(v.days===1?' day':' days')+(v.gain>0?'; about '+checkoutMoney(v.gain,'en')+' of profit':''),es:(who?who.es+' propone '+to.es:'Viaje de comercio a '+to.es)+': '+hold('es')+'; '+v.days+(v.days===1?' día':' días')+(v.gain>0?'; unas '+checkoutMoney(v.gain,'es')+' de ganancia':'')},
+          minutes:v.days*MINUTES_PER_DAY,keywords:['trade','voyage','comerciar','viaje',to.en.toLowerCase(),to.es.toLowerCase()],available:!stop&&state.purse.bits>=rations,reason:stop||(state.purse.bits>=rations?null:'purse'),
+          outcome:{text:null,effects:[{type:'bits',delta:-rations,why:'rations'},{type:'move',placeId:v.to,siteId:v.to==='goldwind'?'sentinel-docks':null}]}});
+      }
+      if(cap)for(const reach of ['near','far']){
+        const from=savings>=state.purse.bits?'savings':'purse',most=Math.max(savings,state.purse.bits),chest=most?wantedChest(world,state,h,reach,most):0;if(!chest)continue;
+        order('trade',':'+reach+':'+chest+':'+from,'Let '+who.en+' trade alone with the '+x.name+(reach==='near'?', close to home':', wherever pays best')+' (chest: '+checkoutMoney(chest,'en')+' from your '+(from==='savings'?'savings':'purse')+')','Que '+who.es+' comercie por su cuenta con '+x.name+(reach==='near'?', cerca de casa':', donde más se gane')+' (caja: '+checkoutMoney(chest,'es')+' de '+(from==='savings'?'tus ahorros':'tu bolsa')+')',!h.owed,h.owed?'ship_hurt':null);
+      }
+    }
+    for(const h of (state.holdings?.list||[]).filter(h=>h.ship?.run&&!h.ship.run.back))add({id:'holding:ship:recall:'+h.id,kind:'ship',minutes:0,quiet:true,available:true,reason:null,label:{en:'Call the '+h.ship.name+' back',es:'Haz volver '+h.ship.name},outcome:{text:null,effects:[]}});
+  }
+  // "Oswin, elige tú el rumbo", "que Nell sea la capitana", "encárgate del barco".
+  function masterSaid(state,offered,text){
+    const h=shipsHere(state)[0],o=h&&[null,undefined,false,'speech'].includes(notAnAct(text))&&masterOrder(text);if(!o)return null;
+    const find=q=>offered.find(a=>a.id.startsWith(q)),no=(en,es)=>({id:'ship:wait',kind:'activity',minutes:0,available:true,reason:null,label:{en:'The ship',es:'El barco'},outcome:{text:{en,es},effects:[]}}),cannot=a=>a.available?a:no((NO_SAIL[a.reason]||NO_SAIL.no_crew).en,(NO_SAIL[a.reason]||NO_SAIL.no_crew).es);
+    if(o.op==='voyage'){const a=find('voyage:'+h.id+':');return a?cannot(a):h.ship.crew?null:no(NO_SAIL.no_crew.en,NO_SAIL.no_crew.es);}
+    if(o.op==='trade'){if(!h.ship.captain)return no('The '+h.ship.name+' has no captain yet to leave it to.','Todavía no hay nadie al mando de '+h.ship.name+' a quien encargárselo.');if(!h.ship.crew)return no(NO_SAIL.no_crew.en,NO_SAIL.no_crew.es);const a=find('holding:ship:trade:'+h.id+':'+o.reach);return a?cannot(a):null;}
+    if(o.op==='crew')return find('holding:ship:crew:'+h.id)||null;
+    if(o.op==='captain')return offered.find(a=>a.id==='holding:ship:captain:'+h.id)||null;
+    const t=folded(text),n=npcsHere(state).find(n=>n.met&&t.split(/[^\p{L}'’-]+/u).includes(folded(firstName(n).en)))||(state.history.focus&&npcsHere(state).length===1?state.npcs[state.history.focus]:null);if(!n||h.ship.captain)return null;
+    return offered.find(a=>a.id==='holding:ship:captain:'+h.id+':'+npcKey(n.id))||(n.shopKind?null:no(firstName(n).en+' does not know the sea well enough to take the helm. Somebody who does could, or a hired captain.',firstName(n).es+' no conoce el mar lo bastante para tomar el timón. Podría hacerlo alguien que sí, o un capitán a sueldo.'));
+  }
+  // The buttons that answer a question about the ship, and what the captain may say in their own voice.
+  function shipAdvice(state,open,{text='',selected=null}={}){
+    const h=shipsHere(state)[0];if(!h)return null;
+    const cap=h.ship.captain?state.npcs[h.ship.captain]:null,asked=asksMaster(text,[h.ship.name,cap&&firstName(cap).es])||Boolean(cap)&&state.history.focus===cap.id&&asksMaster(text+' barco',[]);
+    if(!asked&&!selected?.sail&&selected?.kind!=='ship')return null;
+    const mine=open.filter(a=>a.available&&(a.shipPlan===h.id||a.kind==='ship'&&a.id.split(':')[3]===h.id)),people=mine.filter(a=>/^holding:ship:(?:crew|captain):/u.test(a.id)),voy=mine.filter(a=>a.shipPlan).slice(0,2),alone=mine.filter(a=>a.id.startsWith('holding:ship:trade:')).slice(0,1);
+    return {asked,captain:cap,here:Boolean(cap&&npcsHere(state).some(n=>n.id===cap.id)),options:[...people,voy[0],alone[0],voy[1]].filter(Boolean).slice(0,3)};
+  }
+  const NO_SAIL={no_crew:{en:'No crew has signed on yet. Hire one under Property.',es:'Todavía no hay tripulación. Contrátala en Propiedades.'},ship_hurt:{en:'The hull needs its repairs first. See Property.',es:'El casco necesita antes su reparación. Está en Propiedades.'},wages_due:{en:'The crew will not leave port until their back wages are paid. See Property.',es:'La tripulación no deja el puerto hasta cobrar los sueldos atrasados. Está en Propiedades.'},graveday:{en:'No ship leaves port on Graveday.',es:'Nunca se zarpa en Tumbadía.'},purse:{en:'Your purse does not cover the rations.',es:'Tu bolsa no alcanza para las raciones.'}};
+  // "Zarpamos hacia Bastión del Sol": with a ship of one's own in port, that is an order, and an order that cannot be
+  // carried out says why.
+  function sailSaid(state,offered,text){
+    const own=offered.filter(a=>a.sail&&!a.shipPlan),t=folded(text);
+    if(!own.length||/[?¿]/u.test(text)||![null,undefined,false,'speech'].includes(notAnAct(text))||!/(?<!\p{L})(?:zarp\p{L}*|naveg\p{L}*|levamos? anclas?|levad anclas?|soltamos amarras|ponemos rumbo|pongo rumbo|rumbo a|set sail|sail|sails|sailing|cast off|weigh anchor|make for)(?!\p{L})/u.test(t)||/(?<!\p{L})(?:pasaje|billete|boleto|passage|ticket|fare|manana|tomorrow|algun dia|some day)(?!\p{L})/u.test(t))return null;
+    const named=own.filter(a=>{const e=world.entry(a.to).title;return [e.en,e.es].some(n=>t.includes(folded(n).replace(/^(?:the|el|la|los|las) /u,'')));}),mine=named.filter(a=>state.holdings.list.some(h=>h.id===a.sail.holding&&t.includes(folded(h.ship.name)))),a=mine[0]||named[0];
+    if(!a)return null;
+    return a.available?a:{id:'ship:wait',kind:'activity',minutes:0,available:true,reason:null,label:a.label,outcome:{text:NO_SAIL[a.reason]||NO_SAIL.no_crew,effects:[]}};
+  }
   function packActions(state,add){
     const on=equippedOf(state),people=npcsHere(state).filter(n=>n.met||n.status==='companion').slice(0,6);
     for(const it of state.inventory){
@@ -1598,7 +1671,7 @@ export function createEngine({ world, scenarios = [] }) {
   function personalPlaceActions(state,add){
     if(activeRoom(state)?.inside)return;
     const interior=activePersonalPlace(state),loc=state.location;
-    for(const p of (state.personalPlaces||[]).filter(p=>p.placeId===loc.placeId&&(!interior||interior.id===p.id))){
+    for(const p of (state.personalPlaces||[]).filter(p=>p.placeId===loc.placeId&&!(state.holdings?.list||[]).some(h=>h.ship?.run&&h.home===p.id)&&(!interior||interior.id===p.id))){
       const row=(verb,label,text,minutes,effects=[],npc=null)=>add({id:'home:'+verb+':'+p.id+(npc?':'+npc:''),kind:'lodging',personalPlaceId:p.id,personalPlaceVerb:verb,label,minutes,outcome:{text,effects},...(npc?{npc}:{})});
       if(p.inside){row('leave',{en:'Leave '+p.name,es:'Sal de '+p.name},{en:'You step outside '+p.name+'. Your established access remains.',es:'Sales de '+p.name+'. Conservas tu acceso establecido.'},2);continue;}
       const move=loc.siteId===p.siteId?[]:[{type:'move',placeId:p.placeId,siteId:p.siteId}],minutes=move.length?LOCAL_MOVE_MINUTES:2;
@@ -2435,6 +2508,8 @@ export function createEngine({ world, scenarios = [] }) {
           outcome: { text: null, effects: [{ type: 'bits', delta: -fare.bits, why: 'passage' }, { type: 'move', placeId: r.to, siteId: null }] }, source: r.source });
       }
     }
+    ownSailings(state,add,graveday);
+    masterActions(state,add,graveday);
     searchFollowup(state,list);
     packActions(state,add);
     healerActions(state,add);
@@ -2722,7 +2797,7 @@ export function createEngine({ world, scenarios = [] }) {
       strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:withVisibleNpc(world,n,lang,npcIdentity(n,lang)),...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
-      ...(h=>h?{holdings:h}:{})(holdingsContext(state,lang,[input.inCharacter,...input.outOfCharacter].join(' '))),
+      ...(h=>h?{holdings:h}:{})(holdingsContext(world,state,lang,[input.inCharacter,...input.outOfCharacter].join(' '))),
       ...(state.reckonersAccount?{reckonersSavingsBits:state.reckonersAccount.balanceBits}:{}),
       ...((state.reckonersInvestmentAccount||state.reckonersAccount||state.location.siteId==='banking-quarter')?{reckonersInvestment:investmentContext(state,lang,state.location.siteId==='banking-quarter')}:{}),
       ...(!invitation&&(activeShop(state)||clothingTopic(input.inCharacter||input.outOfCharacter.join(' ')))?{clothingMarket:clothingOffers(offered).map(a=>({id:a.id,name:textOf(offerName(a),lang),price:a.price,affordable:a.available}))}:{}),
@@ -2773,7 +2848,7 @@ export function createEngine({ world, scenarios = [] }) {
       ...(JSON.stringify(equippedOf(before))!==JSON.stringify(equippedOf(after))?{equipment:equippedOf(after)}:{}),
       ...(outfitState(before).worn!==outfitState(after).worn?{outfit:after.inventory.find(i=>itemKey(i)===outfitState(after).worn)?.name||null}:{}),
       ...(JSON.stringify(before.lodging||null)!==JSON.stringify(after.lodging||null)?{lodging:roomView(after),...(before.lodging&&!after.lodging?{lodgingExpired:true}:{})}:{}),
-      ...(JSON.stringify(before.personalPlaces||[])!==JSON.stringify(after.personalPlaces||[])?{personalPlace:activePersonalPlace(after)?.name||null}:{}),
+      ...(JSON.stringify(shore(before))!==JSON.stringify(shore(after))?{personalPlace:activePersonalPlace(after)?.name||null}:{}),
       quests,
       director: directorChanges(before,after),
       relationships: rel,
@@ -2784,6 +2859,8 @@ export function createEngine({ world, scenarios = [] }) {
     };
   }
 
+  // A cabin that sailed on is not a room somebody left.
+  const shore=s=>(s.personalPlaces||[]).map(({placeId,siteId,...p})=>p);
   // Derive arrivals from the resolved movement, not from the narrator's prose.
   function arrivalFact(before,after,selected){
     if(!selected||privateScene(after))return null;
@@ -3689,10 +3766,25 @@ export function createEngine({ world, scenarios = [] }) {
     const next=structuredClone(state),turn=state.history.turns+1;next.history.turns=turn;if(coins)next.purse.coins=coins;
     return localReceipt(state,next,'coins:repair',{label:textOf({en:'Put the coins right',es:'Corrige las monedas'},state.language),fact:no||exchangeText(x)},'banking','local-coins');
   }
+  // An order, and what follows from it the same day: the ship that leaves to trade says where it is going.
+  function orderShip(next,id,turn){
+    const done=applyBanking(world,next,id,turn,LIMITS);if(done.error||!/^holding:ship:(?:trade|recall):/u.test(id))return done;
+    const news=runMasters(world,next,turn,[],kindOf,{limits:LIMITS,money:coinMoney}),h=next.holdings.list.find(q=>q.id===id.split(':')[3]),leg=h?.ship?.run?.leg;
+    const more=news||(leg&&id.includes(':trade:')?{en:'First port: '+world.entry(leg.to).title.en+', in '+leg.days+(leg.days===1?' day.':' days.'),es:'Primer puerto: '+world.entry(leg.to).title.es+', en '+leg.days+(leg.days===1?' día.':' días.')}:null);
+    return more?{...done,fact:{en:done.fact.en+' '+more.en,es:done.fact.es+' '+more.es}}:done;
+  }
+  // On arrival the captain sells whatever has a fair price here.
+  function sellHold(next,hid,loaded,turn){
+    const h=next.holdings.list.find(q=>q.id===hid),before=next.purse.bits;let spent=0;
+    for(const c of holdingsView(world,next).list.find(q=>q.id===hid)?.ship?.cargo||[])if(c.saleBits>c.costBits/2&&!applyBanking(world,next,'holding:ship:unload:'+hid+':'+c.id+':'+c.lots,turn,LIMITS).error)spent+=c.costBits;
+    const got=next.purse.bits-before,net=got-spent,left=h.ship.cargo;
+    const say=l=>[loaded.length?(l==='es'?'Se cargó: ':'Loaded: ')+cargoLine(loaded,l)+'.':'',got?(l==='es'?'Vendido al llegar: ':'Sold on arrival: ')+coinMoney(got,l)+(l==='es'?', a tu bolsa. '+(net>=0?'Ganancia: ':'Pérdida: '):', to your purse. '+(net>=0?'Profit: ':'Loss: '))+coinMoney(Math.abs(net),l)+'.':'',left.length?(l==='es'?'Queda en la bodega: ':'Still in the hold: ')+cargoLine(left,l)+'.':''].filter(Boolean).join(' ');
+    return {en:say('en'),es:say('es')};
+  }
   function settleBanking(state,action){
     const next=structuredClone(state),turn=state.history.turns+1,lang=state.language;
     next.history.turns=turn;
-    const result=applyBanking(world,next,action.choiceId,turn,LIMITS);
+    const result=orderShip(next,action.choiceId,turn);
     if(result.error)throw new TurnError(result.error,'Reckoners transaction refused',422);
     return localReceipt(state,next,action.choiceId,result,'banking','local-reckoners');
   }
@@ -3729,7 +3821,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(plan.reason){if(ask.choice)throw new TurnError('downtime_unavailable',plan.reason,422);return localReceipt(state,next,'downtime:none',{fact:DOWNTIME_NO[plan.reason]||DOWNTIME_NO.busy,label:textOf(step.label,lang)},'downtime','local-downtime');}
     applyResolvedStep(state,next,step,step.outcome.effects,plan.minutes,turn,scenarioOf(state),[],{});
     closeDays(next);
-    const accounts=[runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney})].filter(Boolean),told=downtimeText(plan,coinMoney);
+    const accounts=[runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney}),runMasters(world,next,turn,luck,kindOf,{limits:LIMITS,money:coinMoney})].filter(Boolean),told=downtimeText(plan,coinMoney);
     syncLiving(world,next,clockOf(next));
     return localReceipt(state,next,step.id,{fact:{en:[told,...accounts].map(x=>x.en).join('\n\n'),es:[told,...accounts].map(x=>x.es).join('\n\n')},label:textOf(step.label,lang)},'downtime','local-downtime');
   }
@@ -3995,7 +4087,7 @@ export function createEngine({ world, scenarios = [] }) {
     }
     const spokenDeal=payThere||rentPay||wagePay||treat||(!shoppingAsk&&!resume&&action.type==='free'&&!inputParts.outOfCharacter.length&&!directShopPayment?.checkoutSequence&&directShopPayment?.kind!=='buy'?directDealOf(state,offered,inputParts.inCharacter):null);
     const namedVenue=!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?namedDiscoveryRequest(state,offered,inputParts.inCharacter):null;
-    const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
+    const directNavigation=!shoppingAsk&&!resume&&!spokenDeal&&action.type==='free'&&!inputParts.outOfCharacter.length?(masterSaid(state,offered,inputParts.inCharacter)||sailSaid(state,offered,inputParts.inCharacter)||keeperVisit(state,offered,handoff?.target)||counterRequest(state,offered,inputParts.inCharacter)||namedVenue||shopRequest(state,offered,inputParts.inCharacter)||arrival(state,offered,boundId)):null;
     const record = { narrator: narrator.id, rejected: [], interpretation: null, calls: [] };
     const turn = state.history.turns + 1;
     const scenario = scenarioOf(state);
@@ -4429,7 +4521,7 @@ export function createEngine({ world, scenarios = [] }) {
       next.language = state.language;
       restoreContacts(next,state);
       restoreTies(next,state);
-      restorePersonalPlaces(next,state);
+      restorePersonalPlaces(next,state);followCabins(next,world);
       const checkpointOutcomes=structuredClone(next.history.outcomes||[]);
       next.history = { ...structuredClone(state.history), outcomes:checkpointOutcomes, restores: (state.history.restores || 0) + 1 };
     } else {
@@ -4446,7 +4538,14 @@ export function createEngine({ world, scenarios = [] }) {
         if (candidates.length === 1) next.history.focus = candidates[0].id;
       }
     }
+    const loaded=!restoring&&!oocOnly&&selected?.sail?.load?selected.sail.load.filter(c=>!applyBanking(world,next,'holding:ship:load:'+selected.sail.holding+':'+c.good+':'+c.lots+':'+selected.sail.from,turn,LIMITS).error):[];
     if(!selected?.routinePlan)applyResolvedStep(state,next,selected,effects,minutes,turn,scenario,notes,{restoring,oocOnly,direction});
+    // An order about the ship given in the story is the same order as the button's.
+    const shipOrdered=selected?.kind==='ship'&&!restoring&&!oocOnly?orderShip(next,selected.id,turn):null;
+    if(shipOrdered?.error)record.rejected.push({stage:'interpret',why:'ship order refused: '+shipOrdered.error});
+    // The player's own ship crosses with them: hull, cabin, captain and hold, and whatever the sea did to it.
+    const voyage=selected?.sail&&!restoring&&!oocOnly&&next.location.placeId===selected.sail.to?sail(world,next,selected.sail,turn,luck,kindOf,{limits:LIMITS}):null;
+    const traded=voyage&&selected.sail.sell?sellHold(next,selected.sail.holding,loaded,turn):null;
     if(selected?.wed&&!restoring&&!oocOnly){
       const n=next.npcs[selected.npc],day=clockOf(next).dayOfStory;
       if(setBond(next,n,'married',day)){
@@ -4689,6 +4788,7 @@ export function createEngine({ world, scenarios = [] }) {
     if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
     if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
     const shopTalk=!restoring&&!oocOnly&&!direction&&!marketTurn&&action.type==='free'&&SHOPPING.test(folded(ctx.input.inCharacter))?shopNote(next,ctx.input.inCharacter,after,lang):null;
+    const advice=!restoring&&!oocOnly&&shipsHere(next).length?shipAdvice(next,affordances(next),{text:action.type==='free'?action.text:'',selected}):null;
     const narrateCtx = {
       ...narrateBase,
       resolution: {
@@ -4710,6 +4810,9 @@ export function createEngine({ world, scenarios = [] }) {
         ...(tableChange?{table:tableNote(tableChange)}:{}),
         ...(selected?.kind==='downtime'?{downtime:{facts:textOf(downtimeText(selected.plan,coinMoney),lang),days:selected.plan.days,rule:'The player let these days go by. Tell them as a short montage: two or three concrete moments, built on what the player said they would do and with whom, then arrive at the present moment, here, now, with something ordinary to answer or do. The facts are what happened: work the happenings and any rumor into the montage in your own words. The server prints them under your text: do not repeat the figures. Nobody waited on the spot all this time. Decide nothing important for the player: no promises, purchases, romance steps, injuries, deaths, new debts or quests solved off screen.'}}:{}),
         ...(coinSwap?{coinExchange:coinSwap.done?{done:true,facts:textOf(exchangeText(coinSwap.done),lang),rule:'The Reckoners have just made this exchange: tell it as done, briefly, with whoever is here. The new coins are in the purse now. The server prints the figures under your text. Nothing is left to count, sign or confirm.'}:{done:false,why:coinSwap.why,rule:'No coins changed. Say so in character and what is missing; never tell the exchange as done.'}}:{}),
+        ...(shipOrdered&&!shipOrdered.error?{shipOrder:{done:textOf(shipOrdered.fact,lang),rule:'Settled now. Whoever is named reacts briefly, in character. Do not repeat the figures: the server prints them.'}}:{}),
+        ...(advice?.asked&&advice.options.length?{shipAdvice:{captain:advice.captain?textOf(advice.captain.name,lang)+(advice.here?'':' (not in this scene)'):'nobody yet',options:advice.options.map(a=>textOf(a.label,lang)),rule:'The player asks what to do with the ship. If the captain is here, they give their opinion of these options in their own voice, preferring the first; with no captain here, whoever is here may speak of them plainly. Invent no other port, price or cargo. Nothing is loaded or sailing until the player chooses.'}}:{}),
+        ...(voyage?{voyage:{ship:voyage.ship,facts:[textOf(voyageText(voyage,coinMoney),lang),traded?textOf(traded,lang):''].filter(Boolean).join(' '),master:voyage.captain?textOf(voyage.captain,lang):'the player',rule:'The player crossed on their own ship. One or two concrete moments of the crossing, aboard, with whoever sails with them; then the landfall, now. The facts are all that happened to the ship: no other damage, loss, attack or delay. The server prints them under your text.'}}:{}),
         ...(waited?{timePassed:waited+' minutes have gone by first, as the player said; clock is the time now. Show them pass in a sentence, then answer what was said.'}:{}),
         ...(spent?{timePassed:spent+' minutes have gone by doing this, as the player said; clock is the time now. Tell how they went.'}:{}),
         ...(leftBehind.length?{parting:leftBehind.map(n=>textOf(n.name,lang)).join(', ')+' stays behind or takes leave now. At most a goodbye; after it they are not in the scene.'}:{}),
@@ -4993,7 +5096,7 @@ export function createEngine({ world, scenarios = [] }) {
     // The Coinsday accounts are closed after the telling, on the final clock. The GM hears them first, from a copy, so that
     // nobody says "you have been paid nothing" right above the payment.
     if(!restoring&&!oocOnly&&narrateCtx.resolution){
-      const copy=structuredClone(next),paid=[runShareOuts(copy,turn,fate,{limits:LIMITS,money:coinMoney}),runHoldings(copy,turn,luck,{limits:LIMITS,money:coinMoney})].filter(Boolean).map(x=>textOf(x,lang)).join(' ');
+      const copy=structuredClone(next),paid=[runShareOuts(copy,turn,fate,{limits:LIMITS,money:coinMoney}),runHoldings(copy,turn,luck,{limits:LIMITS,money:coinMoney}),runMasters(world,copy,turn,luck,kindOf,{limits:LIMITS,money:coinMoney})].filter(Boolean).map(x=>textOf(x,lang)).join(' ');
       if(paid)narrateCtx.resolution.accounts={settledNow:paid,rule:'This money has just reached the player\'s savings. The server prints these exact lines under your text: do not repeat the figures, and never say that nothing was paid or that the accounts are still to come. Somebody asked about them may know, or say that the accounts are just in.'};
     }
     const narrated=async()=>{if(tableMark)next.history.tableRolls=tableMark;try{return await narrator.narrate(narrateCtx);}catch(e){if(!dealProposal||!/^narrator_/u.test(e?.code||'')||/^narrator_provider_/u.test(e.code))throw e;record.rejected.push({stage:'narrate',why:'settled deal told by the engine: '+e.code});return {proposal:dealProposal,usage:null};}};
@@ -5217,6 +5320,8 @@ export function createEngine({ world, scenarios = [] }) {
     }
     if(held)return heldTurn(state,{...held,line:withAside(held.line,aside,lang),count:lastHeld?.reason===held.reason?Math.min(99,lastHeld.count+1):1,turnedAway:Boolean(ctx.conversation.newAddressee)},{turn,lang,record,dice,direction});
     nv.value.narration=dropWrongHour(nv.value.narration,clockOf(next).time.hour);
+    // A flower put in your hand is yours: kept first, so the gate below knows it is true.
+    const memento=!restoring&&!oocOnly&&!misvoiced&&told.usage&&next.status==='active'?receiveMemento(state,next,{narration:nv.value.narration,speaker:nv.value.speaker,said:action.type==='free'?String(action.text||''):'',bought:Boolean(selected?.price||selected?.billPaid),turn}):null;
     // The gate: what the engine did not do is not told, not read for people or promises below, and not remembered.
     let claimedPlace=null;const asWritten=nv.value.narration;let cut=false;
     const corrected=!restoring&&(oocOnly||direction)?readCorrection(directorNote):null;
@@ -5259,14 +5364,26 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(coinSwap?.done){const x=exchangeText(coinSwap.done);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(selected?.id==='ship:wait'){const x=selected.outcome.text;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(shipOrdered&&!shipOrdered.error){const x=shipOrdered.fact;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    if(voyage){const v=voyageText(voyage,coinMoney),x=traded?{en:v.en+' '+traded.en,es:v.es+' '+traded.es}:v;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     // Whatever fell due at the Reckoners' Hall while time went by.
     if(selected?.kind==='downtime'){const x=downtimeText(selected.plan,coinMoney);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
-    const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),rents=restoring?null:runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney});
-    for(const due of [share,rents])if(due){
+    const share=restoring?null:runShareOuts(next,turn,fate,{limits:LIMITS,money:coinMoney}),rents=restoring?null:runHoldings(next,turn,luck,{limits:LIMITS,money:coinMoney}),masters=restoring?null:runMasters(world,next,turn,luck,kindOf,{limits:LIMITS,money:coinMoney});
+    for(const due of [share,rents,masters])if(due){
       billNotice=billNotice?{en:billNotice.en+' '+due.en,es:billNotice.es+' '+due.es}:due;
     }
     if(billNotice){
       const notice=textOf(billNotice,lang);
+      nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
+    }
+    const christened=!restoring&&!oocOnly&&!direction&&action.type==='free'?christening(ctx.input.inCharacter):null,mineHere=christened?(next.holdings?.list||[]).filter(h=>h.ship&&h.placeId===next.location.placeId):[];
+    if(mineHere.length===1){
+      const done=applyBanking(world,next,'holding:ship:name:'+mineHere[0].id+':'+christened,turn,LIMITS);
+      if(!done.error)nv.value.narration=nv.value.narration.slice(0,2200)+'\n\n'+textOf(done.fact,lang);
+    }
+    if(memento){
+      const notice=lang==='es'?'Entre tus cosas: '+memento.name.es+'.':'Among your things: '+memento.name.en+'.';
       nv.value.narration=nv.value.narration.slice(0,Math.max(0,2400-notice.length-2))+'\n\n'+notice;
     }
     if(tableChange&&tableChange.event!=='none'){
@@ -5544,7 +5661,7 @@ export function createEngine({ world, scenarios = [] }) {
     const proposed=!shoppingAsk&&next.status==='active'&&!publicKeeper(next)?.shopKind?.startsWith('clothing')?proposedPlace(nv.value.narration,siteNames(next)):null;
     const wanted=proposed?.name||claimedPlace?.name&&textOf(claimedPlace.name,lang),placeLead=wanted?wayTo(next,open,wanted)?.offer?.id||null:claimedPlace?open.find(a=>a.id===claimedPlace.id)?.id||null:null;
     const quoteLead=next.history.bill?.turn===turn?'bill:pay':next.history.purchaseOffer?open.find(a=>a.id==='buy:confirm:'+turn)?.id:next.history.deal?open.find(a=>a.id==='deal:confirm')?.id:null;
-    const choices = suggestedActions(open,[...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||placeLead||open.find(a=>a.id==='go:story')?.id||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
+    const choices = suggestedActions(open,[...(shipAdvice(next,open,{text:action.type==='free'?action.text:'',selected})?.options||[]),...marketChoices,...nv.value.choices],next.history.focus,quoteLead||marketChoices[0]?.id||castOffer(next)?.actionId||(selected?.broker?.quote?open.find(a=>a.broker?.sale)?.id:null)||mealLead||placeLead||open.find(a=>a.id==='go:story')?.id||objectiveLead(world,next,open)||narrateCtx.inquiryLead).map(a=>({id:a.id,label:textOf(a.label,lang)}));
 
     // A private note of prose that disagreed with what the engine committed, as the GM wrote it. What the gate already
     // cut is noted too; whatever else is marked here was shown.
@@ -5579,13 +5696,27 @@ export function createEngine({ world, scenarios = [] }) {
   }
 
   // What this turn really did, for the gate that reads the prose against it.
+  // The small thing somebody gave the player in this reply, or the one held out before that they take now.
+  function receiveMemento(before,next,{narration,speaker,said,bought,turn}){
+    const lang=next.language,x=before.history.lastExchange,same=x&&x.placeId===next.location.placeId&&(x.siteId??null)===(next.location.siteId??null);
+    const people=npcsHere(next).map(n=>({id:n.id,name:textOf(n.name,lang),trader:Boolean(n.shopKind)})),words=paperWords(narration);
+    const found=bought||isRefusal(said)?null:readMemento({narration,last:same?x.reply:'',said,people,speaker,lang});
+    const item=found&&keepMemento(next,found,{turn,day:clockOf(next).dayOfStory,lang,limits:LIMITS,giver:next.npcs[found.npc]?.name||null});
+    if(words)writePaper(next,words,item);
+    if(item&&found.npc)applyEffects(next,[{type:'npc_memory',npc:found.npc,text:('Gave the player: '+item.name.en+(item.details.description?' ('+item.details.description+')':'')).slice(0,150)+'.'}],turn,scenarioOf(next),[]);
+    return item;
+  }
+  // Every town and port a ship can reach.
+  const ISLANDS=(()=>{const seen=new Set(['goldwind']),q=['goldwind'];while(q.length)for(const r of world.routesFrom(q.shift()))if(!seen.has(r.to)){seen.add(r.to);q.push(r.to);}return [...seen].map(id=>({id,name:world.entry(id).title}));})();
   function claimFacts(before,next,{selected,talk,nv,said,moneyOpen,changed,sums}){
     const both=v=>[...new Set([textOf(v,'en'),textOf(v,'es')].filter(Boolean))],at=next.location,place=world.place(at.placeId),site=world.siteOf(at.placeId,at.siteId),story=storyHere(next),keeper=publicKeeper(next);
     const later=nv.value.proposals.reduce((n,p)=>p.type==='time'&&Number.isInteger(p.minutes)?n+Math.max(0,Math.min(DRIFT_MINUTES,p.minutes)):n,0),end={...next,time:{...next.time,elapsedMinutes:next.time.elapsedMinutes+later}},a=clockOf(before),b=clockOf(end);
     return {language:next.language,talk,said,moneyOpen,sums,changed:changed||before.purse.bits!==next.purse.bits||JSON.stringify([before.location,before.inventory,before.party,before.time])!==JSON.stringify([next.location,next.inventory,next.party,next.time]),
       here:[site?.name,place?.name,story?.name,keeper?.venueName,keeper?.name].filter(Boolean).flatMap(both),
-      elsewhere:(place?.sites||[]).filter(x=>x.id!==at.siteId).map(x=>({id:x.id,name:x.name,names:both(x.name)})),
-      outdoors:!privateScene(next)&&!keeper&&!story,placesOpen:selected?.kind==='travel'||Boolean(selected?.routinePlan),
+      elsewhere:selected?.routinePlan?[]:[...(selected?.kind==='travel'?[]:(place?.sites||[]).filter(x=>x.id!==at.siteId).map(x=>({id:x.id,name:x.name,names:both(x.name)}))),
+        // Another island is days away: on land you are not there, and a crossing ends where the ship went.
+        ...ISLANDS.filter(x=>x.id!==at.placeId&&!(selected?.kind==='travel'&&x.id===before.location.placeId)).map(x=>({id:x.id,name:x.name,proper:true,names:both(x.name)}))],
+      outdoors:!privateScene(next)&&!keeper&&!story,placesOpen:Boolean(selected?.routinePlan),
       hours:[a.time.hour,b.time.hour],minutes:end.time.elapsedMinutes-before.time.elapsedMinutes,dayChanged:a.dayOfStory!==b.dayOfStory,
       spent:Math.max(0,before.purse.bits-next.purse.bits),gained:Math.max(0,next.purse.bits-before.purse.bits),
       owned:[...before.inventory,...next.inventory].flatMap(i=>both(i.name))};

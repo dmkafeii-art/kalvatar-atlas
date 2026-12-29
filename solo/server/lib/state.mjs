@@ -9,6 +9,7 @@ import { validateHeart } from './heart.mjs';
 import { validateFeelings } from './feelings.mjs';
 import { validateSecretTies } from './secret-ties.mjs';
 import { validateBill } from './receipts.mjs';
+import { validateMementos } from './mementos.mjs';
 import { validateRolls } from './table-rolls.mjs';
 import { validateBanking } from './banking.mjs';
 import { validateHoldings } from './holdings.mjs';
@@ -143,6 +144,7 @@ export function validateState(state, world) {
     if (it.itemId && !world.item(it.itemId)) fail('unknown item ' + it.itemId);
   }
   validateCustomInventory(state,LIMITS);
+  validateMementos(state,fail);
   validateHeart(state,fail);
   if(!validateEquipment(state,v=>typeof v==='string'&&ID.test(v)))fail('equipment');
   if(state.history?.sellOffer!=null){const q=state.history.sellOffer;if(typeof q!=='object'||!isInt(q.turn,0,1e9)||typeof q.item!=='string'||!ID.test(q.item))fail('sell offer');}

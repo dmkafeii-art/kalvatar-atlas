@@ -9,6 +9,41 @@
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
 
+## 29 Dec 2026: Flare, the captain decides (`flare/solo-ship-master`)
+
+Kafeii should never have to work out a trade route. `ship-master.mjs`, on top of `ship.mjs`.
+
+- **Proposals:** from any port, up to three voyages worked out by the engine from the published prices, the hold, the money and the next voyage after it. One tap (`voyage:<hull>:<port>`) loads, sails with the player aboard and sells on arrival. They are in the ship card, in the action list, and lead the story buttons when the player asks about the ship, hires somebody or lands.
+- **Trading alone:** the captain takes the ship with a chest of the player's money and chooses ports, near home or wherever pays best, while the player lives elsewhere (days let go by included). Wages and repairs come out of the chest; profit reaches the savings at each port less the captain's tenth. "Que vuelva" brings it to where the player is, and the chest returns to the savings.
+- **Somebody you know:** any present or travelling person of the save whose role, notes or memories say they know the sea can be asked to captain. Not children, traders, Atlas people, or anybody with a grievance. A companion leaves the party while the ship trades alone.
+- **In words, with no extra GM call to decide:** "Oswin, elige tú el rumbo", "encárgate del barco", "contrato un capitán", "quiero que Nell sea la capitana". Somebody who does not know the sea is told so plainly.
+- **For the GM:** `resolution.shipAdvice` (the captain's options, to be said in their own voice) and `resolution.shipOrder` (what was just settled). No prompt text, model or budget change. If the story makes somebody a sailor (role or memory), the engine notices.
+- **Flare's inventions, for Kafeii to confirm:** the captain's tenth, two days in port, the sloop's hold is now 12 and the big ships' 300, ports take twice as much before prices drop. Measured over five years: a captain alone brings about 6% (sloop), 8% (coaster) and 5% (merchantman) of the hull's price a month, against 2.5% let.
+- Tests: `server-ship-master-check.mjs`. Not measured with the real model. Known limit: a crossing is still one turn.
+
+## 28 Dec 2026: Flare, a ship of one's own (`flare/solo-ship`)
+
+A hull bought under Property can now be the player's to command, not only an investment. `ship.mjs`, on top of `holdings.mjs`; older saves and hulls that "sail for you" are unchanged.
+
+- **Command:** name it (in the panel, or by christening it in the story), and its **cabin** becomes a personal place, private, that moves with the ship. The hull stops earning by itself. It can be given back or sold when the hold is empty and wages are paid.
+- **People:** a crew (required to sail) and a hired captain, a real person of the save who lies where the ship lies. Wages by the day, settled each Coinsday **from savings only**, never the purse; what is missing stays owed and is paid with a button. More than a month owed and the crew will not leave port.
+- **Sailing:** `travel:<to>:own` on every Atlas route, at the Atlas's rations (two Bits a head a day). Never on Graveday. "Zarpamos hacia Bastión del Sol" is an order resolved locally; if it cannot be done, the player is told why. A sloop only makes crossings of up to 10 days.
+- **Trade:** 25 goods, bought where the `trade-of-…` entries say they come from and sold at those entries' prices (Goldwind a third above a common port, a tenth to factor and harbor). A port that has had enough of one thing pays less for two months.
+- **Weather:** the server's dice. A storm costs a tenth of the hull (Atlas) and a quarter of the hold; a captain halves the odds or better; a Vanris storm-hull does not break. The GM receives the facts in `resolution.voyage` and may add no other damage.
+- **The gate now knows the islands:** arriving at another town or port that the engine did not sail to is cut, on land and at the end of a crossing (this closes the gap listed in TRUTH.md). Dialogue, maps, paintings and memories stand.
+- **Flare's inventions, for Kafeii to confirm:** lot and hold sizes, crew sizes of the smaller hulls, storm odds, glut, that furs, masts and tartan are sold at Greyhaven, Stormreach or Ironfort (Northreach is not a port in the route data), and the eight captains' names. They are save-local, not canon.
+- Tests: `server-ship-check.mjs`, both languages. A full hold from Southhaven to Goldwind leaves about 8% of a coaster's price a month after wages, 4.5% for a merchantman. No prompt, model or budget change. Not measured with the real model. Known limits: a crossing is still one turn (no scenes day by day at sea); no insurance yet.
+
+## 28 Dec 2026: Flare, the small things people give you (`flare/solo-mementos`)
+
+A note, a flower, a ribbon or a shell somebody gives the player in the story is now really among their things. `mementos.mjs` reads it from the finished prose, just before the gate, so "you put the note in your pocket" is true and stays.
+
+- **What counts:** a closed list of small things (flowers, note, letter, poem, drawing, ribbon, bracelet, handkerchief, shell, pebble, feather, button, figurine...). Given outright, or held out and then taken by the player. A refusal, a condition, a quote, a painting, a trader, a price, a precious material or an errand ("a letter for the captain") keeps nothing.
+- **What it is:** a custom inventory item, "Note from Nell" / "Nota de Nell", with the phrase of the prose, who and which day. No price, no power. The words on a note are kept with it, when given or the first time it is read. Optional `item.memento {kind, npc, day}`, validated; older saves load unchanged.
+- **One in a scene** (four turns apart). The giver remembers it. The player sees one line: "Among your things: Note from Nell."
+- No prompt, model or budget change. Nova: no new proposal is needed; just let the giving happen in the prose, in the present ("Nell gives you...", "Nell te da...").
+- Tests: `server-mementos-check.mjs`. Not measured with the real model. Known limit: only the listed things; something the player picks up alone is not kept.
+
 ## 28 Dec 2026 — Nova, three-adult shared romance (`nova/solo-group-relationships`)
 
 - Based on #334, Flare's unified closeness gate. `private-group` is a real private interior with exactly two established adult NPC partners and the adult player; it is not consent. `closeness.mjs` alone opens/continues/closes: explicit shared invitation, separately attributed affirmative words from both partners in that reply, no hesitation, no paused or hurt partner. Neither a bond, a model cue, nor entering a room is agreement. Non-graphic romance and player-chosen fade only. An extra person, absence or refusal stops the shared moment; no automatic conversion to a pair.
