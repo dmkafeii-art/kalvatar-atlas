@@ -66840,5 +66840,205 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKlF1aVx1MDBlOW4gY29udGVzdGEuKiogTGEgcHJpbWVyYSB2ZXogcXVlIE1lcml0IGVudHJcdTAwZjMgZnVlIHBhcmEgcmVjb2dlciBsYXMgY2FydGFzIGRlbCBwaXNvLiBMYSBzZWd1bmRhIHNlIHNlbnRcdTAwZjMuIExhcyBoYSBlc3RhZG8gY29udGVzdGFuZG8sIHVuYSBwb3Igc2VtYW5hLCBhIGxcdTAwZTFwaXo6IHF1ZSBUYW5zeSBtdXJpXHUwMGYzLCBxdWUgbG8gc2llbnRlIHksIGN1YW5kbyB1biBwdWVydG8gZW50ZXJvIHF1ZSBoYWJsYSBkZWxhbnRlIGRlIGxhIHF1ZSBiYXJyZSBsZSBoYSBwZXJtaXRpZG8gYXZlcmlndWFybG8sIGRcdTAwZjNuZGUgdml2ZSBhaG9yYSBsYSBwZXJzb25hIGEgbGEgcXVlIGJ1c2Nhbi4gTGFzIGZpcm1hICplbCBjdWFydG8gZW5jaW1hIGRlbCB0YWxsZXIgZGUgdmVsYXMqLiBIYSB2dWVsdG8gYSBqdW50YXIgYSBjdWF0cm8gZmFtaWxpYXMuIExvIGFwdW50YSBjb21vICpwYXBlbCwgMSBPbGEqLCB5IGxlIGRhIHZlcmdcdTAwZmNlbnphIGVsIGdhc3RvLiIsICIqKlF1aVx1MDBlOW4gbGFzIG1hbmRhLioqIERpZGkgc2UgbGFzIGVudHJlZ2EgYSBsb3MgY29udGFkb3JlcyBkZSBsb3MgYmFyY29zLiBBIERpZGkgbGUgZGlqZXJvbiBxdWUgZXJhbiBjdWVudGFzIHBvciBjb2JyYXIsIHkgbnVuY2EgaGEgY29tZW50YWRvIHF1ZSBsYXMgY3VlbnRhcyBwb3IgY29icmFyIG5vIHN1ZWxlbiBoYWNlciBxdWUgcXVpZW4gbGFzIGVzY3JpYmUgc2Ugc2VxdWUgbG9zIG9qb3MuIiwgIioqTG8gcXVlIGhhY2UgTWFydGhlLioqIEd1YXJkYXJsZSBlbCBjdWFydG8uIE95XHUwMGYzIGxvcyBwYXNvcywgbG9zIGNvbnRcdTAwZjMgeSBlbnRlbmRpXHUwMGYzLiBIYSByZWNoYXphZG8gc2VpcyBhXHUwMGYxb3MgZGUgYWxxdWlsZXIsIHkgZWwgXHUwMGZhbHRpbW8gaGEgc2lkbyBwb3IgZXN0bywgeSBubyBwdWVkZSBkZWNpcmxvLCBwb3JxdWUgbGEgbXVjaGFjaGEgaGFyXHUwMGVkYSBsYSBzdW1hIGEgY3VhdHJvIE1hcmVhcyBhbCBtZXMgZSBpbnRlbnRhclx1MDBlZGEgcGFnYXJsYS4gTWFydGhlIGVzcGVyYSBhIHF1ZSBzZSBsbyBwaWRhLiBNZXJpdCBlc3BlcmEgYSBwb2RlciBwYWdhcmxvLiIsICIqKkVsIG9yby4qKiBDdWF0cm8gQW5jbGFzIHBvciBlbCBhXHUwMGYxby4gU2kgbG8gcGFnXHUwMGYzIEJ1ZW5hZ3JhY2lhLCBNYXJ0aGUgZXN0XHUwMGUxIGVuZmVybWEgcG9yIGVzbzogbmVjZXNpdGFiYSB1bmEgdmlnYSBudWV2YSBwYXJhIGVsIHRlY2hvLCB5IGFjZXB0XHUwMGYzIGVsIGRpbmVybyBhbnRlcyBkZSBwZW5zYXJsby4gTm8gbG8gaGEgZ2FzdGFkby4gTWVyaXQgbm8gdm9sdmVyXHUwMGUxIGEgcG9uZXIgdW4gcGllIGVuIGVzZSBjdWFydG8gbWllbnRyYXMgc2VhIGRlIFx1MDBlOWwsIHkgXHUwMGU5bCBubyBlbnRpZW5kZSBxdWUgc2UgbG8gaGEgcXVpdGFkby4iLCAiKipMYSBjYXJ0YSBkZSBsYSBjYXBpdGFuYSAob3BjaW9uYWwpLioqIENhc2kgYWwgZm9uZG8gZGVsIG1vbnRcdTAwZjNuLCBjb24gbG9zIGJvcmRlcyB5YSBvc2N1cm9zLCBoYXkgdW5hIHBhcmEgKkluZ3JpdGggTHV6bGVqYW5hLCBhIGJvcmRvLCBlbiBCYXN0aVx1MDBmM24gZGUgRXNjYXJjaGEqLiBUYW5zeSBsYSBlc2NyaWJpXHUwMGYzIHBhcmEgdW5hIG11amVyIHF1ZSBzZSBtdWRhYmEgeSBubyBwb2RcdTAwZWRhIGRlY2lyIHBvciBjdVx1MDBlMW50byB0aWVtcG8uIE1pcmEgbG9zIHNlY3JldG9zIGRlIGxhIGNhcGl0YW5hIEx1emxlamFuYS4iLCAiKipDXHUwMGYzbW8gdGVybWluYSBiaWVuLioqIFNpbiBxdWUgbmFkaWUgc2UgbG8gcmVnYWxlLiBRdWUgbG8gcGFndWVuIGxhcyBjYXJ0YXMuIEhheSB0cmlwdWxhY2lvbmVzLCB2aXVkYXMgeSB1bm8gbyBkb3MgdGVtcGxvcyBxdWUgcG9uZHJcdTAwZWRhbiB1bmFzIE9sYXMgYWwgbWVzIHBvciB1biBzaXRpbyBkb25kZSBsYXMgY2FydGFzIHNlIGd1YXJkYW4geSBzZSBjb250ZXN0YW4uIE1lcml0IHlhIHRpZW5lIGxhcyBjaWZyYXMuIExhcyB0aWVuZSBhbCBkb3JzbyBkZSB1bmEgY3VlbnRhIHZpZWphLCBiYWpvIGVsIHRcdTAwZWR0dWxvICpjb3NhcyBxdWUgbm8gdmFuIGEgcGFzYXIqLiBDb24gZG9zIGNsaWVudGVzIGhvbnJhZG9zIGJhc3Rhclx1MDBlZGEsIHkgdW4gbGV0cmVyby4iXX0="
    }
   ]
+ },
+ "kirith": {
+  "title": "Kirith",
+  "subtitle": "Médico de la Marea Carmesí, y de todo lo demás que tengas mal",
+  "summary": "El médico de escamas verdes de la Marea Carmesí, vigésimo noveno en el Escalafón de los Cazadores. Kirith acomoda huesos, baja fiebres y dice exactamente lo que quiere decir, y se ha nombrado también doctor de todos los demás problemas de a bordo, empezando por el primer oficial.",
+  "sections": [
+   {
+    "title": "La puerta verde",
+    "paragraphs": [
+     "Detrás de los cobertizos de los proveedores de barcos, en los muelles de [[Ventoro|Goldwind]], hay una casa pequeña con una puerta verde. Cuando la *[[Marea Carmesí|Crimson Tide]]* está en puerto, ahí vive su médico, y gente que nunca ha pisado el barco sabe que puede tocar.",
+     "Quien abre es casi tan alto como [[Albion Tempestad|Albion Tempest]], cubierto de escamas verdes, con un delantal sin una sola mancha. Los nuevos a veces dan un paso atrás. Kirith espera a que terminen. Después mira más allá de ellos, a quien traigan cargado.",
+     "Casi todo lo que hay en la casa se lo han regalado: las sillas, la lámpara buena, la jarra con el asa remendada. Él no lleva cuentas de nadie. La gente vuelve después con una mesa."
+    ]
+   },
+   {
+    "title": "En el trabajo",
+    "paragraphs": [
+     "Es rápido, y no lo parece. Levanta un párpado y luego el otro. Escucha el pecho. Pellizca la piel del dorso de una mano y mira cuánto tarda en volver a acostarse. Para entonces suele saberlo, y te lo dice, en unas seis palabras.",
+     "Dice lo que es. No dice que no va a doler. A los marineros a quienes les han mentido doctores más amables, eso les da descanso."
+    ]
+   },
+   {
+    "title": "La otra consulta",
+    "paragraphs": [
+     "Nadie le pidió a Kirith que cuidara el corazón de la tripulación. Notó que nadie más lo estaba haciendo, y lo sumó a sus deberes.",
+     "Escribe sus consejos como los escribiría para una tos, con letra verde y pulcra. Su paciente más conocido es Albion Tempestad, a quien le ha recetado días en tierra, compañía de otras personas y, una vez, un día entero sin sus herramientas. *Conoce a una persona*, decía esa. *Que no esté sangrando.* Albion conoció a cinco y se las llevó a todas a casa, y Kirith tuvo que reconocer que ninguna estaba sangrando.",
+     "La Biblioteca cuenta ese día como *¡Un hermoso día!*"
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Kirith es paciente, exacto y bondadoso de una manera que a algunos les toma una semana notar. Cumple las cosas al pie de la letra. Albion también, y por eso los dos pueden discutir una hora sin que ninguno levante la voz."
+    ],
+    "list": [
+     "**Voz:** pareja y seca. Nunca suaviza un hecho, y tampoco lo afila.",
+     "**Manos:** siempre secándose en un paño limpio.",
+     "**Humor:** te dirá que solo estaba siendo exacto.",
+     "**Nunca:** promete que no va a doler.",
+     "**Se gana su respeto:** decirle dónde te duele la primera vez que pregunta.",
+     "**Lo pierde:** esconder una herida."
+    ]
+   },
+   {
+    "title": "Ganchos de aventura",
+    "paragraphs": [],
+    "list": [
+     "Kirith le entrega una receta a alguien del grupo. Es para otra persona, que no la quiere recibir de él.",
+     "Un paciente se fue por la ventana antes del amanecer, todavía con fiebre. Kirith quiere que lo encuentren, no que lo persigan.",
+     "Alguien deja provisiones en la puerta verde cada [[Monedía|Coinsday]]: buenas, y robadas. Él quisiera dar las gracias, y que se acabe."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“Entras con tos y sales con órdenes de escribirle a tu hermana.” (un estibador del [[Puerto Bajo|Lower Harbor]])",
+     "“Pregúntale qué es y te contesta: *médico*. No le sacas más. Él cree que ya te respondió.” (un marinero de cubierta de la Marea Carmesí)",
+     "“El primer oficial dice que siempre es leche. Kirith dice que eso ha sido correcto dos veces.” (un cocinero de la Marea Carmesí)"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Ocupación",
+    "Médico de la Marea Carmesí"
+   ],
+   [
+    "Rango",
+    "[[Cazador|Hunter]], vigésimo noveno en el [[Escalafón|Ranking]]"
+   ],
+   [
+    "Barco",
+    "[[Marea Carmesí|Crimson Tide]] (galeón)"
+   ],
+   [
+    "En puerto",
+    "Una casa pequeña de puerta verde, detrás de los cobertizos de los proveedores de barcos de Ventoro"
+   ],
+   [
+    "Apariencia",
+    "Muy alto, de escamas verdes, ojos amarillos y rasgados, delantal impecable"
+   ],
+   [
+    "Cumpleaños",
+    "Eliol · Pulpo · 10 · ascendente Maela"
+   ]
+  ],
+  "aliases": [
+   "Kirith"
+  ],
+  "epigraph": {
+   "quote": "Yo escribí: una persona. Escribí: que no esté sangrando.",
+   "by": "Kirith, sobre una receta"
+  }
+ },
+ "urgo": {
+  "title": "Urgo",
+  "subtitle": "El hombre llamado Morgan, que no se llama Morgan",
+  "summary": "Un carterista tiflin de Ventoro que anda por ahí con la cara de un hombre cualquiera y un nombre prestado. Urgo conoce todas las salidas de la ciudad, no confía en nadie a su espalda y no cree en los héroes. Tuvo algunos en la familia.",
+  "sections": [
+   {
+    "title": "La cara que no recuerdas",
+    "paragraphs": [
+     "Probablemente lo has conocido. Iba en algún lugar detrás de ti, entre la gente, con cara aburrida, camino a un sitio aburrido, y una hora después notaste lo de tu bolsa.",
+     "La cara es una ilusión, y de las buenas. El nombre que va con ella es Morgan, y a ese también le ha sacado años de uso. Debajo de los dos hay un [[tiflin|tiefling]] flaco de piel rojo profundo, con dos cuernos oscuros que se curvan hacia atrás entre el pelo y unos ojos carmesí que brillan un poco en la sombra. Se toma muchísimo trabajo para que nadie lo vea. Mantener la cara puesta le cuesta fuerzas, y no siempre ha comido lo suficiente para pagarlo."
+    ]
+   },
+   {
+    "title": "Lo que sabe hacer",
+    "paragraphs": [],
+    "list": [
+     "**Dedos ligeros.** Trabaja una multitud con una mano que hace el tropezón y otra que se gana la vida.",
+     "**La cara cualquiera.** Una ilusión que lleva puesta todo el día. Cuando se desmaya, se apaga como un farol.",
+     "**La otra manera de mirar.** Se le enrojecen los ojos y ve lo que hay de mágico en una calle, y más o menos cuánto.",
+     "**La función.** Indignación, heridas y lágrimas, a pedido, con volumen para la última fila.",
+     "**La salida.** Cuenta las puertas antes que a las personas. Conoce callejones, huecos y escaleras de servicio que no están en el mapa de nadie."
+    ]
+   },
+   {
+    "title": "Lo que lleva",
+    "paragraphs": [],
+    "list": [
+     "Una hoja del largo de un dedo, en una funda cosida dentro del puño.",
+     "Un brazalete en el brazo izquierdo, mágico, que nadie tiene permiso de tocar. No ha dicho por qué.",
+     "Por lo general, nada más."
+    ]
+   },
+   {
+    "title": "Las canciones",
+    "paragraphs": [
+     "Urgo viene de una familia que tuvo héroes. Hay canciones sobre ellos. Eso lo ha dicho en voz alta exactamente una vez, y lo que dijo fue que alguien debería ver cómo quedan los pueblos cuando se acaba la canción.",
+     "Dice que solo está de pie porque se trepó encima de todos los que ya no lo están. No terminó la frase, y no ha vuelto a ella."
+    ]
+   },
+   {
+    "title": "El día de la manzana",
+    "paragraphs": [
+     "Una vez metió la mano en el abrigo de [[Albion Tempestad|Albion Tempest]], que fue un error, y luego se quedó a exigir una compensación, que fue un error peor. Terminó en una comida, una fiebre y seis personas en una casa pequeña junto a los muelles que le habían visto la cara verdadera y no habían llamado a la guardia.",
+     "Una bibliotecaria le ofreció una cama en casa de su padre. Un mercader ofreció pagar la comida. La puerta estuvo abierta todo el tiempo. Todavía no está seguro de qué querían.",
+     "La Biblioteca cuenta ese día como *¡Un hermoso día!* Qué hizo con lo de la cama, no lo dice."
+    ]
+   },
+   {
+    "title": "Personalidad",
+    "paragraphs": [
+     "Agrio, rápido y orgulloso, con una lengua que llega antes que él. Prefiere caerse de hambre a que alguien lo vea comerse lo que robó. La amabilidad le preocupa más que los cuchillos; con los cuchillos sabe qué hacer."
+    ],
+    "list": [
+     "**Voz:** una mueca de burla, hasta que se asusta. Entonces, muy cortés o muy ruidosa.",
+     "**Costumbre:** camina de último y se apoya en las paredes, para que no haya nadie detrás.",
+     "**Nunca:** da primero su nombre verdadero.",
+     "**Se gana su respeto:** dejar la puerta abierta, y no mencionarlo.",
+     "**Lo pierde:** los discursos sobre héroes."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“El mejor guiso de Ventoro está detrás de los cobertizos de la sal, y el único que te dice dónde es un tipo al que no le prestarías una [[Ola|Bit]].” (un mercader del norte)",
+     "“¿Morgan? ¿Cuál? Yo he conocido a cuatro, y empiezo a creer que todos eran él.” (una mesera de la [[Colina de las Cometas|Kitehill]])"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "También llamado",
+    "Morgan"
+   ],
+   [
+    "Pueblo",
+    "[[Tiflin|Tiefling]], uno de los [[Marcados|Marked]]"
+   ],
+   [
+    "Ocupación",
+    "Carterista"
+   ],
+   [
+    "Vive en",
+    "Ventoro, donde nadie esté mirando"
+   ],
+   [
+    "Apariencia",
+    "Flaco; piel rojo profundo, cuernos oscuros y curvos, ojos carmesí que brillan. En público, la cara de un hombre cualquiera"
+   ],
+   [
+    "Lleva",
+    "Una hoja del largo de un dedo y un brazalete que nadie puede tocar"
+   ],
+   [
+    "Cumpleaños",
+    "Okram · Cormorán · 28 · ascendente Vrix, si dice la verdad"
+   ]
+  ],
+  "aliases": [
+   "Urgo"
+  ],
+  "epigraph": {
+   "quote": "No es gran cosa. El guiso está bien.",
+   "by": "Urgo, regalando un secreto"
+  }
  }
 }

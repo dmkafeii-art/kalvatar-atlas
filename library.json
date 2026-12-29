@@ -3795,13 +3795,15 @@
   "summary": "Albion Tempest has been ordered ashore for one day, without his tools, to meet a person. By noon he has a snake on his neck, apples on his conscience, a pickpocket by the wrist and a picnic he did not plan. A light tale of Goldwind, five strangers with very good hair, and a man called Morgan, who is not called Morgan.",
   "cast": [
    "albion-tempest",
+   "urgo",
    "erulisse",
    "elizabeth-ravenwolf",
    "silver-stingray",
-   "ioranger-lyrianis"
+   "ioranger-lyrianis",
+   "kirith"
   ],
   "castNotes": [
-   "Urgo, who gives his name as Morgan, takes a central role in this account. Kirith, medic of the Crimson Tide, also appears, and Captain Bramgard is mentioned."
+   "Captain Bramgard of the Crimson Tide is mentioned."
   ],
   "related": [
    "goldwind",
@@ -4145,7 +4147,7 @@
    "subtitle": "Un cartel, una manzana y lo que salió del día libre del primer oficial",
    "summary": "A Albion Tempestad le han ordenado pasar un día en tierra, sin sus herramientas, y conocer a una persona. Al mediodía tiene una serpiente en el cuello, unas manzanas en la conciencia, a un carterista por la muñeca y un picnic que no planeó. Un cuento ligero de Ventoro, cinco desconocidos con muy buen pelo y un hombre llamado Morgan, que no se llama Morgan.",
    "castNotes": [
-    "Urgo, que dice llamarse Morgan, tiene un papel central en este relato. También aparece Kirith, médico de la Marea Carmesí, y se menciona al capitán Bramgard."
+    "Se menciona al capitán Bramgard, de la Marea Carmesí."
    ],
    "sourceNote": "De una escena jugada en la mesa, en el Discord de Kalvatar, del 14 al 20 de abril de 2023, vuelta a contar como cuento a pedido de Kafeii el 29 de diciembre de 2026. Se conservan las personas, los hechos y su orden, y buena parte del diálogo. La nueva versión corrige el lenguaje, sigue el Atlas actual donde la escena antigua era distinta, y añade el regreso del cartel, la receta de Kirith, la manzana en la manga y la escena final. No se indica el año.",
    "edition": "Edición recontada",

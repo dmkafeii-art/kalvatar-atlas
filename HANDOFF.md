@@ -1,11 +1,19 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Flare: Urgo and Kirith
+
+- Kafeii approved writing both entries: `urgo` and `kirith` (EN and ES), from *A Beautiful Day!* and the 2023 scene. Neither Drive nor the older notes hold more on them.
+- Left open on purpose, not to be filled in: Kirith's people and rank; Urgo's bracelet, family and whether he took the bed. Urgo is a player's character.
+- By Flare, not yet read by Kafeii: birthdays, Kirith's hooks, rumors and personality lists, and that he is given his furniture.
+- Both are in the tale's cast. Prompts for both are in `ART-BRIEFS.md`.
+- Versions: `entries.json` v189, `pack2` 193 / v201, `app.js` v339, expedition data v48 / js v50, economy v17 / js v17, places v6 / js v7, `library.json` v27 / js v35.
+
 ## 2026-12-29, Flare: A Beautiful Day!
 
 - New Library tale `a-beautiful-day` (EN and ES, seven chapters), retold at Kafeii's request from the Goldwind scene played on Discord in April 2023. Events, people and order are the table's.
 - The Discord "Silver" is `silver-stingray`. Erulisse's honorary badge is her crew-token, as in the Atlas, worked as a sprig of jasmine. The restaurant "Quito's" is now Quillo's.
 - Added by Flare, not yet read by Kafeii: Kirith's prescription, the apple in the sleeve, the poster's return, Quillo's address and the closing scene.
-- Urgo and Kirith have no entry. None was created. No cover yet (Nova leads art); the shelf shows the plain one.
+- No cover yet (Nova leads art); the shelf shows the plain one.
 - Versions: `library.json` v26, `library.js` v34.
 
 ## 2026-12-27, Nova — Realistic dockside art

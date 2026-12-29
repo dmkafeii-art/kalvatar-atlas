@@ -178,3 +178,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Implemented — Nova (20 Dec):** Living Origins, 39 extra bilingual choices and potential personal connections in dossier/export. 3,840 bilingual paths tested locally; CI/live pending.
 
 - **Done — Flare (29 Dec):** Library tale *A Beautiful Day!* (EN/ES), from the April 2023 Discord scene. Cover art open for Nova.
+
+- **Done — Flare (29 Dec):** entries `urgo` and `kirith` (EN/ES), with prompts in `ART-BRIEFS.md`. Portraits open for Nova.

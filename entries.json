@@ -35908,7 +35908,8 @@
    "battle-of-the-krakens-maw",
    "frost-elves",
    "silas-sarrow",
-   "possum"
+   "possum",
+   "kirith"
   ],
   "illustration": {
    "src": "assets/folk/albion-tempest-painterly-v2-960.webp",
@@ -42487,7 +42488,8 @@
    "albion-tempest",
    "battle-of-the-krakens-maw",
    "hunters",
-   "silas-sarrow"
+   "silas-sarrow",
+   "kirith"
   ],
   "epigraph": {
    "quote": "We sank her. That’s the whole story, and it’s the only part I’ll tell.",
@@ -44195,7 +44197,8 @@
    "southern-wilds",
    "hunters",
    "captain-bramgard",
-   "albion-tempest"
+   "albion-tempest",
+   "urgo"
   ],
   "illustration": {
    "src": "assets/folk/erulisse-discord-v1-960.webp",
@@ -44476,7 +44479,8 @@
    "goldwind",
    "hunters",
    "iron",
-   "trials-of-ascension"
+   "trials-of-ascension",
+   "urgo"
   ],
   "illustration": {
    "src": "assets/folk/elizabeth-ravenwolf-discord-v1-960.webp",
@@ -80769,5 +80773,245 @@
     "secret": "eyJwYXJhZ3JhcGhzIjogW10sICJsaXN0IjogWyIqKldobyBhbnN3ZXJzLioqIFRoZSBmaXJzdCB0aW1lIE1lcml0IHdlbnQgaW4sIGl0IHdhcyB0byBwaWNrIHRoZSBsZXR0ZXJzIHVwIG9mZiB0aGUgZmxvb3IuIFRoZSBzZWNvbmQgdGltZSBzaGUgc2F0IGRvd24uIFNoZSBoYXMgYmVlbiBhbnN3ZXJpbmcgdGhlbSwgb25lIGEgd2VlaywgaW4gcGVuY2lsOiB0aGF0IFRhbnN5IGlzIGRlYWQsIHRoYXQgc2hlIGlzIHNvcnJ5LCBhbmQsIHdoZXJlIGEgaGFyYm9yIGZ1bGwgb2YgcGVvcGxlIHdobyB0YWxrIGluIGZyb250IG9mIGEgc3dlZXBlciBoYXMgbGV0IGhlciBmaW5kIGl0IG91dCwgd2hlcmUgdGhlIHBlcnNvbiB0aGV5IGFyZSBsb29raW5nIGZvciBpcyBsaXZpbmcgbm93LiBTaGUgc2lnbnMgdGhlbSAqdGhlIHJvb20gb3ZlciB0aGUgc2FpbC1sb2Z0Ki4gU2hlIGhhcyByZXVuaXRlZCBmb3VyIGZhbWlsaWVzLiBTaGUgd3JpdGVzIHRoZW0gZG93biBhcyAqcGFwZXIsIDEgQml0KiwgYW5kIGlzIGFzaGFtZWQgb2YgdGhlIGV4cGVuc2UuIiwgIioqV2hvIHBvc3RzIHRoZW0uKiogRGlkaSBnaXZlcyB0aGVtIHRvIHRoZSBwdXJzZXJzLiBEaWRpIHdhcyB0b2xkIHRoYXQgdGhleSB3ZXJlIGJpbGxzLCBhbmQgaGFzIG5ldmVyIHNhaWQgdGhhdCBiaWxscyBkbyBub3QgdXN1YWxseSBtYWtlIHRoZSBwZXJzb24gd2hvIHdyb3RlIHRoZW0gd2lwZSBoZXIgZXllcy4iLCAiKipXaGF0IE1hcnRoZSBpcyBkb2luZy4qKiBLZWVwaW5nIHRoZSByb29tLiBTaGUgaGVhcmQgdGhlIHN0ZXBzLCBjb3VudGVkIHRoZW0sIGFuZCB1bmRlcnN0b29kLiBTaGUgaGFzIHR1cm5lZCBhd2F5IHNpeCB5ZWFycyBvZiByZW50LCB0aGUgbGFzdCBvZiBpdCBmb3IgdGhpcywgYW5kIHNoZSBjYW5ub3Qgc2F5IHNvLCBiZWNhdXNlIHRoZSBnaXJsIHdvdWxkIHdvcmsgb3V0IHRoZSBzdW0gYXQgZm91ciBUaWRlcyBhIG1vbnRoIGFuZCB0cnkgdG8gcGF5IGl0LiBTaGUgaXMgd2FpdGluZyB0byBiZSBhc2tlZC4gTWVyaXQgaXMgd2FpdGluZyB1bnRpbCBzaGUgY2FuIGFmZm9yZCBpdC4iLCAiKipUaGUgZ29sZC4qKiBGb3VyIEFuY2hvcnMgZm9yIHRoZSB5ZWFyLiBJZiBXZWxsZ3JhY2UgaGFzIHBhaWQgaXQsIE1hcnRoZSBpcyBzaWNrIGFib3V0IGl0OiBzaGUgbmVlZGVkIGEgbmV3IHJvb2YgYmVhbSwgYW5kIHNoZSB0b29rIHRoZSBtb25leSBiZWZvcmUgc2hlIGhhZCB0aG91Z2h0LiBTaGUgaGFzIG5vdCBzcGVudCBpdC4gTWVyaXQgd2lsbCBuZXZlciBzZXQgZm9vdCBpbiB0aGUgcm9vbSB3aGlsZSBpdCBpcyBoaXMsIGFuZCBoZSBkb2VzIG5vdCB1bmRlcnN0YW5kIHRoYXQgaGUgaGFzIHRha2VuIGl0IGF3YXkgZnJvbSBoZXIuIiwgIioqVGhlIGNhcHRhaW5cdTIwMTlzIGxldHRlciAob3B0aW9uYWwpLioqIE5lYXIgdGhlIGJvdHRvbSBvZiB0aGUgcGlsZSwgYnJvd24gYXQgdGhlIGVkZ2VzLCBpcyBvbmUgZm9yICpJbmdyaXRoIEZhcmxpZ2h0LCBhYm9hcmQgc2hpcCwgYXQgRnJvc3Rob2xkKi4gVGFuc3kgd3JvdGUgaXQgZm9yIGEgd29tYW4gd2hvIHdhcyBtb3ZpbmcgaG91c2UgYW5kIGNvdWxkIG5vdCBzYXkgaG93IGxvbmcgZm9yLiBTZWUgQ2FwdGFpbiBGYXJsaWdodFx1MjAxOXMgd2FsbC4iLCAiKipIb3cgaXQgZW5kcyB3ZWxsLioqIE5vdCBhcyBhIGdpZnQuIExldCB0aGUgbGV0dGVycyBwYXkgZm9yIGl0LiBUaGVyZSBhcmUgc2hpcHNcdTIwMTkgY29tcGFuaWVzLCB3aWRvd3MgYW5kIGEgdGVtcGxlIG9yIHR3byB3aG8gd291bGQgc3Vic2NyaWJlIGEgZmV3IEJpdHMgYSBtb250aCBmb3IgYSBwbGFjZSB3aGVyZSBsZXR0ZXJzIGFyZSBrZXB0IGFuZCBhbnN3ZXJlZC4gTWVyaXQgaGFzIHRoZSBmaWd1cmVzIGFscmVhZHkuIFNoZSBoYXMgdGhlbSBvbiB0aGUgYmFjayBvZiBhbiBvbGQgYmlsbCwgdW5kZXIgKnRoaW5ncyB0aGF0IGFyZSBub3QgZ29pbmcgdG8gaGFwcGVuKi4gVHdvIGhvbmVzdCBjdXN0b21lcnMgd291bGQgZG8gaXQsIGFuZCBhIHNpZ24uIl19"
    }
   ]
+ },
+ {
+  "id": "kirith",
+  "title": "Kirith",
+  "category": "folk",
+  "region": "All regions",
+  "subtitle": "Medic of the Crimson Tide, and of whatever else is wrong with you",
+  "summary": "The green-scaled medic of the Crimson Tide, twenty-ninth in the Hunters’ Ranking. Kirith sets bones, stops fevers and says exactly what he means, and he has appointed himself physician to every other trouble aboard as well, beginning with the First Mate.",
+  "sections": [
+   {
+    "title": "The green door",
+    "paragraphs": [
+     "Behind the chandlers’ sheds on Goldwind’s docks there is a small house with a green door. When the *Crimson Tide* is in port, that is where her medic lives, and people who have never set foot on the ship know to knock there.",
+     "The person who opens it is very nearly as tall as Albion Tempest, covered in green scales, in an apron without a spot on it. Newcomers sometimes take a step back. Kirith waits for them to finish. Then he looks past them, at whoever is being carried.",
+     "Almost everything in the house was given to him: the chairs, the good lamp, the jug with the mended handle. He does not keep accounts. People come back later with a table."
+    ]
+   },
+   {
+    "title": "At work",
+    "paragraphs": [
+     "He is quick, and he does not look it. He lifts one eyelid and then the other. He listens to the chest. He pinches the skin on the back of a hand and watches how long it takes to lie down again. By then he usually knows, and he tells you, in about six words.",
+     "He says what is so. He does not say that it will not hurt. Sailors who have been lied to by kinder doctors find this restful."
+    ]
+   },
+   {
+    "title": "The other practice",
+    "paragraphs": [
+     "Nobody asked Kirith to look after the crew’s hearts. He noticed that no one else was doing it, and added it to his duties.",
+     "He writes his advice down, as he would for a cough, in a neat green hand. His best known patient is Albion Tempest, who has been prescribed days ashore, other people’s company, and, once, a single day without his tools. *Meet a person,* that one said. *Not one who is bleeding.* Albion met five and brought them all home, and Kirith had to concede that none of them was bleeding.",
+     "The Library tells that day as *A Beautiful Day!*"
+    ]
+   },
+   {
+    "title": "Personality",
+    "paragraphs": [
+     "Kirith is patient, exact, and kind in a way that takes some people a week to notice. He keeps the letter of a thing. So does Albion, which is why the two of them can argue for an hour without either one raising his voice."
+    ],
+    "list": [
+     "**Voice:** level and dry. He never softens a fact, and never sharpens one either.",
+     "**Hands:** always being wiped on a clean cloth.",
+     "**Humor:** he will tell you he was only being accurate.",
+     "**Never:** promises that it won’t hurt.",
+     "**Wins his respect:** telling him where it hurts the first time he asks.",
+     "**Loses it:** hiding a wound."
+    ]
+   },
+   {
+    "title": "Adventure hooks",
+    "paragraphs": [],
+    "list": [
+     "Kirith hands one of the party a prescription. It is for somebody else, who will not take it from him.",
+     "A patient left through the window before dawn, still feverish. Kirith wants them found, and not followed.",
+     "Someone is leaving supplies at the green door every Coinsday: good ones, stolen ones. He would like to say thank you, and to make it stop."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“You go in with a cough and come out with orders to write to your sister.” (a docker of the Lower Harbor)",
+     "“Ask him what he is and he’ll tell you: *a medic*. That’s all you’ll get. He thinks he’s answered.” (a Crimson Tide deck-hand)",
+     "“It’s always milk, the First Mate says. Kirith says that has been right twice.” (a cook on the Crimson Tide)"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Occupation",
+    "Medic of the Crimson Tide"
+   ],
+   [
+    "Rank",
+    "Hunter, twenty-ninth in the Ranking"
+   ],
+   [
+    "Ship",
+    "Crimson Tide (galleon)"
+   ],
+   [
+    "In port",
+    "A small house with a green door, behind the chandlers’ sheds of Goldwind"
+   ],
+   [
+    "Appearance",
+    "Very tall, green-scaled, slitted yellow eyes, a spotless apron"
+   ],
+   [
+    "Birthday",
+    "Eliol · Octopus · 10th · Maela rising"
+   ]
+  ],
+  "aliases": [
+   "Kirith"
+  ],
+  "related": [
+   "captain-bramgard",
+   "albion-tempest",
+   "erulisse",
+   "urgo",
+   "the-ranking",
+   "hunters"
+  ],
+  "epigraph": {
+   "quote": "I wrote: a person. I wrote: not bleeding.",
+   "by": "Kirith, on a prescription"
+  },
+  "source": "Kafeii · character canon",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "urgo",
+  "title": "Urgo",
+  "category": "folk",
+  "region": "Central Heartland",
+  "subtitle": "The man called Morgan, who is not called Morgan",
+  "summary": "A tiefling pickpocket of Goldwind who goes about under a plain man’s face and a borrowed name. Urgo knows every way out of the city, trusts nobody at his back, and does not believe in heroes. He had some in the family.",
+  "sections": [
+   {
+    "title": "The face you don’t remember",
+    "paragraphs": [
+     "You have probably met him. He was somewhere behind you in the crowd, with a dull face, on his way to somewhere dull, and an hour later you noticed your purse.",
+     "The face is an illusion, and a good one. The name that goes with it is Morgan, and he has got years of use out of that too. Under both of them is a lean tiefling with deep red skin, two dark horns that curve back out of his hair, and crimson eyes that glow a little in the shade. He goes to a great deal of trouble so that nobody will see him. It costs him strength to keep the face on, and he has not always eaten enough to pay for it."
+    ]
+   },
+   {
+    "title": "What he can do",
+    "paragraphs": [],
+    "list": [
+     "**Light fingers.** He works a crowd with one hand making the stumble and the other making the living.",
+     "**The plain face.** An illusion he wears all day. When he faints, it goes out like a lamp.",
+     "**The other way of looking.** His eyes redden, and he sees what is magical in a street, and roughly how much of it.",
+     "**The performance.** Outrage, injury and tears, on demand, pitched for the back row.",
+     "**The way out.** He counts the doors before he counts the people. He knows alleys, holes and back stairs that are on nobody’s map."
+    ]
+   },
+   {
+    "title": "What he carries",
+    "paragraphs": [],
+    "list": [
+     "A blade the length of a finger, in a sheath sewn inside his cuff.",
+     "A bracelet on his left arm, magical, which nobody is allowed to touch. He has not said why.",
+     "Usually, nothing else."
+    ]
+   },
+   {
+    "title": "The songs",
+    "paragraphs": [
+     "Urgo comes from a family with heroes in it. There are songs about them. He has said that much aloud exactly once, and what he said was that somebody ought to look at the villages after the song is over.",
+     "He says he is only standing because he climbed on top of everyone who isn’t. He did not finish the sentence, and he has not gone back to it."
+    ]
+   },
+   {
+    "title": "The day of the apple",
+    "paragraphs": [
+     "He once put his hand into the coat of Albion Tempest, which was a mistake, and then stayed to demand compensation, which was a worse one. It ended with a meal, a fever, and six people in a small house by the docks who had seen his real face and had not called the watch.",
+     "A librarian offered him a bed in her father’s house. A merchant offered to pay for the food. The door was left open the whole time. He is still not sure what they wanted.",
+     "The Library tells that day as *A Beautiful Day!* What he did about the bed, it does not say."
+    ]
+   },
+   {
+    "title": "Personality",
+    "paragraphs": [
+     "Sour, quick and proud, with a tongue that gets there before he does. He would sooner fall down hungry than let anyone watch him eat what he stole. Kindness worries him more than knives do; he knows what to do about knives."
+    ],
+    "list": [
+     "**Voice:** a sneer, until he is frightened. Then very polite, or very loud.",
+     "**Habit:** he walks last and leans on walls, so that no one is behind him.",
+     "**Never:** gives his real name first.",
+     "**Wins his respect:** leaving the door open, and not mentioning it.",
+     "**Loses it:** speeches about heroes."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Best stew in Goldwind is behind the salt sheds, and the only man who’ll tell you where is one you wouldn’t lend a Bit to.” (a merchant from the north)",
+     "“Morgan? Which one? I’ve known four, and I’m starting to think they were all him.” (a barmaid of Kitehill)"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Also called",
+    "Morgan"
+   ],
+   [
+    "People",
+    "Tiefling, one of the Marked"
+   ],
+   [
+    "Occupation",
+    "Pickpocket"
+   ],
+   [
+    "Lives in",
+    "Goldwind, wherever nobody is looking"
+   ],
+   [
+    "Appearance",
+    "Lean; deep red skin, dark curving horns, glowing crimson eyes. In public, a plain man’s face"
+   ],
+   [
+    "Carries",
+    "A finger-long blade, and a bracelet nobody may touch"
+   ],
+   [
+    "Birthday",
+    "Okram · Cormorant · 28th · Vrix rising, if he is telling the truth"
+   ]
+  ],
+  "aliases": [
+   "Urgo"
+  ],
+  "related": [
+   "marked",
+   "goldwind",
+   "albion-tempest",
+   "erulisse",
+   "elizabeth-ravenwolf",
+   "kirith",
+   "ioranger-lyrianis",
+   "silver-stingray"
+  ],
+  "epigraph": {
+   "quote": "It’s nothing special. The stew’s all right.",
+   "by": "Urgo, giving away a secret"
+  },
+  "source": "Kafeii · character canon",
+  "dossier": {
+   "format": "character-v1",
+   "status": "source-limited"
+  },
+  "translations": {
+   "es": "complete"
+  }
  }
 ]
