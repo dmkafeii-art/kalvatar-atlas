@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import {personalDetail,socialBeat,recordSocialTurn,validateSocialContinuity,socialContext,initiativeFor,tieMood,bondMood} from '../server/lib/social-continuity.mjs';
-const npc=id=>({id,met:true,relationship:{trust:0,respect:0,affection:0}});
+const npc=id=>({id,name:{en:({a:'Valen',b:'Orrin',c:'Serwen'})[id]},met:true,relationship:{trust:0,respect:0,affection:0}});
 let state={history:{turns:0},npcs:{a:npc('a'),b:npc('b'),c:npc('c')},location:{placeId:'port',siteId:'dock'},party:{companions:[]},health:{conditions:[]}};
 validateSocialContinuity(state);
 const speak=[{index:0,npc:'a'},{index:1,npc:'b'}];
 const warm={type:'npc_tie',a:'a',b:'b',tone:'warm'},tense={...warm,tone:'tense'};
 function turn(args={},mutate=()=>{}){
  const next=structuredClone(state);next.history.turns++;mutate(next);
- recordSocialTurn(state,next,{turn:next.history.turns,day:1,present:['a','b'],beforePresent:['a','b'],afterPresent:['a','b'],...args});
+ recordSocialTurn(state,next,{turn:next.history.turns,day:1,narration:'“Orrin, good to see you.” “Valen, likewise.”',present:['a','b'],beforePresent:['a','b'],afterPresent:['a','b'],...args});
  validateSocialContinuity(next);state=next;return next;
 }
 turn();assert.equal(state.socialContinuity,undefined,'co-presence alone creates no relations');
@@ -18,7 +18,8 @@ assert.equal(state.socialContinuity.bonds.a.interactions,1);
 turn({spoken:speak,proposals:[warm]});assert.equal(state.socialContinuity.ties[0].rapport,1);
 turn({day:2,spoken:speak,proposals:[{...warm,b:'c'},tense]});
 assert.equal(state.socialContinuity.ties[0].rapport,0);
-assert.equal(tieMood(state.socialContinuity.ties[0]),'exchange');
+assert.equal(tieMood(state.socialContinuity.ties[0]),'tense');
+assert.equal(state.socialContinuity.ties[0].discord,true);
 turn({day:3,spoken:[{index:0,npc:'a'},{index:2,npc:'b'}],proposals:[warm]});
 assert.equal(state.socialContinuity.ties[0].rapport,0);
 assert.equal(state.socialContinuity.ties[0].exchanges,3);
@@ -46,7 +47,7 @@ for(const line of ['Llámame Capitán','Call me Captain','Mi comida favorita es 
  assert.equal(socialBeat(scene,'a',['a'],5,8),null);
  assert.equal(socialBeat(scene,'b',['b'],5,11),null);
  assert.equal(socialBeat(scene,'a',['b'],5,11),null);
- const pair=scene.socialContinuity.ties[0];pair.rapport=2;
+ const pair=scene.socialContinuity.ties[0];delete pair.discord;pair.rapport=2;
  const warmBeat=socialBeat(scene,'a',['a','b'],5,11);
  assert.ok(warmBeat.includes('anticipate')&&!warmBeat.includes(line));
  pair.rapport=-2;

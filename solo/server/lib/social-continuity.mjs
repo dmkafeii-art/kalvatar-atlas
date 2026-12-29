@@ -1,4 +1,5 @@
 import {speakerCue} from './dialogue-voice.mjs';
+import {witnessedExchanges} from './npc-exchange.mjs';
 
 // Private, save-local social continuity. Never retcon the Atlas or infer off-screen friendships.
 // Only committed engine changes and attributed, present NPC dialogue create observations.
@@ -20,7 +21,7 @@ export function bondMood(n){
  return 'neutral';
 }
 export function tieMood(t){
- return t.rapport>=2?'warm':t.rapport<=-2?'strained':t.rapport>0?'cordial':t.rapport<0?'tense':t.journeys?'travel':'exchange';
+ return t.discord?(t.rapport<=-2?'strained':'tense'):t.rapport>=2?'warm':t.rapport<=-2?'strained':t.rapport>0?'cordial':t.rapport<0?'tense':t.journeys?'travel':'exchange';
 }
 function ledger(s){return s.socialContinuity??(s.socialContinuity={bonds:{},ties:[]})}
 function bond(s,id,turn,day){
@@ -96,7 +97,7 @@ export function adjacentExchanges(s,speech,present){
  }
  return out;
 }
-export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,rejected=[],closeness=()=>({})}){
+export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],present=[],beforePresent=[],afterPresent=[],proposals=[],addressed=null,questDone=false,allowTone=true,narration='',rejected=[],closeness=()=>({})}){
  const visible=new Set(present),arrived=new Set(afterPresent),departed=new Set(beforePresent);
  const interacted=new Set(spoken.filter(q=>visible.has(q.npc)).map(q=>q.npc));
  if(selected?.npc&&['talk','social','quest','approach','recruit','dismiss','part'].includes(selected.kind)&&(visible.has(selected.npc)||departed.has(selected.npc)||arrived.has(selected.npc)))interacted.add(selected.npc);
@@ -132,14 +133,24 @@ export function recordSocialTurn(before,next,{turn,day,selected=null,spoken=[],p
  }
  const exchanges=adjacentExchanges(next,spoken,present);
  for(const [a,b] of exchanges.values()){const t=addTie(next,a,b,turn);t.exchanges=inc(t.exchanges);}
+ const witnessed=allowTone?witnessedExchanges(next,spoken,present,narration):new Map();
  let nudged=false;
  for(const p of proposals){
-  if(!allowTone||nudged||!keys(p,['type','a','b','tone'])||p.type!=='npc_tie'||!known(next,p.a)||!known(next,p.b)||p.a===p.b||!['warm','tense'].includes(p.tone)||!exchanges.has(pairKey(p.a,p.b))){
-   rejected.push({stage:'social',why:'NPC tone requires adjacent attributed dialogue between two known present NPCs'});continue;
+  if(!allowTone||nudged||!keys(p,['type','a','b','tone'])||p.type!=='npc_tie'||!known(next,p.a)||!known(next,p.b)||p.a===p.b||!['warm','tense'].includes(p.tone)||!witnessed.has(pairKey(p.a,p.b))){
+   rejected.push({stage:'social',why:'NPC tone requires a witnessed, mutually directed exchange between known present NPCs'});continue;
   }
   const t=addTie(next,p.a,p.b,turn);
-  if(t.lastToneDay===day){rejected.push({stage:'social',why:'NPC tie already nudged today'});continue;}
-  t.rapport=clamp(t.rapport+(p.tone==='warm'?1:-1));t.lastToneDay=day;nudged=true;
+  // The numeric relationship changes at most once per day. A witnessed quarrel
+  // or accepted apology can still open/close a specific tension that same day.
+  const accepted=witnessed.get(pairKey(p.a,p.b)).repair;
+  if(accepted&&p.tone==='tense'){rejected.push({stage:'social',why:'an accepted apology is not a new quarrel'});continue;}
+  const repair=p.tone==='warm'&&t.discord&&accepted;
+  const newDiscord=p.tone==='tense'&&!t.discord;
+  if(t.lastToneDay===day&&!repair&&!newDiscord){rejected.push({stage:'social',why:'NPC tie already nudged today'});continue;}
+  if(newDiscord){t.discord=true;delete t.repairedAt;}
+  if(repair){delete t.discord;t.repairedAt=turn;}
+  if(t.lastToneDay!==day){t.rapport=clamp(t.rapport+(p.tone==='warm'?1:-1));t.lastToneDay=day;}
+  nudged=true;
  }
 }
 export function socialContext(s,present,focus){
@@ -166,7 +177,7 @@ export function validateSocialContinuity(s){
  }
  const pairs=new Set();
  for(const t of v.ties){
-  if(!keys(t,['a','b','firstTurn','lastTurn','exchanges','journeys','rapport','lastToneDay'])||!known(s,t.a)||!known(s,t.b)||!(t.a<t.b)||pairs.has(pairKey(t.a,t.b))||!integer(t.firstTurn,1,turn)||!integer(t.lastTurn,t.firstTurn,turn)||!integer(t.exchanges,0,MAX_COUNT)||!integer(t.journeys,0,MAX_COUNT)||!integer(t.rapport,-MAX_SCORE,MAX_SCORE)||!integer(t.lastToneDay,0,1e7)||!(t.exchanges||t.journeys))fail();
+  if(!keys(t,['a','b','firstTurn','lastTurn','exchanges','journeys','rapport','lastToneDay','discord','repairedAt'])||t.discord!==undefined&&t.discord!==true||t.repairedAt!==undefined&&(!integer(t.repairedAt,t.firstTurn,t.lastTurn)||t.discord)||!known(s,t.a)||!known(s,t.b)||!(t.a<t.b)||pairs.has(pairKey(t.a,t.b))||!integer(t.firstTurn,1,turn)||!integer(t.lastTurn,t.firstTurn,turn)||!integer(t.exchanges,0,MAX_COUNT)||!integer(t.journeys,0,MAX_COUNT)||!integer(t.rapport,-MAX_SCORE,MAX_SCORE)||!integer(t.lastToneDay,0,1e7)||!(t.exchanges||t.journeys))fail();
   pairs.add(pairKey(t.a,t.b));
  }
 }
@@ -223,11 +234,11 @@ export function socialBeat(s,id,visible,day,turn,nature=null) {
   }
  }
  const pair=s.socialContinuity.ties.filter(t=>(t.a===id||t.b===id)&&visible.includes(t.a)&&visible.includes(t.b)
-   &&(t.rapport||t.journeys>=2)&&!(s.secretTies||[]).some(x=>pairKey(x.a,x.b)===pairKey(t.a,t.b)))
+   &&(t.discord||t.repairedAt&&turn-t.repairedAt<=15||t.rapport||t.journeys>=2)&&!(s.secretTies||[]).some(x=>pairKey(x.a,x.b)===pairKey(t.a,t.b)))
    .sort((x,y)=>y.lastTurn-x.lastTurn)[0];
  if(pair){
   const other=pair.a===id?pair.b:pair.a;
-  const move=pair.rapport<0?'voice one specific difference of opinion without starting a fight':
+  const move=pair.discord?'acknowledge the unresolved tension or give them space; never presume forgiveness':pair.repairedAt&&turn-pair.repairedAt<=15?'let the accepted apology settle; share a quiet ordinary moment without claiming full trust':pair.rapport<0?'voice one specific difference of opinion without starting a fight':
    pair.rapport>=2?WITH_FRIENDS[nature]||'anticipate a familiar need or invite them to a shared plan':
    pair.rapport?'ask their opinion on the matter at hand':'fall into a familiar travelling routine together';
   choices.push('turn briefly to NPC '+other+' and '+move+'. No romance, invented history, departure or assumed agreement');
@@ -261,7 +272,7 @@ export function npcPairBeat(s,ctx,{turn,nature=()=>null}={}){
  pairs.sort((x,y)=>pairKey(x.a,x.b).localeCompare(pairKey(y.a,y.b)));
  if(!pairs.length)return null;
  const {a,b,t}=pairs[Math.floor(turn/5)%pairs.length];
- const move=t?.rapport<0?'disagree gently about something visible':t?.rapport>0?'share a new joke or small observation':t?.journeys?'comment on travelling together, no invented incident':'exchange first impressions of the surroundings';
+ const move=t?.discord?(Math.floor(turn/5/pairs.length)%3===0?'offer a calm repair if fitting; forgiveness is their choice':'let the unresolved tension show without reopening the quarrel'):t?.repairedAt&&turn-t.repairedAt<=15?'let the accepted apology settle; be civil without claiming full trust':t?.rapport<0?'disagree gently about something visible':t?.rapport>0?'share a new joke or small observation':t?.journeys?'comment on travelling together, no invented incident':'exchange first impressions of the surroundings';
  const cue=id=>speakerCue(ctx,id,nature(s.npcs[id]));
- return 'Answer player first. One short optional exchange: '+a+' ('+cue(a)+') and '+b+' ('+cue(b)+') '+move+'. Attribute both lines. No romance, invented past, agreement, transaction, travel or time skip.';
+ return 'Answer player first. One short optional exchange: '+a+' ('+cue(a)+') and '+b+' ('+cue(b)+') '+move+'. Attribute both lines; address each other. No romance, invented past, agreement, transaction, travel or time skip.';
 }

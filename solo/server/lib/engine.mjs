@@ -5634,7 +5634,7 @@ export function createEngine({ world, scenarios = [] }) {
           applyEffects(next,[{type:'npc_memory',npc:listener,text:detail.text}],turn,scenario,notes);
         }
       }
-      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude,rejected:record.rejected,closeness:closenessOf(next)});
+      recordSocialTurn(state,next,{turn,day:clockOf(next).dayOfStory,selected,spoken:speech,present:witnesses,beforePresent:npcsHere(state).map(n=>n.id),afterPresent:npcsHere(next).map(n=>n.id),addressed:ctx.conversation.addressed?.id||(!selected?nv.value.speaker:null),questDone,proposals:tieRequests,allowTone:!ctx.input.outOfCharacter.length&&!nv.value.interlude&&!state.history.intimate&&!next.history.intimate&&!privateScene(state)&&!privateScene(next)&&!cut&&!misvoiced,narration:nv.value.narration,rejected:record.rejected,closeness:closenessOf(next)});
     }else if(tieRequests.length)record.rejected.push({stage:'social',why:'no NPC tie changes during OOC, direction or restore'});
     if(!oocOnly){
       let outcome=confirmedOutcome(state,next,selected,check,turn,restoring);

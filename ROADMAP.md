@@ -1,7 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
-- **In review — Nova, 28 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
+- **In review — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
+- **Merged — #341 — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
+- **Merged — #337 — Nova, 29 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 
 - **Merged — Flare (29 Dec):** fair ships: wages by voyage, insured crossings, clean figures played out for a year, and nothing offered that would lose money. Branch `flare/solo-ship-fair`.
 - **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.
