@@ -24,10 +24,10 @@ Añádela a todos los prompts:
 
 Usa 3:2 horizontal en las escenas marcadas con ↔.
 
-## Prompts listos (59)
+## Prompts listos (61)
 
-- **Goldwind:** La casa de las cuatro sillas, Capitana Ingrith Luzlejana, Sebran Buenagracia, Kiera Tallis, Cassius, Delphine Lockwood, Isolde Aldermere, Ithrel Aldermere, Andy, Hesper Quarrie, El Mayordomo, Sable Wren, Ivo Calmaviento, Skitt Dos-Olas, Augustin Fell, Julian Fell, Iselda Corran
-- **Cazadores y sus barcos:** Capitán Bramgard, Los Hermanos Malatormenta, Sandros Magnus, Rhona Cravoch, Lucan Alastor, Petra Sauce, "Cuchillo Viejo", Dante, El Karnivool, Bravata, Odran Halloway, El Capitán Magnus y Leoric, Hoskelis Torrallama
+- **Goldwind:** La casa de las cuatro sillas, Capitana Ingrith Luzlejana, Sebran Buenagracia, Kiera Tallis, Cassius, Delphine Lockwood, Isolde Aldermere, Ithrel Aldermere, Andy, Hesper Quarrie, El Mayordomo, Sable Wren, Ivo Calmaviento, Skitt Dos-Olas, Augustin Fell, Julian Fell, Iselda Corran, Urgo
+- **Cazadores y sus barcos:** Capitán Bramgard, Kirith, Los Hermanos Malatormenta, Sandros Magnus, Rhona Cravoch, Lucan Alastor, Petra Sauce, "Cuchillo Viejo", Dante, El Karnivool, Bravata, Odran Halloway, El Capitán Magnus y Leoric, Hoskelis Torrallama
 - **Piratas y forajidos:** Seren Corazón Negro, "la Última Sonrisa", Sombra Colmillosierpe, Sharin Hojasangre, Silas Sarrow, el Sinpárpados, Capitán Tormenta Negra, Corvath Trae Tormentas, Grogar el Implacable, Lirelai la Sirena, Morga Tambor de Tormenta, Mara, "la Roja", Bellamy el Audaz, Cora, "la Pintada", Harrow Melena, Abuela Ylva Skerrow
 - **Kaskan, Monumak y el sur:** Agari de la Casa Alastor, Beck, Grolsh, Viktor Vetaoro, Rhal, Hadros Kelloran, Otto vol Drakmar
 - **Personajes de jugadores o de mesa:** Cassian Virel, Lyle Lynch, Mithras Corazacero, Crys, Astra, Harkmir, Juanillo, Zumito, Ibraprime
@@ -272,6 +272,20 @@ Usa 3:2 horizontal en las escenas marcadas con ↔.
 
 **Libre:** Rasgos (que sirvan después para Julian). La cinta es propuesta de Flare.
 
+### Urgo
+
+`urgo`
+
+> Urgo, carterista tiflin, sentado al borde de una mesa larga en una casa pequeña junto a los muelles de Goldwind, con una manta sobre los hombros. Piel de un rojo profundo, dos cuernos oscuros que se curvan hacia atrás entre el pelo, ojos carmesí con un brillo leve. Flaco, desconfiado, con la capucha caída a la espalda. Sostiene una manzana con un solo mordisco y mira de reojo hacia una puerta abierta, por donde entra luz dorada de puerto. A su lado, una jarra con el asa remendada.
+
+**Imprescindible**
+
+- Piel roja, cuernos oscuros curvos, ojos carmesí
+- Brazalete en el brazo izquierdo
+- La manzana, y la puerta abierta
+
+**Libre:** Pelo, edad aparente, ropa y forma del brazalete. Es personaje de un jugador: confirmar con Kafeii si existe una imagen de 2023 como referencia.
+
 ## Cazadores y sus barcos
 
 ### Capitán Bramgard · Captain Bramgard
@@ -287,6 +301,20 @@ Usa 3:2 horizontal en las escenas marcadas con ↔.
 - Ternura escondida en cara de pocos amigos
 
 **Libre:** Color de la barba, cicatrices.
+
+### Kirith
+
+`kirith`
+
+> Kirith, médico de la Marea Carmesí, en el umbral de una casita de puerta verde detrás de los cobertizos del muelle. Muy alto, de escamas verdes, ojos amarillos de pupila rasgada, delantal impecable. Se seca las manos en un paño blanco y mira por encima del espectador, a quien traen cargado. Detrás, una lámpara cálida, una mesa larga con una manta limpia y frascos en un estante. Mañana de puerto, luz fresca afuera y cálida adentro.
+
+**Imprescindible**
+
+- Escamas verdes, ojos amarillos rasgados, mucha estatura
+- Delantal sin una mancha
+- Puerta verde y paño limpio en las manos
+
+**Libre:** Pueblo exacto (el Atlas no lo dice), cresta, cola y forma del hocico. Es Cazador: insignia sin inventar emblema.
 
 ### Los Hermanos Malatormenta · The Banestorm Brothers ↔
 

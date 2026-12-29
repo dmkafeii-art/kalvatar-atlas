@@ -23150,6 +23150,21 @@
     ]
    ],
    "ref": "room-over-the-sail-loft#/sections/1/paragraphs/1"
+  },
+  {
+   "entry": "urgo",
+   "kind": "rumor",
+   "text": {
+    "en": "“Best stew in Goldwind is behind the salt sheds, and the only man who’ll tell you where is one you wouldn’t lend a Bit to.” (a merchant from the north)",
+    "es": "“El mejor guiso de Ventoro está detrás de los cobertizos de la sal, y el único que te dice dónde es un tipo al que no le prestarías una Ola.” (un mercader del norte)"
+   },
+   "bits": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ref": "urgo#/sections/6/paragraphs/0"
   }
  ],
  "pay": [

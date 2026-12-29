@@ -6726,6 +6726,48 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "You go in with a cough and come out with orders to write to your sister.",
+      "es": "Entras con tos y sales con órdenes de escribirle a tu hermana."
+     },
+     "teller": {
+      "en": "a docker of the Lower Harbor",
+      "es": "un estibador del Puerto Bajo"
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Ask him what he is and he’ll tell you: a medic. That’s all you’ll get. He thinks he’s answered.",
+      "es": "Pregúntale qué es y te contesta: médico. No le sacas más. Él cree que ya te respondió."
+     },
+     "teller": {
+      "en": "a Crimson Tide deck-hand",
+      "es": "un marinero de cubierta de la Marea Carmesí"
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "It’s always milk, the First Mate says. Kirith says that has been right twice.",
+      "es": "El primer oficial dice que siempre es leche. Kirith dice que eso ha sido correcto dos veces."
+     },
+     "teller": {
+      "en": "a cook on the Crimson Tide",
+      "es": "un cocinero de la Marea Carmesí"
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/5/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "A whaler swears he counted an island off the southern lanes that was there on the way out and gone on the way home. The Chartwrights have filed it anyway.",
       "es": "Un ballenero jura que contó una isla en las rutas del sur que estaba a la ida y ya no estaba a la vuelta. Los Cartógrafos la registraron igual."
      },
@@ -11101,6 +11143,36 @@
      "entry": "scrollwrights-guild",
      "category": "power",
      "ref": "scrollwrights-guild#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Kirith hands one of the party a prescription. It is for somebody else, who will not take it from him.",
+      "es": "Kirith le entrega una receta a alguien del grupo. Es para otra persona, que no la quiere recibir de él."
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/4/list/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "A patient left through the window before dawn, still feverish. Kirith wants them found, and not followed.",
+      "es": "Un paciente se fue por la ventana antes del amanecer, todavía con fiebre. Kirith quiere que lo encuentren, no que lo persigan."
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/4/list/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Someone is leaving supplies at the green door every Coinsday: good ones, stolen ones. He would like to say thank you, and to make it stop.",
+      "es": "Alguien deja provisiones en la puerta verde cada Monedía: buenas, y robadas. Él quisiera dar las gracias, y que se acabe."
+     },
+     "entry": "kirith",
+     "category": "folk",
+     "ref": "kirith#/sections/4/list/2"
     }
    ]
   },
@@ -17724,6 +17796,34 @@
      "entry": "room-over-the-sail-loft",
      "category": "place",
      "ref": "room-over-the-sail-loft#/sections/6/paragraphs/2"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Best stew in Goldwind is behind the salt sheds, and the only man who’ll tell you where is one you wouldn’t lend a Bit to.",
+      "es": "El mejor guiso de Ventoro está detrás de los cobertizos de la sal, y el único que te dice dónde es un tipo al que no le prestarías una Ola."
+     },
+     "teller": {
+      "en": "a merchant from the north",
+      "es": "un mercader del norte"
+     },
+     "entry": "urgo",
+     "category": "folk",
+     "ref": "urgo#/sections/6/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "Morgan? Which one? I’ve known four, and I’m starting to think they were all him.",
+      "es": "¿Morgan? ¿Cuál? Yo he conocido a cuatro, y empiezo a creer que todos eran él."
+     },
+     "teller": {
+      "en": "a barmaid of Kitehill",
+      "es": "una mesera de la Colina de las Cometas"
+     },
+     "entry": "urgo",
+     "category": "folk",
+     "ref": "urgo#/sections/6/paragraphs/1"
     },
     {
      "kind": "atlas",
@@ -28702,8 +28802,8 @@
  },
  "counts": {
   "anywhere": {
-   "rumors": 640,
-   "hooks": 186
+   "rumors": 643,
+   "hooks": 189
   },
   "northern-frontier": {
    "rumors": 96,
@@ -28715,7 +28815,7 @@
    "travel": 3
   },
   "heartland": {
-   "rumors": 401,
+   "rumors": 403,
    "hooks": 169,
    "sea": 1,
    "contracts": 5,
