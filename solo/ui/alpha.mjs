@@ -1435,7 +1435,7 @@ async function changeNote(change){
  if(busy||journalBusy||pending||!save||view?.pendingCheck)return false;
  busy=true;clearError();renderGame();let ok=false;
  try{const r=await api('saves/'+save.id+'/notebook','POST',{expectedVersion:save.version,...change});save=r.save;view=r.view;ok=true;if(change.op==='add')resetNoteFilters();set('notebookStatus',change.op==='add'?tr('Anotado.','Noted.'):'')}
- catch(e){if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 40 notas tuyas. Borra alguna para añadir otra.','You already have 40 notes. Delete one to add another.'));else error(e)}
+ catch(e){if(e.code==='notebook_full')set('notebookStatus',tr('Ya hay 100 notas tuyas. Borra alguna para añadir otra.','You already have 100 notes. Delete one to add another.'));else error(e)}
  finally{busy=false;renderGame()}
  return ok;
 }

@@ -26,6 +26,7 @@ import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
 import { meets } from './meeting.mjs';
+import { statedFacts } from './stated.mjs';
 import { knownAsNote, mendPronouns, readKnownAs, recallKnownAs } from './known-as.mjs';
 import { isRefusal } from './continuity.mjs';
 import { keepMemento, paperWords, readMemento, writePaper } from './mementos.mjs';
@@ -2814,7 +2815,7 @@ export function createEngine({ world, scenarios = [] }) {
       lore,
       recent: state.history.recent.filter(t => t.action !== 'ooc').slice(-7),
       summary: state.history.summary,
-      ...((about=>{const notes=notesFor(state,about).map(n=>({...n,text:suggestive(n.text,lang)||n.text})),old=oldRecaps(state.history.summary,about);return {notebook:notes,...(old.length?{earlier:old}:{})};})([input.inCharacter,...input.outOfCharacter,focus?textOf(focus.name,lang):''].join(' '))),
+      ...((about=>{const notes=notesFor(state,about).map(n=>({...n,text:suggestive(n.text,lang)||n.text})),old=oldRecaps(state.history.summary,about);return {notebook:notes,...(old.length?{earlier:old}:{})};})([input.inCharacter,...input.outOfCharacter,...npcsHere(state).filter(n=>n.met).slice(0,6).map(n=>textOf(n.name,lang)),focus?textOf(focus.name,lang):''].join(' '))),
       ...(fightContext(state,lang)?{fight:fightContext(state,lang)}:{}),
       ...(lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)?{law:lawContext(state,lang,clockOf(state).dayOfStory,dealMoney)}:{}),
       ...(state.debts?.length?{debts:state.debts.map(d=>({to:textOf(d.name,lang),bits:d.bits,...(d.dueAt!=null?{daysLeft:Math.ceil((d.dueAt-state.time.elapsedMinutes)/1440)}:{})}))}:{}),
@@ -4068,7 +4069,9 @@ export function createEngine({ world, scenarios = [] }) {
     // "Nos encontramos con ellos": said as a fact, in the story or in a note, it is one.
     let justJoined=[],cannotJoin=[];
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)&&!privateScene(state)){
-      const joining=meets(action.text,comeBack(state),state.time.elapsedMinutes);
+      let joining=meets(action.text,comeBack(state),state.time.elapsedMinutes);
+      // Asked for a second time in other words that were not understood: whoever is named and can come, comes.
+      if(!joining.length&&action.type==='free'&&!/[?¿]/u.test(action.text)&&!privateInput?.outOfCharacter.length){const again=repeatedRequest(state,splitPlayerInput(action.text),action);if(again?.count>=2&&again.ask?.act==='meet'&&notAnAct(action.text)!=='negation')joining=comeBack(state).filter(n=>namesIn(folded(action.text),n));}
       if(joining.length&&!(joining.length===1&&(family(state,joining[0])||action.type==='free'&&storyJoin(state,action.text)?.along.includes(joining[0].id)))){
         if((action.type==='direction'||privateInput?.oocOnly)&&(action.text||'').split(/\s+/u).length<=16)return settleMeeting(state,joining);
         joinHere(state,joining);justJoined=joining.map(n=>n.id);
@@ -4834,7 +4837,7 @@ export function createEngine({ world, scenarios = [] }) {
     const marketTurn=clothingTopic(ctx.input.inCharacter||ctx.input.outOfCharacter.join(' '))||['buy','change'].includes(selected?.kind)||/^look:(?:market|quote)/.test(selected?.id||'');
     if(shoppingAsk)narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'&&!a.id.startsWith('shop:'));
     if(!marketTurn){let goods=0;narrateBase.affordances=narrateBase.affordances.filter(a=>a.kind!=='buy'||++goods<=4);}
-    if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
+    if(justJoined.length)delete narrateBase.repeatedRequest;else if(ctx.repeatedRequest){const d=summarizeDelta(state,next);if(!confirmedOutcome(state,next,selected,check,turn,restoring)&&!d.discovered.length&&!d.relationships.length)narrateBase.repeatedRequest=ctx.repeatedRequest;else delete narrateBase.repeatedRequest;}
     const shopTalk=!restoring&&!oocOnly&&!direction&&!marketTurn&&action.type==='free'&&SHOPPING.test(folded(ctx.input.inCharacter))?shopNote(next,ctx.input.inCharacter,after,lang):null;
     const advice=!restoring&&!oocOnly&&shipsHere(next).length?shipAdvice(next,affordances(next),{text:action.type==='free'?action.text:'',selected}):null;
     const narrateCtx = {
@@ -5415,6 +5418,10 @@ export function createEngine({ world, scenarios = [] }) {
       }
     }
     if(coinSwap?.done){const x=exchangeText(coinSwap.done);billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
+    // Asked twice and nothing in the save has moved: the engine says so itself, once, and gives a way out. Being answered
+    // with one more pleasant scene is what makes somebody ask a third time.
+    if(!restoring&&!oocOnly&&!direction&&!billNotice&&!cannotJoin.length&&!justJoined.length&&ctx.repeatedRequest?.attempt===2&&narrateBase.repeatedRequest&&!selected?.outcome?.effects?.length&&!selected?.minutes&&!nv.value.proposals.some(p=>['bill','agreement','item','move'].includes(p.type))&&!next.history.bill&&!next.history.purchaseOffer&&!next.history.deal&&!['question','inquiry','negation','hypothetical'].includes(notAnAct(ctx.input.inCharacter)))
+      billNotice={en:'You have asked for this twice and the game has not managed to do it here. Use one of the suggested actions, or write it as a private note in parentheses and it will be put right.',es:'Lo has pedido dos veces y el juego no ha sabido hacerlo aquí. Usa una de las acciones sugeridas, o escríbelo como nota privada entre paréntesis y se corrige.'};
     if(cannotJoin.length&&!restoring){const say=l=>cannotJoin.map(id=>next.npcs[id]).map(n=>{const ship=(next.holdings?.list||[]).find(h=>h.ship?.run&&h.ship.captain===n.id),at=textOf(world.entry(n.offDuty?.placeId||n.placeId)?.title,l);return textOf(n.name,l)+(ship?l==='es'?' navega ahora con '+ship.ship.name+' y no puede venir':' is at sea with the '+ship.ship.name+' and cannot come':l==='es'?' está en '+at+' y no puede llegar hasta aquí':' is in '+at+' and cannot get here');}).join('; ')+'.',x={en:say('en'),es:say('es')};billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(selected?.id==='ship:wait'){const x=selected.outcome.text;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
     if(shipOrdered&&!shipOrdered.error){const x=shipOrdered.fact;billNotice=billNotice?{en:x.en+' '+billNotice.en,es:x.es+' '+billNotice.es}:x;}
@@ -5653,6 +5660,10 @@ export function createEngine({ world, scenarios = [] }) {
       }
       if(!oocOnly&&noteRequests.length)record.rejected.push(...takeNotes(next,noteRequests,{day:clockOf(next).dayOfStory,soften:x=>suggestive(x,lang)||x}).map(r=>({stage:'notebook',...r})));
       const dictated=action.type==='free'?dictatedNote(ctx.input.outOfCharacter):null;
+      // Whatever they state about their people in an aside is kept, and they see that it is.
+      const facts=dictated||corrected?.stands?[]:statedFacts(directorNote,Object.values(next.npcs).filter(n=>n.met&&!n.unnamed));
+      for(const text of facts)try{if(addNote(next,{kind:'fact',text,by:'player',day:clockOf(next).dayOfStory})){const say=lang==='es'?'Anotado en tu cuaderno: «'+text+'».':'Kept in your notebook: “'+text+'”.';nv.value.narration=nv.value.narration.slice(0,2400-say.length-2)+'\n\n'+say;}}
+        catch(e){const say=e.code==='notebook_full'?lang==='es'?'Tu cuaderno está lleno y esto no quedó anotado. Borra alguna nota en el Diario.':'Your notebook is full and this was not kept. Remove a note in the Journal.':null;if(say)nv.value.narration=nv.value.narration.slice(0,2400-say.length-2)+'\n\n'+say;record.rejected.push({stage:'notebook',why:e.code||'invalid_note'});}
       if(corrected){
         // The turn being corrected stops saying what the player says is wrong: it would come back as fact in a few turns.
         const last=next.history.recent.findLast(r=>!['ooc','direction'].includes(r.action)&&r.turn<turn);
@@ -5694,7 +5705,7 @@ export function createEngine({ world, scenarios = [] }) {
       const seeking=['get','meet','pay'].includes(repeatedRequest(state,ctx.input,action,{scope:ctx.sceneScope})?.ask?.act);
       // Being liked a little more is not getting what was asked for.
       const progress=d.discovered.length>0||d.relationships.length>0&&!seeking||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[]);
-      updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress,scope:ctx.sceneScope,nextScope:finalSceneScope});
+      updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction||justJoined.length>0,progress,scope:ctx.sceneScope,nextScope:finalSceneScope});
       if(!restoring&&(!direction||signal))recordSceneFlow(state,next,{turn,key:finalSceneScope,progress:Boolean(outcome||progress||goalCommand),replyStored});
     }
     next.history.recent.push({ turn, action: oocOnly ? 'ooc' : action.type === 'choice' ? action.choiceId : direction ? 'direction' : ['bill:pay','lodging:rent','look:told-price','look:rent'].includes(selected?.id) ? selected.id : selected?.rentAsk ? 'look:rent' : 'free', summary: summaryLine });
