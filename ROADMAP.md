@@ -1,5 +1,6 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
 - **In review — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
 - **In review — Nova, 28 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 
