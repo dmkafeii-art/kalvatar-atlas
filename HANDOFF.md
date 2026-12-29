@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Flare: Where the Magic Happens
+
+- New Library tale `where-the-magic-happens` (EN and ES, six chapters), retold at Kafeii's request from the third-library scene of April 2023. It sits before `between-shadows-and-ice`, which it leads into.
+- Added by Flare, not yet read by Kafeii: where the quill and the ladder were, the second red book, the Guest on the Step, and the farewell.
+- Three more Discord scenes are waiting for Kafeii to choose an ending: Echoes (Crystalmaw), Frosty Troubles (the long version) and the Alastor garden party. Do not write them yet.
+- No cover yet (Nova leads art).
+- Versions: `library.json` v28, `library.js` v36.
+
 ## 2026-12-29, Flare: Urgo and Kirith
 
 - Kafeii approved writing both entries: `urgo` and `kirith` (EN and ES), from *A Beautiful Day!* and the 2023 scene. Neither Drive nor the older notes hold more on them.
