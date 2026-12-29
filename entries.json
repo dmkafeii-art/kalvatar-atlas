@@ -425,7 +425,8 @@
    "rimehound",
    "frost-elves",
    "eight-doors",
-   "brine-brotherhood"
+   "brine-brotherhood",
+   "crystalmaw"
   ]
  },
  {
@@ -81010,6 +81011,92 @@
    "format": "character-v1",
    "status": "source-limited"
   },
+  "translations": {
+   "es": "complete"
+  }
+ },
+ {
+  "id": "crystalmaw",
+  "title": "Crystalmaw",
+  "category": "place",
+  "region": "Icy Expanse",
+  "subtitle": "Every lantern lights ten thousand others",
+  "summary": "A port city on the coast of the Icy Expanse, wedged between the sea and the crystal cliffs it is named for, and built out of them. Crystalmaw glitters, trades, drinks and laughs, and looks over its shoulder first.",
+  "sections": [
+   {
+    "title": "A city built of its own cliffs",
+    "paragraphs": [
+     "The cliffs come down behind the rooftops of Crystalmaw in great blue teeth, and the city was built with what was lying around. There is crystal in the walls, over the doors and along the gutters. One lantern lit in the street lights ten thousand more.",
+     "Its markets sell fish, furs, whale-oil and crystal, and its taverns do not close. Newcomers find it beautiful for about an hour. Then they notice that everybody who laughs looks over his shoulder first."
+    ]
+   },
+   {
+    "title": "Who rules",
+    "paragraphs": [
+     "Nobody who will say so. The crime lords have divided the streets between them, and people survive by knowing whose street they are standing in. The law belongs to the Frozen Vow, the Armada’s Eighth Fleet, when it is in port. Part of the Vow is honest. The other part has a price, and in Crystalmaw everyone knows what it is."
+    ]
+   },
+   {
+    "title": "The Order of the Frosted Veil",
+    "paragraphs": [
+     "The Order’s works stand hard up against the foot of the cliffs. Its mages dress in the color of frost, wear veils of white gauze, and smell faintly of cloves. They buy raw crystal and sell it on to buyers who do not ask what else it is good for. The Order and the Frozen Vow are often at daggers, and sometimes on the same payroll."
+    ]
+   },
+   {
+    "title": "The Crystal Cauldron",
+    "paragraphs": [
+     "The warmest room in the city belongs to Lira, half Frost Elf and wholly in charge. Her inn has a hearth big enough for an ox, a bath cut from a single block of blue marble, and a rule against asking guests where they came from. If she tells you that it is a bad time to be in Crystalmaw, leave."
+    ]
+   },
+   {
+    "title": "The hum",
+    "paragraphs": [
+     "Mages do not like it here. Their workings go out, or go off. Anyone with sharp ears hears one thin, high note under all the others, and people who live in the city will tell you that it is the wind in the cliffs.",
+     "The Library tells what one small traveler heard in it, as *Echoes*."
+    ]
+   },
+   {
+    "title": "Rumors",
+    "paragraphs": [
+     "“Don’t say your name near the walls. My gran wouldn’t, and she lived to ninety.” (a fur-seller of Crystalmaw)",
+     "“There’s a coil-and-tower burned on half the crates on the north pier. I load them. I don’t read them.” (a Crystalmaw docker)"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Region",
+    "Icy Expanse, on the coast"
+   ],
+   [
+    "Named for",
+    "Its crystal cliffs"
+   ],
+   [
+    "Trade",
+    "Crystal, whale-oil, furs, fish"
+   ],
+   [
+    "Known for",
+    "Vice, bribes and light"
+   ],
+   [
+    "The inn",
+    "The Crystal Cauldron, kept by Lira"
+   ]
+  ],
+  "source": "Kafeii · Kalvatar canon",
+  "aliases": [
+   "Crystalmaw City"
+  ],
+  "related": [
+   "icy-expanse",
+   "krysta",
+   "nine-fleets",
+   "varan-port",
+   "house-vanris",
+   "noel"
+  ],
   "translations": {
    "es": "complete"
   }

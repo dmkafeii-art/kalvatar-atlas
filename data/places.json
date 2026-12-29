@@ -191,7 +191,7 @@
    "port": null,
    "chart": [],
    "worldMap": null,
-   "linkedFrom": 43
+   "linkedFrom": 44
   },
   {
    "id": "coral-kingdoms",
@@ -518,7 +518,7 @@
    "worldMap": {
     "region": "icy-expanse"
    },
-   "linkedFrom": 12
+   "linkedFrom": 13
   },
   {
    "id": "gilded-shallows",
@@ -3886,6 +3886,24 @@
    "chart": [],
    "worldMap": null,
    "linkedFrom": 3
+  },
+  {
+   "id": "crystalmaw",
+   "name": {
+    "en": "Crystalmaw",
+    "es": "Fauces de Cristal"
+   },
+   "category": "place",
+   "region": {
+    "en": "Icy Expanse",
+    "es": "Extensión Helada",
+    "id": "icy-expanse"
+   },
+   "facts": {},
+   "port": null,
+   "chart": [],
+   "worldMap": null,
+   "linkedFrom": 1
   }
  ],
  "network": {
@@ -5209,7 +5227,7 @@
      "en": "Icy Expanse",
      "es": "Extensión Helada"
     },
-    "places": 10,
+    "places": 11,
     "withCoordinates": 0,
     "ports": 5,
     "portsWithCoordinates": 0,
@@ -5298,7 +5316,7 @@
     "region": "icy-expanse",
     "port": "great",
     "cityChart": false,
-    "linkedFrom": 12,
+    "linkedFrom": 13,
     "legs": 5
    },
    {

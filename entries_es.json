@@ -67040,5 +67040,77 @@
    "quote": "No es gran cosa. El guiso está bien.",
    "by": "Urgo, regalando un secreto"
   }
+ },
+ "crystalmaw": {
+  "title": "Fauces de Cristal",
+  "gloss": "Crystalmaw",
+  "subtitle": "Cada farol enciende otros diez mil",
+  "summary": "Una ciudad portuaria en la costa de la Extensión Helada, encajada entre el mar y los acantilados de cristal que le dan nombre, y construida con ellos. Fauces de Cristal brilla, comercia, bebe y se ríe, y primero mira por encima del hombro.",
+  "sections": [
+   {
+    "title": "Una ciudad hecha de sus acantilados",
+    "paragraphs": [
+     "Los acantilados bajan detrás de los tejados de Fauces de Cristal como grandes dientes azules, y la ciudad se construyó con lo que había a mano. Hay cristal en las paredes, sobre las puertas y a lo largo de los canalones. Un farol encendido en la calle enciende otros diez mil.",
+     "Sus mercados venden pescado, pieles, aceite de ballena y cristal, y sus tabernas no cierran. A los recién llegados les parece hermosa más o menos una hora. Después notan que todo el que se ríe mira primero por encima del hombro."
+    ]
+   },
+   {
+    "title": "Quién manda",
+    "paragraphs": [
+     "Nadie que lo admita. Los señores del crimen se han repartido las calles, y la gente sobrevive sabiendo en la calle de quién está parada. La ley es del [[Voto Helado|Frozen Vow]], la Octava Flota de la Armada, cuando está en puerto. Una parte del Voto es honrada. La otra tiene un precio, y en Fauces de Cristal todo el mundo sabe cuál es."
+    ]
+   },
+   {
+    "title": "La Orden del Velo Escarchado",
+    "paragraphs": [
+     "Los talleres de la Orden están pegados al pie de los acantilados. Sus magos visten del color de la escarcha, llevan velos de gasa blanca y huelen un poco a clavo de olor. Compran cristal en bruto y se lo venden a gente que no pregunta para qué más sirve. La Orden y el Voto Helado andan a menudo a cuchillo, y a veces en la misma nómina."
+    ]
+   },
+   {
+    "title": "El Caldero de Cristal",
+    "paragraphs": [
+     "El salón más cálido de la ciudad es de Lira, mitad elfa de la Escarcha y dueña de todo lo que pasa adentro. Su posada tiene una chimenea donde cabe un buey, un baño tallado en un solo bloque de mármol azul y una regla contra preguntarles a los huéspedes de dónde vienen. Si ella te dice que es mal momento para estar en Fauces de Cristal, vete."
+    ]
+   },
+   {
+    "title": "El zumbido",
+    "paragraphs": [
+     "A los magos no les gusta este lugar. Los conjuros se les apagan, o se les disparan. Quien tiene buen oído oye una nota alta y fina debajo de todas las demás, y la gente de la ciudad te dirá que es el viento en los acantilados.",
+     "La Biblioteca cuenta lo que oyó en ella una viajera pequeña, como *Ecos*."
+    ]
+   },
+   {
+    "title": "Rumores",
+    "paragraphs": [
+     "“No digas tu nombre cerca de las paredes. Mi abuela nunca lo decía, y llegó a los noventa.” (un vendedor de pieles de Fauces de Cristal)",
+     "“La mitad de las cajas del muelle norte llevan una serpiente y una torre marcadas a fuego. Yo las cargo. No las leo.” (un estibador de Fauces de Cristal)"
+    ]
+   }
+  ],
+  "facts": [
+   [
+    "Región",
+    "[[Extensión Helada|Icy Expanse]], en la costa"
+   ],
+   [
+    "Se llama así por",
+    "Sus acantilados de cristal"
+   ],
+   [
+    "Comercio",
+    "Cristal, aceite de ballena, pieles, pescado"
+   ],
+   [
+    "Conocida por",
+    "El vicio, los sobornos y la luz"
+   ],
+   [
+    "La posada",
+    "El Caldero de Cristal, de Lira"
+   ]
+  ],
+  "aliases": [
+   "Fauces de Cristal"
+  ]
  }
 }
