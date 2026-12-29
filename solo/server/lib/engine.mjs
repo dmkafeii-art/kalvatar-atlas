@@ -19,8 +19,9 @@ import { readDeferred, addDebt, payDebts } from './debts.mjs';
 import { receivers, forMe, share, handsOver } from './gifts.mjs';
 import { isHouse, kinTold } from './household.mjs';
 import { rentIntent, rentFigures, rentTotal, rentName, rentMeant } from './rent.mjs';
-import { storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
+import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, onlyUs, sameRole } from './trips.mjs';
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
+import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
 import { spokenVisit, withoutMachineTalk, goesTogether } from './visits.mjs';
 import { atTheTill, thingIn } from './till.mjs';
@@ -4006,7 +4007,7 @@ export function createEngine({ world, scenarios = [] }) {
     const spokenAct=!shoppingAsk&&!resume&&!oocOnly&&!direction&&!goalCommand&&state.status==='active'&&action.type==='free'&&!ctx.input.outOfCharacter.length;
     const known=ctx.conversation.visit?state.npcs[ctx.conversation.visit.id]:null;
     const storyGo=(!resume&&!claimed&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&groupWait(state,action))||(!resume&&!claimed&&!directPersonalPlace(inputParts.inCharacter,state,offered)&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!directAppraisal&&!directDirector&&action.type==='free'&&!inputParts.outOfCharacter.length&&(!known||isImprovised(state,known))
-      ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)):null);
+      ?(visit?storyAct(state,storyTrip(visit.plain)):null)||storyAct(state,storyTrip(inputParts.inCharacter,{replies:state.history.purchaseOffer||openDeal(state)||openBill(state)?[]:lately(state)}))||(storyHere(state)&&leavesTrip(inputParts.inCharacter)?storyOut(state,inputParts.inCharacter):storyJoin(state,inputParts.inCharacter)||(repeatedRequest(state,ctx.input,action)?.count>=2&&!openBill(state)&&!openDeal(state)?storyAct(state,namedAgain(inputParts.inCharacter)):null)):null);
     const groupPayment=spokenAct&&!coinSwap?groupPaymentFor(state,ctx.input.inCharacter):null;
     const agreement=spokenAct&&!groupPayment&&!storyGo&&!gift&&!spokenDeal&&!directShopPayment&&!directNavigation&&!privateScene(state)&&!(state.history.purchaseOffer?.turn===state.history.turns&&/^(?:yes|si|deal|agreed|de acuerdo|trato hecho|i'll pay|i pay|pago|acepto|i'll take it|me lo llevo)[.!]*$/u.test(folded(ctx.input.inCharacter)))?agreementFor(state,ctx):null;
     const payment=groupPayment||(spokenAct&&!gift&&!spokenDeal&&!agreement&&!directShopPayment&&!directNavigation?paymentFor(state,ctx):null);
@@ -5068,6 +5069,16 @@ export function createEngine({ world, scenarios = [] }) {
       if(why)record.rejected.push({stage:'narrate',why});
       else{applyEffects(next,[effect],turn,scenario,notes);wagePaid={bits:p.bits,npc:n.id};billNotice??=wageOutcome(n,p.bits,dealMoney);}
     }
+    // Nobody priced something ordinary: the engine does, instead of sending the player to the next stall. At once for a
+    // purchase the price list does not know; for anything else, the second time it is asked for. A button, never a charge.
+    if(!restoring&&action.type==='free'&&!oocOnly&&!direction&&!billNotice&&!agreement&&!payment&&!check&&!openBill(next)&&!openDeal(next)&&(!selected||selected.marketResult&&!selected.quote)&&next.purse.bits===state.purse.bits&&next.status==='active'&&!privateScene(next)&&!activeShop(next)&&!activeArmory(next)){
+      const again=repeatedRequest(state,ctx.input,action),want=unlisted||again?.count>=2?wantOf(ctx.input.inCharacter):null;
+      if(want&&!world.marketAt(next.location.placeId).some(r=>[r.name.en,r.name.es].some(n=>productName(n)===productName(want.name)))){
+        next.history.bill={turn,placeId:next.location.placeId,siteId:next.location.siteId??null,...want,npc:null};
+        const M=dealMoney(want.bits,lang),line=lang==='es'?`${want.kind==='service'?'Encuentras quien lo haga cerca de allí':'Un puesto cercano lo tiene'}. ${want.name}: ${M}. Todavía no se ha cobrado nada.`:`${want.kind==='service'?'You find somebody nearby who does it':'A stall nearby has it'}. ${want.name}: ${M}. Nothing has been charged yet.`;
+        billNotice={en:'',es:''};unlisted=null;Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});
+      }
+    }
     // Nobody priced it: the plain answer stands, not a sale that did not happen.
     if(unlisted&&!billNotice&&!selected){const line=textOf(unlisted.outcome.text,lang);Object.assign(nv.value,{narration:line,speaker:null,speech:[],proposals:[],summary:line.slice(0,200)});}
     // "Not currently available as a travel destination" is the machine talking, never the story.
@@ -5459,7 +5470,9 @@ export function createEngine({ world, scenarios = [] }) {
       if(outcome&&tableChange?.event==='served')for(const l of ['en','es'])outcome.text[l]=(tableText(tableChange,l)+' '+outcome.text[l]).slice(0,LIMITS.outcomeText);
       if(outcome)next.history.outcomes=[...(next.history.outcomes||[]),outcome].slice(-LIMITS.outcomes);
       const d=summarizeDelta(state,next);
-      const progress=d.discovered.length>0||d.relationships.length>0||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[]);
+      const seeking=['get','meet','pay'].includes(repeatedRequest(state,ctx.input,action,{scope:ctx.sceneScope})?.ask?.act);
+      // Being liked a little more is not getting what was asked for.
+      const progress=d.discovered.length>0||d.relationships.length>0&&!seeking||JSON.stringify(state.personalContacts||[])!==JSON.stringify(next.personalContacts||[]);
       updateRequestStall(state,next,ctx.input,action,{resolved:!!outcome||!!goalCommand||direction,progress,scope:ctx.sceneScope,nextScope:finalSceneScope});
       if(!restoring&&(!direction||signal))recordSceneFlow(state,next,{turn,key:finalSceneScope,progress:Boolean(outcome||progress||goalCommand),replyStored});
     }

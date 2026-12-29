@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026: Flare, no more chases (`flare/solo-no-dead-ends`)
+
+- Kafeii asked that the apple pie never happens again with anything else. Measured first: of 44 ordinary requests (flowers, a book, a massage, the park, a cafe), 37 got nowhere in three tries when the GM did not help.
+- The rule is turned round. The price list and the place list say what is special; **anything else ordinary can be had unless there is a reason why not.**
+- `wants.mjs`: an ordinary thing or small service nobody priced is named, priced and offered by the engine, with the pay button first. Purchases at once; services and wishes the second time. Never a charge without a yes. Not sold: valuables, weapons, animals, people, buildings, ideas. **Prices are Flare's play values, not canon.**
+- `trips.mjs` `namedAgain`: an ordinary place named twice is reached. The list for the first time is longer.
+- `request-stall.mjs`: a wish said in other words, or with a "yes" in between, is the same wish; being liked more does not count as getting it.
+- `server-no-dead-ends-check.mjs` plays all this with a GM that always says "try another stall". Add a case there when something new gets stuck.
+
 ## 28 Dec 2026: Flare, an apple pie can be bought (`flare/solo-small-buys`)
 
 - Kafeii spent several turns trying to buy an apple pie: the price list has none, so the sale depended on the GM proposing a bill, and in the end the GM said it "did not have the action available".

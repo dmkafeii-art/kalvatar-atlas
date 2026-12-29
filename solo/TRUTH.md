@@ -47,6 +47,10 @@ The GM told about 260 lies in each run. Neither column counts answers beside the
 
 `solo/tests/server-truth-soak-check.mjs` runs with the other checks: games of 100, 300 and 500 turns in both languages (1,800 turns) with conversations, partings, reunions, purchases and travel, plus the gate sentence by sentence, corrections still read a hundred turns later, and old saves with five of the contradictions of `truth.mjs` planted (the other rules are only covered by the long games).
 
+## Dead ends (added the same day)
+
+The other half of the loops: the player asks for something ordinary that no list has, the GM may not invent the sale, so it sends them to the next stall. `wants.mjs` and `namedAgain` answer instead of the GM within two tries: an offer with its price, an arrival, or a plain no. Check: `server-no-dead-ends-check.mjs`.
+
 ## Old saves
 
 No migration and no new required field. A save that disagrees with itself is settled the next time it is played; coins, things, party and journal are not touched. False lines that are already in an old save's memory are not hunted down: they age out, or the player corrects them.
