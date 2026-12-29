@@ -290,6 +290,7 @@ try{
  await click('#journalChronicle');await ev("document.querySelector('#journalText').value='';document.querySelector('#journalNpc').value='local:oswin';true");
  await click('#journalFilters button[type=submit]');await until(()=>ev("document.querySelector('#journal').textContent.includes('Confirmed outcomes:') && document.querySelector('#journal').textContent.includes('Recorded memories')"),'confirmed outcomes and archived NPC memories share the person-filtered chronicle');
  check(await ev("document.documentElement.scrollWidth<=innerWidth+1"),'combined memory UI fits mobile');
+ check(await ev("/^(Day|Día) \\d+ /.test(document.querySelector('#hudDays').textContent)"),'HUD shows the day of the adventure');
  await click('#journalAccounts');check(await ev("document.querySelector('#journalAccounts').getAttribute('aria-pressed')==='true' && document.querySelector('#notebookForm').hidden && document.querySelector('#journalFilters').hidden && document.querySelector('#journal').textContent.length>5"),'accounts open in the journal');
  await click('#journalQuests');check(await ev("document.querySelector('#journal').textContent.includes('Completed') && document.querySelector('#journal').textContent.includes('Oswin')"),'quest log includes known giver and status');
  await click('#journalCharacters');check(await ev("document.querySelector('#journal').textContent.includes('Iven Browser') && document.querySelector('#journal .journal-conversations')"),'character history');
