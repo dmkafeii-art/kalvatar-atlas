@@ -25072,6 +25072,34 @@
     {
      "kind": "atlas",
      "text": {
+      "en": "Don’t say your name near the walls. My gran wouldn’t, and she lived to ninety.",
+      "es": "No digas tu nombre cerca de las paredes. Mi abuela nunca lo decía, y llegó a los noventa."
+     },
+     "teller": {
+      "en": "a fur-seller of Crystalmaw",
+      "es": "un vendedor de pieles de Fauces de Cristal"
+     },
+     "entry": "crystalmaw",
+     "category": "place",
+     "ref": "crystalmaw#/sections/5/paragraphs/0"
+    },
+    {
+     "kind": "atlas",
+     "text": {
+      "en": "There’s a coil-and-tower burned on half the crates on the north pier. I load them. I don’t read them.",
+      "es": "La mitad de las cajas del muelle norte llevan una serpiente y una torre marcadas a fuego. Yo las cargo. No las leo."
+     },
+     "teller": {
+      "en": "a Crystalmaw docker",
+      "es": "un estibador de Fauces de Cristal"
+     },
+     "entry": "crystalmaw",
+     "category": "place",
+     "ref": "crystalmaw#/sections/5/paragraphs/1"
+    },
+    {
+     "kind": "atlas",
+     "text": {
       "en": "The Frost Elves have stopped raiding the Auroral Vault. The Frost Elves say Vukharr is dreaming of something new.",
       "es": "Los elfoescarchas dejaron de saquear la Bóveda Auroral. Los elfoescarchas dicen que Vukharr está soñando con algo nuevo."
      },
@@ -28833,7 +28861,7 @@
    "travel": 2
   },
   "icy-expanse": {
-   "rumors": 61,
+   "rumors": 63,
    "hooks": 16,
    "sea": 2,
    "contracts": 5,

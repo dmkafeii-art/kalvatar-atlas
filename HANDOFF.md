@@ -1,5 +1,14 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Flare: Echoes, and Crystalmaw
+
+- New Library tale `echoes` (EN and ES, eight chapters) from the Crystalmaw scene of June 2023, on the ending Kafeii chose: the party watches a ship take Ninthalarion. New entry `crystalmaw` / Fauces de Cristal, on the coast of the Icy Expanse (Kafeii, 29 Dec). No coordinates given, so none on the map.
+- From Kafeii: the dead are in the raw crystal; the Hunter who gave Hyacinth the silver coin. The tale never names him, because she promised not to. Keep it that way in public text.
+- By Flare, not yet read by Kafeii: the Order's reasons, the sergeant's deal, the smell of cloves, Halvard Brask, what the seal does, and the entry's details.
+- Decided for later tales: Captain Hua is Uha Farsight. The hooded contact with the rings at Fairweather is Mira.
+- No cover or illustration yet (Nova leads art).
+- Versions: `entries.json` v190, `pack2` 194 / v202, `app.js` v340, expedition data v49 / js v51, economy v18 / js v18, places v7 / js v8, `library.json` v29 / js v37.
+
 ## 2026-12-29, Flare: Where the Magic Happens
 
 - New Library tale `where-the-magic-happens` (EN and ES, six chapters), retold at Kafeii's request from the third-library scene of April 2023. It sits before `between-shadows-and-ice`, which it leads into.
