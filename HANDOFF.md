@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2026-12-29, Nova: Approved Library covers
+
+- Kafeii approved seven new Library covers: The Invitation (final braid, corrected seated legs, refined Reinhardt face and hairstyle), Where the Magic Happens, Echoes, Name, Rank, and What You Broke, Report 698, The Seating Plan (final slightly narrowed shoulders), and A Beautiful Day! Albion has the same owner-approved facial direction, large Frost Elf build, left patch and amber eye across the three stories. Existing portraits and six earlier Library covers are untouched.
+- Each cover has 480, 960 and 1536 WebP files, bilingual alt text, and exact landscape dimensions. No story text or canon changes. Reader preserves full composition and uses responsive srcset for these new covers; `library.json` v35 / `library.js` v43 / `library.css` v4. Crystalmaw entry illustration is not changed. Local checks: 13 covers in each language, seven reader renderings in each language, all 21 WebP files and responsive paths, no prose changes. Full browser launch unavailable locally; CI and deployed-page verification pending.
+
+
 ## 2026-12-29, Flare: The Invitation
 
 - New Library tale `the-invitation` (EN and ES, seven chapters), between `vanris-masquerade` and `echoes`. Completed from an unfinished Discord scene on Kafeii's outline.

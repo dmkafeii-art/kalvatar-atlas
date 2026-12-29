@@ -854,6 +854,16 @@
  },
  {
   "id": "the-invitation",
+  "illustration": {
+   "src": "assets/tales/the-invitation-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/the-invitation-cover-approved-v1-480.webp",
+   "full": "assets/tales/the-invitation-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Hyacinth Alastor, her long pink braid adorned with white flowers, sits on Reinhardt Holst’s chart desk beside a plain envelope.",
+   "altEs": "Hyacinth Alastor, con su larga trenza rosa adornada de flores blancas, se sienta sobre la mesa de cartas de Reinhardt Holst junto a un sobre sencillo."
+  },
   "title": "The Invitation",
   "subtitle": "In which a quarrel is heard by the whole of the Sovereign Harbor",
   "kind": "Tales from the table",
@@ -1622,6 +1632,16 @@
  },
  {
   "id": "where-the-magic-happens",
+  "illustration": {
+   "src": "assets/tales/where-the-magic-happens-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/where-the-magic-happens-cover-approved-v1-480.webp",
+   "full": "assets/tales/where-the-magic-happens-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Elizabeth Ravenwolf dusts the third library while a pale blue magical hand holds her open book.",
+   "altEs": "Elizabeth Lobocuervo limpia el polvo de la tercera biblioteca mientras una mano mágica azul pálida sostiene su libro abierto."
+  },
   "title": "Where the Magic Happens",
   "subtitle": "Two men without permits, one librarian, and a ladder where no ladder should be",
   "kind": "Tales from the table",
@@ -2699,6 +2719,16 @@
  },
  {
   "id": "echoes",
+  "illustration": {
+   "src": "assets/tales/echoes-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/echoes-cover-approved-v1-480.webp",
+   "full": "assets/tales/echoes-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Lanterns illuminate the waterfront streets of Crystalmaw beneath towering blue crystal cliffs.",
+   "altEs": "Los faroles iluminan las calles portuarias de Fauces de Cristal bajo imponentes acantilados de cristal azul."
+  },
   "title": "Echoes",
   "subtitle": "What the walls of Crystalmaw were saying",
   "kind": "Tales from the table",
@@ -4343,6 +4373,16 @@
  },
  {
   "id": "name-rank-and-what-you-broke",
+  "illustration": {
+   "src": "assets/tales/name-rank-and-what-you-broke-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/name-rank-and-what-you-broke-cover-approved-v1-480.webp",
+   "full": "assets/tales/name-rank-and-what-you-broke-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Emma Lindholm welcomes a Hunter at the Goldwind Lodge desk while a hound peeks out from below.",
+   "altEs": "Emma Lindholm atiende a un cazador en el mostrador de la Logia de Goldwind mientras un sabueso asoma por debajo."
+  },
   "title": "Name, Rank, and What You Broke",
   "subtitle": "An ordinary day at the Hunters' Desk of the Goldwind Lodge, from the first bun to the first star",
   "kind": "Tales from Kalvatar",
@@ -4672,6 +4712,16 @@
  },
  {
   "id": "accident-in-the-bay",
+  "illustration": {
+   "src": "assets/tales/accident-in-the-bay-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/accident-in-the-bay-cover-approved-v1-480.webp",
+   "full": "assets/tales/accident-in-the-bay-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Albion Tempest and Seraphine Vasseur shelter beneath an old quay as the Rosewater burns across the harbor.",
+   "altEs": "Albion Tempestad y Seraphine Vasseur se refugian bajo un viejo muelle mientras la Rosewater arde en la bahía."
+  },
   "title": "Report 698: Accident in the Bay",
   "subtitle": "What the harbor watch wrote down about the night the Rosewater burned, and what it left out",
   "kind": "Tales from Kalvatar",
@@ -5160,6 +5210,16 @@
  },
  {
   "id": "the-seating-plan",
+  "illustration": {
+   "src": "assets/tales/the-seating-plan-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/the-seating-plan-cover-approved-v1-480.webp",
+   "full": "assets/tales/the-seating-plan-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Albion Tempest stands between Emma Lindholm in blue and Seraphine Vasseur in green at a noble dinner.",
+   "altEs": "Albion Tempestad está de pie entre Emma Lindholm, de azul, y Seraphine Vasseur, de verde, en una cena de la nobleza."
+  },
   "title": "The Seating Plan",
   "subtitle": "Being the account of Cuthbert Wexley, steward to Lord Fenwick, of the winter Albion Tempest came to the gala",
   "kind": "Tales from Kalvatar",
@@ -5483,6 +5543,16 @@
  },
  {
   "id": "a-beautiful-day",
+  "illustration": {
+   "src": "assets/tales/a-beautiful-day-cover-approved-v1-960.webp",
+   "thumb": "assets/tales/a-beautiful-day-cover-approved-v1-480.webp",
+   "full": "assets/tales/a-beautiful-day-cover-approved-v1-1536.webp",
+   "preserveFrame": true,
+   "width": 1536,
+   "height": 1024,
+   "alt": "Albion, Elizabeth and Erulisse gather fallen apples in Goldwind Plaza, with Giliel resting across Albion’s shoulders.",
+   "altEs": "Albion, Elizabeth y Erulisse recogen las manzanas caídas en la plaza de Goldwind, con Giliel sobre los hombros de Albion."
+  },
   "title": "A Beautiful Day!",
   "subtitle": "A poster, an apple, and what came of the First Mate’s day off",
   "kind": "Tales from the table",
