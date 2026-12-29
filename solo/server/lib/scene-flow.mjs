@@ -72,3 +72,11 @@ export function scenePulseDue(flow){
   return Boolean(flow&&flow.beats>=4&&(flow.beats+1)%5===0&&(flow.progress==null||flow.turn-flow.progress>=2));
 }
 export const SCENE_PULSE='Answer the current player message first. Then let one concrete, observable thing happen around them now: a passing event from the Atlas roll if it fits, or a small independent action or exchange between present people. If an initiative is already provided, use it as that one beat. Do not only ask another question or describe waiting. Leave the player free to engage or ignore it. No invented money, purchases, harm, quest progress, new commitments, movement, or time skips.';
+
+// Only a plain passive action gives the cast room for an extra personal beat.
+export function calmSocialInput(text){
+ const raw=String(text||'').trim();
+ if(/[?¿«»“”"]/u.test(raw))return false;
+ const line=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/^[*\s]+|[.*!\s]+$/gu,'').replace(/\s+/gu,' ');
+ return /^(?:i (?:listen|smile|look around|look at the sea|watch the sea|enjoy the view)|we enjoy the view|miro (?:alrededor|el mar|el paisaje)|observo el mar|sonrio|escucho|los escucho|las escucho|disfruto de la vista)$/u.test(line);
+}

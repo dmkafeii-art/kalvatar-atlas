@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, ordinary personal wishes (`nova/solo-npc-wishes`)
+
+- #343 passed GitHub Atlas checks and merged; this work includes its exact merged tree.
+- `npc-wishes.mjs` chooses one present, known companion's optional personal wish (a walk, friendly game, rest, existing trade practice, known-family visit, celebration of a recent completed quest, or choosing a gift for a known cordial NPC). Temperament affects ordinary choices; family and gift require save-local evidence, no secret-tie disclosure or invented relatives. Rotation shares opportunities; once a wish was actually voiced, no other wish that day from that person.
+- The existing quiet public scene pulse alternates with the existing pair exchange, never adds a second beat, and yields to specific requests, private/romantic scenes, business, law, fighting, checks, pending offers, already-scheduled initiatives and absent cast. No new calls, prompt templates or budget. Only a short first-person attributed line matching the intended activity can be remembered; no unused cue becomes a fact.
+- `socialContinuity.bonds[id].wish` is an optional bounded last **expressed** wish (kind, exact line, day, turn), not a pending quest or commitment; displayed on the relationship card in the story language. Old saves need no migration. A wish never selects an action; it cannot authorize money, travel, purchases or a promise. The existing truth gate also rejects a companion departure recognized by the existing presence parser in a wish-only pulse, before the prose is used for presence; if anything is cut the wish is not persisted. Ordinary actual departures outside that pulse are unchanged.
+- Tests: `server-npc-wishes-check.mjs` (70 assertions including EN/ES actual engine-to-prompt delivery, rotation, family evidence, ambiguous attribution, same-day cooldown, absent/private/commerce exclusions and a fabricated departure). All 159 non-browser checks passed, including the 1,800-turn truth soak (181 assertions), plus 827 rule and 476 character assertions, catalog, client and staging preparation. The grammar is intentionally conservative; implicit or unusually phrased wishes may not be remembered. Live model, production deployment and local browser not verified. No private saves or journals.
+
 ## 29 Dec 2026 — Nova, emotional autonomy between NPCs (`nova/solo-npc-emotional-life`)
 
 - #337 (identity) and #341 (voices and public NPC exchanges) both passed GitHub Atlas checks and were merged. This branch includes their exact merged tree. Production deployment not independently verified.
@@ -18,6 +26,14 @@
 
 
 
+## 29 Dec 2026 — Nova, NPC identity and household speech (`nova/solo-npc-identity`)
+
+- Kafeii observed a parent's line attributed to the daughter and lexical fragments in Relationships. No player save or transcript has been committed; tests use synthetic dialogue.
+- `npc-names.mjs` owns the narrow EN/ES invalid-name vocabulary; `continuity.mjs` rejects it both when parsing names and when registering a named improvised person, including journal recovery. An actual unnamed stranger can still be registered by role and later introduce themselves.
+- `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
+- `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
+- No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
+
 ## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
 
 Kafeii plans to run three sloops. Until now each ship sold as if the others did not exist. He chose a shared market, on condition that three still pay.
@@ -28,14 +44,6 @@ Kafeii plans to run three sloops. Until now each ship sold as if the others did 
 - **The figure shown is what this ship adds**, with its sisters playing the same year. It goes down for each new ship, and none is offered below what letting it brings.
 - Measured, sloops together from Goldwind, clean a month: one 11 Anchors, two 18, three 24½, four 30. The sums told beforehand were 11, 18½, 24 and 29.
 - **For Kafeii to confirm:** how many lots a port takes before prices fall. No prompt, model or budget change.
-
-## 29 Dec 2026 — Nova, NPC identity and household speech (`nova/solo-npc-identity`)
-
-- Kafeii observed a parent's line attributed to the daughter and lexical fragments in Relationships. No player save or transcript has been committed; tests use synthetic dialogue.
-- `npc-names.mjs` owns the narrow EN/ES invalid-name vocabulary; `continuity.mjs` rejects it both when parsing names and when registering a named improvised person, including journal recovery. An actual unnamed stranger can still be registered by role and later introduce themselves.
-- `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
-- `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
-- No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
 
 ## 29 Dec 2026: Flare, a ship must not be a losing bargain (`flare/solo-ship-fair`)
 
