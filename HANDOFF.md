@@ -43,6 +43,16 @@
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
 
+## 29 Dec 2026: Flare, a kept word (`flare/solo-kept-word`)
+
+Kafeii: make sure it does not happen again. The cause was wider than one name: of 23 ordinary things a player may state in an aside about their people ("Dessa is left-handed", "Nell y yo estamos casados"), 18 were answered "understood" and gone sixteen turns later. Now none are.
+
+- **`stated.mjs`:** a plain statement in an aside about somebody of the save, or the player's own character, goes to the notebook by itself, with one line saying so. It can be read and removed in the Journal. Questions, wishes, orders for the scene, conditions, and whatever the engine counts (coins, things, hours, places, who is here) are not facts and keep their own repairs. Nothing said aloud in the story is kept this way.
+- Room for 100 notes of the player's (was 40); a full notebook is said, never silent. The GM is now given the notes about whoever is present, not only whoever is named.
+- **Asked twice:** if whoever is named could come, they come, however it was worded. For anything else the engine did not manage, it says so itself, once, with a way out. Ordinary talk never triggers it.
+- Nova: please do not answer an aside with a promise to remember; the server's line already says what is kept. No prompt text, model or budget change.
+- Tests: `server-kept-word-check.mjs`, with a GM that always says "understood" and never helps. Not measured with the real model.
+
 ## 29 Dec 2026: Flare, asked three times, and forgotten corrections (`flare/solo-meet-fix`)
 
 Kafeii wrote "nos encontramos con X y Y en el salón" three times and somebody present kept proposing to wait; and a correction about whether a person is a woman was answered "understood" and lost.

@@ -38,10 +38,10 @@ const counter = makeCounter(), ok = counter.assert, NELL = 'local:nell';
   const s = { history: { turns: 5 } }; let refused = null;
   addNote(s, { kind: 'plan', text: 'They will sail with Captain Odalys on the first tide.', by: 'gm', day: 1 });
   ok(addNote(s, { kind: 'plan', text: 'They will sail with captain Odalys on the first tide', by: 'gm', day: 2 }) === null && s.history.notebook.length === 1, 'the same thing is not written twice');
-  for (let i = 0; i < 120; i++) addNote(s, { text: word(i) + ' met ' + word(i + 500) + ' near ' + word(i + 1000), by: 'gm', day: 2 });
+  for (let i = 0; i < 240; i++) addNote(s, { text: word(i) + ' met ' + word(i + 500) + ' near ' + word(i + 1000), by: 'gm', day: 2 });
   ok(s.history.notebook.length === NOTEBOOK_LIMITS.total && s.history.notebook[0].kind === 'plan', 'bounded, and an open plan outlives small facts');
-  for (let i = 0; i < 41 && !refused; i++) try { addNote(s, { text: word(i + 2000) + ' owes ' + word(i + 3000) + ' and ' + word(i + 4000), by: 'player', day: 2 }); } catch (e) { refused = e.code; }
-  ok(refused === 'notebook_full', 'the player has room for forty');
+  for (let i = 0; i < 101 && !refused; i++) try { addNote(s, { text: word(i + 2000) + ' owes ' + word(i + 3000) + ' and ' + word(i + 4000), by: 'player', day: 2 }); } catch (e) { refused = e.code; }
+  ok(refused === 'notebook_full', 'the player has room for a hundred');
   for (const t of ['no olvides que le debo una cena a Tomás', "OK", 'recuerda que hoy llueve?', 'what does Nell remember about me']) ok(Boolean(dictatedNote([t])) === t.startsWith('no olvides'), 'dictated or not: ' + t);
   const m = [{ text: 'Was saved from the fire by the player.' }, { text: 'Received 5 Bits from the player.' }, { text: 'Fears the open sea.' }]; trimMemories(m, 2);
   ok(m.length === 2 && !m.some(x => /Bits/.test(x.text)), 'a person forgets the change before the rescue');

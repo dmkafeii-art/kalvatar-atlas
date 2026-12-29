@@ -4,7 +4,7 @@
 import { fold } from './continuity.mjs';
 
 export const NOTE_KINDS = Object.freeze(['promise', 'plan', 'clue', 'person', 'place', 'fact']);
-export const NOTEBOOK_LIMITS = Object.freeze({ total: 80, player: 40, text: 220, perTurn: 2 });
+export const NOTEBOOK_LIMITS = Object.freeze({ total: 160, player: 100, text: 220, perTurn: 2 });
 const KEPT = ['promise', 'plan'];
 // A personal promise belongs to the two people who exchanged it. Existing notes
 // remain unscoped. No relationship, debt, quest or inventory is changed by a note.
@@ -39,6 +39,8 @@ export function addNote(state, { kind = 'fact', text, by, day, personal, dueDay 
   if (same) {
     // The player's own wording wins over what the GM had written about the same thing.
     if (by === 'player' && same.by === 'gm') { state.history.notebook = list.map(n => n === same ? { ...n, text: line, by } : n); return { ...same, text: line, by }; }
+    // What the player says now replaces what they said before about the same thing.
+    if (by === 'player' && same.by === 'player' && fold(same.text) !== fold(line)) { state.history.notebook = list.map(n => n === same ? { ...n, text: line } : n); return { ...same, text: line }; }
     return null;
   }
   if (by === 'player' && list.filter(n => n.by === 'player').length >= NOTEBOOK_LIMITS.player) refuse('notebook_full');
