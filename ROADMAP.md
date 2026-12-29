@@ -1,5 +1,7 @@
 # ROADMAP.md: what's next for the Living Atlas
 
+- **In progress — Nova (29 Dec):** audit and create the seven missing Library story covers; preserve existing covers, await owner visual approval before publication.
+
 - **Done — Nova (27 Dec)** Realistic portraits and gallery scenes for Didi, Merit and Nell.
 
 - **Done — Nova (27 Dec)** Three photorealistic tavern portraits.
