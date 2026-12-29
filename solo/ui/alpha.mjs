@@ -1144,7 +1144,7 @@ function renderRelationships(locked){
   const details=el('details',null,'relationship-network');details.append(el('summary',tr('Vínculos entre PNJ','NPC connections')+' · '+ties.length),el('p',tr('Solo encuentros y cambios observados en esta partida; no se inventan vínculos del canon.','Only observed encounters and changes in this save; no invented canon ties.'),'muted'));
   for(const t of ties.slice().sort((a,b)=>b.lastTurn-a.lastTurn)){
    const a=view.npcs[t.a],b=view.npcs[t.b];if(!a||!b)continue;
-   const row=el('div',null,'npc-tie');row.append(el('strong',loc(a.name)+' ↔ '+loc(b.name)),el('span',loc(tieLabels[t.mood]||tieLabels.exchange),'relationship-mood '+t.mood),el('small',(t.exchanges||0)+' '+tr('conversaciones compartidas','shared exchanges')+' · '+(t.journeys||0)+' '+tr('desplazamientos juntos','shared trips'),'muted'));details.append(row)
+   const row=el('div',null,'npc-tie');row.append(el('strong',loc(a.name)+' ↔ '+loc(b.name)),el('span',loc(tieLabels[t.mood]||tieLabels.exchange),'relationship-mood '+t.mood),el('small',(t.exchanges||0)+' '+tr('intervenciones en común','shared dialogue')+' · '+(t.journeys||0)+' '+tr('desplazamientos juntos','shared trips'),'muted'));if(t.discord)row.append(el('small',tr('Desacuerdo pendiente','Unresolved disagreement'),'muted'));else if(t.repairedAt)row.append(el('small',tr('Última disculpa aceptada','Last apology accepted'),'muted'));details.append(row)
   }network.append(details)
  }
 }

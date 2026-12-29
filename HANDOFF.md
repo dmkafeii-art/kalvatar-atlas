@@ -1,5 +1,13 @@
 # HANDOFF.md: who is doing what right now
 
+## 29 Dec 2026 — Nova, emotional autonomy between NPCs (`nova/solo-npc-emotional-life`)
+
+- #337 (identity) and #341 (voices and public NPC exchanges) both passed GitHub Atlas checks and were merged. This branch includes their exact merged tree. Production deployment not independently verified.
+- `npc-exchange.mjs` requires **two mutually directed, adjacent, attributed quotes** from met, present NPCs in the final narration before a model `npc_tie` proposal can alter rapport. A unique vocative or explicit named attribution in the adjacent gap establishes the direction. No ambiguous names, independent replies to the player, missing quotes, summaries, or duplicated labels. Existing adjacent dialogue and travel counts describe shared presence, not evidence of friendship.
+- In `social-continuity.mjs`, optional save-local `discord` holds a witnessed unresolved tension independently of the numerical rapport; ordinary warm talk does not erase it. An explicit apology followed by explicit acceptance in the other person's directed line can clear it, even on the same day without awarding another point. `repairedAt` supports a brief civil aftermath, not instant full trust. One numerical tone adjustment per day remains. The public pulse leaves room for respectful distance rather than repeated apologies. No private, intimate, cut, misattributed, OOC or restored scene may change pair tone.
+- Relationship network shows unresolved disagreement or the last accepted apology (EN/ES); old saves remain valid without either optional field. No new romance, consent, commitments, money, or NPC location/presence fields. No added AI calls, system prompt, or budget changes.
+- Tests: `server-npc-emotional-life-check.mjs` (50 assertions, including engine EN/ES parallel replies, tension and same-day accepted repair). All 158 non-browser checks passed, including 1,800-turn truth soak (181 assertions); 827 rules and 476 character assertions plus catalog, client and staging preparation passed. The evidence grammar is intentionally conservative: ambiguous or implicit dialogue may be missed. Actual-model behaviour, production saves and local browser were not tested. No private save/journal data.
+
 ## 29 Dec 2026 — Nova, distinct voices and life between companions (`nova/solo-npc-social-life`)
 
 - `dialogue-voice.mjs` retains canonical portrayals and serious registers; improvised speakers with the same temperament gain a stable cadence based on identity, not a new backstory or catchphrase.
