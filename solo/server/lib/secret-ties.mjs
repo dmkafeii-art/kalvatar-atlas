@@ -96,6 +96,8 @@ const SHOWS = {
     one: ['has an explanation ready that nobody asked for', 'says the player’s name as if apologizing', 'smells of the soap {o} uses, or carries a thread of {o}’s scarf or coat', 'does not meet the player’s eyes when {o} is mentioned'],
   },
 };
+// Two who love each other and have nothing to hide: a life that goes on whether or not the player is looking.
+const OPENLY = ['one hands the other what they were about to ask for', 'they disagree about something small, like people who will be having supper together', 'one finishes a story the other is telling, and gets it wrong on purpose', 'one is annoyed with the other today, and still keeps their seat', 'one has news for the other before anybody else', 'they are planning something that has nothing to do with the player', 'one touches the other’s sleeve in passing', 'one asks the other what they think before answering the player'];
 const STATE = {
   unnamed: 'are drawn to each other and neither understands it: they call it gratitude, looking after someone, habit',
   named: 'want each other, each of them knows it now, and neither has said it, not even to the other',
@@ -118,6 +120,11 @@ export function tieRule(state, present, { lang = 'en', day = 1, calm = true, tex
   const pair = name(t.a) + ' and ' + name(t.b), head = 'Between ' + pair + ', for the DM only: they ' + STATE[t.stage] + '.';
   if (t.stage === 'open') {
     if (!both && !asked) return null;
+    // Neither is the player's partner: an ordinary couple, seen once in a while.
+    if (!lover) {
+      const due = calm && !young && both && (t.turn == null || turn - t.turn >= 5);
+      return { id: t.id, signs: [name(t.a), name(t.b)], shows: due, text: head + ' They have their own habits, plans and quarrels, and do not consult the player about them.' + (due ? ' Answer the player first. Then, once and in passing, if it fits, use both first names in the small gesture: ' + OPENLY[(seed(t.id) + Math.floor(turn / 5)) % OPENLY.length] + '. No comment on it.' : '') + ' A hand or a kiss at most is shown.' };
+    }
     return { id: t.id, text: head + ' It is no longer a secret: it can be spoken of, with whatever each feels (anger, jealousy, relief, tenderness), by who they are. What the three become is said between them in the scene, slowly, and never decided for the player. Between them a hand or a kiss at most is shown.' };
   }
   const law = ' Nobody names it, confesses it or explains it, the narration does not point at it, and the player character has not worked it out.';

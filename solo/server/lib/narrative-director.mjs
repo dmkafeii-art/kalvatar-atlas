@@ -12,7 +12,7 @@ export function dialogueDirection(ctx, { relationship = false, leaving = false }
   const tone = leaving
     ? ' Respect the decision to stop or move on immediately; no renewed invitation.'
     : relationship
-      ? ' In adult romance, acknowledge the wish in character, with a personal, non-graphic response or gesture. Keep the exchange responsive without describing sexual acts or implying that a request is consent. Do not force a transition, skip time or turn a refusal into agreement.'
+      ? ' In adult romance, answer words and actual gestures with fitting movement or comment, playful, shy or candid as the bond, mood and setting warrant. Stay non-graphic, without describing sexual acts; no assumed consent, forced transition, skipped time or overturned refusal.'
       : '';
   return { npc: id, rule: rule + tone };
 }

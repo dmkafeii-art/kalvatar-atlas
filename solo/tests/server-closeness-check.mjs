@@ -1,6 +1,6 @@
 // A long private scene between adults that does not repeat itself, and what the two keep from it: suggestion only,
 // nothing decided for the player, nothing kept that is explicit, unwilling or about anyone young. Invented people.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -32,7 +32,7 @@ for (const lang of ['es', 'en']) {
 
   // A scene of several turns: each reply is asked for something else.
   reply = { ...speak, interlude: 'privacy' };
-  let s = base; const beats = [], heard = [];
+  let s = atHome(structuredClone(base), NELL); const beats = [], heard = [];
   for (let i = 0; i < 5; i++) { const r = await play(s, t(lang, '*I have sex with her slowly*', '*tenemos sexo lento*')); s = r.state; beats.push(seen.romanceRule.match(/For this reply, if it fits: ([^.]+)\./)?.[1]); heard.push(seen.input.inCharacter); }
   ok(beats.every(Boolean) && new Set(beats).size === 5, lang + ' five turns, five different turns of the scene');
   ok(heard.every((x, i) => !i || x !== heard[i - 1]), lang + ' the DM never gets the same sentence twice running');

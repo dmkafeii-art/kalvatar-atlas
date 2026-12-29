@@ -49,6 +49,7 @@ const RULES = [
   ['talking to somebody who is not here', (s, h) => s.history.focus != null && !h.has(s.history.focus), s => { s.history.focus = null; }],
   ['a last exchange from another place', s => Boolean(s.history.lastExchange) && !same(s.history.lastExchange, s.location), s => { s.history.lastExchange = null; }],
   ['a private moment with somebody who is not here', (s, h) => Boolean(s.history.intimate) && !h.has(s.history.intimate.npc), s => { delete s.history.intimate; }],
+  ['a private moment outside a private place', s => Boolean(s.history.intimate) && !privateNow(s), s => { delete s.history.intimate; }],
   ['a deal with somebody who is not here', (s, h) => Boolean(s.history.deal?.npc) && (!same(s.history.deal, s.location) || gone(s, s.history.deal.npc)), s => { delete s.history.deal; }],
 ];
 const people = s => Object.values(s.npcs), rooms = s => [s.lodging, ...(s.personalPlaces || [])].filter(Boolean), apart = s => s.history.sceneApart || [];

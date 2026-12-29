@@ -1,6 +1,6 @@
 // Scenes that go somewhere: a private moment ends when the player moves on, no cue is repeated word for word, a reply
 // that circles back several turns is caught, and a "yes" happens. Invented people, no provider.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -22,7 +22,7 @@ const inScene = () => /Never cut away/.test(seen.romanceRule || '') && /stopped 
 for (const lang of ['es', 'en']) {
   line = t(lang, '"Come here," Nell says, and the lamp gutters.', '«Ven aquí», dice Nell, y la lámpara parpadea.');
   const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), nell = base.npcs[NELL];
-  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; nell.keepsakes = [{ day: 1, text: t(lang, 'Nell calls the player "storm".', 'Nell le dice «tormenta».') }];
+  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; atHome(base, NELL); nell.keepsakes = [{ day: 1, text: t(lang, 'Nell calls the player "storm".', 'Nell le dice «tormenta».') }];
   let s = base; const rules = [];
   for (let i = 0; i < 12; i++) { s = await play(s, t(lang, '*I kiss her*', '*la beso*')); rules.push(seen.romanceRule); }
   ok(inScene(), lang + ' a scene lasts as long as the player wants');
@@ -49,7 +49,7 @@ import { signalOf } from '../server/lib/signals.mjs';
 for (const lang of ['es', 'en']) {
   tag = true; line = t(lang, '"Stay a little longer with me, storm," Nell says, and the lamp gutters while the rain keeps time on the old roof and neither of the two looks at the door.', '«Quédate un poco más conmigo, tormenta», dice Nell, y la lámpara parpadea mientras la lluvia marca el paso en el techo viejo y nadie mira la puerta.');
   const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), nell = base.npcs[NELL];
-  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; base.purse.bits = 100;
+  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; base.purse.bits = 100; atHome(base, NELL);
   let s = base; for (let i = 0; i < 3; i++) s = await play(s, t(lang, '*I kiss her*', '*la beso*'));
   ok(E.playerView(s).circling && !E.playerView(base).circling, lang + ' the button lights up when replies repeat');
   const send = async (from, action) => (await E.playTurn({ state: structuredClone(from), action, narrator, dice: diceRoller([10]) })).state;
@@ -59,7 +59,7 @@ for (const lang of ['es', 'en']) {
   r = await send(s, tap('out'));
   ok(/out of this scene/.test(seen.resolution.signal) && /private moment is over/.test(seen.romanceRule) && !r.history.intimate && r.time.elapsedMinutes - s.time.elapsedMinutes >= 10, lang + ' out: the moment closes and time passes');
   await play(r, t(lang, '"Good morning."', '«Buenos días.»')); ok(!inScene(), lang + ' and it stays closed');
-  const inn = await send(base, { type: 'choice', choiceId: 'shop:inn' }); r = await send(inn, tap('out')); ok(inn.history.publicInn && !r.history.publicInn, lang + ' out of the inn means in the street');
+  const street = structuredClone(base); delete street.personalPlaces; const inn = await send(street, { type: 'choice', choiceId: 'shop:inn' }); r = await send(inn, tap('out')); ok(inn.history.publicInn && !r.history.publicInn, lang + ' out of the inn means in the street');
   r = await send(s, { type: 'free', text: t(lang, '(you are repeating yourself)', '(te estás repitiendo)') }); ok(/repeating itself/.test(seen.resolution.signal || ''), lang + ' a note in brackets works too');
   // Everybody has a life: unasked moves in plain talk, for people who are no romance at all.
   tag = false; const friend = structuredClone(base); delete friend.npcs[NELL].bond; friend.npcs[NELL].relationship.affection = 0; let x = friend; const own = [];

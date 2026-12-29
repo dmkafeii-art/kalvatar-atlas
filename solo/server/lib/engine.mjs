@@ -50,17 +50,20 @@ import { applyInventoryCorrection, customInventoryContext, correctionRequest, dr
 // "soft" proposals (an NPC's memory, a nudge of trust, a lore reference it was shown). Anything else it
 // proposes is dropped and recorded.
 import { advanceDirector, expireDirector, resolveDirector, directorActions, directorView, matchDirectorAction, directorChanges } from './world-director.mjs';
-import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, isScheduledRosterNpc } from './living-world.mjs';
+import { syncLiving, livingScene, livingActions, sceneLoreIds, npcIdentity, NPC_ART, playerSocialContext, firstImpression, withVisibleNpc, isScheduledRosterNpc } from './living-world.mjs';
 import { hasLocalRoutine, holdRoutinePhase, directRoutineWait } from './npc-routines.mjs';
 import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { doing, walkOf, groupOf, toldPlace, oneOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
-import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
+import { relationshipSetting } from './scene-boundaries.mjs';
+import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
-import { rememberNight, nightRule, metAfter } from './night.mjs';
+import { rememberNight, nightRule, metAfter, speaksOfNight } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { eligible, intimateWith as momentWith, momentStep } from './closeness.mjs';
+import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
 import { personalDirection, dialogueDirection } from './narrative-director.mjs';
@@ -2633,7 +2636,7 @@ export function createEngine({ world, scenarios = [] }) {
 
   function contextFor(state, action, offered, lore) {
     const lang = state.language, loc = here(state), place = world.entry(loc.placeId), site = loc.siteId ? world.siteOf(loc.placeId, loc.siteId) : null;
-    const c = state.character;
+    const c = state.character, socialProfile = playerSocialContext(world,state);
     const known = npcsHere(state).filter(n => n.met || n.status === 'companion');
     const input = splitPlayerInput(action.type==='direction'?'':action.text || '');
     const invitation=shoppingInvitation(state,action);
@@ -2687,7 +2690,7 @@ export function createEngine({ world, scenarios = [] }) {
       playerHistory: Object.values(state.npcs).filter(n=>!npcsHere(state).includes(n)&&n.memory.some(m=>m.text.startsWith(HISTORY))&&namesIn(folded((action.text||'')+' '+(state.history.lastExchange?.reply||'')),n)).slice(0,3).map(n=>({name:textOf(n.name,lang),tie:textOf(n.role,lang),said:n.memory.filter(m=>m.text.startsWith(HISTORY)).slice(-2).map(m=>m.text.slice(HISTORY.length)),here:false})),
       personalPlaces: (state.personalPlaces||[]).filter(p=>p.placeId===loc.placeId||folded(input.inCharacter).includes(folded(p.name))).map(p=>({id:p.id,name:p.name,district:textOf(world.siteOf(p.placeId,p.siteId)?.name||world.siteOf(p.placeId,p.siteId)?.label,lang),town:textOf(world.entry(p.placeId)?.title,lang),inside:p.inside,guestsAllowed:p.guestsAllowed,guest:p.guestId,invited:p.invitedId,...(p.inside||action.choiceId?.includes(p.id)||folded(input.inCharacter).includes(folded(p.name))||(state.personalPlaces||[]).filter(x=>x.placeId===loc.placeId).length===1&&p.placeId===loc.placeId?{terms:p.terms}:{})})),
       personalContact: contactContext(state,action.type==='direction'?{}:action,focus?.id,world),
-      localScene: roomScene(state),
+      localScene: {...roomScene(state),relationshipSetting:relationshipSetting(state,npcsHere(state),privateScene(state))},
       ...(activeShop(state)?{clothingShop:{keeper:activeShop(state).id,name:textOf(activeShop(state).name,lang)}}:{}),
       ...(activeArmory(state)?{armory:{keeper:activeArmory(state).id,name:textOf(activeArmory(state).name,lang),sells:armsRows(state).map(a=>textOf(a.name,lang)+' '+spokenPrice(a.price,lang)).slice(0,12)}}:{}),
       ...(activeInn(state)?{publicInn:{keeper:activeInn(state).id,name:textOf(activeInn(state).name,lang),prices:innPrices(state,lang)}}:{}),
@@ -2697,7 +2700,7 @@ export function createEngine({ world, scenarios = [] }) {
       preferences: normalizeNarrative(state.preferences),
       turn: state.history.turns + 1,
       character: {
-        name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: playerSocialContext(world,state), sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
+        name: c.name, appearance: (c.appearance || '').slice(0,600), pronouns: c.pronouns || '', socialContext: socialProfile, sex: c.sex || 'unspecified', ...(c.orientation && c.orientation !== 'unspecified' ? { orientation: c.orientation } : {}), ancestry: c.ancestry, profession: c.profession === 'custom' ? c.customProfession : c.profession,
         ...(bearing(c)?{bearing:bearing(c),bearingRule:BEARING_RULE}:{}),
         background: c.background === 'custom' ? c.customBackground : c.background, bio: c.bio || '', goal: c.goal, attributes: effectiveAttributes(c), trained: effectiveTraining(c),...(c.advanced?{advanced:{scores:c.advanced.scores,proficiency:proficiencyBonus(c),subclass:c.advanced.subclass,maxHp:c.advanced.maxHp}}:{}),
         ...(c.lifePath?{lifePath:c.lifePath}:{}),...(c.adventure?{adventure:c.adventure}:{}),
@@ -2708,8 +2711,8 @@ export function createEngine({ world, scenarios = [] }) {
       },
       place: { id: loc.placeId, name: textOf(place.title, lang), region: world.regionOf(loc.placeId), site: site ? { id: site.id, name: textOf(site.name || site.label, lang), label: textOf(site.label, lang) } : null, ...(interiorName(state)?{interior:textOf(interiorName(state),lang)}:{}) },
       clock: clockOf(state),
-      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang)), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
-      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:npcIdentity(n,lang),...(firstImpression(playerSocialContext(world,state),n,lang)?{reaction:firstImpression(playerSocialContext(world,state),n,lang)}:{}) })),
+      npcs: npcsHere(state).filter(n => n.met || n.status === 'companion').map(n => ({ id: n.id, name: textOf(n.name, lang), role: textOf(n.role, lang), identity:withVisibleNpc(world,n,lang,withNote(state,n,n.saveLocal&&romanceLocked(state,n)?{...(contactPortrayal(state,n.id)||npcIdentity(n,lang)||{saveLocal:true}),romanceAllowed:false}:contactPortrayal(state,n.id)||npcIdentity(n,lang))), companion: n.status === 'companion', ...(bondContext(state,n,clockOf(state).dayOfStory)?{bond:bondContext(state,n,clockOf(state).dayOfStory)}:{}), ...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}), ...(n.service?{service:{as:textOf(SERVICES[n.service.kind].role,lang),since:n.service.since,...(n.service.paid||!n.service.bits?{settled:true}:{agreedBits:n.service.bits,paid:false})}}:{}), relationship: n.relationship, ...(n.belongings?.length?{has:n.belongings.slice(-4).map(b=>(b.qty>1?b.qty+' × ':'')+textOf(b.name,lang).slice(0,60))}:{}), memory: recallNpcMemory(n.memory,input.inCharacter) })),
+      strangers: npcsHere(state).filter(n => !n.met && n.status !== 'companion').map(n => ({ action: 'meet:'+n.id, role: textOf(n.role, lang),...(!n.saveLocal?{name:textOf(n.name,lang)}:{}),identity:withVisibleNpc(world,n,lang,npcIdentity(n,lang)),...(firstImpression(socialProfile,n,lang)?{reaction:firstImpression(socialProfile,n,lang)}:{}) })),
       quests,
       purse: state.purse.bits,
       ...(h=>h?{holdings:h}:{})(holdingsContext(state,lang,[input.inCharacter,...input.outOfCharacter].join(' '))),
@@ -3765,6 +3768,9 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   // Every way a turn can end passes here: whatever the save says about places and people agrees with itself before the
   // turn reads it (an old save is mended the first time it is played) and before the turn is kept.
+  const intimateWith=(state,here)=>momentWith(state,here,{inside:privateScene(state),day:clockOf(state).dayOfStory});
+  // Adults here who are, or could become, something to the player.
+  const romancePartners=(state,here)=>here.filter(n=>romancePossible(state,n)&&bondOf(state,n)?.stage!=='ended'&&(bondOf(state,n)||(n.relationship?.affection||0)>=2));
   async function playTurn(input) {
     let state=input.state;
     if(conflicts(state,npcsHere).length){state=structuredClone(state);settleTruth(state,npcsHere);validateState(state,world);}
@@ -4743,9 +4749,15 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // What the line holds is answered first; a first step of their own waits for another reply.
       const holds=loved&&action.type==='free'&&!nearYoungNow&&(going||bondOf(next,loved)||speaksOfCloseness(said))?lineHolds(said,{going}):[],concrete=holds.some(k=>k!=='question'&&k!=='request')||holds.length>0&&(going||speaksOfCloseness(said));
-      const nearYoung=nearYoungNow,step=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null;
-      if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn);
-      const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going}):null;
+      // What the line does to them, before they answer: a hurt, an apology heard, a partner who watches.
+      const partners=romancePartners(next,here);
+      if(!nearYoungNow&&!ctx.input.outOfCharacter.length&&said){
+        hearLine(next,{text:said,person:partners.find(n=>n.id===loved?.id)||null,witnesses:near?partners.filter(n=>n.id!==near.id&&isCouple(bondOf(next,n))):[],held:lineHolds(said),day,nature:n=>natureOf(next,n),willing:!unwilling});
+        if(loved)takeSpace(loved,day,natureOf(next,loved),speaksOfCloseness(said)&&!lineHolds(said).includes('sorry'));
+      }
+      const nearYoung=nearYoungNow,act=loved&&!paused&&!special&&!nearYoung&&!concrete&&!speaksOfNight(loved,said)?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null,step=act?.text||null;
+      if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn,{key:act.key});
+      const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going,alone:here.length===1}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
       const away=!loved&&!near&&!busy&&!direction&&['rest','wait','look','move','lodging'].includes(selected?.kind)?awayWord(next,here.map(n=>n.id),day):null;
       if(away){
@@ -4756,7 +4768,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
       const settled=!resumeFor&&!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
-      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],setting:relationshipSetting(next,here,privateScene(next)),bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
       // What was said once the scene had closed, and the first time they meet after it.
@@ -4833,7 +4845,7 @@ export function createEngine({ world, scenarios = [] }) {
        !isCouple(bondOf(next,next.npcs[initiativeOwner]))&&Math.floor(turn/3)%2===0){
       const visible=narrateCtx.npcs.map(n=>n.id);
       if(visible.length>1||npcsHere(next).length===1){
-        const move=socialBeat(state,initiativeOwner,visible,clockOf(next).dayOfStory,turn);
+        const move=socialBeat(state,initiativeOwner,visible,clockOf(next).dayOfStory,turn,natureOf(state,state.npcs[initiativeOwner]));
         if(move)narrateCtx.resolution.unasked='Answer the player first. Then '+textOf(next.npcs[initiativeOwner].name,lang)+
           ' may '+move+'. One short beat in character. No transaction or change of scene.';
       }
@@ -5289,8 +5301,17 @@ export function createEngine({ world, scenarios = [] }) {
     if(sceneOver&&state.history.intimate&&!restoring&&next.npcs[state.history.intimate.npc]&&!next.npcs[state.history.intimate.npc].said?.refusal?.paused)rememberNight(next.npcs[state.history.intimate.npc],clockOf(next).dayOfStory,'');
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
+    // Whether a private moment opens, goes on or stops is read from the place, the people and both their words. The model's
+    // cue alone opens nothing, and a "not yet" from the other person ends it with or without a cue.
+    const seen=npcsHere(next),wasWith=intimateWith(state,npcsHere(state)),inside=privateScene(next),day=clockOf(next).dayOfStory;
+    const stepOf=n=>momentStep(next,n,seen,{inside,day,going:wasWith?.id===n.id,text:action.type==='free'?action.text||'':'',reply:nv.value,invited:resumeFor===n.id||bold!=null&&bold===n.id});
+    if(next.history.intimate&&!fading&&!restoring&&(!wasWith||stepOf(next.npcs[wasWith.id])==='stop')){
+      if(wasWith)noteStep(next,next.npcs[wasWith.id],turn,{calm:6});
+      delete next.history.intimate;delete nv.value.interlude;delete nv.value.aftermath;
+    }
     if(nv.value.interlude){
-      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id]);
+      const with_=[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id].find(Boolean),candidate=seen.find(n=>n.id===with_);
+      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)||!candidate||!(fading?wasWith?.id===candidate.id&&eligible(next,candidate,seen,{inside,day}):['open','go'].includes(stepOf(candidate)))?null:candidate;
       const drifted=action.type==='free'&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
       if(partner&&!fading&&(sceneOver||partner.said?.refusal?.paused&&resumeFor!==partner.id||drifted&&resumeFor!==partner.id)){
         if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,{calm:6});
@@ -5312,12 +5333,17 @@ export function createEngine({ world, scenarios = [] }) {
         soft.push({type:'time',minutes:PRIVATE_MINUTES});
       }else{
         delete nv.value.interlude;delete nv.value.aftermath;
-        record.rejected.push({stage:'narrate',why:'no private moment without a present, willing adult partner'});
+        record.rejected.push({stage:'narrate',why:'no private moment: it needs a private place for two and a yes from both, now'});
       }
     }
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });
     if (restoring && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no proposals on a checkpoint restore' });
     applyEffects(next, soft, turn, scenario, notes);
+    // What two people shared in this reply, and what it did to them. Read from the final prose, never from a summary.
+    if(!restoring&&!oocOnly&&!direction&&!misvoiced&&!youngHere(next,npcsHere(next))){
+      const partners=romancePartners(next,npcsHere(next)),who=[ctx.conversation.addressed?.id,nv.value.speaker,next.history.focus].find(Boolean);
+      settleFeelings(state,next,{person:partners.find(n=>n.id===who)||null,partners,text:action.type==='free'?ctx.input.inCharacter:'',narration:nv.value.narration,lang,day:clockOf(next).dayOfStory,turn,quietly:unwilling||sceneOver&&!speaksOfCloseness(action.text||'')});
+    }
     // The DM may report what the player did; the engine keeps the record, and only the engine brings the law.
     const lawDay=clockOf(next).dayOfStory,lawRegion=world.regionOf(next.location.placeId),lawNotes=[];
     // What was won, lost or suffered is always on the page, whatever the DM chose to tell.

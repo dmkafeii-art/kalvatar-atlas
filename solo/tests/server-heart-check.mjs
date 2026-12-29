@@ -1,6 +1,6 @@
 // People who want something themselves: a steady nature, longing that follows what was lived, first steps nobody asked
 // for, refusals respected, and word from a partner who is away. Never from friends, anyone young or family. Invented people.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -28,7 +28,7 @@ for (const lang of ['es', 'en']) {
   ok(steps.length >= 4 && steps.length <= 7 && steps.every(([i], k) => !k || i - steps[k - 1][0] >= 3), lang + ' several first steps in twenty turns, with air between them: ' + steps.map(x => x[0]));
   ok(new Set(steps.map(x => x[1])).size >= 2, lang + ' and not always the same one');
   const first = await (async () => { let x = base; for (let i = 0; i < 8; i++) { x = (await play(x, plain)).state; if (STEP.test(seen.romanceRule || '')) return { rule: seen.romanceRule, state: x }; } })();
-  ok(/Who they are here: /.test(first.rule) && /Today: |Drawn by |They would like /.test(first.rule) && /never write the player’s answer/.test(first.rule) && /never explicit/.test(first.rule) && !bluntWords(first.rule), lang + ' a person, with a limit');
+  ok(/Who they are here: /.test(first.rule) && /Today: |Drawn by |They would like |In company: |Alone together: |Affection, to them: |Where they stand: |Humor: /.test(first.rule) && /never write the player’s answer/.test(first.rule) && /never explicit/.test(first.rule) && !bluntWords(first.rule), lang + ' a person, with a limit');
   ok(validateState(JSON.parse(JSON.stringify(first.state)), E.world).history.desire.npc === NELL, lang + ' survives a reload');
 
   // "Not now" is an answer.
@@ -38,7 +38,7 @@ for (const lang of ['es', 'en']) {
 
   // In a private scene they take every other reply.
   reply = { speaker: NELL, narration: t(lang, '"Come here," Nell says.', '«Ven aquí», dice Nell.'), speech: [{ index: 0, npc: NELL }], interlude: 'privacy' };
-  s = base; const led = []; for (let i = 0; i < 6; i++) { s = (await play(s, t(lang, '*I kiss her slowly*', '*la beso despacio*'))).state; led.push(/This reply is theirs/.test(seen.romanceRule)); }
+  s = atHome(structuredClone(base), NELL); const led = []; for (let i = 0; i < 6; i++) { s = (await play(s, t(lang, '*I kiss her slowly*', '*la beso despacio*'))).state; led.push(/This reply is theirs/.test(seen.romanceRule)); }
   ok(led.slice(1).filter(Boolean).length >= 2 && led.slice(1).some(x => !x), lang + ' they lead too: ' + led); reply = {};
 
   { const st = JSON.parse(buildPrompt('narrate', seen).turn).state; ok(seen.recent.length >= 3 && st.recent.length >= 3 && /stopped hiding/.test(seen.romanceRule), lang + ' the DM keeps the last three turns of the scene, and the desire does not cool half way'); }

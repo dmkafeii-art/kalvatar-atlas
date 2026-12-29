@@ -111,6 +111,22 @@ export const npcIdentity=(n,lang='en')=>{
  const portrayal=LOCAL_PORTRAYAL[n.id]||(n.id.startsWith('local:food:')?FOOD_PORTRAYALS[[...n.id].reduce((sum,c)=>sum+c.charCodeAt(0),0)%FOOD_PORTRAYALS.length]:null);
  return portrayal?{saveLocal:true,portrayal:portrayal[lang]||portrayal.en}:null;
 };
+// Only observable, public descriptions and exact projected social abilities.
+export function visibleNpc(world,n,lang='en') {
+ const e=n?.entry && world.entry(n.entry);
+ if(!e)return null;
+ const facts=(e.facts||[]).filter(f=>/^(?:Height|Stature|Looks|Appearance|Hair|Eyes|Build)$/i.test(f.label.en))
+  .slice(0,4).map(f=>f.label[lang]+': '+f.value[lang]).join('; ').slice(0,180);
+ const stats=e.socialStats||{},out={};
+ if(facts)out.looks=facts;
+ if(stats.charisma>=18)out.charisma=stats.charisma;
+ if(stats.strength>=18)out.strength=stats.strength;
+ return Object.keys(out).length?out:null;
+}
+export function withVisibleNpc(world,n,lang,identity) {
+ const visible=visibleNpc(world,n,lang);
+ return visible?{...(identity||{}),visible}:identity;
+}
 // Regional NPC-generator weights are a familiarity proxy, not census figures.
 export function playerSocialContext(world,state) {
  const c=state.character, lang=state.language==='es'?'es':'en';
@@ -179,8 +195,8 @@ const MANNERS=[['shows it openly','lo muestra sin disimulo'],['hides it behind g
 const TRAVELLED=/\b(?:innkeeper|sailor|captain|merchant|trader|guard|hunter|guide|porter|dock\w*|harbor\w*)\b/iu;
 export const knowsPlayer=n=>Boolean(n&&(n.status==='companion'||n.service||n.lastExchange?.player||n.memory?.length||['trust','respect','affection'].some(k=>n.relationship?.[k])));
 export function firstImpression(social,npc,lang) {
- const es=lang==='es'?1:0,stunning=social?.presence>=4,towering=social?.might>=5;
- const look=[stunning?['the player’s presence stops them for a heartbeat; how they take it depends on who they are','la presencia del jugador los detiene un latido; cómo lo toman depende de quién es cada uno'][es]:'',towering?['they measure that strength with their eyes','miden esa fuerza con la mirada'][es]:''].filter(Boolean).join('; ');
+ const es=lang==='es'?1:0,stunning=social?.presence>=4,strong=social?.might>=4;
+ const look=[stunning?['the player draws notice for a heartbeat; a glance, pause or change of tone fits this person, not automatic attraction','el jugador llama la atención un latido; una mirada, pausa o cambio de tono acorde a la persona, no atracción automática'][es]:'',strong?['they measure that strength with their eyes when apparent; not assumed height','miden esa fuerza con la mirada cuando es visible; no implica altura'][es]:''].filter(Boolean).join('; ');
  const foreign=Boolean(social?.people)&&['uncommon','rare'].includes(social.familiarity);
  if(!foreign&&!look)return null;
  if(knowsPlayer(npc))return {knowsPlayer:true};
