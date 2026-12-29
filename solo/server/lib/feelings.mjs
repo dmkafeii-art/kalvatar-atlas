@@ -1,7 +1,8 @@
 // What this person feels now, apart from how much they love. Somebody can love the player and be angry with them, want
 // them and not want a relationship, need an evening alone without anything being over. Kept as a few facts per person:
 // what happened (a hurt, jealousy, a need for room), whether it was talked about, which gestures were really shared and
-// when each was the first. All of it comes from what was lived in the scene; no dice, no model call, and nothing here
+// when each was the first. A pending matter lives in relationship.grievances, a field every save already had and nobody
+// used; trust, respect, affection, the bond and the days shared stay where they were. All of it comes from what was lived in the scene; no dice, no model call, and nothing here
 // decides for the player. The act of an intimate scene is never recorded.
 import { STYLES } from './affection.mjs';
 import { aboutElsewhere, nfc } from './fiction.mjs';
@@ -16,20 +17,24 @@ const STEPS = 6, COOLS = { hurt: 5, jealous: 3, space: 1 };
 const SLOW = ['proud', 'reserved', 'intense'];
 
 const own = n => (n.feelings ??= {});
-export const moodOf = (n, day) => { const m = n?.feelings?.now; return m && day >= m.day && day - m.day < COOLS[m.kind] ? m : null; };
+const pending = n => (n?.relationship?.grievances || []).findLast?.(g => g && MOODS.includes(g.kind)) || null;
+const setPending = (n, m) => { n.relationship.grievances = [...(n.relationship.grievances || []).filter(g => !MOODS.includes(g?.kind)), ...(m ? [m] : [])].slice(-10); };
+export const moodOf = (n, day) => { const m = pending(n); return m && day >= m.day && day - m.day < COOLS[m.kind] ? m : null; };
 // Closeness waits while something is unsaid, or they have asked for room. Their limit counts as much as the player's.
 export const needsRoom = (n, day) => { const m = moodOf(n, day); return Boolean(m && (m.kind === 'space' || m.kind === 'hurt' && !m.heard)); };
 function feel(n, kind, cause, day, by) {
-  const now = moodOf(n, day), f = own(n);
+  const now = moodOf(n, day);
   if (now?.kind === kind && now.day === day || now?.kind === 'hurt' && kind === 'jealous') return false;
-  f.now = { kind, cause, day, ...(by ? { by } : {}) };
+  setPending(n, { kind, cause, day, ...(by ? { by } : {}) });
   return true;
 }
-function settle(n, day) { const f = own(n), m = f.now; if (!m) return; delete f.now; if (m.kind !== 'space') f.mended = { kind: m.kind, day }; }
+function settle(n, day) { const m = pending(n); if (!m) return; setPending(n, null); if (m.kind !== 'space') own(n).mended = { kind: m.kind, day }; }
 
 // ---- What the player says, to this person, before the reply is told.
 const HARSH = word("callate(?: ya)?|cierra la boca|te odio|(?:que )?me das asco|no me importas(?: nada)?|no te soporto|(?:eres|sos) (?:un[ao]? )?(?:idiota|inutil|estupid[oa]|imbecil|estorbo|carga|tont[oa]|mentiros[oa]|patetic[oa])|no sirves para nada|largate|vete al (?:diablo|carajo|infierno)|shut up|i hate you|you disgust me|i don'?t care about you|i can'?t stand you|you(?:'re| are) (?:an? )?(?:idiot|useless|stupid|burden|liar|pathetic|fool)|get lost|go to hell");
 const IN_JEST = word("jaja\\p{L}*|haha\\p{L}*|en broma|bromeo|bromeando|riend\\p{L}*|(?:me )?rio|sonri\\p{L}*|guin\\p{L}*|joking|kidding|laugh\\p{L}*|grin\\p{L}*|smil\\p{L}*|wink\\p{L}*|teas\\p{L}*");
+// Somebody else's words, told.
+const REPORTED = word("(?:me|nos) (?:decia|dijo|gritaba)|(?:decia|dijo)|(?:used to|would) (?:say|tell)|(?:he|she|they|father|mother) (?:said|told)");
 const REASSURES = word("(?:solo|unicamente) (?:tu|te (?:quiero|amo|veo) a ti)|eres tu a quien|no (?:hay|existe) nadie mas|no significa nada|te (?:quiero|amo|elijo) a ti|te elijo|te quiero|te amo|it'?s you|only you|there(?:'s| is) no ?(?:body|one) else|it (?:means|meant) nothing|i choose you|i love you");
 const FLIRTS = word("(?:le|la|lo|te) (?:beso|acaricio|coqueteo|seduzco|abrazo por la cintura|susurro al oido)|(?:un|otro) beso|coquete(?:o|ando)|te deseo|me gustas(?: mucho)?|eres (?:hermos|precios|bell|guap)[oa]|(?:i )?(?:kiss|flirt with|caress|seduce) (?:her|him|them|you)|i want you|you(?:'re| are) (?:beautiful|gorgeous|lovely)|steal a kiss");
 // `person`: whom the line is for. `witnesses`: the player's partners who are here and are not that person.
@@ -37,13 +42,13 @@ export function hearLine(state, { text, person, witnesses = [], held = [], day, 
   const t = fold(text), out = [];
   if (!t.trim() || !willing) return out;
   const at = HARSH.exec(t);
-  if (person && at && !IN_JEST.test(t) && !/(?<!\p{L})(?:no|not|nunca|never)(?: \p{L}+)? ?$/u.test(t.slice(0, at.index)) && !aboutElsewhere(nfc(text), at.index, at[0].length)) { if (feel(person, 'hurt', 'words', day)) out.push('hurt'); }
+  if (person && at && !IN_JEST.test(t) && !REPORTED.test(t) && !/(?<!\p{L})(?:no|not|nunca|never)(?: \p{L}+)? ?$/u.test(t.slice(0, at.index)) && !aboutElsewhere(nfc(text), at.index, at[0].length)) { if (feel(person, 'hurt', 'words', day)) out.push('hurt'); }
   else if (person) {
     const m = moodOf(person, day), kind = nature(person);
     if (m && (held.includes('sorry') || m.kind === 'jealous' && REASSURES.test(t))) {
       // Heard at once; settled at once, or the next day, by who they are.
       if (m.heard ? m.heard < day || !SLOW.includes(kind) : !SLOW.includes(kind)) { settle(person, day); out.push('mended'); }
-      else if (!m.heard) { person.feelings.now = { ...m, heard: day }; out.push('heard'); }
+      else if (!m.heard) { setPending(person, { ...m, heard: day }); out.push('heard'); }
     }
   }
   const f = FLIRTS.exec(t);
@@ -87,7 +92,7 @@ export function settleFeelings(before, next, { person, partners = [], text = '',
   for (const n of partners) {
     const was = before.npcs[n.id]?.relationship?.trust || 0, now = n.relationship?.trust || 0;
     if (now < was) feel(n, 'hurt', 'trust', day);
-    if (n.feelings?.now && !moodOf(n, day)) settle(n, day);
+    if (pending(n) && !moodOf(n, day)) setPending(n, null);
   }
   if (person && !quietly) rememberGestures(person, [...new Set([...gesturesIn(narration, lang), ...gesturesIn(text, lang)])], { day, turn, place: placeKey(next) });
 }
@@ -120,16 +125,16 @@ export function tiesOf(state, n, { stage, want }) {
   return '';
 }
 export function sceneLine(state, n, turn) {
-  const s = n?.feelings?.scene, here = s && s.place === placeKey(state) && turn - s.turn <= 3 ? s.did : [], first = GESTURES.find(k => { const x = n?.feelings?.shared?.[k]; return x?.turn && x.first === x.last && turn - x.turn <= 2 && ['kiss', 'dance', 'embrace'].includes(k); });
+  const s = n?.feelings?.scene, here = s && s.place === placeKey(state) && turn - s.turn <= 3 ? s.did : [], first = GESTURES.find(k => { const x = n?.feelings?.shared?.[k]; return x?.turn && x.first === x.last && turn - x.turn <= 2 && k !== 'hands'; });
   return [first ? 'That was their first ' + first + '; it is not an ordinary one, and this person knows it.' : '', here.length ? 'Already shared in this scene: ' + here.map(k => NAMES[k]).join(', ') + '. Go on from there, in the same place and company; do not offer it again as if it were new.' : ''].filter(Boolean).join(' ');
 }
 
 export function validateFeelings(n, fail) {
-  const f = n.feelings, day = v => Number.isInteger(v) && v >= 0 && v <= 1e7, bad = () => fail('npc feelings');
+  const f = n.feelings, g = n.relationship?.grievances, day = v => Number.isInteger(v) && v >= 0 && v <= 1e7, bad = () => fail('npc feelings');
+  if (Array.isArray(g) && g.some(m => !m || typeof m !== 'object' || !MOODS.includes(m.kind) || !CAUSES.includes(m.cause) || !day(m.day) || m.heard != null && (!day(m.heard) || m.heard < m.day) || m.by != null && (typeof m.by !== 'string' || m.by.length > 120) || Object.keys(m).some(k => !['kind', 'cause', 'day', 'heard', 'by'].includes(k)))) bad();
   if (f == null) return;
-  if (typeof f !== 'object' || Array.isArray(f) || !n.saveLocal || Object.keys(f).some(k => !['now', 'mended', 'shared', 'scene', 'steps'].includes(k))) bad();
-  const m = f.now, d = f.mended, s = f.scene;
-  if (m != null && (!MOODS.includes(m.kind) || !CAUSES.includes(m.cause) || !day(m.day) || m.heard != null && (!day(m.heard) || m.heard < m.day) || m.by != null && (typeof m.by !== 'string' || m.by.length > 120) || Object.keys(m).some(k => !['kind', 'cause', 'day', 'heard', 'by'].includes(k)))) bad();
+  if (typeof f !== 'object' || Array.isArray(f) || !n.saveLocal || Object.keys(f).some(k => !['mended', 'shared', 'scene', 'steps'].includes(k))) bad();
+  const d = f.mended, s = f.scene;
   if (d != null && (!['hurt', 'jealous'].includes(d.kind) || !day(d.day) || Object.keys(d).length !== 2)) bad();
   if (f.shared != null && (typeof f.shared !== 'object' || Array.isArray(f.shared) || Object.entries(f.shared).some(([k, x]) => !GESTURES.includes(k) || !x || !day(x.first) || !day(x.last) || x.last < x.first || !Number.isInteger(x.days) || x.days < 1 || x.days > 999 || x.turn != null && !day(x.turn) || Object.keys(x).some(y => !['first', 'last', 'days', 'turn'].includes(y))))) bad();
   if (s != null && (typeof s.place !== 'string' || s.place.length > 160 || !day(s.turn) || !Array.isArray(s.did) || s.did.length > GESTURES.length || s.did.some(k => !GESTURES.includes(k)) || Object.keys(s).length !== 3)) bad();
@@ -140,6 +145,6 @@ export function validateFeelings(n, fail) {
 export function takeSpace(n, day, nature, pressed) {
   const m = moodOf(n, day);
   if (!pressed || !m || m.kind !== 'hurt' || m.heard || !['shy', 'reserved', 'proud', 'intense', 'tender'].includes(nature)) return false;
-  own(n).now = { kind: 'space', cause: m.cause, day };
+  setPending(n, { kind: 'space', cause: m.cause, day });
   return true;
 }

@@ -6,7 +6,7 @@ import {worstCaseTurn} from './index.mjs';
 import {dialogueDirection,personalDirection} from '../narrative-director.mjs';
 import {voiceDirection} from '../dialogue-voice.mjs';
 import {sceneProgressDirection} from '../scene-flow.mjs';
-import {BOND_FIXTURES,bondRules} from './lab-bonds.mjs';
+import {BOND_FIXTURES,bondRules,bondSetting} from './lab-bonds.mjs';
 
 const pair=(en,es)=>({en,es});
 const voicePair=[
@@ -70,7 +70,7 @@ export function labContext(id,language,style){
    const {people,...rules}=bondRules(f,language,preferences,text);
    ctx.npcs=people.map(p=>({...npc,id:p.id,name:p.name[language],role:p.bond?'established adult partner':'adult',relationship:p.relationship,...(p.bond?{bond:{stage:p.bond.stage}}:{}),identity:{portrayal:f.scene[language],romanceAllowed:!f.set.tie}}));
    ctx.conversation.focus={id:ctx.npcs[0].id,name:ctx.npcs[0].name};
-   Object.assign(ctx,rules);
+   Object.assign(ctx,rules);ctx.localScene.relationshipSetting=bondSetting(f);
    ctx.resolution.dialogue_director=dialogueDirection(ctx,{relationship:!f.set.tie&&!f.set.refused,leaving:Boolean(f.set.refused)});
  }
  if(voice){

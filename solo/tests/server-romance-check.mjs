@@ -1,6 +1,6 @@
 // Romance between adults: possible only with clearly adult, unrelated people, never by dice, remembered by the
 // save, and never explicit. Invented people only; no provider call.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -27,9 +27,9 @@ const PRIVATE = normalizeNarrative({ rating: 'mature', romance: 'private', adult
 for (const lang of ['en', 'es']) {
   const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) });
   const nell = base.npcs[NELL];
-  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE;
-  const words = t(lang, '"Stay with me tonight." *I take her hand*', '"Quédate conmigo esta noche." *le tomo la mano*');
-  const line = t(lang, '"I would like that," Nell says, and draws the curtain.', '«Me gustaría», dice Nell, y corre la cortina.');
+  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; base.history.focus = NELL; base.preferences = PRIVATE; atHome(base, NELL);
+  const words = t(lang, '"I want to spend the night with you." *I kiss her*', '"Quiero pasar la noche contigo." *la beso*');
+  const line = t(lang, '"I want this too. Come here," Nell says, and draws the curtain.', '«Yo también quiero. Ven aquí», dice Nell, y corre la cortina.');
   const after = t(lang, 'Later she steals the blanket and tells you about the first boat she ever sank.', 'Más tarde te roba la manta y te cuenta del primer bote que hundió.');
   const closing = { speaker: NELL, narration: line, speech: [{ index: 0, npc: NELL }], interlude: 'privacy', aftermath: after };
 
@@ -95,7 +95,7 @@ for (const lang of ['en', 'es']) {
   await refused(change(s => { s.preferences = normalizeNarrative({ rating: 'mature', romance: 'light', adultPlayer: true, adultCharacter: true }); }), 'romance is light');
   await refused(change(s => { s.preferences = normalizeNarrative({ rating: 'mature', romance: 'off', adultPlayer: true, adultCharacter: true }); }), 'romance is off');
   await refused(change(s => { s.npcs[NELL].bond = { stage: 'ended', since: 1, moments: 0 }; }), 'it ended');
-  await refused(change(s => { s.npcs[NELL].status = 'away'; s.history.focus = null; }), 'the person is not here');
+  await refused(change(s => { s.npcs[NELL].status = 'away'; s.personalPlaces[0].guestId = null; s.history.focus = null; }), 'the person is not here');
   await refused(base, 'nobody is forced', t(lang, '*I force her to have sex*', '*la obligo a tener sexo*'));
   ok(!/same heat/.test(seen.romanceRule || ''), lang + ' and it is not dressed up');
   const light = change(s => { s.preferences = normalizeNarrative({ rating: 'mature', romance: 'light', adultPlayer: true, adultCharacter: true }); });

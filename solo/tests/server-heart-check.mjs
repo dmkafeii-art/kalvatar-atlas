@@ -1,6 +1,6 @@
 // People who want something themselves: a steady nature, longing that follows what was lived, first steps nobody asked
 // for, refusals respected, and word from a partner who is away. Never from friends, anyone young or family. Invented people.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -38,7 +38,7 @@ for (const lang of ['es', 'en']) {
 
   // In a private scene they take every other reply.
   reply = { speaker: NELL, narration: t(lang, '"Come here," Nell says.', '«Ven aquí», dice Nell.'), speech: [{ index: 0, npc: NELL }], interlude: 'privacy' };
-  s = base; const led = []; for (let i = 0; i < 6; i++) { s = (await play(s, t(lang, '*I kiss her slowly*', '*la beso despacio*'))).state; led.push(/This reply is theirs/.test(seen.romanceRule)); }
+  s = atHome(structuredClone(base), NELL); const led = []; for (let i = 0; i < 6; i++) { s = (await play(s, t(lang, '*I kiss her slowly*', '*la beso despacio*'))).state; led.push(/This reply is theirs/.test(seen.romanceRule)); }
   ok(led.slice(1).filter(Boolean).length >= 2 && led.slice(1).some(x => !x), lang + ' they lead too: ' + led); reply = {};
 
   { const st = JSON.parse(buildPrompt('narrate', seen).turn).state; ok(seen.recent.length >= 3 && st.recent.length >= 3 && /stopped hiding/.test(seen.romanceRule), lang + ' the DM keeps the last three turns of the scene, and the desire does not cool half way'); }

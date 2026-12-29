@@ -1,6 +1,6 @@
 // What stays after a private moment: what was said afterwards, and the first meeting the day after. Invented people;
 // the GM is simulated. The act is never kept.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { buildPrompt, BUDGET } from '../server/lib/narrator/prompt.mjs';
@@ -18,7 +18,7 @@ const play = async (s, text) => (await act(s, { type: 'free', text })).state;
 const rule = () => seen.romanceRule || '';
 for (const lang of ['es', 'en']) {
   const base = E.createState({ characterInput: CHARACTER, startId: 'goldwind', language: lang, origin: {}, epoch: epochAt(new Date('2026-12-19T15:00:00Z')) }), nell = base.npcs[NELL];
-  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; nell.status = 'companion'; base.party.companions = [NELL]; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 };
+  base.location = { placeId: nell.placeId, siteId: nell.siteId }; nell.met = true; nell.status = 'companion'; base.party.companions = [NELL]; base.history.focus = NELL; base.preferences = PRIVATE; nell.bond = { stage: 'together', since: 1, moments: 0 }; atHome(base, NELL);
   const speak = { speaker: NELL, narration: t(lang, '"Come here," Nell says.', '«Ven aquí», dice Nell.'), speech: [{ index: 0, npc: NELL }] };
   const after = t(lang, 'She tells you of the lighthouse where she learned to read. You promise to go there together before winter. You are both naked.', 'Te habla del faro donde aprendió a leer. Prometen ir juntos antes del invierno. Los dos están desnudos.');
   reply = { ...speak, interlude: 'privacy' }; const going = await play(base, t(lang, '*I have sex with her slowly*', '*tenemos sexo lento*'));

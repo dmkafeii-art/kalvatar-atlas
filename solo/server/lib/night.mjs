@@ -13,6 +13,8 @@ export function rememberNight(n, day, text) {
   const said = modest(text).split(/(?<=[.!?…]["”»]?)\s+/u).filter(s => !ACT.test(fold(s)) && !unwillingWords(s)).reduce((a, s) => (a + ' ' + s).trim().length <= NIGHT_TEXT ? (a + ' ' + s).trim() : a, '');
   n.night = { day, ...(said && !bluntWords(said) ? { text: said } : {}) };
 }
+// The player brings that night up: it is answered, and no gesture of their own takes its place.
+export const speaksOfNight = (n, text) => Boolean(n?.night) && SPEAKS_OF_IT.test(fold(text));
 const MORNING = {
   bold: 'greets the player as if the whole harbor could know, and asks plainly how they slept',
   teasing: 'pretends nothing happened, badly, until the player has to laugh',

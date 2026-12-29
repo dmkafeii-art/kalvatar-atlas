@@ -56,12 +56,13 @@ import { DIFFICULTIES, checkProbability } from '../../rules.mjs';
 import { sheetRecall, SKILLS, skillBonus, skillCheck, effectiveAttributes, effectiveTraining, proficiencyBonus, normalizeNarrative, privacyInterlude } from '../../character.mjs';
 import { doing, walkOf, groupOf, toldPlace, oneOf, looksFor, spokenAfter, awaitedRole, awaitedRule, dropWrongHour, FOUND } from './compound.mjs';
 import { relationshipSetting } from './scene-boundaries.mjs';
-import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, privatePartner, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, intimateWith, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
+import { learnAges, PRIVATE_MINUTES, romanceLocked, romancePossible, isYoung, youngHere, NEAR_YOUNG, bondOf, setBond, recordPrivate, bondContext, romanceRule, suggestive, boldNow, boldWith, modest, unwillingWords, isCouple, speaksOfMarriage, wedAction, asksToWed, setIntimate, fadeAction, asksToFade, addKeepsake, movesOn, speaksOfCloseness } from './romance.mjs';
 import { signalOf, signalRule } from './signals.mjs';
-import { rememberNight, nightRule, metAfter } from './night.mjs';
+import { rememberNight, nightRule, metAfter, speaksOfNight } from './night.mjs';
 import { asksToResume, noteInvite, stillAsking, RESUME_RULE, lineHolds, refusesCloseness, rememberSaid } from './intimate-voice.mjs';
 import { noteOf, restoreTies, tieRule, settleTie, tiesView } from './secret-ties.mjs';
 import { natureOf, ownMove, heartOf, firstStep, noteStep, awayWord, saysNotNow, quietNow } from './heart.mjs';
+import { eligible, intimateWith as momentWith, momentStep } from './closeness.mjs';
 import { hearLine, settleFeelings, takeSpace } from './feelings.mjs';
 import { voiceDirection } from './dialogue-voice.mjs';
 import { personalInitiative, noteOpportunity } from './personal-initiative.mjs';
@@ -3767,6 +3768,7 @@ export function createEngine({ world, scenarios = [] }) {
   // `checkpoint` is the saved snapshot (the service passes it only to a defeated save).
   // Every way a turn can end passes here: whatever the save says about places and people agrees with itself before the
   // turn reads it (an old save is mended the first time it is played) and before the turn is kept.
+  const intimateWith=(state,here)=>momentWith(state,here,{inside:privateScene(state),day:clockOf(state).dayOfStory});
   // Adults here who are, or could become, something to the player.
   const romancePartners=(state,here)=>here.filter(n=>romancePossible(state,n)&&bondOf(state,n)?.stage!=='ended'&&(bondOf(state,n)||(n.relationship?.affection||0)>=2));
   async function playTurn(input) {
@@ -4753,7 +4755,7 @@ export function createEngine({ world, scenarios = [] }) {
         hearLine(next,{text:said,person:partners.find(n=>n.id===loved?.id)||null,witnesses:near?partners.filter(n=>n.id!==near.id&&isCouple(bondOf(next,n))):[],held:lineHolds(said),day,nature:n=>natureOf(next,n),willing:!unwilling});
         if(loved)takeSpace(loved,day,natureOf(next,loved),speaksOfCloseness(said)&&!lineHolds(said).includes('sorry'));
       }
-      const nearYoung=nearYoungNow,act=loved&&!paused&&!special&&!nearYoung&&!concrete?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null,step=act?.text||null;
+      const nearYoung=nearYoungNow,act=loved&&!paused&&!special&&!nearYoung&&!concrete&&!speaksOfNight(loved,said)?firstStep(next,loved,{day,alone:privateScene(next)&&here.length===1,going,busy,text:action.type==='free'?ctx.input.inCharacter:''}):null,step=act?.text||null;
       if(refused)noteStep(next,loved,turn,{quiet:12});else if(over&&loved)noteStep(next,loved,turn,{calm:6});else if(step)noteStep(next,loved,turn,{key:act.key});
       const heart=loved&&!special&&!nearYoung?heartOf(next,loved,{day,going,alone:here.length===1}):null;
       // Word from a partner who is somewhere else, when the day has a quiet moment.
@@ -4766,7 +4768,7 @@ export function createEngine({ world, scenarios = [] }) {
       }
       // After the player has moved on, ordinary talk is ordinary talk until they reach for the other again.
       const settled=!resumeFor&&!step&&!over&&!special&&!refused&&action.type==='free'&&quietNow(state)&&!speaksOfCloseness(said)&&!speaksOfMarriage(said);
-      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
+      const rule=away||settled?null:nearYoung&&loved&&!special?(romancePossible(next,loved)&&(isCouple(bondOf(next,loved))||speaksOfCloseness(said))?NEAR_YOUNG:null):romanceRule(next,loved,[ctx.input.inCharacter,last?.player,last?.reply].filter(Boolean).join(' . '),day,privateScene(next),{heart,step,over:over&&!refused,refused:Boolean(refused),holds:concrete?holds:[],setting:relationshipSetting(next,here,privateScene(next)),bold:bold!=null&&bold===near?.id||Boolean(resumeFor),fading:selected?.id==='romance:fade',going,wedding:selected?.wed?world.regionOf(next.location.placeId)||'anywhere':null});
       if(rule&&!unwilling)narrateCtx.romanceRule=paused&&!resumeFor&&!refused&&!nearYoung&&!special
         ? 'Respect the earlier pause. Answer warmly in character within the exact scope offered. No escalation, renewed invitation or interlude.' : resumeFor&&!nearYoung ? RESUME_RULE+' '+rule : rule;
       // What was said once the scene had closed, and the first time they meet after it.
@@ -5299,8 +5301,17 @@ export function createEngine({ world, scenarios = [] }) {
     if(sceneOver&&state.history.intimate&&!restoring&&next.npcs[state.history.intimate.npc]&&!next.npcs[state.history.intimate.npc].said?.refusal?.paused)rememberNight(next.npcs[state.history.intimate.npc],clockOf(next).dayOfStory,'');
     if(sceneOver||signal==='out')delete next.history.intimate;
     if(fading)nv.value.interlude='privacy';
+    // Whether a private moment opens, goes on or stops is read from the place, the people and both their words. The model's
+    // cue alone opens nothing, and a "not yet" from the other person ends it with or without a cue.
+    const seen=npcsHere(next),wasWith=intimateWith(state,npcsHere(state)),inside=privateScene(next),day=clockOf(next).dayOfStory;
+    const stepOf=n=>momentStep(next,n,seen,{inside,day,going:wasWith?.id===n.id,text:action.type==='free'?action.text||'':'',reply:nv.value,invited:resumeFor===n.id||bold!=null&&bold===n.id});
+    if(next.history.intimate&&!fading&&!restoring&&(!wasWith||stepOf(next.npcs[wasWith.id])==='stop')){
+      if(wasWith)noteStep(next,next.npcs[wasWith.id],turn,{calm:6});
+      delete next.history.intimate;delete nv.value.interlude;delete nv.value.aftermath;
+    }
     if(nv.value.interlude){
-      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)?null:privatePartner(next,npcsHere(next),[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id],clockOf(next).dayOfStory);
+      const with_=[selected?.npc,ctx.conversation.addressed?.id,nv.value.speaker,ctx.conversation.focus?.id].find(Boolean),candidate=seen.find(n=>n.id===with_);
+      const partner=restoring||oocOnly||direction||check||misvoiced||unwilling||inFight(next)||!candidate||!(fading?wasWith?.id===candidate.id&&eligible(next,candidate,seen,{inside,day}):['open','go'].includes(stepOf(candidate)))?null:candidate;
       const drifted=action.type==='free'&&!speaksOfCloseness(action.text||'')&&(quietNow(state)||next.history.intimate?.idle>=2);
       if(partner&&!fading&&(sceneOver||partner.said?.refusal?.paused&&resumeFor!==partner.id||drifted&&resumeFor!==partner.id)){
         if(!sceneOver&&!quietNow(state))noteStep(next,partner,turn,{calm:6});
@@ -5322,7 +5333,7 @@ export function createEngine({ world, scenarios = [] }) {
         soft.push({type:'time',minutes:PRIVATE_MINUTES});
       }else{
         delete nv.value.interlude;delete nv.value.aftermath;
-        record.rejected.push({stage:'narrate',why:'no private moment without a present, willing adult partner'});
+        record.rejected.push({stage:'narrate',why:'no private moment: it needs a private place for two and a yes from both, now'});
       }
     }
     if (oocOnly && nv.value.proposals.length) record.rejected.push({ stage: 'narrate', why: 'no in-world effects on OOC questions' });

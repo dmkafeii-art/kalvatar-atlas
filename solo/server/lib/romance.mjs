@@ -1,7 +1,6 @@
 // Romance between adults: who it is possible with, what the save remembers of it, and how the GM is asked
 // to tell it. Never explicit, never decided by dice, never for anyone who is not clearly an adult.
 import { normalizeNarrative } from '../../character.mjs';
-import { needsRoom } from './feelings.mjs';
 import { tellsNow, quieter, plainMeaning, holdsRule, NO_RULE, saidContext } from './intimate-voice.mjs';
 
 export const BOND_STAGES = Object.freeze(['interest', 'together', 'engaged', 'married', 'ended']);
@@ -77,15 +76,6 @@ export function setBond(state, n, stage, day) {
   n.bond = { ...(had || { moments: 0 }), stage, since: day };
   return true;
 }
-// The person a private moment is with: whoever answered or was being spoken to, never a guess among a crowd.
-export function privatePartner(state, present, ids, day = null) {
-  const p = normalizeNarrative(state.preferences);
-  if (p.romance !== 'private') return null;
-  if (youngHere(state, present)) return null;
-  const id = ids.find(Boolean), n = id && present.find(x => x.id === id);
-  // Hurt and unheard, or asking for room, is a no as good as the player's.
-  return n && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' && !(day != null && needsRoom(n, day)) ? n : null;
-}
 export function recordPrivate(state, n, day) {
   const b = bondOf(state, n) || { stage: 'interest', since: day, moments: 0 };
   n.bond = { ...b, moments: Math.min(999, b.moments + 1), lastDay: day };
@@ -93,11 +83,7 @@ export function recordPrivate(state, n, day) {
 
 // While both are willing the scene goes on for as long as the player likes. Fading to black is the player's button,
 // never the DM's cut. The DM's cue only says that both have agreed.
-export function intimateWith(state, present) {
-  const h = state.history?.intimate, n = h && present.find(x => x.id === h.npc);
-  if (!n || youngHere(state, present) || h.turn < state.history.turns - 2 || h.placeId !== state.location.placeId || h.siteId !== (state.location.siteId ?? null)) return null;
-  return normalizeNarrative(state.preferences).romance === 'private' && romancePossible(state, n) && bondOf(state, n)?.stage !== 'ended' ? n : null;
-}
+// Who it is with, and whether it may begin or go on, is decided in closeness.mjs and nowhere else.
 // The player is getting up, getting dressed, eating, sleeping or going somewhere: the private moment is over, kindly.
 const LEAVES = /(?<!\p{L})(?:me (?:visto|levanto|despido|voy|marcho|duermo)|nos (?:vestimos|levantamos|vamos|dormimos)|vistamonos|vamonos|salgo|salimos|salgamos|salir|abro la puerta|(?:vamos|bajo|bajamos|bajemos) (?:a|al)|desayun\p{L}*|almorz\p{L}*|almuerzo|cenar|cenamos|a dormir|cierro los ojos|al dia siguiente|a la manana siguiente|mas tarde|hay que (?:irse|irnos|trabajar|seguir)|tengo que (?:irme|trabajar|salir)|cambi(?:o|emos|ando) de tema|camin(?:o|amos|emos)|get(?:ting)? (?:dressed|up)|got (?:dressed|up)|i (?:leave|walk|go out|head|say goodbye)|we (?:leave|walk|go out|head)|let'?s (?:go|eat|leave|sleep|get)|open the door|breakfast|lunch|dinner|go to sleep|fall asleep|next (?:day|morning)|later that|have to (?:go|work|leave)|change the subject)(?!\p{L})/u;
 // "I open the door and pull her in" is not leaving.
@@ -233,7 +219,8 @@ const BEATS = [
 const numberOf = id => [...String(id)].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
 
 const CUE = /(?<!\p{L})(?:dese(?:o|as|a|amos|arte)|desire\p{L}*|i want (?:you|them)|kiss\p{L}*|bes(?:o|os|a|ar|arte|arla|arlo|ame|amos)|embrac\p{L}*|hug\p{L}*|abraz\p{L}*|caress\p{L}*|caric\p{L}*|flirt\p{L}*|coquet\p{L}*|te amo|te quiero|i love you|in love|enamorad\p{L}*|my love|mi amor|cariño|darling|dear|dance with|bail(?:a|ar|amos|emos|ando)\p{L}*|her hand|his hand|their hand|(?:su|tu) mano|la mano|her waist|his waist|cintura|be with you|estar contigo|pareja|novi[oa]|girlfriend|boyfriend|partner|cita|date|intim(?:ar\p{L}*|idad|emos|amos|ado|ando|es?)|intimate|mejilla|cheek|labios|lips)(?!\p{L})/u;
-export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null, heart = null, step = null, over = false, refused = false, holds = [] } = {}) {
+export function romanceRule(state, focus, text, day, alone = false, { bold = false, fading = false, going = false, wedding = null, heart = null, step = null, over = false, refused = false, holds = [], setting = 'private-two' } = {}) {
+  const two = setting === 'private-two';
   if (!focus || !romancePossible(state, focus)) return null;
   const p = normalizeNarrative(state.preferences), b = bondOf(state, focus);
   const recent = b?.lastDay != null && day - b.lastDay <= 1 && day >= b.lastDay;
@@ -247,7 +234,9 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
   // Something concrete was said: it is answered before any mood, beat or initiative of their own.
   const concrete = holds.length > 0;
   // A person, not an echo: how they want, what kind of day they have, and what they do about it unasked.
-  const person = heart?.sore ? 'Who they are here: ' + heart.nature + '. ' + heart.mood + ' Their portrayal wins over any of this.' : heart ? 'Who they are here: ' + heart.nature + '. ' + (heart.mood || heart.detail) + ' Longing: ' + heart.longing + '.' + (heart.heat && !concrete ? ' Shameless in their own way: ' + heart.heat + '.' : '') + (concrete ? ' How they answer: ' + heart.answers + '.' : '') + ' Their portrayal wins over any of this.' : '';
+  const at_ = numberOf(focus.id) + state.history.turns;
+  // Wanting somebody is not a remark in every reply.
+  const person = heart?.sore ? 'Who they are here: ' + heart.nature + '. ' + heart.mood + ' Their portrayal wins over any of this.' : heart ? 'Who they are here: ' + heart.nature + '. ' + (heart.mood || heart.detail) + ' Longing: ' + heart.longing + '.' + (heart.heat && !concrete && (going || bold || at_ % 2 === 0) ? ' Shameless in their own way: ' + heart.heat + '.' : '') + (concrete ? ' How they answer: ' + heart.answers + '.' : '') + ' Their portrayal wins over any of this.' : '';
   const theyBegin = step ? 'They do not wait to be spoken to. Answer the player first, briefly; then this person, unasked, ' + step + '. It is their own act, with its own reason, and it can go wrong. End there: never write the player’s answer.' : '';
   // What hurts is there in an ordinary talk too, without taking it over.
   if (heart?.sore && !going && !concrete && !speaksOfMarriage(text)) return ['Answer the matter at hand first.', person, theyBegin, 'If the player reaches for closeness, this person answers from there, and may well say not now. No "interlude".'].filter(Boolean).join(' ');
@@ -261,10 +250,13 @@ export function romanceRule(state, focus, text, day, alone = false, { bold = fal
     ...(concrete ? [holdsRule(holds)] : []),
     ...(theyBegin ? [theyBegin] : heart?.lead && !concrete ? ['This reply is theirs: ' + heart.lead + '. They act and speak from their own desire, not only in answer.'] : []),
     (person ? '' : 'This person has wants, moods and a past with the player: ') + (p.topics.npcRomance || isCouple(b) ? 'They may begin, tease, hesitate or decline.' : 'They answer interest in their own way, and may decline.') + ' Show it in one specific gesture, not a list of praise. One beat, then leave the answer to the player.',
-    p.romance === 'private'
-      ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates. In public, look for privacy first.'
+    heart?.sore ? 'This is about what happened between them, not about desire: words, silence, a hand if it is offered. No "interlude".' :
+    p.romance === 'private' && !two
+      ? (setting === 'private-company' ? 'Others are in the room and matter' : 'They are in public') + ': adult flirting, a dance, a hand or a kiss are welcome, by who this person is; nothing further starts here, and an affectionate yes is not an agreement to it. If both want to be alone, this person may say so; where to go is the player’s to choose. No "interlude".'
+      : p.romance === 'private'
+      ? 'Write desire by suggestion: breath, warmth, a pause, a button undone, what is almost said; sensual, never explicit, no anatomy, no act. However bluntly the player writes, answer in this register with the same heat, by who this person is; never correct, lecture or mention limits.' + ' Never cut away, close the door on the scene or hurry to the morning: it lasts as long as the player wants, one beat a reply, each with something new (a word, a laugh, a memory, a change of pace). On every reply where both, clear-headed and somewhere private, have plainly agreed, add "interlude":"privacy": it only shows the player a button to fade when they wish. No aftermath. Leave it out if anyone hesitates.'
       : 'Tenderness and a kiss at most; the scene ends there.',
-    ...((going || bold) && !concrete ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
+    ...((going || bold) && !concrete && !heart?.sore ? ['For this reply, if it fits: ' + BEATS[at % BEATS.length] + '.'] : []),
     // An echo now and then; in every reply it would be a tic.
     ...(theirs && at % 4 === 0 ? ['Only theirs, to echo in a word or a gesture, never recited: ' + theirs + '.'] : []),
     ...(heart?.scene ? [heart.scene] : []),

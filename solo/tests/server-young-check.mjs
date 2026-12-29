@@ -1,6 +1,6 @@
 // People under age: never a romance, never a target, never a guest in the rented room, and nothing private while they
 // are here. The owner's own characters stay locked by name. Synthetic saves only; no provider call.
-import { engine, CHARACTER, makeCounter } from './server-helpers.mjs';
+import { engine, CHARACTER, makeCounter, atHome } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { epochAt } from '../server/lib/calendar.mjs';
 import { normalizeNarrative } from '../character.mjs';
@@ -50,7 +50,7 @@ for (const lang of ['en', 'es']) {
   const ways = E.affordances(inn).filter(a => a.id.startsWith('lodging:')).map(a => a.id);
   ok(ways.includes('lodging:return:' + NELL) && !ways.some(id => id.includes(KID)), lang + ' ways up: ' + ways.join(' '));
   // Without them, everything between adults is as it was.
-  const two = structuredClone(s); delete two.npcs[KID]; two.party.companions = [NELL];
+  const two = structuredClone(s); delete two.npcs[KID]; two.party.companions = [NELL]; atHome(two, NELL);
   await play(two, t('"Nell, I love you." *I kiss her*', '"Nell, te amo." *la beso*'));
   ok(/never explicit/.test(seen.romanceRule), lang + ' adults alone are unchanged');
 }

@@ -1,5 +1,25 @@
 # HANDOFF.md: who is doing what right now
 
+## 28 Dec 2026: Flare, relationships and the private moment (`flare/solo-bonds`)
+
+Includes Nova's #332 and #333, merged into this branch and checked together with it.
+
+**P0, the authorization gap Nova reproduced, is closed.** `closeness.mjs` is now the only place that decides whether a private moment opens, goes on or closes. It needs, all at once and in the same turn: `relationshipSetting` private-two (a real interior, the two of them, nobody else); two adults, romance private, the bond not ended, nobody asking for room; the player wanting it in that line (an act or an invitation; not a question about the evening, a peck or a hug); and the other person agreeing in that reply, in their own attributed words or act. The model's `interlude` cue opens nothing by itself. A "not yet" from either side stops it at once, with or without a cue. The fade is only offered inside such a moment. An old save with a moment left open in public lets go of it (`truth.mjs`). Nova's case, in the street and at home, is a test.
+- Nine older checks assumed moments could begin in the street, or on "I would like that". They now use `atHome` in `server-helpers.mjs`.
+
+**Audit of what there was.** Good and kept: age protection, refusals and pauses, the morning after, keepsakes, private notes, secret ties. Superficial: eight temperaments shared one list of gestures, so a shy person could back the player against a wall. Missing: anger alongside love, jealousy, making up, asking for room, and any memory of which gestures really happened.
+
+- `affection.mjs`: eight temperaments, each with ten gestures of their own (company and alone), humor, jealousy, hurt, making up, need for room and vulnerability; plus what affection is to them (words, touch, deeds, time). An act is not offered again until the others have had their turn.
+- `feelings.mjs`: a pending hurt, jealousy or need for room, kept in `relationship.grievances`, a field every save had and nobody used. Love and anger are told together. An apology is heard at each one's pace. Jealousy only for what a partner saw. Hurt and unheard means no closeness: their limit counts like the player's. Attraction, trust, love, friendship, respect and commitment are read apart from fields that already existed (`tiesOf`).
+- New saved field, optional: `npc.feelings` (gestures shared with their first and last day, what this scene already had, the last acts offered, the last matter made up). Never the act of a private scene.
+- Open couples among NPCs have habits of their own; friends show it by who they are.
+- DM Lab: twelve `bond-` scenes in both languages, built by the game's own rules (`lab-bonds.mjs`).
+- `server-bonds-life-check.mjs`: 353 assertions. No new AI calls and no larger budgets. **Flare's gestures and phrasings are new writing, not canon.**
+
+**Limits.** Consent is read from plain English and Spanish; when unsure, nothing opens. Houses reached only by the story (somebody's mother's house) count as public. Harsh words, jealousy and gestures are read by patterns and can miss an unusual line. Promises, confidences, nicknames and plans keep using what existed (`said`, `keepsakes`, notebook). Not tried with the real model.
+
+**For Nova:** `prompt.mjs`, `narrative-director.mjs` and `scene-boundaries.mjs` are as you left them. A new gesture goes in `affection.mjs`; anything about permission goes in `closeness.mjs` only.
+
 ## 28 Dec 2026 — Nova, visible presence and responsive adult romance (`nova/solo-character-presence`)
 
 - Based on nova/solo-rpg at #331 (6b39ab7); no changes to consent, age gates, romance/heart or engine effects. Ordinary affectionate words/gestures get a specific in-character movement or comment, grounded in bond, mood and setting; refusal still takes priority. Non-graphic only.

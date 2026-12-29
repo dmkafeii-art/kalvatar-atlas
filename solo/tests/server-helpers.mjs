@@ -139,3 +139,10 @@ export function secretLeaks(data) {
   JSON.stringify(data, (k, v) => { if (typeof v === 'string') { const w = words(v); for (let i = 0; i + 8 <= w.length; i++) { const s = w.slice(i, i + 8).join(' '); if (secret.has(s)) leaks.push(s); } } return v; });
   return { compared, leaks };
 }
+// A private place that is really one: a home of the player's, the two of them inside and nobody else. Since closeness.mjs
+// a private moment cannot begin anywhere else.
+export function atHome(state, id) {
+  const n = state.npcs[id]; n.placeId = state.location.placeId; n.siteId = state.location.siteId;
+  state.personalPlaces = [{ id: 'local:place:1', name: 'Test home', kind: 'home', placeId: state.location.placeId, siteId: state.location.siteId, terms: 'Yours.', guestsAllowed: true, inside: true, guestId: id, invitedId: null }];
+  return state;
+}
