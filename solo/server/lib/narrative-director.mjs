@@ -8,7 +8,7 @@ export function dialogueDirection(ctx, { relationship = false, leaving = false }
       c.absentAddressee || c.calledName || c.visit && !c.addressed) return null;
   const id = c.addressed?.id || (c.newAddressee ? c.roleTarget : r.affordance?.npc || c.focus?.id);
   if (!id || !npcs.some(n => n.id === id)) return null;
-  const rule = 'First answer the current in-character message as this person: address its specific question, request or statement, in order, not a generic compliment or a new topic. Their own voice, motives and boundaries determine the answer; they can agree, disagree, hesitate or ask one necessary question. Optional initiative, remembered details and suggested beats are secondary and only if relevant. Do not decide the player’s response or give an uncommitted outcome.';
+  const rule = 'Answer as this person: address the specific question, request or statement first. For concrete requests give the real offer, arrival or clear blocker; never another stall, referral or wait. Their voice and boundaries matter: agree or refuse, or ask one essential question. Optional initiative follows the answer. Never decide the player’s response or claim an uncommitted outcome.';
   const tone = leaving
     ? ' Respect the decision to stop or move on immediately; no renewed invitation.'
     : relationship

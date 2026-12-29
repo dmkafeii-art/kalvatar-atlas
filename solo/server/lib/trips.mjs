@@ -75,12 +75,12 @@ export function pendingTrip(replies, { agreed = false } = {}) {
 }
 // { label, place, role } or null. `note`: written to the DM, where a wish to be there is the act.
 // "Busquemos otra pastelería" is going to one; "visitamos a la mamá de Nell" is going to her house.
-const SHOP = '(?:pasteler[ií]a|panader[ií]a|florister[ií]a|fruter[ií]a|queser[ií]a|bakery|pastry shop|florist)', KIN = '(?:mam[aá]|madre|pap[aá]|padre|padres|familia|abuel[oa]s?|herman[oa]s?|t[ií][oa]s?)';
+const SHOP = '(?:pasteler[ií]a|panader[ií]a|florister[ií]a|fruter[ií]a|queser[ií]a|bakery|pastry shop|florist)', KIN = '(?:mam[aá]|madre|pap[aá]|padre|padres|familia|abuel[oa]s?|herman[oa]s?|t[ií][oa]s?|prim[oa]s?)';
 export const plainTrip = text => String(text || '')
   .replace(new RegExp(`(?<!\\p{L})(?:(?:vamos|vayamos|voy|salimos) a )?(?:busco|buscamos|busquemos|buscar|encontramos|encontrar) (?:a )?(?:la|una|otra|alguna) (${SHOP})(?!\\p{L})`, 'giu'), 'vamos a la $1')
   .replace(new RegExp(`(?<!\\p{L})(?:(?:let's|we|i) )?(?:go )?(?:look for|find) (?:the|an?|another) (${SHOP})(?!\\p{L})`, 'giu'), "let's go to the $1")
   .replace(new RegExp(`(?<!\\p{L})(?:(?:vamos|vayamos|voy) a )?(?:(?:visitar|visito|visitamos|visitemos|ver) a|(?:cenar|comer|almorzar|desayunar|quedarnos|hablar) (?:con|donde))(l | la | el | los | las | su | sus | mi | mis | tu | tus )(${KIN})( de \\p{Lu}\\p{L}+)?(?!\\p{L})`, 'giu'), (m, art, kin, of) => 'vamos a la casa de ' + (art === 'l ' ? 'el ' : art.trimStart()) + kin + (of || ''))
-  .replace(/(?<!\p{L})(?:(?:let's|we|i) )?(?:go )?(?:visit|see) (\p{Lu}\p{L}+)'s (mother|father|parents|family|mom|mum|dad|sister|brother)(?!\p{L})/giu, (m, who, kin) => "let's go to " + who + "'s " + kin + "'s house");
+  .replace(/(?<!\p{L})(?:(?:let's|we|i) )?(?:go )?(?:visit|see) (\p{Lu}\p{L}+)'s (mother|father|parents|family|mom|mum|dad|sister|brother|grandmother|grandfather|aunt|uncle|cousin)(?!\p{L})/giu, (m, who, kin) => "let's go to " + who + "'s " + kin + "'s house");
 // Asked for twice and still standing there: whatever ordinary place was named exists somewhere in town. The list above is
 // only for the first time, when "vamos al grano" could still be a figure of speech.
 const NOWHERE = re("cama|grano|lado|fondo|final|principio|inicio|mesa|barra|cocina|bano|puerta|ventana|suelo|cielo|infierno|carajo|diablo|mundo|guerra|combate|ataque|carga|tema|punto|tarea|trabajo|negocio|pasado|futuro|siguiente|otro|otra|norte|sur|este|oeste|mar|agua|isla|continente|bed|point|side|end|bottom|top|start|table|bar|kitchen|bathroom|door|window|floor|sky|hell|world|war|fight|job|work|past|future|next|north|south|east|west|sea|water|island");

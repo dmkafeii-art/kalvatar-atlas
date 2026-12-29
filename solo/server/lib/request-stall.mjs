@@ -1,4 +1,6 @@
 import {sceneKey} from './scene-flow.mjs';
+import {wantOf} from './wants.mjs';
+import {storyTrip,namedAgain} from './trips.mjs';
 // A conservative repeat signal, not an action resolver or a reason to deny valid RP. The same request said
 // with other word order, courtesy or filler is still the same request; a different object is not.
 const FILLER=new Set('a an the to of for my your his her our me you i we it this that please again now then just so and or can could would will do el la los las un una de del al en por para mi tu su nuestro nuestra me te se lo le y o que favor otra vez ahora entonces solo ya bien puedes podrias quiero quisiera vamos'.split(' '));
@@ -38,4 +40,13 @@ export function updateRequestStall(before,next,input,action,{resolved=false,prog
  if(!candidate&&prior?.ask&&(prior.idle||0)<2&&action.type==='free'&&!input.outOfCharacter?.length&&!resolved&&!progress&&prior.scope===scope&&scope===nextScope&&before.location.placeId===next.location.placeId&&(before.location.siteId??null)===(next.location.siteId??null)){next.history.requestStall={...prior,idle:(prior.idle||0)+1};return;}
  if(!candidate||resolved||progress||scope!==nextScope||before.location.placeId!==next.location.placeId||(before.location.siteId??null)!==(next.location.siteId??null))delete next.history.requestStall;
  else next.history.requestStall=candidate;
+}
+
+// A turn-local scheduling signal, not permission to act. Even a first request
+// takes precedence over ambient initiatives, including ordinary social plans.
+export function requestPriority(input, action) {
+ if(action?.type!=='free'||input?.oocOnly||input?.outOfCharacter?.length)return false;
+ const text=input?.inCharacter||'', act=requestAct(text);
+ return Boolean(wantOf(text)||storyTrip(text)||namedAgain(text)||act?.about.length||
+ /(?<!\p{L})(?:jug(?:ar|amos|uemos)|invito|invitemos|celebr(?:ar|amos|emos)|visit(?:ar|amos|emos)|regal(?:o|ar|amos)|play|invite|celebrate|visit|give)(?!\p{L})/iu.test(text));
 }

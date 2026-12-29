@@ -6,6 +6,8 @@
 import { fold } from './continuity.mjs';
 import { everyday } from './receipts.mjs';
 import { isPersonName, isPlaceName } from './trips.mjs';
+import { speaksOfCloseness, intimateWith } from './romance.mjs';
+import { lineHolds } from './intimate-voice.mjs';
 
 const ASK = {
   es: "(?:compr(?:o|a|ar|amos|emos|are|aremos)(?:le|les|me|nos|te|se)?|pid(?:o|amos)|pedimos|pedir(?:le|me|nos)?|encarg(?:o|amos|ar)|quiero|queremos|quisiera|necesito|necesitamos|busc(?:o|amos|ar|arle)|busquemos|consigo|conseguimos|conseguir(?:le|me)?|dame|deme|denos|danos|me llevo|nos llevamos|contrat(?:o|amos|ar)|alquil(?:o|amos|ar)|pag(?:o|amos)|me hago|vamos por|voy por)",
@@ -35,9 +37,12 @@ export function wantOf(text) {
       let name = raw.slice(from, cut < 0 ? undefined : from + cut).trim().split(' ').slice(0, 5).join(' ');
       name = name.replace(/ (?:m[aá]s )?(?:grande|barat[oa]|bonit[oa]|lind[oa])s?$/iu, '').trim();
       const g = fold(name).replace(LEADS[l], '');
+      if (/^(?:sonrisa|smile|mirada|glance|caricia|caress|confianza|trust|oportunidad|chance|cita|date|partida|game|celebracion|celebration|vida|life|familia|family|relacion|relationship|romance|intimidad|intimacy|baile|dance)(?: |$)(?!lesson|class|clase)/u.test(g)) continue;
       if (g.length < 2 || !/^\p{L}/u.test(g) || name.length > 40 || !everyday(g)) continue;
-      const service = SERVICE.test(g);
-      if (!service && (NOT_GOODS.test(g) || isPlaceName(g) || isPersonName(g) || !m[1] && /^(?:que|to|\p{L}+(?:ar|er|ir)(?:me|te|la|lo|le|nos)?)(?: |$)/u.test(g) || /^\p{Lu}/u.test(name))) continue;
+      // A music box is a physical keepsake, not a musician's service.
+      const musicBox = /^(?:caja de musica|music box)(?: |$)/u.test(g);
+      const service = SERVICE.test(g) && !musicBox;
+      if (!service && (NOT_GOODS.test(g) || isPlaceName(g) || isPersonName(g) && !musicBox || !m[1] && /^(?:que|to|\p{L}+(?:ar|er|ir)(?:me|te|la|lo|le|nos)?)(?: |$)/u.test(g) || /^\p{Lu}/u.test(name))) continue;
       // "Compro velas" is a purchase whatever surrounds it. A wish or a search is one only when it is the whole line and
       // names a thing: in a long tender paragraph "necesito algo de ti" is not shopping.
       const buys = /compr|encarg|buy|order/u.test(m[0]);
@@ -47,4 +52,31 @@ export function wantOf(text) {
     }
   }
   return null;
+}
+
+// Romantic talk is not a request for a vendor. Explicit shopping for a partner
+// remains ordinary shopping, unless the current intimate exchange is still open.
+export function offerFitsScene(state, present, text) {
+  if (intimateWith(state,present)) return false;
+  const holds=lineHolds(text,{going:true});
+  if (holds.some(k=>['refusal','pace','confidence','love','sorry'].includes(k))) return false;
+  if (/(?<!\p{L})(?:quiero|quisiera|necesito|dame|want|need|give me|i'd like) (?:una?|an?|your|tu) (?:sonrisa|smile|mirada|glance|caricia|caress|abrazo|hug|cita|date|baile|dance)(?!\p{L})(?! (?:lesson|class|clase))/iu.test(fold(text))) return false;
+  if (!speaksOfCloseness(text)) return true;
+  // A concrete named good (e.g. flowers for a girlfriend) is not a romantic
+  // gesture in itself. Mixed tender action + shopping waits for a clear turn.
+  const withoutRecipient=text.replace(/(?<!\p{L})(?:para|for|of|de) (?:mi|my|tu|your|su|his|her|our|nuestr[oa]) (?:novi[oa]|pareja|espos[oa]|girlfriend|boyfriend|partner|wife|husband|darling)(?!\p{L})/giu,'');
+  return Boolean(wantOf(text) && !speaksOfCloseness(withoutRecipient));
+}
+
+// A receipt-free offer: atmosphere without inventing a seller's name, stock
+// beyond this specific item, a location transition or a completed purchase.
+export function offerVoice(want, price, lang, turn) {
+  const lines=lang==='es'
+    ? want.kind==='service'
+      ? ['Entre las voces del lugar, das con alguien que ofrece ese servicio.', 'Das con alguien dispuesto a atender tu encargo. El precio queda sobre la mesa.']
+      : ['Entre el trajín de los vendedores, encuentras justo lo que buscabas.', 'Una voz entre el bullicio te confirma que aquí sí tienen lo que buscas.']
+    : want.kind==='service'
+      ? ['Amid the voices around you, someone offers the service you seek.', 'You find someone willing to take on your request. The price is on the table.']
+      : ['Amid the bustle of the sellers, you find just what you were looking for.', 'A voice in the bustle confirms they have what you seek.'];
+  return lines[turn % lines.length]+' '+want.name+': '+price+'. '+(lang==='es'?'Todavía no se ha cobrado nada.':'Nothing has been charged yet.');
 }
