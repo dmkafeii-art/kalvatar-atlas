@@ -43,6 +43,15 @@
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
 
+## 29 Dec 2026: Flare, asked three times, and forgotten corrections (`flare/solo-meet-fix`)
+
+Kafeii wrote "nos encontramos con X y Y en el salón" three times and somebody present kept proposing to wait; and a correction about whether a person is a woman was answered "understood" and lost.
+
+- **`meeting.mjs`:** who the player says is joining, joins, in the same turn. Before, only "me reúno con" was read: 16 of 19 ordinary ways of saying it failed in Spanish, 8 of 9 in English; now none of those do. Questions, plans for later, memories and quoted speech bring nobody. As a private note it is settled at once and free. Somebody in another town or at sea does not walk in: the player is told where they are.
+- **`known-as.mjs`:** "X es mujer / X is a man", in a note or as narration, is kept on the person (`npc.knownAs`, this save only, validated) and sent every turn as `conversation.genders`, above lore, roles and earlier lines. Corrections still in the save's recent asides are recovered. A slip in finished prose is mended only where the pronoun cannot be anybody else's.
+- Nova: when `conversation.genders` is present, it wins over the lore passage. No prompt text, model or budget change. The Atlas is not touched.
+- Tests: `server-meeting-check.mjs`. Not measured with the real model.
+
 ## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
 
 Kafeii plans to run three sloops. Until now each ship sold as if the others did not exist. He chose a shared market, on condition that three still pay.
