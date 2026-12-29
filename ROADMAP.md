@@ -184,3 +184,5 @@ Status: **Proposed**, **Approved**, **In progress**, **Done**.
 - **Done — Flare (29 Dec):** Library tale *Where the Magic Happens* (EN/ES). Cover art open for Nova.
 
 - **Done — Flare (29 Dec):** Library tale *Echoes* and entry `crystalmaw` (EN/ES). Art open for Nova.
+
+- **Done — Flare (29 Dec):** Library tale *The Invitation* (EN/ES). Cover art open for Nova.
