@@ -190,6 +190,20 @@ for(const lang of ['es','en']){
   const late=structuredClone(early.state);late.time.elapsedMinutes=600;
   const joined=await run(late,t(lang,'I look around.','Miro alrededor.'));
   ok(mates.every(n=>!joined.state.npcs[n.id].offDuty&&seen.npcs.some(x=>x.id===n.id)),lang+' meeting happens when due at the inn');
+  // A direct reunion must not be rerouted by the narrator, nor override an established appointment.
+  const ask=t(lang,'We meet up with Valen and Orrin','Nos encontramos con Valen y Orrin');
+  const redirect=t(lang,'Nell says, "I cannot see either of them. Ask the keeper. Let us dance while we wait."','Nell dice: «No veo a ninguno de los dos. Preguntémosle al posadero. Mientras esperamos, vamos a bailar.»');
+  const tooEarly=await run(early.state,ask,redirect);
+  ok(mates.every(n=>tooEarly.state.npcs[n.id].offDuty)&&tooEarly.response.narration.includes('18:00')&&!/dance|bailar/.test(tooEarly.response.narration),lang+' clear appointment time instead of unrelated initiative: '+tooEarly.response.narration);
+  ok(tooEarly.record.calls.length===0&&tooEarly.state.time.elapsedMinutes===early.state.time.elapsedMinutes,lang+' no model call or implicit time skip');
+  const direct=await run(late,ask,redirect);
+  ok(mates.every(n=>!direct.state.npcs[n.id].offDuty)&&direct.response.narration.includes('Valen')&&direct.response.narration.includes('Orrin')&&!/dance|bailar|keeper|posadero/.test(direct.response.narration),lang+' first direct reunion at the inn, not the DM redirect: '+direct.response.narration);
+  ok(direct.record.calls.length===0&&direct.state.purse.bits===late.purse.bits,lang+' no extra call or charge');
+  const wrongPlace=structuredClone(late);delete wrongPlace.history.publicInn;
+  const wrong=await run(wrongPlace,ask,redirect);
+  ok(mates.every(n=>wrong.state.npcs[n.id].offDuty)&&wrong.response.narration.includes(host.venueName[lang])&&wrong.record.calls.length===0,lang+' the appointment does not move to another venue: '+wrong.response.narration);
+  const repeat=await run(direct.state,ask,redirect);
+  ok(mates.every(n=>!repeat.state.npcs[n.id].offDuty)&&repeat.record.calls.length===0&&!repeat.state.history.requestStall,lang+' repeating a confirmed reunion does not reopen it');
   const waited=await run(early.state,t(lang,'I wait until the girls arrive','Espero hasta que lleguen las chicas'));
   ok(waited.state.time.elapsedMinutes>=600&&mates.every(n=>!waited.state.npcs[n.id].offDuty),lang+' explicitly waiting advances to the appointment');
   const mentioned=await run(early.state,t(lang,'Valen and Orrin return tonight.','Valen y Orrin vuelven esta noche.'));

@@ -1,12 +1,18 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In progress — Nova, 29 Dec:** named group reunions in EN/ES, honour appointments and conclude the encounter. `nova/solo-group-reunions`.
+- **In review — Nova, 31 Dec:** authoritative bare named group reunions in EN/ES, honour appointments and avoid narrator detours. `nova/solo-group-reunions`.
+
 - **Merged — #345 — Nova, 29 Dec:** witnessed NPC preferences and ordinary routine continuity, without new prompts or calls. `nova/solo-npc-preferences`.
 - **Merged — #344 — Nova, 29 Dec:** personal everyday wishes voiced by present companions, remembered only when actually spoken. `nova/solo-npc-wishes`.
 - **Merged — #343 — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
 - **Merged — #341 — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.
 - **Merged — #337 — Nova, 29 Dec:** repair false improvised NPC names, assign stable household names and correct family quote attribution. `nova/solo-npc-identity`.
 
+- **Merged — Flare (29 Dec):** whatever the player states about their people in an aside is kept, and a request that fails twice is said plainly. Branch `flare/solo-kept-word`.
+- **Merged — Flare (29 Dec):** days of the adventure under the time in the HUD. Branch `flare/solo-days`.
+- **Merged — Flare (29 Dec):** Accounts tab in the journal: credit by place, work paid and until when, debts and movements. Branch `flare/solo-accounts`.
+- **Merged — Flare (29 Dec):** money left with a keeper is a real account that pays before the purse, and an aside about it is settled by the engine. Branch `flare/solo-tabs`.
+- **Merged — Flare (29 Dec):** whoever the player says is joining joins, the first time; and what they correct about a person is kept. Branch `flare/solo-meet-fix`.
 - **Merged — Flare (29 Dec):** one market for all of a player's ships; captains spread out, four more goods near Goldwind, and the figure shown is what each ship adds. Branch `flare/solo-ship-market`.
 - **Merged — Flare (29 Dec):** fair ships: wages by voyage, insured crossings, clean figures played out for a year, and nothing offered that would lose money. Branch `flare/solo-ship-fair`.
 - **Merged — Flare (29 Dec):** the captain proposes voyages with one tap, can take the ship trading alone and send home the profit, and may be somebody the player already knows. Branch `flare/solo-ship-master`.

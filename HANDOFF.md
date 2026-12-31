@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 31 Dec 2026 — Nova, direct group reunion (`nova/solo-group-reunions`)
+
+- Based on Flare's merged #353 tree, including the existing `meeting.mjs` and kept-word retry. The previous repair recognizes compound arrivals and feeds their confirmed presence to the GM; a bare, unequivocal group meetup now uses the existing local-meeting receipt instead, so a contradictory reply or new NPC initiative cannot replace that result.
+- `standaloneMeeting` requires a standalone EN/ES first-person meeting action naming two or more uniquely matched known people. It does not consume dialogue, questions, future plans, destination suffixes or subsequent actions. Those continue through existing paths. `settleNamedMeeting` reuses `comeBack`, `joinHere` and `localReceipt`; already present people stay, available people join, unavailable people are accounted for. A pending appointment is respected: time and named venue if known, with no automatic clock skip, transfer from another town, money, consent, or private-scene change. No new AI calls, prompts, loose truth filters, or state fields.
+- Regression fixtures are synthetic: the same group-meeting request and a GM that would redirect the player to ask the keeper and dance while waiting. Check first request, repeated request, early/late appointment, wrong venue, and mixed local/distant members. `server-meeting-check.mjs` 89 assertions; `server-presence-check.mjs` 309; `server-kept-word-check.mjs` 95. No production game, journal or live-model output accessed. A bare receipt is intentionally brief. All 164 non-browser checks passed, including the 1,800-turn truth soak (181 assertions); 827 rules and 476 character assertions, catalog, solo and campaign builds and staging preparation passed. The two focused scripts were rerun after final venue wording and regression additions. Connected Chromium/Worker and deploy remain for GitHub CI; no paid real-model test.
+
 ## 29 Dec 2026 — Nova, preferences that survive the conversation (`nova/solo-npc-preferences`)
 
 - Integrated #344 and Flare's #342 shared ship market; client cache key advanced to 115, preserving Flare's changes.
@@ -42,6 +48,50 @@
 - `truth.mjs` quarantines an unestablished improvised record bearing an exact invalid name and generic role: keep its ID and memory, remove it from the live cast and social list, discard its derived social activity and clear invalid focus. Preserve real unnamed actors, family, named people, party, agreements, bonds, possessions, contacts, debts, notes, ties, occupants, combat and explicit player history. A read-only view hides the ghosts on refresh; a normal turn persists the repair. No direct edits to private production saves, no deletion of journal entries. Protected ambiguous records require player confirmation.
 - `household.mjs`: stable save-local names from the reserved NPC pool for relatives whose actual names were not established, with their original role as an alias. Retain names already told; never create Atlas canon entries. Existing household visits get names on the next normal turn. The attribution path resolves explicitly named family roles or a narrow continuation where a parent speaks of their child and the child reacts afterward. No guessing absent people; unrelated or ambiguous dialogue stays as given.
 - No new AI calls, prompts, or required state fields. 38 new EN/ES assertions cover false names, protected real people, persistence, family naming and voice. All 153 non-browser Node checks passed (including 1,800-turn truth soak); the focused household and identity checks were repeated after the final small adjustments. Catalog and site preparation passed. Old transcript labels are not rewritten. Live model and production data remain untested.
+
+## 29 Dec 2026: Flare, a kept word (`flare/solo-kept-word`)
+
+Kafeii: make sure it does not happen again. The cause was wider than one name: of 23 ordinary things a player may state in an aside about their people ("Dessa is left-handed", "Nell y yo estamos casados"), 18 were answered "understood" and gone sixteen turns later. Now none are.
+
+- **`stated.mjs`:** a plain statement in an aside about somebody of the save, or the player's own character, goes to the notebook by itself, with one line saying so. It can be read and removed in the Journal. Questions, wishes, orders for the scene, conditions, and whatever the engine counts (coins, things, hours, places, who is here) are not facts and keep their own repairs. Nothing said aloud in the story is kept this way.
+- Room for 100 notes of the player's (was 40); a full notebook is said, never silent. The GM is now given the notes about whoever is present, not only whoever is named.
+- **Asked twice:** if whoever is named could come, they come, however it was worded. For anything else the engine did not manage, it says so itself, once, with a way out. Ordinary talk never triggers it.
+- Nova: please do not answer an aside with a promise to remember; the server's line already says what is kept. No prompt text, model or budget change.
+- Tests: `server-kept-word-check.mjs`, with a GM that always says "understood" and never helps. Not measured with the real model.
+
+## 29 Dec 2026: Flare, days of the adventure (`flare/solo-days`)
+
+- The HUD shows, under the time, the day of the adventure and how many days have passed (`#hudDays`, from `clock.dayOfStory`). Client only.
+
+## 29 Dec 2026: Flare, Accounts in the journal (`flare/solo-accounts`)
+
+- New journal tab, Cuentas / Accounts: credit by house and place, work paid and until which day, hired services, debts, and the last 40 movements. Client in `renderAccounts`, view in `playerView().accounts` and `.credit`.
+- `server/lib/accounts.mjs`: optional `state.accounts {wages,log}`, validated; older saves open with an empty tab.
+- Wages are read in the story for one person or several ("1 Ancla a cada una … por un mes de trabajo") and paid all or nothing. Before, "each" charged one share to a single bill. An amount that could be shared either way moves nothing and asks.
+- "(hoy le pagué a X y a Y un mes de trabajo)" records without charging, and repeating it does not add time. A new real payment extends the time.
+- Wages promised ("te voy a pagar…") were charged on the spot as a month of rent; work is no longer read as rent or as goods from a stall (`readWork`, `wagesPromised`). Somebody already paid is not hired and charged by the day on top.
+- The GM sees `wages.paid` with the days left for whoever is present.
+- An NPC memory no longer says "Received undefined Bits".
+- Check: `node solo/tests/server-accounts-check.mjs`.
+
+## 29 Dec 2026: Flare, real accounts with keepers (`flare/solo-tabs`)
+
+- Credit left with an innkeeper lived only in the prose: the GM honoured it in words and the table charged the purse again. `server/lib/tabs.mjs` makes it state: `state.tabs [{npc,name,placeId,bits,turn}]`, optional, at most 12. Older saves are unchanged.
+- Opened by leaving coins on account, by the keeper stating a balance after at least that much was really paid to the house in the last turns, or by the player's aside. No model decides an amount.
+- It pays before the purse for what that keeper sells: food at the table, meals, a room, a service (`coverByTab`, an allow-list of effect reasons). Wagers, tips, gifts, market clothes, passages and debts stay on the purse.
+- An aside about credit is a free local receipt: it sets the balance, returns coins already charged at the current table once, or says plainly that no credit is on record.
+- New effect `credit_back` pays out only the exact recorded balance; `bits` still refuses any positive amount.
+- The GM sees `credit.accounts`; the purse panel shows it. Known limit: a button's "purse too small" check does not count credit.
+- Check: `node solo/tests/server-tabs-check.mjs`.
+
+## 29 Dec 2026: Flare, asked three times, and forgotten corrections (`flare/solo-meet-fix`)
+
+Kafeii wrote "nos encontramos con X y Y en el salón" three times and somebody present kept proposing to wait; and a correction about whether a person is a woman was answered "understood" and lost.
+
+- **`meeting.mjs`:** who the player says is joining, joins, in the same turn. Before, only "me reúno con" was read: 16 of 19 ordinary ways of saying it failed in Spanish, 8 of 9 in English; now none of those do. Questions, plans for later, memories and quoted speech bring nobody. As a private note it is settled at once and free. Somebody in another town or at sea does not walk in: the player is told where they are.
+- **`known-as.mjs`:** "X es mujer / X is a man", in a note or as narration, is kept on the person (`npc.knownAs`, this save only, validated) and sent every turn as `conversation.genders`, above lore, roles and earlier lines. Corrections still in the save's recent asides are recovered. A slip in finished prose is mended only where the pronoun cannot be anybody else's.
+- Nova: when `conversation.genders` is present, it wins over the lore passage. No prompt text, model or budget change. The Atlas is not touched.
+- Tests: `server-meeting-check.mjs`. Not measured with the real model.
 
 ## 29 Dec 2026: Flare, one market for all of a player's ships (`flare/solo-ship-market`)
 
