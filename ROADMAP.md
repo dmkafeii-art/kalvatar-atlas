@@ -1,6 +1,8 @@
 # ROADMAP.md: what's next for the Living Atlas
 
-- **In review — Nova, 29 Dec:** witnessed NPC preferences and ordinary routine continuity, without new prompts or calls. `nova/solo-npc-preferences`.
+- **In review — Nova, 31 Dec:** authoritative bare named group reunions in EN/ES, honour appointments and avoid narrator detours. `nova/solo-group-reunions`.
+
+- **Merged — #345 — Nova, 29 Dec:** witnessed NPC preferences and ordinary routine continuity, without new prompts or calls. `nova/solo-npc-preferences`.
 - **Merged — #344 — Nova, 29 Dec:** personal everyday wishes voiced by present companions, remembered only when actually spoken. `nova/solo-npc-wishes`.
 - **Merged — #343 — Nova, 29 Dec:** witnessed NPC-to-NPC tone, disagreements and independent reconciliation, without invented relationship changes. `nova/solo-npc-emotional-life`.
 - **Merged — #341 — Nova, 29 Dec:** distinct save-local voices and grounded NPC-to-NPC exchanges in quiet public scenes. `nova/solo-npc-social-life`.

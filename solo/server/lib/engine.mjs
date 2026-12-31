@@ -25,7 +25,7 @@ import { namedAgain, storyTrip, pendingTrip, leavesTrip, comesAlong, waitsFor, o
 import { claimedTies, claimedHome, HISTORY } from './claims.mjs';
 import { wantOf } from './wants.mjs';
 import { readTreat } from './treats.mjs';
-import { meets } from './meeting.mjs';
+import { meets, standaloneMeeting } from './meeting.mjs';
 import { statedFacts } from './stated.mjs';
 import { daysLeft, logMove, paidAhead, readWagePaid, readWagePay, readWork, setWage } from './accounts.mjs';
 import { keeperBalance, paidHere, payFromTab, readDeposit, readTabNote, setTab, tabText, tabWith } from './tabs.mjs';
@@ -3711,6 +3711,33 @@ export function createEngine({ world, scenarios = [] }) {
     const next=structuredClone(state),people=group.map(n=>next.npcs[n.id]),many=people.length>1;joinHere(next,people);next.history.turns++;
     return localReceipt(state,next,'party:meet',{label:textOf({en:'Correct who is here',es:'Corrige quién está aquí'},state.language),fact:{en:joinedNames(people,'en')+(many?' are':' is')+' here with you now.',es:joinedNames(people,'es')+(many?' ya están':' ya está')+' aquí contigo.'}},'look','local-meeting');
   }
+  // A plain named group reunion is an engine receipt, not a fresh invitation for the GM to redirect the player.
+  function settleNamedMeeting(state,group){
+    const next=structuredClone(state),near=new Set(comeBack(state).map(n=>n.id)),present=new Set(npcsHere(state).map(n=>n.id));
+    const ready=[],blocked=[];
+    for(const n of group){
+      if(present.has(n.id))continue;
+      const at=n.offDuty?.appointment?n.offDuty:null;
+      if(!near.has(n.id)){
+        const place=world.entry(n.offDuty?.placeId||n.placeId)?.title;
+        blocked.push({en:n.name.en+(place?' is not available here (last known place: '+place.en+').':' is not available here.'),es:n.name.es+(place?' no está disponible aquí (último lugar conocido: '+place.es+').':' no está disponible aquí.')});
+      }else if(at?.spot&&at.spot!==spotOf(state)){
+        const venue=next.npcs[at.spot.split('|').at(-1).replace(/^at:/u,'')]?.venueName;
+        blocked.push({en:n.name.en+' is due to meet you at '+(venue?.en||'the agreed meeting place')+', not here.',es:n.name.es+' tiene la cita en '+(venue?.es||'el lugar acordado')+', no aquí.'});
+      }else if(at&&at.until>state.time.elapsedMinutes){
+        const c=clockOf({...state,time:{...state.time,elapsedMinutes:at.until}}).time,h=String(c.hour).padStart(2,'0')+':'+String(c.minute).padStart(2,'0');
+        blocked.push({en:n.name.en+' is not due until '+h+'. You can wait for the agreed meeting.',es:n.name.es+' no llega hasta la hora acordada, '+h+'. Puedes esperar a la cita.'});
+      }else ready.push(next.npcs[n.id]);
+    }
+    joinHere(next,ready);
+    const here=group.filter(n=>present.has(n.id)||ready.some(x=>x.id===n.id));
+    const fact={en:[],es:[]};
+    if(here.length){const many=here.length>1;fact.en.push(joinedNames(here,'en')+(many?' are':' is')+' here with you now.');fact.es.push(joinedNames(here,'es')+(many?' ya están':' ya está')+' aquí contigo.');}
+    for(const line of blocked)for(const l of ['en','es'])fact[l].push(line[l]);
+    delete next.history.requestStall;
+    next.history.turns++;
+    return localReceipt(state,next,'party:meet',{label:state.language==='es'?'Reunirse con el grupo':'Meet the group',fact:{en:fact.en.join(' '),es:fact.es.join(' ')}},'look','local-meeting');
+  }
   const keeperNow=state=>activeInn(state)||publicKeeper(state);
   const moved=(state,kind,npc,bits,turn)=>logMove(state,kind,npc,bits,turn,clockOf(state).dayOfStory);
   const wageUntil=(state,row,l)=>row.until==null?'':(l==='es'?', hasta el día ':', until day ')+(clockOf(state).dayOfStory+daysLeft(state,row));
@@ -4152,6 +4179,8 @@ export function createEngine({ world, scenarios = [] }) {
     // "Nos encontramos con ellos": said as a fact, in the story or in a note, it is one.
     let justJoined=[],cannotJoin=[];
     if(!resume&&['free','direction'].includes(action.type)&&state.status==='active'&&!state.pendingCheck&&!inFight(state)&&!lawStop(state)&&!privateScene(state)){
+      const namedGroup=action.type==='free'&&!privateInput?.outOfCharacter.length?standaloneMeeting(action.text,Object.values(state.npcs).filter(n=>n.met&&!n.unnamed&&!n.shopKind)):[];
+      if(namedGroup.length)return settleNamedMeeting(state,namedGroup);
       let joining=meets(action.text,comeBack(state),state.time.elapsedMinutes);
       // Asked for a second time in other words that were not understood: whoever is named and can come, comes.
       if(!joining.length&&action.type==='free'&&!/[?¿]/u.test(action.text)&&!privateInput?.outOfCharacter.length){const again=repeatedRequest(state,splitPlayerInput(action.text),action);if(again?.count>=2&&again.ask?.act==='meet'&&notAnAct(action.text)!=='negation')joining=comeBack(state).filter(n=>namesIn(folded(action.text),n));}

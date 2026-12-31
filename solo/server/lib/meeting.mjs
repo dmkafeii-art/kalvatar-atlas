@@ -22,3 +22,17 @@ export function meets(text, people, elapsed = 0) {
   }
   return people.filter(n => out.has(n.id));
 }
+
+// A bare, unambiguous meeting with several known people needs no improvisation.
+// Do not consume dialogue, a destination, a second action, or a future plan.
+export function standaloneMeeting(text, people) {
+  const line = fold(String(text || '').trim().replace(/^\*([^*]+)\*$/u, '$1')).replace(/[.!]+$/u, '').trim();
+  const m = line.match(/^(?:(?:me|nos) (?:encuentro|encontramos|reuno|reunimos|junto|juntamos) con|(?:i|we) meet(?: up)?(?: with)?) (.+)$/u);
+  if (!m) return [];
+  const names = m[1].split(/,? (?:y|e|and)(?: con| with)? |, /u);
+  if (names.length < 2) return [];
+  const group = names.map(name => people.filter(n => called(n).includes(name)));
+  if (group.some(matches => matches.length !== 1)) return [];
+  const unique = [...new Set(group.map(matches => matches[0]))];
+  return unique.length === names.length ? unique : [];
+}

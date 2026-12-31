@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 31 Dec 2026 — Nova, direct group reunion (`nova/solo-group-reunions`)
+
+- Based on Flare's merged #353 tree, including the existing `meeting.mjs` and kept-word retry. The previous repair recognizes compound arrivals and feeds their confirmed presence to the GM; a bare, unequivocal group meetup now uses the existing local-meeting receipt instead, so a contradictory reply or new NPC initiative cannot replace that result.
+- `standaloneMeeting` requires a standalone EN/ES first-person meeting action naming two or more uniquely matched known people. It does not consume dialogue, questions, future plans, destination suffixes or subsequent actions. Those continue through existing paths. `settleNamedMeeting` reuses `comeBack`, `joinHere` and `localReceipt`; already present people stay, available people join, unavailable people are accounted for. A pending appointment is respected: time and named venue if known, with no automatic clock skip, transfer from another town, money, consent, or private-scene change. No new AI calls, prompts, loose truth filters, or state fields.
+- Regression fixtures are synthetic: the same group-meeting request and a GM that would redirect the player to ask the keeper and dance while waiting. Check first request, repeated request, early/late appointment, wrong venue, and mixed local/distant members. `server-meeting-check.mjs` 89 assertions; `server-presence-check.mjs` 309; `server-kept-word-check.mjs` 95. No production game, journal or live-model output accessed. A bare receipt is intentionally brief. All 164 non-browser checks passed, including the 1,800-turn truth soak (181 assertions); 827 rules and 476 character assertions, catalog, solo and campaign builds and staging preparation passed. The two focused scripts were rerun after final venue wording and regression additions. Connected Chromium/Worker and deploy remain for GitHub CI; no paid real-model test.
+
 ## 29 Dec 2026 — Nova, preferences that survive the conversation (`nova/solo-npc-preferences`)
 
 - Integrated #344 and Flare's #342 shared ship market; client cache key advanced to 115, preserving Flare's changes.

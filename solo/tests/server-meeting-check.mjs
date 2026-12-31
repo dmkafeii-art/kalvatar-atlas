@@ -4,7 +4,7 @@ import { E, party } from './truth-soak.mjs';
 import { makeCounter } from './server-helpers.mjs';
 import { diceRoller } from '../server/lib/rng.mjs';
 import { validateState } from '../server/lib/state.mjs';
-import { meets } from '../server/lib/meeting.mjs';
+import { meets, standaloneMeeting } from '../server/lib/meeting.mjs';
 import { mendPronouns, readKnownAs } from '../server/lib/known-as.mjs';
 const counter = makeCounter(), ok = counter.assert, L = (l, en, es) => l === 'es' ? es : en, P = [{ id: 'd', name: { en: 'Dessa Quill', es: 'Dessa Quill' } }, { id: 'm', name: { en: 'Marlow Penn', es: 'Marlow Penn' } }];
 let tells = 'The lamps are lit.', calls = 0;
@@ -14,6 +14,9 @@ const with_ = s => s.party.companions.filter(id => !s.npcs[id].offDuty && s.npcs
 // Everybody named joins; plans, questions, memories, refusals and words said aloud bring nobody.
 for (const t of ['nos encontramos con Dessa y Marlow en el salón', 'nos reunimos con Dessa y Marlow', 'llegan Dessa y Marlow', 'Dessa y Marlow entran al salón', 'esperamos a que lleguen Dessa y Marlow', 'nos juntamos con Dessa y con Marlow', 'saludamos a Dessa y a Marlow', '(Dessa y Marlow están aquí con nosotros)', 'Quiero que nos encontremos con Dessa y Marlow', 'we meet up with Dessa and Marlow', 'Dessa and Marlow arrive', 'we find Dessa and Marlow at a table', 'we wait for Dessa and Marlow', 'Here come Dessa and Marlow'])
   ok(meets(t, P).length === 2, 'both: ' + t + ' → ' + meets(t, P).map(n => n.id));
+for (const t of ['nos encontramos con Dessa y Marlow', '*Nos reunimos con Dessa Quill y Marlow Penn.*', 'we meet up with Marlow and Dessa', 'I meet Dessa and Marlow']) ok(standaloneMeeting(t,P).length===2,'standalone group: '+t);
+for (const t of ['nos encontramos con Dessa y Marlow en el salón', 'mañana nos encontramos con Dessa y Marlow', '¿nos encontramos con Dessa y Marlow?', 'nos encontramos con Dessa y Marlow y les pago', '"Nos encontramos con Dessa y Marlow"', 'nos encontramos con Dessa y Desconocida', 'nos encontramos con Dessa y Dessa']) ok(!standaloneMeeting(t,P).length,'not a standalone group: '+t);
+ok(!standaloneMeeting('nos encontramos con Dessa y Marlow',[...P,{id:'d2',name:{en:'Dessa Reed',es:'Dessa Reed'}}]).length,'ambiguous first name is not resolved locally');
 ok(meets('nos encontramos con Marlow', P).map(n => n.id).join() === 'm' && meets('Dessa llega y Marlow no', P).length === 0, 'only who is named');
 for (const t of ['¿Nos encontramos con Dessa y Marlow?', 'Mañana nos encontramos con Dessa', 'Más tarde nos reunimos con Dessa y Marlow', 'Si llegan Dessa y Marlow, avísame', 'No esperamos a Dessa', '"Nos encontramos con Dessa en el salón"', 'Recuerdo cuando llegan Dessa y Marlow', 'Dessa y Marlow se van de compras', 'Hablo de Dessa con Nell', 'Tomorrow we meet Dessa', 'Are Dessa and Marlow here?', 'I think about Dessa', 'We leave without Dessa', "We don't wait for Dessa", 'esta noche nos encontramos con Dessa y Marlow en la posada'])
   ok(!meets(t, P).length, 'nobody: ' + t + ' → ' + meets(t, P).map(n => n.id));
@@ -33,6 +36,8 @@ for (const lang of ['es', 'en']) {
   // In another town: not waited for in vain.
   const far = structuredClone(away), d = Object.values(far.npcs).find(n => n.name.en === 'Dessa Quill'); d.placeId = 'silverport'; d.siteId = null; d.offDuty.placeId = 'silverport'; tells = 'The lamps are lit.';
   const no = await play(validateState(far, E.world), L(lang, 'we meet up with Dessa', 'nos encontramos con Dessa')); ok(with_(no.state) === 'Nell' && /Silverport|Plata/.test(no.response.narration), lang + ' and it says where she is: ' + no.response.narration);
+  const partial=await play(far,L(lang,'we meet up with Dessa and Marlow','nos encontramos con Dessa y Marlow'));
+  ok(with_(partial.state)==='Marlow,Nell'&&calls===0&&/Silverport|Plata/.test(partial.response.narration)&&/Marlow/.test(partial.response.narration),lang+' locally available person joins, distant person is accounted for: '+partial.response.narration);
   // Who she is: kept, told every turn, free as a note.
   const told = await play(met.state, L(lang, '(Dessa is a woman)', '(Dessa es mujer)')), id = Object.values(told.state.npcs).find(n => n.name.en === 'Dessa Quill').id; ok(told.state.npcs[id].knownAs === 'f' && calls === 0, lang + ' noted: ' + told.response.narration);
   let s = told.state; for (let i = 0; i < 14; i++) s = (await play(s, L(lang, '"A fine evening."', '"Qué buena noche."'))).state; ok(s.npcs[id].knownAs === 'f' && /Dessa Quill: she/.test(dm.seen.conversation.genders?.people) && /Dessa Quill: she/.test(dm.asked?.conversation?.genders?.people || dm.seen.conversation.genders.people), lang + ' fourteen turns later the GM still has it');
