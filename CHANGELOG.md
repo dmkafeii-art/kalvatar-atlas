@@ -2,7 +2,7 @@
 
 ## 2027-01-01
 
-- The Faewild, rewritten: one story told once, from the four rules at the door to whose rules they were. Same canon. (Flare, at Kafeii's request)
+- The Faewild, rewritten: a very polite guide shows you around, and there is a fifth rule. Same canon. (Flare, at Kafeii's request)
 
 ## 2026-12-18
 

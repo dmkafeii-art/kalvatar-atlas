@@ -3,7 +3,8 @@
 ## 2027-01-01, Flare: The Faewild rewritten
 
 - `faewild` rewritten in both languages at Kafeii's request: narrative, no repeated lines, eight sections plus the untouched secrets. Title, aliases, facts and related are unchanged. `entries.json` v192, `pack2` v196 / v204, `app.js` v342.
-- Colour added by Flare, not yet read by Kafeii: what each of the three counts is for, the fae meeting the first raiders with fruit, names given freely before the war, and the fae making the four rules for their own children.
+- The entry is told by an unnamed fae of Spring, one of the children hidden in the war. The narrator gives no sign of it until “We went out to meet them with fruit” in The Orka War; keep “we” for the fae out of the sections before that (the one “remind us” is deliberate).
+- By Flare, not yet read by Kafeii: the narrator, the fifth rule, the fruit, names given freely before the war, the children told the noise was part of the game, and the four rules being taught to fae children first.
 
 ## 2026-12-29, Nova: Albion Tempest — official art and gallery
 
