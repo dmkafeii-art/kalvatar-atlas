@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-01
+
+- The Faewild, rewritten: one story told once, from the four rules at the door to whose rules they were. Same canon. (Flare, at Kafeii's request)
+
 ## 2026-12-18
 
 - Campaigns: a discovery preset for Our Way to the Top!, offered when charting a campaign. (Flare, at Kafeii's request)

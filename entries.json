@@ -4616,80 +4616,89 @@
   "category": "culture",
   "region": "Beyond the Veil",
   "subtitle": "The far side of the Veil, where every word is a bargain",
-  "summary": "Beyond the Veil, names, debts, and promises carry a weight no visitor should underestimate.",
+  "summary": "Every child in the islands learns four rules for a country most of them will never see. They learn them at the door, with one arm in a coat, and nobody mentions whose rules they were first.",
   "sections": [
    {
-    "title": "Rules every child hears",
+    "title": "Four rules at the door",
     "paragraphs": [
-     "Never give your true name. Never say thank you, because it acknowledges a debt. Never accept a gift you cannot repay. Count a bargain three times before agreeing."
+     "Never give your true name. Never say thank you. Never accept a gift you cannot repay. Count a bargain three times before you agree to it.",
+     "Island children have these by heart before they can tie a decent knot. They recite them to a grandmother who will not lift the latch until she has heard all four.",
+     "Each one closes a particular trap. A name, once given, can be used. Thanks admits that something is owed. A gift with no price on it has a price, and you will hear it later. As for the counting, the grandmothers say the first count is for what was said, the second is for what was left out, and the third is for the look on the other party’s face.",
+     "Ask her where the rules come from and she will tell you to button your coat."
     ]
    },
    {
-    "title": "Tides and debts",
+    "title": "Crossing over",
     "paragraphs": [
-     "The Veil grows thin at the King Tide. Fae bargains come due during the Still Days, and Krysta does nothing across the threshold. Preparation is useful; careless certainty is not."
+     "You will probably not see a door. You will be walking home through wet leaves, and there will be blossom on your sleeve.",
+     "That is a thin place, where the Veil between the islands and the Faewild has worn through. Most of them stay quiet for lifetimes. They are busiest at the King Tide, when the Veil is thinnest, and in the Still Days, when every bargain struck with the fae falls due and they come across to collect.",
+     "A few steps further on, the lamp in your hand goes out. Krysta does nothing over there. The finest stone in Goldwind becomes a piece of glass, and any spell it was holding stays shut inside until you bring it home.",
+     "Getting home is the difficulty. One night across the Veil may cost you one night, or it may cost you a season. People have come back with the bread in their satchel still soft, and had to be told which of the tall strangers in the kitchen were their children."
     ]
    },
    {
-    "title": "In the islands",
+    "title": "Where the seasons live",
     "paragraphs": [
-     "Everyone knows the rules:",
-     "Summer, the Burning Crown, under Pyraxis, the Unbowed Flame.",
-     "Autumn, the Red Harvest, under Vael Mournthorn, the Crimson Reaper-King.",
-     "Winter, the Long Silence, under Morthryn, the Pale Empress of Air and Ending, whose Court exiled the Frost Elves.",
-     "Spring, the First Bloom, under Aoifel, the Green Laugh.",
-     "The Unbound, who belongs to no court, and whom the four courts fear."
+     "In the islands, the seasons come to you. In the Faewild they stay where they are, and you do the walking. The country is round as a wheel and cut into four quarters. Each belongs to a Court, and each has one season, all year."
+    ],
+    "list": [
+     "**Spring, the First Bloom.** It is always the first warm morning. The paths of the Laughing Garden move when you look away, and guests leave their shoes at the gate by order of the Queen: Aoifel, the Green Laugh.",
+     "**Summer, the Burning Crown.** The sun has never set on the Noonhold, so nobody there has found a reason to leave the table. Pyraxis, the Unbowed Flame, rules a Court of knights who gild their scars and consider a duel a compliment.",
+     "**Autumn, the Red Harvest.** It is the last warm week, and the Red Orchards never finish dropping their fruit. The halls among the trees are counting-rooms. Vael Mournthorn, the Crimson Reaper-King, knows what everything in them is worth, and that includes the visitors.",
+     "**Winter, the Long Silence.** It is the hour before dawn, and snow is falling indoors. Nobody in the Pale Hall raises a voice. Morthryn, the Pale Empress of Air and Ending, will keep her word to you exactly, so listen to exactly what she said."
     ]
    },
    {
-    "title": "The shape of the Faewild",
+    "title": "The tree in the middle",
     "paragraphs": [
-     "The Faewild is round, and the four Courts share it like a cake cut in four: Spring's country, Summer's, Autumn's, and Winter's, each a quarter, each wearing its season.",
-     "The four cuts are the borders, and each is named for the handover made across it: the Bright March, the Settling, the Closing, and the Thaw. All four run in from the edge and meet at the center.",
-     "At the center stands the Grandfather, a tree so large that it is a country of its own, and the fae believe every one of them came from it. The Turn changes hands under its branches. It has been barely alive since the war, and with the pearls gone, keeping it alive is the one thing the four Courts truly agree on.",
-     "Around the four countries runs a ring, and the ring is the Veil: from the inside, a limbo between the Faewild and the waking world. No Court rules it. It is the Unbound's country.",
-     "From the limbo there is a road to every plane and every reality there is. You have to know the way, and very few do. It is the most dangerous road there is."
+     "Four borders divide the Courts, each named for the way the year is handed across it: the Bright March, the Settling, the Closing, and the Thaw. A traveler at the Thaw can have snow down the collar and grass between the toes. Follow any of them inward and you come to the Grandfather, a tree so large that it counts as a country. The fae believe every one of them came from it.",
+     "Four times a year, two sovereigns who would rather not meet stand under its branches, close enough to touch. One of them is holding a sphere the size of an apple, with a season inside it. It goes from bare hand to bare hand. In a field in the Heartland, a farmer looks up, sniffs, and says the weather has turned.",
+     "The Grandfather has been barely alive since the war. The Courts quarrel over borders, debts, and the length of every winter. When the tree needs them, all four come."
     ]
    },
    {
-    "title": "The people there",
+    "title": "The road around the edge",
     "paragraphs": [
-     "The folk of the Faewild are the fae: the lords of the four Courts, the small folk, the changelings, and the ones who answer to nobody. They have a page of their own."
+     "From the islands, the Veil is a border nobody can find. From the other side it is a place, a ring of limbo right around the four Courts, and you can walk out into it.",
+     "No Court rules there. One person is at home in it: the Unbound, who belongs to no season, and who frightens the sovereigns of all four.",
+     "Somewhere in that ring is the beginning of a road to every plane and every reality there is. None of them is marked. Very few travelers have ever known the way, and no road anywhere is more dangerous."
     ]
    },
    {
     "title": "The Orka War",
     "paragraphs": [
-     "The old tales say the fae were gentle once. They lived in the Faewild as they do now, in four seasons, but there were no thrones, no knights, and no ledgers of debt. Nobody led, because nothing needed leading. Their bargains had no blood in them.",
-     "In the waking world, the south of the islands belonged to the Orka, an empire of orcs greater than anything that has stood since. The Orka wanted more than strength could win, and bought it from daemons, one mask at a time. As the daemons grew stronger, they opened ways into the Faewild, and the Orka went through them for slaves and for sacrifices.",
-     "A fae is the richest offering a daemon can be given. There is more in one of them to burn, and fae magic makes it far easier for a daemon to take shape in the world. The raids did not stop. For a people who had never fought a war, it was a slaughter.",
-     "Two of them were the first to stand up and say, follow me. Pyraxis gathered the fae of Summer and taught them to fight. Vael Mournthorn gathered the fae of Autumn and counted what it would cost. That is how the Faewild came to have sovereigns at all.",
-     "They also sent word to their cousins in the waking world: the elves. There were few elves in the islands before then. They came in numbers, and took the war to the Orka on their own ground. Mortal histories remember only that half of it, and call it the War of the Courts. The fae call the whole of it the Orka War.",
-     "It lasted for ages, and it was not won. It was ended. The first Queen of Spring, the Court everyone had taken for the weakest, gave her life to raise the Veil, so that no daemon would ever again walk into the Faewild as easily as through a door. The elves, who could not beat an enemy willing to pay the daemons' price, withdrew. The Orka were left with nothing to raid and nobody to conquer, and the masks finished eating them.",
-     "Ask a fae who won the Orka War and you will get four answers, and none of them is “we did.”"
+     "The fae were gentle once. Of everything in the old tales, it is the part islanders find hardest to believe.",
+     "They had their four seasons, as they do now, and nobody ruled any of them. There were no thrones, no knights, and no ledgers. A bargain was a thing you did for the pleasure of it, the way children trade shells.",
+     "In the waking world, the south of the islands belonged to the Orka, an empire of orcs greater than anything that has stood since. The Orka bought their power from daemons, one mask at a time, and daemons expect to be paid. As they grew stronger they tore ways into the Faewild, and found that a fae was the richest thing anyone could offer them. There is more in one of them to burn.",
+     "So the Orka went through, for slaves and for sacrifices. The fae had never fought anyone. The tales say they came out to meet the first raiders with fruit.",
+     "Two of them stood up. Pyraxis taught the fae of Summer to fight. Vael Mournthorn gathered Autumn, counted what fighting would cost, and fought. That is where the thrones come from. Word went out to their cousins in the waking world, the elves, who came to the islands in numbers and took the war to the Orka on their own ground. Mortal histories remember only that half of it, and call it the War of the Courts.",
+     "It lasted for ages. Nobody expected much of Spring, which hid the children and kept the old games going in the dark, so there would be something else to listen to.",
+     "It was Spring’s first Queen who ended it. Her name was Onwen. She gave her life, and the Veil went up.",
+     "The Orka were left with nothing to raid. The elves, who could not beat an enemy willing to pay a daemon’s price, withdrew. The masks ate what remained.",
+     "Ask a fae who won and you will get four answers, and none of them is “we did.”"
     ],
     "table": {
-     "caption": "What each Court did in the war",
+     "caption": "What the war made of each Court",
      "headers": [
       "Court",
-      "In the war"
+      "What became of it"
      ],
      "rows": [
       [
        "Summer",
-       "Pyraxis was the first to raise a banner. Summer fought hardest and bled most. It went into the war a Court of poets and pageants and came out a Court of knights, and every scar in the Noonhold is counted from then."
+       "It went in a Court of poets and pageants and came out a Court of knights. It fought hardest and bled most, and every scar in the Noonhold is counted from then."
       ],
       [
        "Autumn",
-       "Vael Mournthorn led his people from the first raid, and kept the count of what the war cost. The ledger in the Halls of the Last Bargain has a page for every fae who fell, and he has read all of them."
+       "The ledger in the Halls of the Last Bargain has a page for every fae who fell. Vael Mournthorn has read all of them."
       ],
       [
        "Winter",
-       "The only Court that ever matched the Orka for ferocity. One part of it went too far, killing fae as well as orcs, and was cast out of the Faewild for good: the forebears of the Frost Elves. Winter's first King left the Pale Hall soon after and has not been seen since. The other Courts resent Winter for all of it, and know what they owe it."
+       "The only Court that ever matched the Orka for ferocity. Part of it went too far, and killed fae as well as orcs. Those were cast out for good, and the Frost Elves descend from them. Winter’s first King left the Pale Hall soon after and has not been seen since. The other Courts resent Winter for all of it, and know what they owe it."
       ],
       [
        "Spring",
-       "Taken for the weakest Court, because it would not change. It hid the children and kept the old games going in the dark. Then its first Queen, Onwen, gave her life to raise the Veil. The Court is called the First Bloom for her."
+       "Everyone had taken it for the weakest, because it would not change. It still plays the games it played before the war. The Court is called the First Bloom for Onwen."
       ]
      ]
     }
@@ -4698,15 +4707,23 @@
     "title": "What the war left behind",
     "paragraphs": [],
     "list": [
-     "The Veil. It is not a wall the world was born with. Onwen of Spring made it with her life, and it is why a daemon can no longer walk into the Faewild as through a door.",
-     "The thrones. Before the war no fae ruled another. Pyraxis and Vael Mournthorn still sit where they first stood up. Spring and Winter have had to find new Queens.",
-     "The pearls. Each Court once had a pearl that held its season. The Orka broke or carried off all four.",
-     "The thin places. Many of them are scars, where the daemons tore their way in and the Veil healed badly. The Sacred Flame of Jakupur still hunts the worst of them.",
-     "The split. Seelie and Unseelie are two answers to this one war: “We need not become the Orka to defeat them,” and “Mercy nearly ended us. No more.”",
-     "The rules. Never give your name, count every bargain: the manners of the fae hardened into law when a careless word could cost a Court.",
-     "The warped. Goblinoid hosts that went into the Faewild with the Orka were caught there when the Veil rose, and are still there.",
-     "The elves of the islands. They came as allies and cousins. Most withdrew when the war ended, and House Caelvaron descends from those who stayed.",
-     "Golgarma, and the other drowned and daemon-haunted cities of the south, which are what the Orka left."
+     "**The thrones.** Pyraxis and Vael Mournthorn still sit where they first stood up. Spring and Winter are each on their second sovereign.",
+     "**The lost pearls.** Each Court once had a pearl that held its season, and the year needed no handing over. The Orka broke or carried off all four. The sphere that passes under the Grandfather is the last of its kind.",
+     "**The scars.** Many thin places are old wounds, where the daemons forced their way in and the ground healed badly. The Sacred Flame of Jakupur still hunts the worst of them.",
+     "**The argument.** Seelie and Unseelie are two answers to this one war: “We need not become the Orka to defeat them,” and “Mercy nearly ended us. No more.” You can hear both at the same table.",
+     "**The warped.** Goblinoid hosts marched into the Faewild beside the Orka and were on the wrong side when the way closed. Their descendants are still there.",
+     "**The elves of the islands.** Most went home when the fighting stopped. House Caelvaron descends from those who stayed.",
+     "**The dead cities.** Golgarma and the other drowned, daemon-haunted ruins of the south. The masks are still down there."
+    ]
+   },
+   {
+    "title": "Whose rules they were",
+    "paragraphs": [
+     "The war left one more thing, and it is the only one that reached every house in the islands.",
+     "In the gentle days a name was a thing you gave away on meeting. Then came the years when a careless word could cost a Court, and the manners of the fae hardened into law. Keep your name. Owe nobody. Take nothing you can’t repay. Count it again.",
+     "The fae made the four rules, and they made them for their own children.",
+     "Tonight, in some kitchen on the Heartland side, a child with one arm in a coat is getting through the last of them. The old woman at the door thinks she is teaching it to beware of the fae.",
+     "She hears all four. Then she lifts the latch."
     ]
    },
    {

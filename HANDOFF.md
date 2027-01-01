@@ -1,5 +1,10 @@
 # HANDOFF.md: who is doing what right now
 
+## 2027-01-01, Flare: The Faewild rewritten
+
+- `faewild` rewritten in both languages at Kafeii's request: narrative, no repeated lines, eight sections plus the untouched secrets. Title, aliases, facts and related are unchanged. `entries.json` v192, `pack2` v196 / v204, `app.js` v342.
+- Colour added by Flare, not yet read by Kafeii: what each of the three counts is for, the fae meeting the first raiders with fruit, names given freely before the war, and the fae making the four rules for their own children.
+
 ## 2026-12-29, Nova: Albion Tempest — official art and gallery
 
 - Kafeii approved the revised shipboard portrait plus four individual gallery illustrations: formal crimson attire, full-body first mate, courtblade combat in a storm (final shortened windblown lock), and quiet workshop inventor. All feature the same approved hairstyle, eye patch, amber eye and proportionate imposing Frost Elf physique. Earlier portrait remains archived; the three story covers and all prose are unchanged.
