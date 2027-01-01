@@ -1,5 +1,11 @@
 # HANDOFF.md: who is doing what right now
 
+## 2027-01-01, Flare: The Faewild rewritten
+
+- `faewild` rewritten in both languages at Kafeii's request: narrative, no repeated lines, eight sections plus the untouched secrets. Title, aliases, facts and related are unchanged. `entries.json` v192, `pack2` v196 / v204, `app.js` v342.
+- The entry is told by an unnamed fae of Spring, one of the children hidden in the war. The narrator gives no sign of it until “We went out to meet them with fruit” in The Orka War; keep “we” for the fae out of the sections before that (the one “remind us” is deliberate).
+- By Flare, not yet read by Kafeii: the narrator, the fifth rule, the fruit, names given freely before the war, the children told the noise was part of the game, and the four rules being taught to fae children first.
+
 ## 2026-12-29, Nova: Albion Tempest — official art and gallery
 
 - Kafeii approved the revised shipboard portrait plus four individual gallery illustrations: formal crimson attire, full-body first mate, courtblade combat in a storm (final shortened windblown lock), and quiet workshop inventor. All feature the same approved hairstyle, eye patch, amber eye and proportionate imposing Frost Elf physique. Earlier portrait remains archived; the three story covers and all prose are unchanged.

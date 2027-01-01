@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-01
+
+- The Faewild, rewritten: a very polite guide shows you around, and there is a fifth rule. Same canon. (Flare, at Kafeii's request)
+
 ## 2026-12-18
 
 - Campaigns: a discovery preset for Our Way to the Top!, offered when charting a campaign. (Flare, at Kafeii's request)

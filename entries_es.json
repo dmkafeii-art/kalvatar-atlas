@@ -3565,7 +3565,7 @@
  },
  "faewild": {
   "subtitle": "El otro lado del Velo, donde cada palabra es un trato",
-  "summary": "Más allá del Velo, los nombres, las deudas y las promesas pesan de una forma que ningún visitante debería subestimar.",
+  "summary": "Pasa, pasa. Mirar no cuesta nada. A todos los niños de las islas les enseñan cuatro reglas sobre este país, y las cuatro tratan de la gente que dice eso.",
   "epigraph": {
    "quote": "Cuenta cada trato tres veces, y después una más.",
    "by": "Una abuela del sur"
@@ -3605,94 +3605,113 @@
   ],
   "sections": [
    {
-    "title": "Reglas que oye todo niño",
+    "title": "Cuatro reglas en la puerta",
     "paragraphs": [
-     "Nunca des tu nombre verdadero. Nunca digas gracias, porque reconoce una deuda. Nunca aceptes un regalo que no puedas devolver. Cuenta un trato tres veces antes de aceptarlo."
+     "Nunca des tu nombre verdadero. Nunca digas gracias. Nunca aceptes un regalo que no puedas devolver. Cuenta un trato tres veces antes de aceptarlo.",
+     "Los niños de las islas las aprenden con un brazo metido en el abrigo, de una abuela que no levanta el pestillo hasta haber oído las cuatro. Las ha enseñado muy bien. Es un elogio, entiéndase. No es dar las gracias.",
+     "Son buenas reglas. Un nombre se puede usar, así que alguien te va a pedir el tuyo con mucha amabilidad. Dar las gracias es admitir una deuda. Todo regalo tiene precio, y quien lo da solo está esperando a que preguntes. Y cuenta tres veces, por favor. Es un encanto verlo, y casi nadie se fija en lo que cambió de lugar mientras contaba.",
+     "Hay una quinta regla. Tu abuela no la conoce. Recuérdanosla al final."
     ]
    },
    {
-    "title": "Mareas y deudas",
+    "title": "Pétalos en la manga",
     "paragraphs": [
-     "El Velo se adelgaza en la Marea Rey. Los tratos feéricos se vencen durante los Días Quietos, y la Krysta no hace nada del otro lado del umbral. Prepararse sirve; la certeza descuidada, no."
+     "No vas a ver ninguna puerta. Irás camino a casa sobre hojas mojadas, y tendrás pétalos en la manga. No te los sacudas. Se notaría.",
+     "Eso es un [[lugar delgado|thin place]], donde se ha gastado el [[Velo|Veil]] que separa las islas del [[Feérico|Faewild]]. Casi todos pasan vidas enteras en calma. Nunca hay tanto movimiento como en la [[Marea Rey|King Tide]], cuando el Velo está más delgado, y en los [[Días Quietos|Still Days]], cuando vence todo trato hecho con los feéricos y alguien cruza a cobrar.",
+     "Después se te apagará la lámpara. La Krysta no hace nada de este lado. La mejor piedra de [[Ventoro|Goldwind]] es un pedazo de vidrio, y el hechizo que guardaba se queda encerrado hasta que la lleves a casa.",
+     "Puedes irte a casa cuando quieras. Se lo dicen a todo el mundo, y es verdad. Una noche del otro lado del Velo puede costarte una noche, o puede costarte una estación. Hay quien ha regresado con el pan todavía blando en el morral, y han tenido que decirle cuáles de los desconocidos altos de la cocina eran sus hijos."
     ]
    },
    {
-    "title": "En las islas",
+    "title": "Donde se guardan las estaciones",
     "paragraphs": [
-     "Todo el mundo sabe las reglas:",
-     "Verano, la [[Corona Ardiente|Burning Crown]], bajo [[Pyraxis, la Llama que no se Inclina|Pyraxis, the Unbowed Flame]].",
-     "Otoño, la [[Cosecha Roja|Red Harvest]], bajo [[Vael Espinaluto|Vael Mournthorn]], el [[Rey Segador Carmesí|Crimson Reaper-King]].",
-     "Invierno, el [[Largo Silencio|Long Silence]], bajo Morthryn, la [[Pálida Emperatriz del Aire y del Final|Pale Empress of Air and Ending]], cuya [[Corte|Court]] desterró a los [[Elfos de la Escarcha|Frost Elves]].",
-     "Primavera, la [[Primera Flor|First Bloom]], bajo Aoifel, la [[Risa Verde|Green Laugh]].",
-     "El Desatado, que no pertenece a ninguna corte, y al que temen las cuatro cortes."
+     "En las islas, las estaciones vienen a ti. Aquí se quedan donde están, y caminas tú. El país es redondo como una rueda y está partido en cuatro cuartos, uno para cada [[Corte|Court]]. En las cuatro te dirán que te ves cansado, y que deberías sentarte."
+    ],
+    "list": [
+     "**Primavera, la Primera Flor.** Siempre es la primera mañana tibia. Los senderos del [[Jardín que Ríe|Laughing Garden]] se mueven cuando miras a otro lado, y a los setos les parece graciosísimo. Deja los zapatos en la reja, por orden de la Reina: Aoifel, la [[Risa Verde|Green Laugh]]. Si alguien te invita a jugar, pregunta cómo termina el juego. Fíjate en cuánto tarda en contestar.",
+     "**Verano, la Corona Ardiente.** El sol nunca se ha puesto sobre el [[Alcázar del Mediodía|Noonhold]], así que nadie ha encontrado un motivo para levantarse de la mesa. [[Pyraxis, la Llama que no se Inclina|Pyraxis, the Unbowed Flame]], gobierna una Corte de caballeros que se doran las cicatrices. Les vas a caer bien enseguida. Van a querer saber con qué mano peleas.",
+     "**Otoño, la Cosecha Roja.** Es la última semana tibia, y los [[Huertos Rojos|Red Orchards]] nunca terminan de soltar la fruta. Sírvete, pero pregunta antes el precio. [[Vael Espinaluto|Vael Mournthorn]], el [[Rey Segador Carmesí|Crimson Reaper-King]], tiene sus salas de cuentas entre los árboles, y nunca le ha hecho trampa a nadie. Nunca le ha hecho falta.",
+     "**Invierno, el Largo Silencio.** Es la hora antes del alba, y adentro cae nieve. No hables primero. Morthryn, la [[Pálida Emperatriz del Aire y del Final|Pale Empress of Air and Ending]], te cumplirá su palabra con exactitud mientras vivas, y vale la pena preguntar cuánto tiempo es eso."
     ]
    },
    {
-    "title": "La forma del Feérico",
+    "title": "El árbol del medio",
     "paragraphs": [
-     "El [[Feérico|Faewild]] es redondo, y las cuatro Cortes lo comparten como un pastel partido en cuatro: el país de la Primavera, el del Verano, el del Otoño y el del Invierno, cada uno un cuarto, cada uno vestido de su estación.",
-     "Los cuatro cortes son las fronteras, y cada una lleva el nombre de la entrega que se hace a través de ella: la [[Marcha Clara|Bright March]], el [[Asentamiento|Settling]], el [[Cierre|Closing]] y el [[Deshielo|Thaw]]. Las cuatro entran desde el borde y se juntan en el centro.",
-     "En el centro está el Abuelo, un árbol tan grande que es un país en sí mismo, y los feéricos creen que todos ellos vinieron de él. El [[Giro|Turn]] cambia de manos bajo sus ramas. Está apenas vivo desde la guerra, y sin las perlas, mantenerlo vivo es lo único en lo que las cuatro Cortes están de verdad de acuerdo.",
-     "Alrededor de los cuatro países corre un anillo, y el anillo es el Velo: visto desde adentro, un limbo entre el Feérico y el mundo despierto. Ninguna Corte lo gobierna. Es el país del Desatado.",
-     "Desde el limbo hay un camino a cada plano y a cada realidad que existe. Hay que saber el camino, y muy pocos lo saben. Es el camino más peligroso que hay."
+     "Cuatro fronteras separan a las Cortes, y cada una lleva el nombre de la manera en que se entrega el año a través de ella: la [[Marcha Clara|Bright March]], el [[Asentamiento|Settling]], el [[Cierre|Closing]] y el [[Deshielo|Thaw]]. Sigue cualquiera de ellas hacia adentro y llegas al [[Abuelo|Grandfather]], un árbol tan grande que cuenta como país. Los feéricos creen que todos ellos vinieron de él.",
+     "Cuatro veces al año, dos soberanos que preferirían no verse se paran bajo sus ramas, tan cerca que podrían tocarse. Uno de los dos sostiene una esfera del tamaño de una manzana, con una estación adentro. Pasa de mano desnuda a mano desnuda. En un campo del [[Corazón|Heartland]], un granjero levanta la cabeza, olfatea y dice que cambió el tiempo. Nadie lo corrige.",
+     "El Abuelo está apenas vivo desde la guerra. Las Cortes se pelean por las fronteras, por las deudas y por lo que dura cada invierno. Cuando el árbol las necesita, vienen las cuatro, y durante una hora, más o menos, nadie se hace el listo."
     ]
    },
    {
-    "title": "La gente de allá",
+    "title": "La parte que nadie se ofrece a enseñarte",
     "paragraphs": [
-     "La gente del Feérico son los feéricos: los señores de las cuatro Cortes, la gente menuda, los cambiados y los que no le responden a nadie. Tienen una página propia."
+     "Desde las islas, el Velo es una frontera que nadie puede encontrar. Desde este lado es un lugar, un anillo de limbo que rodea por completo a las cuatro Cortes, y se puede salir a caminar por él. Habrás notado que nadie lo ha propuesto.",
+     "Allá afuera solo uno está en su casa. No pertenece a ninguna estación. Las islas lo llaman el [[Desatado|Unbound]]. En las cuatro Cortes lo llaman lo menos posible.",
+     "En algún punto de ese anillo empieza un camino a cada plano y a cada realidad que existe. Ninguno está señalado. Muy pocos viajeros han sabido por dónde es, y no hay en ninguna parte un camino más peligroso. ¿Volvemos adentro? Está más tibio."
     ]
    },
    {
     "title": "La Guerra Orka",
     "paragraphs": [
-     "Los cuentos viejos dicen que los feéricos fueron mansos alguna vez. Vivían en el Feérico como ahora, en cuatro estaciones, pero no había tronos, ni caballeros, ni libros de deudas. Nadie mandaba, porque nada necesitaba que lo mandaran. Sus tratos no tenían sangre.",
-     "En el mundo despierto, el sur de las islas les pertenecía a los orka, un imperio de orcos más grande que cualquier cosa que haya existido desde entonces. Los orka querían más de lo que la fuerza podía ganar, y se lo compraron a los daimones, una máscara a la vez. A medida que los daimones se hacían más fuertes, abrieron caminos al Feérico, y los orka los cruzaron en busca de esclavos y de sacrificios.",
-     "Un feérico es la ofrenda más rica que se le puede dar a un daimón. Hay más en uno de ellos para quemar, y la magia feérica hace mucho más fácil que un daimón tome forma en el mundo. Las incursiones no pararon. Para un pueblo que nunca había peleado una guerra, fue una matanza.",
-     "Dos de ellos fueron los primeros en levantarse y decir: síganme. Pyraxis reunió a los feéricos del Verano y les enseñó a pelear. Vael Espinaluto reunió a los feéricos del Otoño y contó lo que iba a costar. Así llegó el Feérico a tener soberanos.",
-     "También les mandaron aviso a sus primos del mundo despierto: los elfos. Antes había pocos elfos en las islas. Vinieron en gran número, y llevaron la guerra a los orka en su propio terreno. Las historias de los mortales recuerdan solo esa mitad, y la llaman la [[Guerra de las Cortes|War of the Courts]]. Los feéricos llaman al todo la Guerra Orka.",
-     "Duró edades, y no se ganó. Se terminó. La primera Reina de la Primavera, la Corte que todos creían la más débil, dio su vida para levantar el Velo, para que ningún daimón volviera a entrar al Feérico tan fácil como por una puerta. Los elfos, que no podían vencer a un enemigo dispuesto a pagar el precio de los daimones, se retiraron. A los orka no les quedó nada que saquear ni nadie a quien conquistar, y las máscaras terminaron de comérselos.",
-     "Pregúntale a un feérico quién ganó la Guerra Orka y vas a recibir cuatro respuestas, y ninguna es “nosotros”."
+     "Los feéricos fueron mansos alguna vez. Puedes reírte. Los isleños casi siempre se ríen.",
+     "Tenían sus cuatro estaciones, y nadie gobernaba ninguna. No había tronos, ni caballeros, ni libros de deudas. Un trato era algo que se hacía por gusto, como los niños que cambian conchas.",
+     "En el mundo despierto, el sur de las islas les pertenecía a los orka, un imperio de orcos más grande que cualquier cosa que haya existido desde entonces. Los orka les compraban su poder a los daimones, una máscara a la vez, y los daimones esperan que se les pague. Cuando se hicieron más fuertes abrieron a la fuerza caminos al Feérico, y descubrieron que un feérico era lo más valioso que alguien podía ofrecerles. Hay más en uno para quemar.",
+     "Así que los orka cruzaron, en busca de esclavos y de sacrificios. Aquí nadie había peleado nunca con nadie.",
+     "Salimos a recibirlos con fruta.",
+     "Dos de los nuestros se levantaron. Pyraxis le enseñó a pelear al Verano. Vael Espinaluto reunió al Otoño, contó lo que iba a costar pelear, y peleó. De ahí vienen los tronos. Les mandamos aviso a nuestros primos de tu mundo, los elfos, que llegaron a las islas en gran número y les llevaron la guerra a los orka a su propio terreno. Las historias de ustedes recuerdan solo esa mitad, y la llaman la [[Guerra de las Cortes|War of the Courts]].",
+     "Duró edades. La Primavera escondió a los niños, y mantuvo los juegos viejos en la oscuridad. Nos dijeron que el ruido de afuera era parte del juego.",
+     "La terminó la primera Reina de la Primavera. Se llamaba Onwen. Dio su vida, y el Velo se levantó.",
+     "A los orka no les quedó nada que saquear. Los elfos, que no podían vencer a un enemigo dispuesto a pagar el precio de un daimón, se retiraron. Las máscaras se comieron lo que quedaba.",
+     "Pregúntale a cualquiera de nosotros quién ganó y vas a recibir cuatro respuestas, y ninguna es “nosotros”."
     ],
     "table": {
+     "caption": "Lo que la guerra hizo de cada Corte",
      "headers": [
       "Corte",
-      "En la guerra"
+      "Qué fue de ella"
      ],
      "rows": [
       [
        "Verano",
-       "Pyraxis fue la primera en levantar un estandarte. El Verano peleó más duro y sangró más. Entró a la guerra como una Corte de poetas y desfiles y salió como una Corte de caballeros, y cada cicatriz del [[Alcázar del Mediodía|Noonhold]] se cuenta desde entonces."
+       "Entró como una Corte de poetas y desfiles y salió como una Corte de caballeros. Fue la que más duro peleó y la que más sangró, y cada cicatriz del Alcázar del Mediodía se cuenta desde entonces. Todavía se saben los poemas. No preguntes."
       ],
       [
        "Otoño",
-       "Vael Espinaluto guió a su pueblo desde la primera incursión, y llevó la cuenta de lo que costó la guerra. El libro de los [[Salones del Último Trato|Halls of the Last Bargain]] tiene una página por cada feérico que cayó, y él las ha leído todas."
+       "El libro de los [[Salones del Último Trato|Halls of the Last Bargain]] tiene una página por cada feérico que cayó. Vael Espinaluto las ha leído todas."
       ],
       [
        "Invierno",
-       "La única Corte que alguna vez igualó a los orka en ferocidad. Una parte de ella fue demasiado lejos, y mató feéricos además de orcos, y la echaron del Feérico para siempre: los antepasados de los Elfos de la Escarcha. El primer Rey del Invierno dejó el [[Salón Pálido|Pale Hall]] poco después y no se le ha vuelto a ver. Las otras Cortes le guardan rencor al Invierno por todo eso, y saben lo que le deben."
+       "La única Corte que alguna vez igualó a los orka en ferocidad. Una parte fue demasiado lejos, y mató feéricos además de orcos. A esos los echaron para siempre, y de ellos descienden los [[Elfos de la Escarcha|Frost Elves]]. El primer Rey del Invierno dejó el [[Salón Pálido|Pale Hall]] poco después y no se le ha vuelto a ver. Las otras Cortes le guardan rencor al Invierno por todo eso, y saben lo que le deben."
       ],
       [
        "Primavera",
-       "Tomada por la Corte más débil, porque no quiso cambiar. Escondió a los niños y mantuvo vivos los juegos viejos en la oscuridad. Después su primera Reina, Onwen, dio su vida para levantar el Velo. A la Corte la llaman la Primera Flor por ella."
+       "Todos la tenían por la más débil, porque no quiso cambiar. Todavía juega los juegos que jugaba en la oscuridad. A la Corte la llaman la [[Primera Flor|First Bloom]] por Onwen."
       ]
-     ],
-     "caption": "Lo que hizo cada Corte en la guerra"
+     ]
     }
    },
    {
     "title": "Lo que dejó la guerra",
     "paragraphs": [],
     "list": [
-     "El Velo. No es un muro con el que nació el mundo. Onwen de la Primavera lo hizo con su vida, y por eso un daimón ya no puede entrar al Feérico como por una puerta.",
-     "Los tronos. Antes de la guerra ningún feérico gobernaba a otro. Pyraxis y Vael Espinaluto siguen sentados donde se levantaron por primera vez. La Primavera y el Invierno han tenido que encontrar [[Reinas|Queens]] nuevas.",
-     "Las perlas. Cada Corte tuvo alguna vez una perla que guardaba su estación. Los orka rompieron o se llevaron las cuatro.",
-     "Los [[lugares delgados|thin places]]. Muchos son cicatrices, donde los daimones se abrieron paso a la fuerza y el Velo sanó mal. La [[Llama Sagrada|Sacred Flame]] de Jakupur todavía caza a los peores.",
-     "La división. [[Luminosos|Seelie]] y [[Sombríos|Unseelie]] son dos respuestas a esta misma guerra: “No necesitamos volvernos los orka para derrotarlos”, y “La misericordia casi acaba con nosotros. Nunca más.”",
-     "Las reglas. Nunca des tu nombre, cuenta cada trato: los modales de los feéricos se endurecieron hasta volverse ley cuando una palabra descuidada podía costarle una Corte.",
-     "Los [[Torcidos|warped]]. Las huestes goblinoides que entraron al Feérico con los orka quedaron atrapadas ahí cuando se levantó el Velo, y siguen ahí.",
-     "Los elfos de las islas. Vinieron como aliados y primos. La mayoría se retiró cuando terminó la guerra, y la [[Casa Caelvaron|House Caelvaron]] desciende de los que se quedaron.",
-     "Golgarma, y las otras ciudades ahogadas y embrujadas por daimones del sur, que es lo que dejaron los orka."
+     "**Los tronos.** Pyraxis y Vael Espinaluto siguen sentados donde se levantaron por primera vez. La Primavera y el Invierno van cada uno por su segundo soberano.",
+     "**Las perlas perdidas.** Cada Corte tuvo alguna vez una perla que guardaba su estación, y el año no necesitaba pasar de mano en mano. Los orka rompieron o se llevaron las cuatro. La esfera que se entrega bajo el Abuelo es la última de su clase. Si llegaras a encontrar otra, nos interesaría muchísimo saberlo.",
+     "**Las cicatrices.** Muchos lugares delgados son heridas viejas, donde los daimones entraron a la fuerza y el terreno sanó mal. La [[Llama Sagrada|Sacred Flame]] de Jakupur todavía caza a los peores.",
+     "**La discusión.** [[Luminosos|Seelie]] y [[Sombríos|Unseelie]] son dos respuestas a esta misma guerra: “No necesitamos volvernos los orka para derrotarlos”, y “La misericordia casi acaba con nosotros. Nunca más.” Se pueden oír las dos en la misma mesa. Es de buena educación adivinar cuál te está sirviendo el vino.",
+     "**Los [[Torcidos|warped]].** Huestes goblinoides entraron al Feérico junto a los orka, y estaban del lado equivocado cuando se cerró el paso. Sus descendientes siguen aquí.",
+     "**Los elfos de las islas.** Casi todos volvieron a casa cuando terminó la pelea. La [[Casa Caelvaron|House Caelvaron]] desciende de los que se quedaron.",
+     "**Las ciudades muertas.** Golgarma y las otras ruinas del sur, ahogadas y embrujadas por daimones. Las máscaras siguen allá abajo."
+    ]
+   },
+   {
+    "title": "La quinta regla",
+    "paragraphs": [
+     "Antes, el nombre era algo que se regalaba al conocerse. Después vinieron los años en que una palabra descuidada podía costar una Corte, y nuestros modales se endurecieron hasta volverse ley. Guarda tu nombre. No le debas a nadie. No tomes nada que no puedas devolver. Cuéntalo otra vez.",
+     "Así que primero fueron nuestras. Las aprendimos de niños, en la oscuridad, de alguien que tenía la mano en una puerta.",
+     "Esta noche, en alguna cocina de tu lado, un niño con un brazo metido en el abrigo va por la última. La vieja oye las cuatro. Entonces levanta el pestillo.",
+     "Esa parte siempre nos ha gustado.",
+     "Nos ibas a recordar algo. No importa. La quinta regla es que, cuando un desconocido te cuenta una historia larga y no te pide nada a cambio, conviene irse antes del final.",
+     "Muy bien leído. Quédate con los pétalos."
     ]
    },
    {
